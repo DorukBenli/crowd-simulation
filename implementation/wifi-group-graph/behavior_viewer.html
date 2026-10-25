@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Open Wi-Fi Group Behavior Results</title>
+  <style>
+    :root{font-family:'Segoe UI',Arial,sans-serif;color:#172d3e;background:#f3f6f7;color-scheme:light}
+    body{margin:0;min-height:100vh;display:grid;place-items:center}
+    main{box-sizing:border-box;width:min(560px,calc(100% - 40px));padding:36px;background:white;border:1px solid #dce5e9;border-radius:14px}
+    h1{font-size:26px;line-height:1.2;margin:0 0 16px}
+    p{line-height:1.6;color:#657888}
+    a{display:inline-block;padding:12px 18px;border-radius:8px;background:#087f79;color:white;font-weight:600;text-decoration:none}
+    a:focus-visible{outline:3px solid #4265c2;outline-offset:4px}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Wi-Fi group behavior results</h1>
+    <p id="status" role="status">Opening the saved results…</p>
+    <p>Explore all 22 weeks, compare the two detection methods, and inspect the evidence behind each group.</p>
+    <a id="open-results" href="output/group-behavior.html">Open behavior results →</a>
+    <p>If this preview does not open the report automatically, use the link above or open <code>output/group-behavior.html</code> in your browser.</p>
+    <noscript><p>Enable JavaScript in your browser to use the interactive report.</p></noscript>
+  </main>
+  <script>
+    const report = new URL('output/group-behavior.html', window.location.href);
+    report.search = window.location.search;
+    report.hash = window.location.hash;
+    document.getElementById('open-results').href = report.href;
+    try {
+      window.location.replace(report.href);
+    } catch (error) {
+      document.getElementById('status').textContent = 'Use the link below to open the saved results.';
+    }
+  </script>
+</body>
+</html>

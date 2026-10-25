@@ -1,0 +1,313 @@
+﻿{
+    "date":  "2026-10-22",
+    "status":  "completed",
+    "authorization":  "User approved obsolete pilot outputs, old viewers, and superseded reports; preserve source CSV, current extraction code, and validated full dataset",
+    "entries":  [
+                    {
+                        "path":  "output\\2016-11-07",
+                        "resolved_path":  "C:\\Users\\User\\Desktop\\agentic-research\\implementation\\wifi-group-graph\\output\\2016-11-07",
+                        "file_count":  25,
+                        "bytes":  47549531,
+                        "files":  [
+                                      {
+                                          "path":  "output\\2016-11-07\\device_graph.graphml",
+                                          "bytes":  1975887,
+                                          "sha256":  "a52a0f49fc3c2a5143b157f0b3f890dd0a8e26098ecb0ca92855606f25b16c17"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\device_graph.json",
+                                          "bytes":  1644963,
+                                          "sha256":  "764d58221aaf7658c2a65a631d1cf4d541f3ace2d793f47bb6f187c76975dd61"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\graph.html",
+                                          "bytes":  5534321,
+                                          "sha256":  "5cafa2c7030b9028859249eae1293e48d6cfab9234b39c845fb771b132132f5d"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\group_events.csv",
+                                          "bytes":  459434,
+                                          "sha256":  "6793bd4c23ecbd926c7e84087cd949093445cc405ce4bbf3751bda612b98d2a0"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\group_snapshots.csv",
+                                          "bytes":  2191906,
+                                          "sha256":  "7407a7a8b8cf22568f8b94368b78a3ac4e103df6a25c65e80a03ad429066465e"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\pair_edges.csv",
+                                          "bytes":  109997,
+                                          "sha256":  "a07941dfb824e238c4e2d5ed7657b91c05167967978c842da26d0c1688a284a2"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\routers.json",
+                                          "bytes":  22309,
+                                          "sha256":  "ea81d77a0ab1ba06c6c0052a2754f9343c8a97c0635cda4433b54f581a739a82"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\summary.json",
+                                          "bytes":  1999,
+                                          "sha256":  "9264d5dec6306a470425ce49aa286d763531ec487a467723fb1c5b8dc5a2bada"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\taxonomy.json",
+                                          "bytes":  3065,
+                                          "sha256":  "1b5528c6cb756f6dd97f5af194fb5100aa8d7e4ca3e4cb42c97d5751c084b652"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\temporal_graph.json",
+                                          "bytes":  7494456,
+                                          "sha256":  "8ab15c82d0d7a02854f3576959189aa0e2f374fd1c3ee2e2bdd075799f1d5c22"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\review\\g00089.md",
+                                          "bytes":  4491,
+                                          "sha256":  "8ab383704ff1e591ef61e6dbe9cb2816a2e45550d6f11c0ee85ca268b11f9863"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\review\\g00089_timeline.csv",
+                                          "bytes":  2825,
+                                          "sha256":  "44dac46f5c2427513adb75bd4eb2625a19f4a01869332ffae2ec605487433dd6"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\review\\g00296.md",
+                                          "bytes":  7263,
+                                          "sha256":  "e1ed384ac660faabfee40e486d925d53f19987d80a2460cb64b7b0cf8f412e37"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\review\\g00296_timeline.csv",
+                                          "bytes":  4574,
+                                          "sha256":  "494d1da2f4e5037e0485f2e1280a9c01b2d2954552383e1b889b0a6e5b45eaab"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\review\\g01458.md",
+                                          "bytes":  9848,
+                                          "sha256":  "f85b875b084437cc40447cf59816a13de335f8bc14f2bc7fd1c404b005280d68"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\review\\g01458_timeline.csv",
+                                          "bytes":  7085,
+                                          "sha256":  "febb6bd994737691ec6fbf715b3c6a98432b659c2084bcdac4eb790e4bbe6374"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\review\\g01542.md",
+                                          "bytes":  2116,
+                                          "sha256":  "8b06c2a737c56a052d53b81eec434fe2ecaf08b7f17ae4d028731de07527d1bb"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\review\\g01542_timeline.csv",
+                                          "bytes":  485,
+                                          "sha256":  "033c4532ca76564e0214a2eae04697c6bc5803bf7f640143fdf8d831f7d81216"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\review\\groups_overview.csv",
+                                          "bytes":  536322,
+                                          "sha256":  "3720a6e58c67cf6ba8113113da48786c8ec06da40d0feff9ac40bf6a50f0895c"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\review\\group_review.html",
+                                          "bytes":  13626246,
+                                          "sha256":  "ac3016ee29fa36255600d7c2b2e3dc67daaa0e045599caf94eb35bc06114813b"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\review\\group_review.json",
+                                          "bytes":  13613037,
+                                          "sha256":  "77d63e3919037da62897969af8edcace5bb6bfaf21dc89368a21d08ed767f938"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\review\\README.md",
+                                          "bytes":  2496,
+                                          "sha256":  "fe65bd0f3deb50c159fd6ea89e32d966af6bef0c4058409cf680d56199ffbddd"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\review\\UNCLASSIFIED.md",
+                                          "bytes":  5028,
+                                          "sha256":  "472aada3b457372c61638ccbfffd4677b6df555824bb92d578966b2f7187778c"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\review\\unclassified_audit.json",
+                                          "bytes":  2732,
+                                          "sha256":  "1de579955a1f8eb6d78b4043bfb9a97c3cf2a1ba4ccf8387dcf5bedfab452f44"
+                                      },
+                                      {
+                                          "path":  "output\\2016-11-07\\review\\unclassified_windows.csv",
+                                          "bytes":  286646,
+                                          "sha256":  "7e18b881998fa24e9973d3cfbc9ed4ec4e09119f07bb04268c4ecacfe59ae28c"
+                                      }
+                                  ]
+                    },
+                    {
+                        "path":  "output\\weekly-analysis",
+                        "resolved_path":  "C:\\Users\\User\\Desktop\\agentic-research\\implementation\\wifi-group-graph\\output\\weekly-analysis",
+                        "file_count":  2,
+                        "bytes":  10561493,
+                        "files":  [
+                                      {
+                                          "path":  "output\\weekly-analysis\\analysis.html",
+                                          "bytes":  3611366,
+                                          "sha256":  "f7dc2bbb51a011e217149bd3c0f663959fefebba0c5bd14d1bf84efe1b98cc2b"
+                                      },
+                                      {
+                                          "path":  "output\\weekly-analysis\\analysis.json",
+                                          "bytes":  6950127,
+                                          "sha256":  "5da603a374e8313b921a614beeaa64692279d955831865444ea28caa223eb1ce"
+                                      }
+                                  ]
+                    },
+                    {
+                        "path":  "__pycache__",
+                        "resolved_path":  "C:\\Users\\User\\Desktop\\agentic-research\\implementation\\wifi-group-graph\\__pycache__",
+                        "file_count":  8,
+                        "bytes":  149392,
+                        "files":  [
+                                      {
+                                          "path":  "__pycache__\\analyze_weeks.cpython-312.pyc",
+                                          "bytes":  30481,
+                                          "sha256":  "46faac4e01c4332b22d9d3a421761394812c785cb11c186b6a1b195e7b4f3ca0"
+                                      },
+                                      {
+                                          "path":  "__pycache__\\audit_unclassified.cpython-312.pyc",
+                                          "bytes":  15730,
+                                          "sha256":  "2badd2c71d48be2838f4aafb3970a6cdb07e9853199ceea76bc17b0c92fba1f7"
+                                      },
+                                      {
+                                          "path":  "__pycache__\\build_graph.cpython-312.pyc",
+                                          "bytes":  21365,
+                                          "sha256":  "65a02be54a8f8c0b3b6079a4c28226e00c5c6e1d9229f37c9c1d40db62cab6a0"
+                                      },
+                                      {
+                                          "path":  "__pycache__\\export_dataset.cpython-312.pyc",
+                                          "bytes":  33206,
+                                          "sha256":  "dec3db96806786de763f860daf9673f86d503eefbb1374f711e057f1dcba2c66"
+                                      },
+                                      {
+                                          "path":  "__pycache__\\graph_files.cpython-312.pyc",
+                                          "bytes":  6818,
+                                          "sha256":  "a257bc78e9a3854114e809dfbcf9a5cbff7267e1060a76c70a86681f6211260e"
+                                      },
+                                      {
+                                          "path":  "__pycache__\\read_graph.cpython-312.pyc",
+                                          "bytes":  16441,
+                                          "sha256":  "60df0f21f9700878b4a8f824cd42c0f62180a21a79390794cce8cdf7168a94b0"
+                                      },
+                                      {
+                                          "path":  "__pycache__\\recurrence_graph.cpython-312.pyc",
+                                          "bytes":  8995,
+                                          "sha256":  "f62b11a301c44ee74b379f9e367016db803d4738c0cc547df3fad508ea0f5582"
+                                      },
+                                      {
+                                          "path":  "__pycache__\\test_local_graph.cpython-312.pyc",
+                                          "bytes":  16356,
+                                          "sha256":  "09328fe3bd8fc3ac8e36079def17f81a108b4ff09a6e122f29ac9619c886eb35"
+                                      }
+                                  ]
+                    },
+                    {
+                        "path":  "analyze_weeks.py",
+                        "resolved_path":  "C:\\Users\\User\\Desktop\\agentic-research\\implementation\\wifi-group-graph\\analyze_weeks.py",
+                        "file_count":  1,
+                        "bytes":  23237,
+                        "files":  [
+                                      {
+                                          "path":  "analyze_weeks.py",
+                                          "bytes":  23237,
+                                          "sha256":  "8c6cc1dc81a5ac1c4815ca2b9b68e1e14a72875c2c3c2f1d83c14a15ff638230"
+                                      }
+                                  ]
+                    },
+                    {
+                        "path":  "review_groups.py",
+                        "resolved_path":  "C:\\Users\\User\\Desktop\\agentic-research\\implementation\\wifi-group-graph\\review_groups.py",
+                        "file_count":  1,
+                        "bytes":  15506,
+                        "files":  [
+                                      {
+                                          "path":  "review_groups.py",
+                                          "bytes":  15506,
+                                          "sha256":  "ede8f6c9caec7c51d88b17e80e86882ee27c2c823f0006d5cc890cf541835b78"
+                                      }
+                                  ]
+                    },
+                    {
+                        "path":  "viewer.html",
+                        "resolved_path":  "C:\\Users\\User\\Desktop\\agentic-research\\implementation\\wifi-group-graph\\viewer.html",
+                        "file_count":  1,
+                        "bytes":  5335,
+                        "files":  [
+                                      {
+                                          "path":  "viewer.html",
+                                          "bytes":  5335,
+                                          "sha256":  "6719ec218bb0ee9247566bed72f9c8d7bbab8f18e800ce5b37056650cf1c054f"
+                                      }
+                                  ]
+                    },
+                    {
+                        "path":  "review_viewer.html",
+                        "resolved_path":  "C:\\Users\\User\\Desktop\\agentic-research\\implementation\\wifi-group-graph\\review_viewer.html",
+                        "file_count":  1,
+                        "bytes":  12860,
+                        "files":  [
+                                      {
+                                          "path":  "review_viewer.html",
+                                          "bytes":  12860,
+                                          "sha256":  "e7c07bac5aaee394e92f15bf52bbee830975667cc23e0b36ccf78a73b9772ef3"
+                                      }
+                                  ]
+                    },
+                    {
+                        "path":  "weekly_viewer.html",
+                        "resolved_path":  "C:\\Users\\User\\Desktop\\agentic-research\\implementation\\wifi-group-graph\\weekly_viewer.html",
+                        "file_count":  1,
+                        "bytes":  40422,
+                        "files":  [
+                                      {
+                                          "path":  "weekly_viewer.html",
+                                          "bytes":  40422,
+                                          "sha256":  "34225ec69c79537708dc9111a7e5b9895d2b053e564c4bfd037600144f3b4df8"
+                                      }
+                                  ]
+                    },
+                    {
+                        "path":  "RESULTS.md",
+                        "resolved_path":  "C:\\Users\\User\\Desktop\\agentic-research\\implementation\\wifi-group-graph\\RESULTS.md",
+                        "file_count":  1,
+                        "bytes":  3829,
+                        "files":  [
+                                      {
+                                          "path":  "RESULTS.md",
+                                          "bytes":  3829,
+                                          "sha256":  "106cce5a4b5a6cf77c66b8628414408be40ff9ff90efbaa80ef6617a565b0367"
+                                      }
+                                  ]
+                    },
+                    {
+                        "path":  "GROUP_REVIEW.md",
+                        "resolved_path":  "C:\\Users\\User\\Desktop\\agentic-research\\implementation\\wifi-group-graph\\GROUP_REVIEW.md",
+                        "file_count":  1,
+                        "bytes":  4046,
+                        "files":  [
+                                      {
+                                          "path":  "GROUP_REVIEW.md",
+                                          "bytes":  4046,
+                                          "sha256":  "96679782df1cd613e0a75e641d77c032c903a2d355ea2b3ad1e35e1e4fb6119e"
+                                      }
+                                  ]
+                    }
+                ],
+    "preserved_artifact_hashes":  {
+                                      "output/full-graph/manifest.json":  "f0dd8d1142cff13efd19fa4c6d078850b026ff703f144adb68e21a2464c2c6e4",
+                                      "output/full-graph/validation.json":  "34c42f205bc17319a3a2ccc9ce0680f50700d2383baa87558d31c27c930c58d4",
+                                      "output/november-07-recurrence.json":  "1817a4b85012a773e427ff2464c9759cc4370f525a5e691d15397b20ca88bf90"
+                                  },
+    "retired_pilot_cli":  {
+                              "file":  "build_graph.py",
+                              "preserved_function_ast_sha256":  {
+                                                                    "choose_week":  "c8f9a99157dfc1a322a7fb275e8fd6ab57aa20b610187c8fb9c368b0b5c79187",
+                                                                    "load_sessions":  "7acd0bef2c0d6b032ba5a8b889779271308a528c9473fa0fbc132c4f2c560993",
+                                                                    "make_states":  "d0f5e7ed691286eae51aaeb5eb25e1589c4aa7831706635784c11dca24df50ea",
+                                                                    "pair_evidence":  "0d706e80047197e23daad8693f01ec3f504833d1ed81493da04b1ccb4db01172",
+                                                                    "group_snapshots":  "a440c424a351f75c12d8f739d5c73d80c0195862d87e0403c5b9b39086ff8392"
+                                                                },
+                              "detail":  "Removed the obsolete pilot writer and its viewer dependency. Shared detection functions are identical."
+                          }
+}

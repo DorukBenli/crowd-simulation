@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "source": "https://doi.org/10.1109/TMM.2024.3381040",
+  "citation": "Zhou et al. (2024), Crowd Descriptors and Interpretable Gathering Understanding, IEEE Transactions on Multimedia 26:8651-8664, section IV-A",
+  "scope": "Literature category names; our operational proxies use device associations, not the paper's video descriptors/classifier.",
+  "categories": {
+    "walking_gathering": {
+      "literature_label": "Walking Gathering",
+      "status": "proxy_only",
+      "output": "snapshot",
+      "rule": "Every member pair has accepted daily evidence, at least three shared five-minute bins, and a matched directed AP transition in this half-hour.",
+      "limitation": "Radio handoffs may occur without walking; no speed, direction or physical group spacing is measured."
+    },
+    "standing_gathering": {
+      "literature_label": "Standing Gathering",
+      "status": "proxy_only",
+      "output": "snapshot",
+      "rule": "Within a screened group, all members share the same AP for at least three bins; every known location in the window is that AP; walking rule has precedence.",
+      "limitation": "Association stability does not establish standing. Stationary-only cohorts without daily matched transitions are not extracted."
+    },
+    "merging": {
+      "literature_label": "Merging",
+      "status": "proxy_only",
+      "output": "temporal_link",
+      "rule": "A previous member set is a strict subset of the current set; current members share a common AP for three bins, and each added member was observed at another AP for three bins in the previous window.",
+      "limitation": "Membership growth is an association proxy; physical convergence and intention remain unobserved."
+    },
+    "dispersing": {
+      "literature_label": "Dispersing",
+      "status": "proxy_only",
+      "output": "temporal_link",
+      "rule": "A current member set is a strict subset of the previous set; previous members shared a common AP for three bins, and each removed member is observed at another AP for three bins in the current window.",
+      "limitation": "Missing members alone do not count. Complete breakup without a surviving two-device group is not labeled by this implementation."
+    },
+    "wandering": {
+      "literature_label": "Wandering",
+      "status": "unsupported",
+      "output": "none",
+      "rule": null,
+      "limitation": "No metric direction, velocity or reliable evidence of disorganized motion. Unknown cases are not assigned here."
+    }
+  },
+  "administrative_labels": {
+    "unclassified": "Snapshot fails both operational movement/stability rules.",
+    "continuation": "Exactly the same member set in adjacent windows.",
+    "membership_change": "Overlapping groups in adjacent windows without sufficient evidence for merging/dispersing."
+  },
+  "not_inferred": ["friendship", "common ownership", "conversation", "queue order", "leader following", "avoidance", "encircling", "physical formation"]
+}
