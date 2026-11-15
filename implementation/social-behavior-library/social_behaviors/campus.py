@@ -14,7 +14,7 @@ from .campus_places import resolve_places, schematic_layout
 from .evidence import fingerprint, number, read_json, require, write_new
 from .pattern_assets import make_asset, validate_asset
 from .pattern_data import StateDataset, file_hash, fit_patterns
-from .pattern_eval import evaluate
+from .pattern_eval import evaluate, validate_split
 from .patterns import TRAIN, TEST
 
 
@@ -93,8 +93,10 @@ def render_campus(path, payload):
         handle.write(result)
 
 
-def build_campus(dataset_path, movement_run, output, *, overrides=None, academic_per_length=4, seed=7):
+def build_campus(dataset_path, movement_run, output, *, overrides=None, academic_per_length=4, seed=7,
+                 train_weeks=TRAIN, test_weeks=TEST):
     started = time.perf_counter()
+    validate_split(train_weeks, test_weeks)
     output = Path(output)
     require(not output.exists(), 'Choose a new output directory; previous runs are preserved')
     number(academic_per_length, 'academic_per_length', 0, 30, integer=True)
@@ -110,24 +112,24 @@ def build_campus(dataset_path, movement_run, output, *, overrides=None, academic
     print(f'Resolved {len(resolved["ap_map"])} routers to {len(resolved["places"])} places; named {len(original)} saved patterns.', flush=True)
     added, evaluation, hashes = {}, None, {}
     if academic_per_length:
-        hashes = dataset.verify(TRAIN + TEST)
+        hashes = dataset.verify(list(train_weeks) + list(test_weeks))
         for asset in movement.values():
-            require(asset['provenance']['train_files'] == {w: hashes[w] for w in TRAIN},
+            require(asset['provenance']['train_files'] == {w: hashes[w] for w in train_weeks},
                     'Saved assets use different training files; choose matching input or disable academic extension')
-        print('Selecting additional academic-room patterns from the fixed training split...', flush=True)
-        model = fit_patterns(dataset, TRAIN, seed=seed)
+        print('Selecting additional academic-room patterns from the configured training split...', flush=True)
+        model = fit_patterns(dataset, train_weeks, seed=seed)
         existing_routes = {tuple(source_index[key]) for key in original_ids}
         added = academic_candidates(model, resolved, existing_routes, academic_per_length)
-        provenance = {'source': 'five-minute filtered AP state runs', 'train_files': {w: hashes[w] for w in TRAIN},
+        provenance = {'source': 'five-minute filtered AP state runs', 'train_files': {w: hashes[w] for w in train_weeks},
                       'gap_policy': 'split_at_every_unknown_and_midnight', 'config': model['config'],
                       'selection': {'academic_per_length': academic_per_length, 'min_support': 20},
-                      'source_fingerprint': fingerprint({w: hashes[w] for w in TRAIN})}
+                      'source_fingerprint': fingerprint({w: hashes[w] for w in train_weeks})}
         for route, item in added.items():
             asset = make_asset(route, item, provenance)
             movement[asset['id']] = asset
             source_index[asset['id']] = list(route)
         original_catalog = {route: model['candidates'][route] for route in existing_routes}
-        evaluation = evaluate(dataset, TEST, model, {'original_90': original_catalog, 'academic_additions': added,
+        evaluation = evaluate(dataset, test_weeks, model, {'original_90': original_catalog, 'academic_additions': added,
                                                    'combined': {**original_catalog, **added}})
     semantic = [semantic_asset(a, source_index[key], resolved) for key, a in movement.items()]
     used_places = {key: place for asset in semantic for key, place in asset['places'].items()}
@@ -150,7 +152,8 @@ def build_campus(dataset_path, movement_run, output, *, overrides=None, academic
     all_no_convention = [semantic_asset(a, source_index[key], no_convention) for key, a in movement.items()]
     code_hashes = {p.name: file_hash(p) for p in Path(__file__).parent.glob('campus*.py')}
     code_hashes.update({p.name: file_hash(p) for p in (Path(__file__).parent / 'templates').glob('campus*')})
-    metrics = {'experiment_id': 'semantic-campus-v1', 'status': 'completed', 'seed': seed,
+    metrics = {'experiment_id': 'semantic-campus', 'status': 'completed', 'seed': seed,
+        'train_weeks': list(train_weeks), 'test_weeks': list(test_weeks),
         'academic_per_length': academic_per_length, 'original_assets': len(original_ids), 'added_assets': len(added),
         'all_routers': len(resolved['ap_map']), 'all_canonical_places': len(resolved['places']),
         'all_place_types': dict(Counter(p['place_type'] for p in resolved['places'].values())),

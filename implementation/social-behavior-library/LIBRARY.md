@@ -1,5 +1,7 @@
 # Movement → intent → behavior workflow
 
+For the complete raw Wi-Fi-to-asset workflow, use [the canonical pipeline runner](../../../pipeline/behavior-library/README.md). This document describes the component APIs.
+
 This is an executable workflow over the existing behavior extractor: observations → numerical features → uncertain intent → semantic explanation → reusable parametric assets → 2D movement. Wi-Fi and metric trajectory inputs have separate capability contracts. The existing eight-operation group-event planner is also available.
 
 ## Install and run
