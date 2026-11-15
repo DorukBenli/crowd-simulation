@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "train_weeks": ["2016-10-17", "2016-10-24", "2016-10-31", "2016-11-07"],
+  "test_weeks": ["2016-11-14", "2016-11-21"],
+  "seed": 7,
+  "patterns": {"min_support": 20, "per_length": 30, "min_devices": 5, "min_dates": 3, "shape_quota": 5},
+  "academic_per_length": 4
+}

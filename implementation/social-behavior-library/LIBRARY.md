@@ -1,6 +1,6 @@
 # Movement → intent → behavior workflow
 
-For the complete raw Wi-Fi-to-asset workflow, use [the canonical pipeline runner](../../../pipeline/behavior-library/README.md). This document describes the component APIs.
+For the complete raw Wi-Fi-to-asset workflow, use [the canonical pipeline runner](../../pipeline/behavior-library/README.md). This document describes the component APIs.
 
 This is an executable workflow over the existing behavior extractor: observations → numerical features → uncertain intent → semantic explanation → reusable parametric assets → 2D movement. Wi-Fi and metric trajectory inputs have separate capability contracts. The existing eight-operation group-event planner is also available.
 
@@ -11,7 +11,7 @@ From the repository root (Python 3.10+; validated on 3.12):
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e "./wifi/implementation/social-behavior-library[llm]"
-.\.venv\Scripts\movement-behavior.exe --demo --graph wifi/implementation/wifi-group-graph/output/behavior-graph.json --llm --llm-synthetic-only --env-file .env --state-dir pipeline/behavior-library/api-state --budget 2 --output outputs/movement-demo
+.\.venv\Scripts\movement-behavior.exe --demo --graph wifi/implementation/wifi-group-graph/output/behavior-graph.json --llm --llm-synthetic-only --env-file .env --state-dir wifi/pipeline/behavior-library/api-state --budget 2 --output outputs/movement-demo
 ```
 
 Open `outputs/movement-demo/demo.html`. It shows observations, extracted features, baseline/context interpretations, LLM explanations, parameters and generated trajectories. JSON assets and rollouts are in the corresponding subdirectories. `evaluation.json` contains measured synthetic classification, group detection, fidelity, control and API usage results. Choose a new output directory for each run. Reuse the **same state directory** across all experiments to share the total budget and cache. Cache hits cost nothing. Omitting `--llm` runs the explicit template baseline. Failed LLM calls are labeled and return exit code 2; they are never presented as successful model outputs.
@@ -82,10 +82,10 @@ assert recipe.validate(plan)["valid"]
 
 Synthetic labels test expected mechanics, not real social recognition. Evidence-reference validation checks that a cited feature exists, not that every prose claim is grounded. Human evaluation, real annotated group/intent datasets, obstacle-aware execution, and genuine source-to-target transfer remain necessary for stronger claims. Portable checksums detect accidental modifications; they are not authenticity signatures. Custom behavior cards can tune the eight existing operations but cannot add executable operation types by naming them.
 
-See [methodology](../../../pipeline/behavior-library/methodology.md), [research](../../../research/behavior-library-2026-11-14.md) and [final report](../../../pipeline/behavior-library/final-report.md).
+See [methodology](../../pipeline/behavior-library/methodology.md), [research](../../../research/behavior-library-2026-11-14.md) and [final report](../../pipeline/behavior-library/final-report.md).
 # Data-derived movement patterns
 
-The [campus simulation guide](../../../pipeline/behavior-library/campus-simulation-guide.md) adds router-derived building/room names, semantic movement labels, assigned student/professor roles and a local animated simulator. Run `python -m social_behaviors.campus --help` or `campus-behaviors --help`.
+The [campus simulation guide](../../pipeline/behavior-library/campus-simulation-guide.md) adds router-derived building/room names, semantic movement labels, assigned student/professor roles and a local animated simulator. Run `python -m social_behaviors.campus --help` or `campus-behaviors --help`.
 
-The pipeline now discovers recurring location sequences and empirical stay timing from the existing full-graph state files. Use `python -m social_behaviors.patterns discover` and `instantiate`, or the `movement-patterns` console command. See the [movement pattern guide](../../../pipeline/behavior-library/movement-patterns-guide.md) for the complete workflow, interactive catalog, target bindings, and observation limits. These learned assets complement the original APIs below.
+The pipeline now discovers recurring location sequences and empirical stay timing from the existing full-graph state files. Use `python -m social_behaviors.patterns discover` and `instantiate`, or the `movement-patterns` console command. See the [movement pattern guide](../../pipeline/behavior-library/movement-patterns-guide.md) for the complete workflow, interactive catalog, target bindings, and observation limits. These learned assets complement the original APIs below.
 

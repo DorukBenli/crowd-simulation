@@ -1,0 +1,314 @@
+{
+  "experiment_id": "baseline",
+  "status": "completed",
+  "python": "3.12.1",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "model_counts": {
+    "nodes": 8289,
+    "edges": 7205,
+    "excluded_nodes": 0,
+    "sizes": {
+      "2": 7748,
+      "3": 464,
+      "4": 62,
+      "5": 9,
+      "6": 6
+    },
+    "node_categories": {
+      "unclassified": 794,
+      "standing_gathering": 7308,
+      "walking_gathering": 187
+    },
+    "edge_categories": {
+      "continuation": 7068,
+      "membership_change": 119,
+      "dispersing": 10,
+      "merging": 8
+    }
+  },
+  "model_sha256": "034493c559180550474bfa13f56fe89677db19a37d2b3faeb75c77188f3c140e",
+  "runs": [
+    {
+      "config": "campus",
+      "mode": "authored",
+      "seed": 7,
+      "sha256": "64429210ff292984602e5f9ec51c6059425b8d9f53361c67190165067840d955",
+      "runtime_seconds": 0.05187169999953767,
+      "summary": {
+        "event_count": 151,
+        "event_counts": {
+          "join": 13,
+          "disperse": 22,
+          "walk_together": 13,
+          "meet": 24,
+          "socialize": 59,
+          "split": 2,
+          "leave": 16,
+          "merge": 2
+        },
+        "distinct_participants": 24,
+        "participant_minutes": 5092.752684,
+        "peak_interval_participants": 24,
+        "authored_only_events": 50,
+        "unsupported_proxy_events": 101
+      }
+    },
+    {
+      "config": "campus",
+      "mode": "authored",
+      "seed": 19,
+      "sha256": "70f941e59033d6d527c31ef4113b680e23167953ba78b0c973080a23a51efd8a",
+      "runtime_seconds": 0.03977390000000014,
+      "summary": {
+        "event_count": 114,
+        "event_counts": {
+          "socialize": 46,
+          "meet": 23,
+          "disperse": 18,
+          "leave": 5,
+          "walk_together": 8,
+          "split": 2,
+          "join": 8,
+          "merge": 4
+        },
+        "distinct_participants": 24,
+        "participant_minutes": 5348.778802,
+        "peak_interval_participants": 24,
+        "authored_only_events": 47,
+        "unsupported_proxy_events": 67
+      }
+    },
+    {
+      "config": "campus",
+      "mode": "authored",
+      "seed": 41,
+      "sha256": "09c1b02eef389a4949c4dc5ba4e6efb39c64302c7c80621695676e1db3ee2cf1",
+      "runtime_seconds": 0.04394320000028529,
+      "summary": {
+        "event_count": 133,
+        "event_counts": {
+          "meet": 22,
+          "walk_together": 18,
+          "socialize": 50,
+          "split": 6,
+          "join": 10,
+          "leave": 5,
+          "disperse": 19,
+          "merge": 3
+        },
+        "distinct_participants": 24,
+        "participant_minutes": 4785.829029,
+        "peak_interval_participants": 24,
+        "authored_only_events": 50,
+        "unsupported_proxy_events": 83
+      }
+    },
+    {
+      "config": "campus",
+      "mode": "evidence",
+      "seed": 7,
+      "sha256": "97140ac578c8a65175430871ec111d7e65e7a467f8c5eebba03bbd2821cd204f",
+      "runtime_seconds": 0.06186049999996612,
+      "summary": {
+        "event_count": 124,
+        "event_counts": {
+          "socialize": 71,
+          "meet": 18,
+          "leave": 4,
+          "disperse": 12,
+          "join": 9,
+          "walk_together": 7,
+          "merge": 2,
+          "split": 1
+        },
+        "distinct_participants": 24,
+        "participant_minutes": 5515.663675,
+        "peak_interval_participants": 24,
+        "authored_only_events": 33,
+        "unsupported_proxy_events": 13
+      }
+    },
+    {
+      "config": "campus",
+      "mode": "evidence",
+      "seed": 19,
+      "sha256": "d64f854c033772e5a6f9974720d98193ab5c30e1a44d711f192a78a143e45ff8",
+      "runtime_seconds": 0.042864999999437714,
+      "summary": {
+        "event_count": 112,
+        "event_counts": {
+          "socialize": 68,
+          "meet": 11,
+          "disperse": 4,
+          "join": 5,
+          "leave": 11,
+          "walk_together": 9,
+          "merge": 3,
+          "split": 1
+        },
+        "distinct_participants": 24,
+        "participant_minutes": 5882.739192,
+        "peak_interval_participants": 24,
+        "authored_only_events": 19,
+        "unsupported_proxy_events": 20
+      }
+    },
+    {
+      "config": "campus",
+      "mode": "evidence",
+      "seed": 41,
+      "sha256": "46112bcd462e4aaef7e6c44f91fae3c6aa5b15c5076a1cc64eaea2fd2cccf539",
+      "runtime_seconds": 0.04786620000049879,
+      "summary": {
+        "event_count": 124,
+        "event_counts": {
+          "meet": 13,
+          "join": 7,
+          "socialize": 78,
+          "disperse": 10,
+          "walk_together": 10,
+          "leave": 4,
+          "merge": 2
+        },
+        "distinct_participants": 24,
+        "participant_minutes": 6029.450466,
+        "peak_interval_participants": 23,
+        "authored_only_events": 25,
+        "unsupported_proxy_events": 8
+      }
+    },
+    {
+      "config": "compact",
+      "mode": "authored",
+      "seed": 7,
+      "sha256": "6490acaf736a8b1967e334f852ecafe31f14a2bf8a24b885d0ccfd10bd02623c",
+      "runtime_seconds": 0.03478080000058981,
+      "summary": {
+        "event_count": 107,
+        "event_counts": {
+          "socialize": 45,
+          "meet": 27,
+          "leave": 8,
+          "join": 7,
+          "disperse": 20
+        },
+        "distinct_participants": 24,
+        "participant_minutes": 3989.816643,
+        "peak_interval_participants": 15,
+        "authored_only_events": 47,
+        "unsupported_proxy_events": 60
+      }
+    },
+    {
+      "config": "compact",
+      "mode": "authored",
+      "seed": 19,
+      "sha256": "4ba835fb55ee9779bf88c703233ee8ccf64791de72cd8b4554070864420974ca",
+      "runtime_seconds": 0.03281020000031276,
+      "summary": {
+        "event_count": 106,
+        "event_counts": {
+          "leave": 6,
+          "meet": 20,
+          "socialize": 56,
+          "disperse": 16,
+          "join": 8
+        },
+        "distinct_participants": 24,
+        "participant_minutes": 3868.894347,
+        "peak_interval_participants": 15,
+        "authored_only_events": 36,
+        "unsupported_proxy_events": 70
+      }
+    },
+    {
+      "config": "compact",
+      "mode": "authored",
+      "seed": 41,
+      "sha256": "825c428c32d80fe650dee3a84f18a3228406ebcb574d3e6dd95f94979b490cc4",
+      "runtime_seconds": 0.03562140000030922,
+      "summary": {
+        "event_count": 106,
+        "event_counts": {
+          "meet": 30,
+          "disperse": 27,
+          "socialize": 29,
+          "join": 12,
+          "leave": 8
+        },
+        "distinct_participants": 24,
+        "participant_minutes": 3206.543148,
+        "peak_interval_participants": 15,
+        "authored_only_events": 57,
+        "unsupported_proxy_events": 49
+      }
+    },
+    {
+      "config": "compact",
+      "mode": "evidence",
+      "seed": 7,
+      "sha256": "c663843afd2b3ec0c6a0d3fb1a5494a7ad2e89580afccf1bf961fea7fc105b13",
+      "runtime_seconds": 0.04303110000000743,
+      "summary": {
+        "event_count": 112,
+        "event_counts": {
+          "socialize": 69,
+          "meet": 17,
+          "disperse": 12,
+          "leave": 7,
+          "join": 7
+        },
+        "distinct_participants": 24,
+        "participant_minutes": 4133.909588,
+        "peak_interval_participants": 15,
+        "authored_only_events": 29,
+        "unsupported_proxy_events": 9
+      }
+    },
+    {
+      "config": "compact",
+      "mode": "evidence",
+      "seed": 19,
+      "sha256": "b6a6fb66cd548006f5d25116cb82842791064f7be7f85f2e888321b25d3fab42",
+      "runtime_seconds": 0.04605520000040997,
+      "summary": {
+        "event_count": 114,
+        "event_counts": {
+          "join": 4,
+          "meet": 19,
+          "socialize": 71,
+          "leave": 7,
+          "disperse": 13
+        },
+        "distinct_participants": 24,
+        "participant_minutes": 4452.797387,
+        "peak_interval_participants": 14,
+        "authored_only_events": 32,
+        "unsupported_proxy_events": 5
+      }
+    },
+    {
+      "config": "compact",
+      "mode": "evidence",
+      "seed": 41,
+      "sha256": "fe5d4d6a149db6fd422127590a8dac70f5e2b7560d578df13bcc099464409957",
+      "runtime_seconds": 0.035546099999919534,
+      "summary": {
+        "event_count": 98,
+        "event_counts": {
+          "meet": 16,
+          "socialize": 57,
+          "disperse": 10,
+          "join": 6,
+          "leave": 9
+        },
+        "distinct_participants": 24,
+        "participant_minutes": 4062.568094,
+        "peak_interval_participants": 13,
+        "authored_only_events": 26,
+        "unsupported_proxy_events": 10
+      }
+    }
+  ],
+  "runtime_seconds": 0.9042676999997639
+}

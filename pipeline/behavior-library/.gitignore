@@ -1,0 +1,17 @@
+api-state/
+dist/
+installed/
+output/
+__pycache__/
+
+# Generated run directories: assets, rollouts, demos, models and evaluations.
+/experiments/*/
+
+# Keep the small pre-change regression fixture used by verify_parity.py.
+!/experiments/baseline/
+/experiments/baseline/*
+!/experiments/baseline/results.json
+
+# Machine-specific environment snapshots and generated verification results.
+/experiments/environment.txt
+/experiments/*.json
