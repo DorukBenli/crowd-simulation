@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "description": "Synthetic campus social area, 08:00-20:00. All geometry and population are authored examples.",
+  "population": 24,
+  "clock": {"start_minute": 480, "horizon_minutes": 720, "step_minutes": 30},
+  "size_bands": {"small_max": 3, "medium_max": 6},
+  "max_group_size": 12,
+  "zones": [
+    {"id": "courtyard", "population": 16, "capacity": 20, "social_area_m2": 40, "width_m": 5, "affordances": ["social", "walkable"]},
+    {"id": "lounge", "population": 8, "capacity": 10, "social_area_m2": 18, "width_m": 3, "affordances": ["social"]}
+  ],
+  "initial_groups": [
+    {"zone": "courtyard", "size": 4},
+    {"zone": "courtyard", "size": 2},
+    {"zone": "lounge", "size": 3}
+  ],
+  "schedule": [
+    {"name": "Morning", "start_minute": 0, "end_minute": 240, "max_social_people": 12, "zone_ids": ["courtyard", "lounge"], "allowed_behaviors": ["meet", "socialize", "join", "leave", "split", "merge", "walk_together", "disperse"]},
+    {"name": "Lunch", "start_minute": 240, "end_minute": 360, "max_social_people": 24, "zone_ids": ["courtyard", "lounge"], "allowed_behaviors": ["meet", "socialize", "join", "leave", "split", "merge", "walk_together", "disperse"]},
+    {"name": "Afternoon", "start_minute": 360, "end_minute": 720, "max_social_people": 18, "zone_ids": ["courtyard", "lounge"], "allowed_behaviors": ["meet", "socialize", "join", "leave", "split", "merge", "walk_together", "disperse"]}
+  ],
+  "parameters": {
+    "behavior_weights": {"meet": 2, "socialize": 3, "join": 1, "leave": 1, "split": 0.7, "merge": 0.7, "walk_together": 1, "disperse": 1},
+    "size_weights": {"small": 0.6, "medium": 0.3, "large": 0.1},
+    "evidence_strength": 0.35,
+    "duration_scale": 1,
+    "min_support": 5,
+    "candidates_per_behavior": 8,
+    "max_events_per_interval": 12
+  }
+}

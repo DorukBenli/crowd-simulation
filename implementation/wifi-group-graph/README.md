@@ -39,6 +39,7 @@ Add `--week 2016-11-07` for one week. Use `--method movement` for the movement b
 
 ## Read the explanations
 
+- [Social behavior library](../social-behavior-library/README.md): reuse this graph as empirical proxy support for eight authored social behaviors, with explicit geometry, schedule, size classes, and membership checks. This separate module does not modify detection results or claim observed conversations.
 - [Methodology comparison and roadmap](METHODOLOGY_COMPARISON_AND_ROADMAP.md): current results, nine method comparisons, individual explanations, and an ordered evaluation plan with the graph structure held fixed.
 - [Graph methodology and completed results](GRAPH_METHODOLOGY_AND_RESULTS.md): what the graph means and how existing detection works.
 - [Encoder and LLM exploration](../../research/wifi-behavior-graph-models.md): eight papers, a recommended architecture, and an evaluation plan. Learned models are proposed, not trained.

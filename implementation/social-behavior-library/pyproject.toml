@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "social-behavior-library"
+version = "0.1.0"
+description = "Reusable, evidence-aware social behavior recipes and validated event plans"
+readme = "LIBRARY.md"
+requires-python = ">=3.10"
+dependencies = ["jsonschema>=4.20,<5"]
+
+[project.optional-dependencies]
+llm = ["openai>=2,<4", "python-dotenv>=1,<2"]
+
+[project.scripts]
+social-behaviors = "social_behaviors.cli:main"
+movement-behavior = "social_behaviors.workflow:main"
+behavior-rollout = "social_behaviors.motion:main"
+movement-patterns = "social_behaviors.patterns:main"
+campus-behaviors = "social_behaviors.campus:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["social_behaviors*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+social_behaviors = ["catalog.json", "examples/*.json", "templates/*.html", "templates/*.js"]

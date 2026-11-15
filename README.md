@@ -5,6 +5,7 @@ Wi-Fi code, source data, generated results, and Wi-Fi-specific research are coll
 | Folder | Contents |
 | --- | --- |
 | [implementation/wifi-group-graph/](implementation/wifi-group-graph/README.md) | Graph extraction, CSV profiler, offline viewer, tests, and implementation guides |
+| [implementation/social-behavior-library/](implementation/social-behavior-library/README.md) | Reusable social behavior cards, Wi-Fi proxy statistics, geometry/schedule constraints, and validated scenario plans |
 | [implementation/wifi-group-graph/output/](implementation/wifi-group-graph/output/) | Existing full dataset, graph exports, and generated viewer |
 | [data/](data/) | Original `*SabanciWifiLogs.csv` source file |
 | [research/](research/) | Wi-Fi literature reviews, proposals, and aggregate data-audit results |

@@ -1,0 +1,26 @@
+{
+  "description": "Authored before implementation to check declared parsing conventions; not surveyed room-use ground truth",
+  "cases": [
+    ["FENS_1002_d5:39@FENS", "FENS", "1002", "classroom", "FENS 1002"],
+    ["FENS_1092:36:0e@FENS", "FENS", "1092", "classroom", "FENS 1092"],
+    ["FASS_1086_3c:17@FASS", "FASS", "1086", "classroom", "FASS 1086"],
+    ["FASS_2199_e4:86@FASS", "FASS", "2199", "classroom", "FASS 2199"],
+    ["FASS_2199_e7:18@FASS", "FASS", "2199", "classroom", "FASS 2199"],
+    ["FENS_2088A_91:a1@FENS", "FENS", "2088A", "classroom", "FENS 2088A"],
+    ["FENS_Amfi_1:0b:46@FENS", "FENS", null, "lecture_theatre", "FENS Lecture theatre 1"],
+    ["FASS_G001_koridor_c4:07@FASS", "FASS", "G001", "corridor", "FASS G001 corridor"],
+    ["FASS_G062_1_33:e6@FASS", "FASS", "G062", "room", "FASS G062"],
+    ["FASS_G062_2_3b:53@FASS", "FASS", "G062", "room", "FASS G062"],
+    ["FENS_L045_AP1_0a:aa@FENS", "FENS", "L045", "room", "FENS L045"],
+    ["FENS_L045_AP2_0a:ab@FENS", "FENS", "L045", "room", "FENS L045"],
+    ["Fens_G032_Sinifici_0a:ab@FENS", "FENS", "G032", "classroom", "FENS G032 classroom"],
+    ["FASS_Avlu_7c:0a@FASS", "FASS", null, "courtyard", "FASS courtyard"],
+    ["Fass_Otopark_7b:d0@FASS", "FASS", null, "parking", "FASS parking"],
+    ["Fens_Outdoor_d4:fe@FENS", "FENS", null, "outdoor", "FENS outdoor"],
+    ["UC_Starbucks_d5:3d@UM", "UC", null, "cafe", "UC Starbucks"],
+    ["Main_Gate_e4:b0@Main", "MAIN", null, "gate", "MAIN gate"],
+    ["FMAN_1096__aa:bb@FMAN", "FMAN", "1096", "room", "FMAN 1096"],
+    ["mystery_router", "MYSTERY", null, "unknown", "MYSTERY router"],
+    ["CP_G076_Elektrik_Odas&#305;_n03:a2@-", "CP", "G076", "room", "CP G076 Elektrik Odası"]
+  ]
+}
