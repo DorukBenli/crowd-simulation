@@ -1,0 +1,89 @@
+% Compile with pdflatex or tectonic.
+% This report consolidates saved results; experiments were not rerun.
+\documentclass{article}
+\usepackage{amsmath}
+\title{Wi-Fi Behavior Extraction\\and Movement Library}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{System overview}
+The implementation converts campus Wi-Fi associations into a temporal group-behavior graph and reusable movement assets. The processing stages are observation reconstruction, relationship inference, route mining, timing estimation, and schedule generation. Observed associations, contextual interpretations, and authored simulation parameters remain distinct.
+
+
+\section{Processing methodology}
+\subsection{Observation reconstruction}
+Each record provides a device, access point (AP), and connection/disconnection times. Invalid endpoints, nonpositive durations, and sessions longer than 24 hours are excluded. Sessions crossing week boundaries become clipped fragments with source references. Overlapping same-device/same-AP intervals are merged for inference so duplicates cannot multiply presence.
+
+Let $x_d(t)$ be device $d$'s state in five-minute bin $t$. Assign an AP only with at least three minutes of coverage and no simultaneous conflicting association; otherwise assign unknown, $\bot$. Single-bin known runs are also made unknown. Unknowns remain explicit rather than implying departure. Manifest hashes and complete, nonoverlapping run-length partitions are verified before downstream processing.
+
+The cleaned histories feed parallel branches: pair relationships support group extraction, while individual sequences support route mining. Group labels do not supply individual route observations. Devices need not correspond one-to-one with people, and AP changes need not represent physical movement.
+
+\subsection{Pair relationships and behavior extraction}
+\paragraph{Coordinated movement.}
+A handoff joins stable runs at different APs across at most two unknown bins. Pairwise handoffs match when their directed transitions agree within one five-minute bin on the same day; matching is one-to-one. Let $c_{ij}$ count same-AP bins, $k_{ij}$ jointly known bins, $m_{ij}$ matched handoffs, and $h_i,h_j$ individual handoffs. Define
+\[
+O_{ij}=\frac{c_{ij}}{k_{ij}},\qquad
+H_{ij}=\frac{2m_{ij}}{h_i+h_j},\qquad
+M_{ij}=\frac{O_{ij}+H_{ij}}{2}.
+\]
+A supported day requires $m_{ij}\geq2$, $5c_{ij}\geq15$ minutes, $O_{ij}\geq0.4$, and $M_{ij}\geq0.5$. Accepted edges are active in half-hours containing three same-AP bins, potentially across different APs.
+
+\paragraph{Recurring co-presence.}
+A stationary pair qualifies with three shared bins at one AP in a half-hour. Candidates are generated within AP/window buckets. Evidence spans the current and preceding two calendar weeks. Let $V_i$ be visited APs, $Q_{ij}$ APs with qualifying shared presence, $b_i$ known bins, $q_{ij}$ qualifying shared bins, and $N_i$ other co-presence partners, excluding the pair. Compute
+\[
+S_{ij}=\frac{|Q_{ij}|}{|V_i\cup V_j|},\quad
+T_{ij}=\frac{q_{ij}}{b_i+b_j-q_{ij}},\quad
+P_{ij}=\frac{|N_i\cap N_j|}{|N_i\cup N_j|}.
+\]
+An empty partner union scores zero. Acceptance requires mean score $(S_{ij}+T_{ij}+P_{ij})/3\geq0.5$, three distinct days, and 45 shared binned minutes. Time observed apart increases the temporal denominator. Edges activate only in qualifying current-week windows.
+
+\paragraph{Groups and temporal events.}
+Each detector independently builds a deterministic greedy partition per half-hour. Higher-scoring edges are considered first; candidate groups merge only when every cross-pair has an active accepted edge. Each device belongs to at most one group per detector/window. The snapshot score is the weakest pair score, not a calibrated probability.
+
+Walking requires matched-handoff evidence for every pair in that window. Otherwise standing requires three bins shared by the entire roster at one AP and no other known AP states. Remaining groups are unclassified. Adjacent snapshots sharing two members receive links: identical rosters indicate continuation; strict growth/shrinkage indicates merging/dispersing only when added/removed devices are observed away from the relevant anchor for three bins in the adjacent window. Other links indicate membership change. Track continuation requires a best predecessor with roster Jaccard similarity at least 0.5; gaps and week boundaries restart tracks.
+
+\paragraph{Constrained behavior planning.}
+Eight authored operations---meet, socialize, join, leave, split, merge, walk together, and disperse---specify preconditions, roster effects, duration bounds, and spatial requirements. Candidates must satisfy population, schedule, width, area, and affordance constraints. Participants and area are reserved against conflicting events.
+
+Selection mixes normalized authored weights $\bar A_e$ and empirical proxy weights $\bar E_e$ as $p(e)=(1-\lambda)\bar A_e+\lambda\bar E_e$ over feasible candidates. If none has empirical support, use authored weights alone; disabled operations stay excluded. Validation checks population conservation, membership, timing, and resource constraints. These operations implement scenario semantics, not verified social intentions.
+
+\subsection{Movement mining, timing, and reuse}
+\paragraph{Route extraction.}
+Individual sequences split at every unknown interval and midnight; endpoint stays are flagged as censored. Unlike pair detection, route mining never bridges unknown bins. It enumerates contiguous AP tuples of lengths two to four. For tuple $r$, support is
+\[
+\operatorname{supp}(r)=
+\sum_{d,u}\mathbf{1}\{r\text{ occurs for device }d\text{ on date }u\}.
+\]
+Counting once per device-day prevents repeated within-day oscillation from dominating support. A first pass retains candidates supported by ten device-days; a second collects devices, dates, occurrences, and timing samples. Final selection requires 20 device-days, five devices, and three dates. Thirty routes per length are retained, reserving up to five places per shape and filling remaining capacity by support. Shapes distinguish transitions, returns, alternations, multi-stop routes, and loops; ties and random seed 7 are deterministic.
+
+\paragraph{Joint timing and portable assets.}
+For each route/device-day, reservoir sampling chooses one occurrence uniformly. A second reservoir retains up to 128 daily representatives per route. Each stores a joint duration vector, censor flags, start minute, and weekday. Whole-vector sampling retains observed timing dependence while daily sampling limits repeated-occurrence dominance.
+
+APs become slots in first-appearance order: $A\rightarrow B\rightarrow A$ becomes $L_0\rightarrow L_1\rightarrow L_0$. Equal shapes from different source routes remain separate assets. Portable JSON retains support, samples, quantiles, provenance, and checksums; a separate local index retains source mappings.
+
+Replay validates the asset, binds slots to authored locations, and samples one duration vector $\boldsymbol{\delta}$. For scale $\alpha>0$ and authored travel time $\tau_i$, consecutive stay starts satisfy $t_{i+1}=t_i+\alpha(\delta_i+\tau_i)$. Travel is added explicitly; censored observations remain flagged rather than becoming estimates of complete visits.
+
+\paragraph{Semantic interpretation.}
+Router names supply building/room labels after hardware suffix removal and explicit alias consolidation. Four-digit FENS/FASS rooms are classrooms under the supplied convention; unresolved types remain unknown. The original 90 patterns are preserved, adding up to four supported academic routes per length per building, with a classroom/theatre and two distinct places.
+
+Semantic assets embed empirical assets unchanged. Consecutive APs resolving to one place collapse into a single stay with summed duration and retained source indices/censor flags. Assigned student, professor, staff, or visitor roles change activity labels without changing evidence. Teaching and attendance are scenario hypotheses, not inferred occupations.
+
+\subsection{Pipeline execution and outputs}
+The pipeline runner coordinates extraction, movement mining, and semantic asset generation. A completed extraction is reused only after source and artifact hashes are verified. Saved configuration, code signatures, and output checksums support checked resumption; changed or corrupted inputs require regeneration. Outputs include cleaned state histories, group snapshots and temporal links, portable movement JSON, named campus assets, and replay schedules. The offline viewer consumes these outputs for route selection and playback. The movement and semantic stages run locally without external API calls.
+
+\section{Verification and results}
+Training uses weeks beginning 17, 24, and 31 October and 7 November 2016; testing uses 14 and 21 November. Training/test sets contain 147,726/73,997 observed device-days. Devices may recur across splits. Occurrence coverage divides matched exact tuples by eligible windows; asset recurrence records whether each selected route appears at least once.
+
+From 9,036,763 input rows, 8,819,653 valid intervals remain. The movement detector yields 174,991 snapshots and recurrence yields 8,289, sharing 869 identical roster/window detections. All 114 final routes recur in test, but occurrence coverage is only 7.4557\%, 2.3298\%, and 0.8948\% for lengths two, three, and four. The catalog uses 42 places and contains 41 classroom-related routes.
+
+Next-AP accuracy is 20.9909\% for first order and 27.3885\% for second order on 563,493 common positions, using backoff for unseen contexts. Original-catalog duration MAE is 9.8191 minutes for pattern-position medians versus 10.2725 globally and 10.2151 by AP, on 127,851 matched uncensored positions. Overlapping windows repeat observations.
+
+Saved checks report 76 tests, 4,104 instantiations, and 114 Python/browser schedule matches. These establish mechanical consistency. Retrospective group evidence, repeated devices, and exploratory reuse of the test period preclude causal or significance claims; real social-label accuracy remains unmeasured.
+
+\section{Future work in computer graphics}
+Bind symbolic places to navigable scene regions and compile schedules into destination commands. Path planning, collision avoidance, and group controllers should preserve route order and membership while reconciling travel feasibility with sampled timing. Character controllers could blend idle, walking, turning, and interaction clips with foot-contact correction. Paths, poses, and gestures require additional authored or motion-capture data. Compare schematic replay, navigation, and full animation under matched assets/seeds using timing fidelity, collisions, membership consistency, foot sliding, frame time, and perceived naturalness.
+
+\end{document}
+
