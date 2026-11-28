@@ -1,5 +1,73 @@
 # Campus observation and evaluation
 
+## Campus-wide outdoor routes
+
+Open the [walkway map](../reports/campus-walkways.html) in a browser. Under **Diffusion samples**, choose a trip and use **Next sample** to cycle through distinct routes selected by the fitted model. Click any two highlighted points to see their shortest route and the pixel coordinates of its endpoints. The green overlay runs up to the Main Gate (9). The long exterior road is excluded. **Map key** shows the original building numbers.
+
+To rebuild the offline viewer, run the following from the repository root with NumPy, SciPy, Pillow and Poppler installed. If `pdftoppm` is outside the shell search path, pass its executable path with `--pdftoppm`.
+
+```powershell
+python -m wifi.retarget.campus_walkways "$env:USERPROFILE/Desktop/Sabancı Map/campus_map.pdf" wifi/reports/campus-walkways.html
+```
+
+### Run the campus diffusion checkpoint
+
+The [fitted checkpoint](models/campus-walkways.pt) works offline on CPU with PyTorch, NumPy, SciPy and Pillow. From the repository root, this command returns four draws for the Main Gate to the dormitories. For another trip, use the two pixel coordinates shown after clicking the map. Endpoints must lie on the same connected walkable area.
+
+```powershell
+python -m wifi.retarget.campus_diffusion sample --start 521 1389 --end 1509 993 --draws 4 --seed 73
+```
+
+The JSON contains every turn of each walk in cropped map pixels. Consecutive points form a straight walkable segment. These coordinates describe geometry. The experiment supplies no travel times or scale in metres.
+
+To repeat the training or rebuild the viewer examples, use the original public pedestrian checkpoint from the WI-7 L4 run. You can also fit a new public prior using the HERMES command below with `--save-checkpoint`. A new prior requires a new campus fit before evaluating that pair of models. The bundled checkpoint can be sampled directly.
+
+```powershell
+$routeSamples = "$env:TEMP/campus-model-routes.json"
+python -m wifi.retarget.campus_diffusion --checkpoint "$env:TEMP/campus-fit.pt" train --device cpu
+python -m wifi.retarget.campus_diffusion evaluate --fresh-pairs --model-examples $routeSamples
+python -m wifi.retarget.campus_walkways "$env:USERPROFILE/Desktop/Sabancı Map/campus_map.pdf" wifi/reports/campus-walkways.html --model-examples $routeSamples
+```
+
+The evaluation command above scores the bundled L4 weights. Add `--checkpoint "$env:TEMP/campus-fit.pt"` before `evaluate` to score your own fit. [Experiment and results](../reports/behaviour-retargeting.md#campus-wide-map-conditioned-diffusion)
+
+## Real-time movement experiments
+
+From the repository root, fit the WI-2 partition once using the instructions below. The following commands print aggregate measurements from historical data and a separate, explicitly simulated walk. The profile analysis uses NumPy and scikit-learn. The optional neural baseline uses CPU PyTorch. On the development machine these packages are available in the system Python.
+
+```powershell
+$wi2Map = 'wifi/pipeline/behavior-library/output/retarget/wi2-identity.json'
+python -m wifi.retarget.device_profiles --identity-map $wi2Map
+python -m wifi.retarget.online_replay --identity-map $wi2Map
+python -m wifi.retarget.neural_destinations --identity-map $wi2Map --epochs 5 --seeds 17 43
+python -m wifi.retarget.path_replay --seed 73 --draws 10000 --track unscheduled --from-second 60 --cue art_studios
+```
+
+The first command assigns network-behaviour profiles from completed sessions. The next two evaluate the next recorded association from the raw connection starts. The last command returns the probability and current XY position of each candidate path at the 60-second mark, plus one sampled future walk. It uses a synthetic observation and coordinates in the 2022 site plan's drawing units. For a different authored agenda use `--track visitor_on_art_tour`. Omit `--cue` to replay without an observation. See the [research, results and live-feed design](../reports/behaviour-retargeting.md#real-time-movement-and-2d-trajectories) and [animated example](../reports/campus-route-replay.gif).
+
+## Train and evaluate the WI-7 diffusion model
+
+Run from the repository root with PyTorch and NumPy. The loader downloads the checksum-pinned public HERMES archives to the specified cache. The trial trains on corridor and corner walks, evaluates paths between known endpoints on a held-out T-junction, and runs a separate simulated two-agent meeting test. The Colab replication used an NVIDIA L4 and seeds 17 and 43. Use `--device cpu` for local execution.
+
+```powershell
+python -m wifi.retarget.diffusion_trial --data-dir wifi/pipeline/behavior-library/output/retarget/public-tracks --device cuda --epochs 30 --seed 17 --draws 16 --steps 16 --scenarios 192
+```
+
+The Colab checkpoints contain `window` and `model_state_dict`. To sample a 20-position walk with supplied endpoints in metres, load one checkpoint and ask the model for candidate paths:
+
+```python
+import torch
+from wifi.retarget.trajectory_diffusion import BridgeDiffusion, sample
+
+saved = torch.load("wi7-l4-17.pt", map_location="cpu", weights_only=True)
+model = BridgeDiffusion(saved["window"])
+model.load_state_dict(saved["model_state_dict"])
+model.eval()
+paths = sample(model, [[0.0, 0.0]], [[4.0, 1.0]], draws=16, steps=16, seed=73)
+```
+
+[Methods and results](../reports/behaviour-retargeting.md#wi-7-diffusion-pilot)
+
 ## Training-only device linking
 
 From the project root, fit the WI-2 map on the first three configured weeks. The command verifies input hashes, keeps the mapping on local disk under the pipeline's ignored output directory, and prints aggregate results. Omit `--save-map` for an aggregate-only run. The optional sensitivity grid uses the same fitting data for all 27 settings.

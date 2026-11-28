@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sabancı campus walkways</title>
+<style>
+  * {box-sizing:border-box}
+  html, body {margin:0; height:100%}
+  body {display:flex;flex-direction:column;background:#e9eeeb;color:#20362f;font:15px/1.4 Inter,"Segoe UI",sans-serif}
+  header, footer {background:#fcfdfb;padding:12px clamp(14px,3vw,36px);border-color:#cbd6cc;border-style:solid;border-width:0}
+  header {display:flex;align-items:center;justify-content:space-between;gap:12px 22px;flex-wrap:wrap;border-bottom-width:1px}
+  h1 {margin:0;font-size:clamp(21px,2.6vw,31px);line-height:1.15;letter-spacing:-.035em;font-weight:650}
+  .tools {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  button, select {background:white;color:inherit;border:1px solid #aabbb0;border-radius:6px;padding:6px 11px;min-height:35px;font:inherit;cursor:pointer}
+  button:hover {background:#edf4ee}
+  button:disabled {opacity:.5;cursor:default}
+  button:focus-visible, select:focus-visible, #viewport:focus-visible, a:focus-visible {outline:3px solid #38806c;outline-offset:1px}
+  .zoom {display:flex;gap:0}
+  .zoom button {border-radius:0}
+  .zoom button + button {border-left:0}
+  .zoom button:first-child {border-radius:6px 0 0 6px}
+  .zoom button:last-child {border-radius:0 6px 6px 0}
+  label {display:inline-flex;align-items:center;gap:5px;margin-right:6px;white-space:nowrap}
+  input {accent-color:#147b66}
+  #viewport {position:relative;flex:1;min-height:120px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;background:#e9eeeb}
+  #stage {position:relative;margin:0 auto;touch-action:pan-x pan-y;cursor:crosshair;user-select:none;background:white;box-shadow:0 0 0 1px #c4cfc6}
+  #stage.dragging {cursor:grabbing}
+  #base, #overlay, #ink {position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+  #overlay[hidden], .marker[hidden] {display:none}
+  #ink[data-source="model"] #line {stroke:#214faa}
+  .marker {position:absolute;transform:translate(-50%,-100%);border:2px solid white;border-radius:50% 50% 50% 2px;
+           background:#48364c;color:white;font-size:12px;line-height:20px;text-align:center;min-width:24px;height:24px;box-shadow:0 1px 3px #302a275e;pointer-events:none}
+  footer {border-top-width:1px;display:flex;gap:4px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  #message {margin:0}
+  footer a {color:#466256;font-size:13px}
+  #modelControls {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  #modelControls[hidden] {display:none}
+  #modelTrip {max-width:min(60vw,330px)}
+  dialog {width:min(94vw,700px);max-height:90vh;padding:0;border:1px solid #aabbb0;border-radius:8px;color:inherit}
+  dialog::backdrop {background:#14251fb0}
+  .key-heading {display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;padding:8px 16px;background:#fcfdfb;border-bottom:1px solid #cbd6cc}
+  .key-heading h2 {font-size:18px;margin:0}
+  .key-image {display:block;width:100%;height:auto}
+  @media(max-width:700px){header,footer{padding:8px 12px}.tools{gap:5px}label{font-size:13px}}
+</style>
+<header>
+  <h1>Sabancı campus walkways</h1>
+  <div class="tools">
+    <label><input id="tint" type="checkbox" checked> Highlight walkways</label>
+    <div class="zoom" aria-label="Map scale">
+      <button id="out" title="Zoom out" aria-label="Zoom out">−</button>
+      <button id="fit" title="Fit whole map">Fit</button>
+      <button id="in" title="Zoom in" aria-label="Zoom in">+</button>
+    </div>
+    <button id="example" hidden>Example route</button>
+    <button id="keyButton" aria-haspopup="dialog">Map key</button>
+    <button id="clear" disabled>Clear route</button>
+  </div>
+</header>
+<main id="viewport" aria-label="Campus map" tabindex="0">
+  <div id="stage">
+    <img id="base" alt="Sabancı University campus site plan" draggable="false" src="__BASEMAP_DATA_URL__">
+    <canvas id="overlay" aria-hidden="true"></canvas>
+    <svg id="ink" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path id="outline" stroke="white" stroke-width="6" vector-effect="non-scaling-stroke"></path>
+        <path id="line" stroke="#812957" stroke-width="3" vector-effect="non-scaling-stroke"></path>
+      </g>
+    </svg>
+    <span id="origin" class="marker" hidden>A</span><span id="destination" class="marker" hidden>B</span>
+  </div>
+</main>
+<footer>
+  <div id="modelControls" hidden>
+    <label for="modelTrip">Diffusion samples</label>
+    <select id="modelTrip"><option value="">Choose a trip</option></select>
+    <button id="nextSample" disabled>Next sample</button>
+  </div>
+  <p id="message" role="status" aria-live="polite">Loading the map…</p>
+  <span>Unscaled drawing · <a href="https://www.sabanciuniv.edu/sites/default/files/kampus_haritasi.pdf" target="_blank" rel="noopener">University site plan ↗</a></span>
+</footer>
+<dialog id="key" aria-labelledby="keyTitle">
+  <div class="key-heading"><h2 id="keyTitle">Campus map key</h2><form method="dialog"><button>Close</button></form></div>
+  <img class="key-image" alt="Building and landmark numbers from the university site plan" src="__LEGEND_DATA_URL__">
+</dialog>
+<script id="model-examples" type="application/json">__MODEL_EXAMPLES__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const stage = $("stage"), viewport = $("viewport");
+const maskImage = new Image();
+const example = __EXAMPLE_POINTS__;
+const modelTrips = JSON.parse($("model-examples").textContent);
+let modelDraw = 0;
+let mask, w, h, snapRadius, zoom = 1, generation = 0, endpoints = [], drag = null;
+const instruction = "Select a highlighted walkway for your starting point.";
+const say = message => { $("message").textContent = message; };
+
+function resizeMap() {
+  if (!mask) return;
+  const scale = Math.min(viewport.clientWidth / w, viewport.clientHeight / h) * zoom;
+  stage.style.width = (w * scale) + "px";
+  stage.style.height = (h * scale) + "px";
+  stage.style.marginTop = Math.max(0, (viewport.clientHeight - h * scale) / 2) + "px";
+  $("out").disabled = zoom <= 1;
+  $("in").disabled = zoom >= 8;
+}
+function setZoom(value) {
+  if (!mask) return;
+  const box = viewport.getBoundingClientRect(), old = stage.getBoundingClientRect();
+  const cx = box.left + viewport.clientWidth / 2, cy = box.top + viewport.clientHeight / 2;
+  const x = (cx - old.left) / old.width, y = (cy - old.top) / old.height;
+  zoom = Math.min(8, Math.max(1, value));
+  resizeMap();
+  const next = stage.getBoundingClientRect();
+  viewport.scrollBy(next.left + x * next.width - cx, next.top + y * next.height - cy);
+}
+function snap(x, y) {
+  let best = -1, distance = snapRadius ** 2;
+  for (let j = Math.max(0, Math.ceil(y-snapRadius)); j <= Math.min(h-1, Math.floor(y+snapRadius)); j++)
+    for (let i = Math.max(0, Math.ceil(x-snapRadius)); i <= Math.min(w-1, Math.floor(x+snapRadius)); i++) {
+      const id = j*w+i, d = (i-x)**2 + (j-y)**2;
+      if (mask[id] && (d < distance || (d === distance && best < 0))) {best=id; distance=d;}
+    }
+  return best;
+}
+class Heap {
+  items = [];
+  push(item) {
+    const a = this.items; let i = a.length;
+    a.push(item);
+    while (i) {
+      const p = (i-1) >> 1;
+      if (a[p][0] <= item[0]) break;
+      a[i] = a[p]; i=p;
+    }
+    a[i]=item;
+  }
+  pop() {
+    const a = this.items, root = a[0], last = a.pop();
+    if (!a.length) return root;
+    let i=0;
+    while (2*i+1 < a.length) {
+      let child=2*i+1;
+      if (child+1 < a.length && a[child+1][0] < a[child][0]) child++;
+      if (last[0] <= a[child][0]) break;
+      a[i] = a[child]; i=child;
+    }
+    a[i]=last;
+    return root;
+  }
+}
+const dx = [1,0,-1,0,1,-1,-1,1], dy = [0,1,0,-1,1,1,-1,-1];
+async function findRoute(start, end, ticket) {
+  const tx=end%w, ty=Math.floor(end/w);
+  function estimate(x,y) {
+    const a=Math.abs(x-tx), b=Math.abs(y-ty);
+    return Math.max(a,b) + (Math.SQRT2-1)*Math.min(a,b);
+  }
+  const queue = new Heap(), cost = new Float64Array(mask.length).fill(Infinity);
+  const came = new Int8Array(mask.length);
+  cost[start]=0;
+  queue.push([estimate(start%w, Math.floor(start/w)), start, 0]);
+  let visited=0;
+  while (queue.items.length) {
+    const [,id,g] = queue.pop();
+    if (id === end) {
+      const turns = [end]; let p=end, nextDir=-1;
+      while (p !== start) {
+        const d=came[p];
+        if (nextDir >= 0 && d !== nextDir) turns.push(p);
+        p -= dy[d]*w+dx[d]; nextDir=d;
+      }
+      turns.push(start); return turns.reverse();
+    }
+    if (g !== cost[id]) continue;
+    const x=id%w, y=Math.floor(id/w);
+    for (let d=0;d<8;d++) {
+      const nx=x+dx[d], ny=y+dy[d];
+      if (nx<0 || nx>=w || ny<0 || ny>=h) continue;
+      const n=ny*w+nx;
+      if (!mask[n] || (d>=4 && (!mask[y*w+nx] || !mask[ny*w+x]))) continue;
+      const ng=g+(d>=4?Math.SQRT2:1);
+      if (ng>=cost[n]) continue;
+      came[n]=d; cost[n]=ng; queue.push([ng+estimate(nx,ny),n,ng]);
+    }
+    if (++visited % 20000 === 0) {
+      await new Promise(resolve=>setTimeout(resolve,0));
+      if (ticket !== generation) return null;
+    }
+  }
+  return null;
+}
+function line(value) {
+  $("outline").setAttribute("d",value); $("line").setAttribute("d",value);
+}
+function clearRoute() {
+  generation++; endpoints=[]; line("");
+  $("ink").dataset.source="graph"; $("modelTrip").value=""; $("nextSample").disabled=true;
+  $("origin").hidden=$("destination").hidden=$("clear").disabled=true; say(instruction);
+}
+function mark(element, id) {
+  element.style.left=((id%w+.5)/w*100)+"%";
+  element.style.top=((Math.floor(id/w)+.5)/h*100)+"%"; element.hidden=false;
+}
+function drawRoute(ids) {
+  line(ids.map((id,i)=>(i?"L":"M")+(id%w+.5)+" "+(Math.floor(id/w)+.5)).join(" "));
+}
+function showSample(tripIndex, drawIndex) {
+  clearRoute();
+  if (tripIndex==="") return;
+  const trip=modelTrips[Number(tripIndex)];
+  modelDraw=drawIndex;
+  const ids=trip.paths[modelDraw].map(([x,y])=>y*w+x);
+  endpoints=[ids[0],ids[ids.length-1]];
+  mark($("origin"),endpoints[0]); mark($("destination"),endpoints[1]);
+  $("clear").disabled=false; $("modelTrip").value=tripIndex;
+  $("nextSample").disabled=trip.paths.length<2;
+  $("ink").dataset.source="model"; drawRoute(ids);
+  say("Walkway-constrained diffusion sample "+(drawIndex+1)+" of "+trip.paths.length+" · "+trip.label+".");
+}
+async function selectPoint(px,py,label) {
+  if (!mask) return;
+  const id=snap(px,py);
+  if (id<0) {say("No mapped path close enough. Choose a point on a walkway.");return;}
+  if (endpoints.length===2) clearRoute();
+  if (!endpoints.length) {
+    endpoints.push(id); mark($("origin"),id); $("clear").disabled=false;
+    say("Select a walkway for your destination.");return;
+  }
+  if (id === endpoints[0]) {say("Choose a destination farther along the network.");return;}
+  endpoints.push(id); mark($("destination"),id); say("Finding a route…");
+  const ticket=++generation;
+  await new Promise(resolve=>setTimeout(resolve,0));
+  if (ticket!==generation) return;
+  const route=await findRoute(endpoints[0],endpoints[1],ticket);
+  if (ticket!==generation) return;
+  if (!route) {say("These paths are disconnected on this map. Select a new starting point.");return;}
+  drawRoute(route);
+  const coordinates=endpoints.map(id=>"("+id%w+", "+Math.floor(id/w)+")").join(" → ");
+  say("Shortest route · "+(label ? label+" · " : "")+coordinates+" px. Select another walkway to start a new route.");
+}
+stage.addEventListener("pointerdown",e=>{
+  if (e.button!==0 || !mask || !e.isPrimary) return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop,moved:false};
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener("pointermove",e=>{
+  if (!drag || drag.id!==e.pointerId) return;
+  const x=e.clientX-drag.x, y=e.clientY-drag.y;
+  if (Math.hypot(x,y)>4) drag.moved=true;
+  if (drag.moved && e.pointerType!=="touch") {
+    stage.classList.add("dragging");
+    viewport.scrollTo(drag.left-x,drag.top-y);
+  }
+});
+stage.addEventListener("pointerup",e=>{
+  if (!drag || drag.id!==e.pointerId) return;
+  const moved=drag.moved; drag=null; stage.classList.remove("dragging");
+  if (!moved) {
+    const r=stage.getBoundingClientRect();
+    selectPoint((e.clientX-r.left)*w/r.width-.5,(e.clientY-r.top)*h/r.height-.5);
+  }
+});
+stage.addEventListener("pointercancel",()=>{drag=null;stage.classList.remove("dragging");});
+$("clear").onclick=clearRoute;
+$("modelTrip").onchange=e=>showSample(e.target.value,0);
+$("nextSample").onclick=()=>{
+  const index=$("modelTrip").value;
+  showSample(index,(modelDraw+1)%modelTrips[Number(index)].paths.length);
+};
+$("keyButton").onclick=()=>$("key").showModal();
+$("example").onclick=async ()=>{
+  clearRoute();
+  await selectPoint(...example.start);
+  await selectPoint(...example.end,example.label);
+};
+$("tint").onchange=e=>{$("overlay").hidden=!e.target.checked;};
+$("in").onclick=()=>setZoom(zoom*1.5);
+$("out").onclick=()=>setZoom(zoom/1.5);
+$("fit").onclick=()=>setZoom(1);
+window.addEventListener("resize",resizeMap);
+async function load() {
+  maskImage.src="__WALKABLE_MASK_DATA_URL__";
+  await Promise.all([maskImage.decode(),$("base").decode()]);
+  w=maskImage.naturalWidth; h=maskImage.naturalHeight;
+  const canvas=$("overlay"); canvas.width=w; canvas.height=h;
+  const ctx=canvas.getContext("2d",{willReadFrequently:true});
+  ctx.drawImage(maskImage,0,0);
+  const rgba=ctx.getImageData(0,0,w,h), a=rgba.data;
+  mask=new Uint8Array(w*h);
+  for(let i=0;i<mask.length;i++){
+    const k=4*i; mask[i]=Number(a[k]>=128 && a[k+3]>=128);
+    a[k]=0; a[k+1]=133; a[k+2]=105; a[k+3]=mask[i]?144:0;
+  }
+  ctx.putImageData(rgba,0,0);
+  snapRadius=Math.max(3,Math.round(w*.0045));
+  $("ink").setAttribute("viewBox","0 0 "+w+" "+h);
+  $("example").hidden=!example;
+  if (example) $("example").title=example.label;
+  modelTrips.forEach((trip,i)=>$("modelTrip").add(new Option(trip.label,String(i))));
+  $("modelControls").hidden=!modelTrips.length;
+  resizeMap(); say(instruction);
+}
+load().catch(()=>say("The embedded map could not be loaded."));
+</script>
+</html>

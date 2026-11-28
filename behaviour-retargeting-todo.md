@@ -50,14 +50,14 @@ Start from the saved five-minute states and the existing [co-presence detector](
 - [x] Build training-only pair statistics for jointly known bins, same/different APs, co-observed dates and matched handoffs. The [sparse evidence calculation](retarget/link_evidence.py) counts all fitting weeks for each candidate and requires at least one matched handoff.
 - [x] Implement the default thresholds and cap each group at three devices. Require all pairs in the group to qualify, retain singletons, and treat conflicting simultaneous locations as unknown. [Grouping and consensus](retarget/link_groups.py)
 - [x] Fit, save and verify a deterministic device-to-proxy mapping, merge weekly histories on read, and assign whole groups to A or B. Two inferred pairs crossed the original split. Both stay together after fitting. [Fitted map and dataset adapter](retarget/identity.py)
-- [ ] Build a device-class estimator from session length, handoff frequency, night activity and daily access-point diversity. Check cluster separation, retain uncertain labels, and measure how much walking evidence comes from each class.
+- [x] Fit device behaviour profiles from closed-session duration, handoff frequency, night activity and daily AP diversity. Compare two to four clusters, retain uncertain and insufficient-history cases, and measure each profile's share of subsequent stable AP changes. Hardware labels and walking truth remain unverified. [Device profile experiment](reports/behaviour-retargeting.md#device-profiles-and-later-movement)
 - [x] Inject jittered duplicates for 5% of devices and measure precision/recall across ten seeds. Test sleeping and stationary devices, co-located colleagues, identical travelling companions and clock shifts. Overall recall was 0.84 against the proposed 0.95 criterion. [Benchmark](retarget/tests/test_link_benchmark.py)
 - [ ] Re-run both group detectors before and after merging. Vary the co-location, apart-time and overlap thresholds. Tabulate changes in group counts, sizes and lifetimes, and flag short-lived, high-activity identities.
 - [ ] Compare the walking-group size distribution with the plan’s field observations and zero-truncated Poisson check. Report this as a plausibility check, and carry the threshold sensitivity forward to the E1 result.
 
 **Done when** the merged histories and sensor report are versioned, planted-pair precision and recall are each at least 0.95, and group statistics remain stable under the documented threshold changes. If they vary materially, report the affected groups and carry that uncertainty into E1.
 
-**Status.** The reproducible split is available for sensitivity analysis. All 27 link-threshold settings ran, and both original group detectors ran before and after on a deliberately small first-week sample. Campus-wide detector sensitivity, device-class estimation and the recall criterion remain open. [Measured results](reports/behaviour-retargeting.md#device-linking-and-split)
+**Status.** The reproducible split is available for sensitivity analysis. All 27 link-threshold settings ran, and both original group detectors ran before and after on a deliberately small first-week sample. The behaviour profiles have a training silhouette of 0.320. Campus-wide detector sensitivity, hardware validation and the planted-pair recall criterion remain open. [Measured results](reports/behaviour-retargeting.md#device-linking-and-split)
 
 ## WI-3 · Freeze the second-generation motif library
 
@@ -83,6 +83,8 @@ The [existing 3D model and map inventory](reports/behaviour-retargeting.md#campu
 
 - [ ] Define a common scene schema for regions, place types, building/floor, geometry, capacity over time, travel-time matrix and timetable. Record the source of each field.
 - [ ] Verify Sabancı room names and access-point aliases against plans. Digitise room regions and connect doors, stairs and outdoor paths. Record unmapped or ambiguous rooms.
+- [x] Extract grey paving inside the campus boundary from the 2022 Sabancı site plan and use it for outdoor point-to-point routing up to the Main Gate (9). [Walkway map](reports/campus-walkways.html)
+- [ ] For the live pilot, survey the two outdoor branches between the Information Center and FENS. Pair timestamped, independently verified walks with controller event and arrival times, including stationary and missing-observation periods. Check AP-to-segment coverage and compare against the prior-only route probabilities. For the indoor extension, reconcile the 2020 FASS annex and 2025 reconstruction with the relevant deployment date. [Map, prototype and validation design](reports/behaviour-retargeting.md#real-time-movement-and-2d-trajectories)
 - [ ] Compute floor-aware walking times for Sabancı. Vary speed and vertical traversal penalties, then compare the ordering of predicted travel times with well-supported training-period handoff gaps.
 - [ ] Encode the autumn 2016 teaching slots from the timetable. If unavailable, infer boundaries from training-week classroom occupancy and record the fallback.
 - [ ] Convert UPC’s per-floor coverage rasters into access-point polygons. Verify that polygon areas reproduce the source cell counts and preserve the original irregular observation timestamps.
@@ -129,6 +131,9 @@ Start with B4 and the E1 oracle for the pilot. Existing [transition evaluation](
 ## WI-7 · Compile schedules into timing-preserving crowd animation
 
 Use the current [campus schedule compiler](implementation/social-behavior-library/social_behaviors/campus_assets.py) as a reference for event order and the [group planner](implementation/social-behavior-library/social_behaviors/planner.py) for roster changes. Full navigation work follows the routine-transfer decision in WI-9.
+
+- [x] Pilot endpoint-conditioned diffusion on measured public paths and compare projected proposals with a graph planner on the same two-agent schedules. At the campus fork both deadline-aware planners met 139 of 192 appointments on CPU and on the Colab L4. [Experiment and limits](reports/behaviour-retargeting.md#wi-7-diffusion-pilot)
+- [x] Fine-tune the trajectory model on the approved campus walkways up to Gate 9. Verify every segment on held-out trips and expose sample routes in the campus map. All 512 executed walks stayed on the paving. [Campus-wide model and checks](reports/behaviour-retargeting.md#campus-wide-map-conditioned-diffusion)
 
 - [ ] Define the schedule-to-trajectory contract. Log planned and realised arrival, departure, region, route position, group roster and event window so E4 can compare them directly.
 - [ ] Build the deterministic headless navigation core with Recast/Detour and reciprocal collision avoidance. Connect indoor and outdoor navigation with doors and floor-change links. Use timers for agents staying inside rooms.
