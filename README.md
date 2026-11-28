@@ -1,9 +1,10 @@
 # Wi-Fi project
 
-Wi-Fi code, source data, generated results, and Wi-Fi-specific research are collected here.
+Record new findings in the [behaviour retargeting report](reports/behaviour-retargeting.md), alongside the pilot results and literature evidence. The [work-item TODO](behaviour-retargeting-todo.md) tracks implementation.
 
 | Folder | Contents |
 | --- | --- |
+| [retarget/](retarget/README.md) | Fit the Sabancı device split, check route timing, and score schedules using the three campus observation rules |
 | [pipeline/behavior-library/](pipeline/behavior-library/README.md) | Complete raw Wi-Fi to reusable movement assets, named routes and role-assigned simulation |
 | [implementation/wifi-group-graph/](implementation/wifi-group-graph/README.md) | Graph extraction, CSV profiler, offline viewer, tests, and implementation guides |
 | [implementation/social-behavior-library/](implementation/social-behavior-library/README.md) | Reusable social behavior cards, Wi-Fi proxy statistics, geometry/schedule constraints, and validated scenario plans |

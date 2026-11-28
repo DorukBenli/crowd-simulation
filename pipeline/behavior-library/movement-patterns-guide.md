@@ -6,7 +6,7 @@ Next stage: [named campus movements and assigned-role simulation](campus-simulat
 
 This extends the existing pipeline. A movement asset now contains an **observed recurring location sequence**, observed stay timing, and support across devices/days. It can be saved, selected and replayed in another environment. The original social-operation catalog, LLM interpretation workflow and authored motion recipes remain available.
 
-The completed local run is [movement-patterns-v2/catalog.html](output/movements/catalog.html): 90 assets across five route shapes. The default selector reserves up to five places per shape within each length, then fills by support. Use `--shape-quota 0` for support-only ranking. [Measured results](final-report.md) describe coverage and limits.
+The completed local run is [movement-patterns-v2/catalog.html](output/movements/catalog.html): 90 assets across five route shapes. The default selector reserves up to five places per shape within each length, then fills by support. Use `--shape-quota 0` for support-only ranking. [Measured results](../../reports/behaviour-retargeting.md#earlier-pipeline-results) describe coverage and limits.
 
 ## Run discovery
 

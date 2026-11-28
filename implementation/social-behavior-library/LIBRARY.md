@@ -82,7 +82,7 @@ assert recipe.validate(plan)["valid"]
 
 Synthetic labels test expected mechanics, not real social recognition. Evidence-reference validation checks that a cited feature exists, not that every prose claim is grounded. Human evaluation, real annotated group/intent datasets, obstacle-aware execution, and genuine source-to-target transfer remain necessary for stronger claims. Portable checksums detect accidental modifications; they are not authenticity signatures. Custom behavior cards can tune the eight existing operations but cannot add executable operation types by naming them.
 
-See [methodology](../../pipeline/behavior-library/methodology.md), [research](../../../research/behavior-library-2026-11-14.md) and [final report](../../pipeline/behavior-library/final-report.md).
+See [methodology](../../pipeline/behavior-library/methodology.md), [research](../../../research/behavior-library-2026-11-14.md) and [final report](../../reports/behaviour-retargeting.md#earlier-pipeline-results).
 # Data-derived movement patterns
 
 The [campus simulation guide](../../pipeline/behavior-library/campus-simulation-guide.md) adds router-derived building/room names, semantic movement labels, assigned student/professor roles and a local animated simulator. Run `python -m social_behaviors.campus --help` or `campus-behaviors --help`.

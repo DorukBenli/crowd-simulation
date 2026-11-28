@@ -1,0 +1,1720 @@
+{
+  "time_utc": "2026-11-28T09:35:18.272808+00:00",
+  "new_candidate_count": 66,
+  "queries": [
+    {
+      "name": "arXiv campus sensing",
+      "query": "(cat:cs.GR OR cat:cs.LG OR cat:cs.SI OR cat:cs.CY) AND all:crowd AND (all:\"Wi-Fi\" OR all:WiFi OR all:campus)",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 0,
+      "inspected": 0,
+      "candidate_matches": 0,
+      "query_cap_reached": false
+    },
+    {
+      "name": "Crossref campus sensing",
+      "query": "crowd WiFi campus mobility",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 2364,
+      "inspected": 100,
+      "candidate_matches": 2,
+      "query_cap_reached": true
+    },
+    {
+      "name": "arXiv mobility transfer",
+      "query": "(cat:cs.GR OR cat:cs.LG OR cat:cs.SI OR cat:cs.CY) AND all:mobility AND (all:indoor OR all:campus) AND (all:\"transfer\" OR all:\"zero-shot\")",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 0,
+      "inspected": 0,
+      "candidate_matches": 0,
+      "query_cap_reached": false
+    },
+    {
+      "name": "Crossref mobility transfer",
+      "query": "indoor campus mobility transfer",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 6814,
+      "inspected": 100,
+      "candidate_matches": 0,
+      "query_cap_reached": true
+    },
+    {
+      "name": "arXiv crowd retargeting",
+      "query": "(cat:cs.GR OR cat:cs.LG OR cat:cs.SI OR cat:cs.CY) AND all:crowd AND (all:\"retargeting\" OR all:\"retarget\" OR all:\"re-targeting\")",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 0,
+      "inspected": 0,
+      "candidate_matches": 0,
+      "query_cap_reached": false
+    },
+    {
+      "name": "Crossref crowd retargeting",
+      "query": "crowd retargeting",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 153,
+      "inspected": 100,
+      "candidate_matches": 0,
+      "query_cap_reached": true
+    },
+    {
+      "name": "arXiv authors Nomad",
+      "query": "au:\"Yidi Wang\" OR au:\"Yunhe Zhang\" OR au:\"Bangchao Deng\" OR au:\"Dingqi Yang\" OR au:\"Pengyang Wang\"",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 2,
+      "inspected": 2,
+      "candidate_matches": 2,
+      "query_cap_reached": false
+    },
+    {
+      "name": "arXiv authors CrowdMirage",
+      "query": "au:\"Chunhua Chen\" OR au:\"Yuxin Yang\" OR au:\"Hao Yuan\" OR au:\"Longbiao Chen\" OR au:\"Leye Wang\" OR au:\"Bingqing Qu\" OR au:\"Dingqi Yang\"",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 5,
+      "inspected": 5,
+      "candidate_matches": 3,
+      "query_cap_reached": false
+    },
+    {
+      "name": "arXiv authors Gen-C",
+      "query": "au:\"Andreas Panayiotou\" OR au:\"Panayiotis Charalambous\" OR au:\"Ioannis Karamouzas\"",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 1,
+      "inspected": 1,
+      "candidate_matches": 1,
+      "query_cap_reached": false
+    },
+    {
+      "name": "Crossref author Andreas Panayiotou",
+      "query": "Andreas Panayiotou",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 2521,
+      "inspected": 100,
+      "candidate_matches": 0,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Bangchao Deng",
+      "query": "Bangchao Deng",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 4240,
+      "inspected": 100,
+      "candidate_matches": 1,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Bingqing Qu",
+      "query": "Bingqing Qu",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 1719,
+      "inspected": 100,
+      "candidate_matches": 1,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Chunhua Chen",
+      "query": "Chunhua Chen",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 34937,
+      "inspected": 100,
+      "candidate_matches": 3,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Dingqi Yang",
+      "query": "Dingqi Yang",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 28084,
+      "inspected": 100,
+      "candidate_matches": 2,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Hao Yuan",
+      "query": "Hao Yuan",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 15120,
+      "inspected": 100,
+      "candidate_matches": 16,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Ioannis Karamouzas",
+      "query": "Ioannis Karamouzas",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 687,
+      "inspected": 100,
+      "candidate_matches": 1,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Leye Wang",
+      "query": "Leye Wang",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 53315,
+      "inspected": 100,
+      "candidate_matches": 0,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Longbiao Chen",
+      "query": "Longbiao Chen",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 34847,
+      "inspected": 100,
+      "candidate_matches": 2,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Panayiotis Charalambous",
+      "query": "Panayiotis Charalambous",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 73,
+      "inspected": 73,
+      "candidate_matches": 2,
+      "query_cap_reached": false
+    },
+    {
+      "name": "Crossref author Pengyang Wang",
+      "query": "Pengyang Wang",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 53322,
+      "inspected": 100,
+      "candidate_matches": 4,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Yidi Wang",
+      "query": "Yidi Wang",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 53332,
+      "inspected": 100,
+      "candidate_matches": 10,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Yunhe Zhang",
+      "query": "Yunhe Zhang",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 47868,
+      "inspected": 100,
+      "candidate_matches": 6,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Yuxin Yang",
+      "query": "Yuxin Yang",
+      "since": "2026-10-31",
+      "until": "2026-11-28",
+      "status": "ok",
+      "available": 28762,
+      "inspected": 100,
+      "candidate_matches": 13,
+      "query_cap_reached": true
+    }
+  ],
+  "new_candidates": [
+    {
+      "title": "A-MFO-Net: Geometry-Aware Attention for Mesh--Fourier Operator Networks in 3D Data Center Thermal-Fluid Simulation",
+      "authors": [
+        "Yidi Wang",
+        "Aik Beng Ng",
+        "Simon See",
+        "Frank Guan"
+      ],
+      "published": "2026-11-30",
+      "links": [
+        "https://doi.org/10.1145/3829339.3847831"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yidi Wang"
+      ]
+    },
+    {
+      "title": "A structured engineering framework for automated hydraulic test procedure generation and simulation validation",
+      "authors": [
+        "Yuxin Yang",
+        "Amir Zanj"
+      ],
+      "published": "2026-12",
+      "links": [
+        "https://doi.org/10.1016/j.rineng.2026.114374"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yuxin Yang"
+      ]
+    },
+    {
+      "title": "Algorithmic Accountability as a Governance Mechanism: AI-Driven Greenwashing Detection and the “Unmasking” Effect in Supply Chain Ecosystems",
+      "authors": [
+        "Yuxin Yang"
+      ],
+      "published": "2026-8-2",
+      "links": [
+        "https://doi.org/10.1007/978-3-032-29196-7_43"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yuxin Yang"
+      ]
+    },
+    {
+      "title": "Algorithmic flattery? AI sycophancy, facework and the politics of agreement across Chinese and English LLM interactions",
+      "authors": [
+        "Cong Zhang",
+        "Yan Chen",
+        "Sibo Zhao",
+        "Siyang Zhang",
+        "Yidi Wang",
+        "Jiaxin Lu",
+        "Jingyi Chen"
+      ],
+      "published": "2026-2-28",
+      "links": [
+        "https://doi.org/10.37420/j.ssp.2026.004"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yidi Wang"
+      ]
+    },
+    {
+      "title": "ALT-index+: An Efficient Hybrid Learned Index for Concurrent Memory Systems",
+      "authors": [
+        "Mengya Lei",
+        "Yuxin Yang",
+        "Fang Wang",
+        "Dan Feng",
+        "Zhiwei Ye"
+      ],
+      "published": "2026-11-6",
+      "links": [
+        "https://doi.org/10.1145/3859482"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yuxin Yang"
+      ]
+    },
+    {
+      "title": "An integrated YOLO–LSTM framework for vision-based crowd flow monitoring and prediction in smart campus",
+      "authors": [
+        "Yao Li"
+      ],
+      "published": "2026-11-12",
+      "links": [
+        "https://doi.org/10.1117/12.3132823"
+      ],
+      "matched_topics": [
+        "campus sensing"
+      ],
+      "watched_authors": []
+    },
+    {
+      "title": "Analysis of heat transfer characteristics in soil during high-temperature flame disinfestation",
+      "authors": [
+        "Yunhe Zhang",
+        "Daizhe Yang",
+        "Lu Wang",
+        "Jianhua Fan",
+        "Yu Zhang",
+        "Jinshi Chen"
+      ],
+      "published": "2027-1",
+      "links": [
+        "https://doi.org/10.1016/j.biosystemseng.2026.104641"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yunhe Zhang"
+      ]
+    },
+    {
+      "title": "Association between Cer(d18:1/18:1) and prevalent atrial fibrillation across three hospital-based cohorts in China: a cross-sectional study",
+      "authors": [
+        "Weiyan Zhang",
+        "Xiao Yuan",
+        "Zhanyi Zhang",
+        "Songyang He",
+        "Shi Chen",
+        "Xinyu Zhang",
+        "Shufan Ren",
+        "Jingyuan Wang",
+        "Wenyan Wang",
+        "Yidi Yuan",
+        "Chengquan Zhang",
+        "Linjie Han",
+        "Yidi Wang",
+        "Miao Yang",
+        "Bowen Lou",
+        "Jianqing She",
+        "Lizhe Sun",
+        "Hongbing Li"
+      ],
+      "published": "2026-11-10",
+      "links": [
+        "https://doi.org/10.21203/rs.3.rs-11364335/v1"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yidi Wang"
+      ]
+    },
+    {
+      "title": "Beyond Compilation with Runtime Diagnosis and Repair of Function Block Diagrams Generated by LLMs",
+      "authors": [
+        "Qunxin Liu",
+        "Jun Lin",
+        "Hao Yuan",
+        "Yue Liu",
+        "Yuyi Wang"
+      ],
+      "published": "2026-11-2",
+      "links": [
+        "https://doi.org/10.3390/electronics15215079"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Hao Yuan"
+      ]
+    },
+    {
+      "title": "Beyond Which: Where, How, and When in Vision-Language-Action Models",
+      "authors": [
+        "Yunhe Zhang",
+        "Long Gao",
+        "Yuedong Fu",
+        "Gang He",
+        "Li Xu",
+        "Chang Wu",
+        "Songyuheng Gao"
+      ],
+      "published": "2026-11-23",
+      "links": [
+        "https://arxiv.org/abs/2611.30291v1"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yunhe Zhang"
+      ]
+    },
+    {
+      "title": "Bioinspired nanofiber interfacial layers from corneal stroma for durable aqueous zinc-based electrochromic device",
+      "authors": [
+        "Yini Zhang",
+        "Wenfang Li",
+        "Kai Wang",
+        "Yidi Wang",
+        "Xinwei Jiang",
+        "Yucong Jiao",
+        "Lei Dai",
+        "Hao Jia"
+      ],
+      "published": "2027-3",
+      "links": [
+        "https://doi.org/10.1016/j.jcis.2026.141855"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yidi Wang"
+      ]
+    },
+    {
+      "title": "Cobalt-doped sulfur quantum dots with enhanced peroxidase-like nanozyme activity for colorimetric and fluorescent sensing of ascorbic acid",
+      "authors": [
+        "Runze Tong",
+        "Dongyang Liu",
+        "Jiaxuan Wei",
+        "Yidi Wang",
+        "Li Li",
+        "Yang Fu",
+        "Fanyong Yan"
+      ],
+      "published": "2026-12",
+      "links": [
+        "https://doi.org/10.1016/j.microc.2026.120325"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yidi Wang"
+      ]
+    },
+    {
+      "title": "ConsisX: Cross-View Consistency Thinking in 3D for Vision-Language-Action Models",
+      "authors": [
+        "Yunhe Zhang",
+        "Long Gao",
+        "Yuedong Fu",
+        "Gang He",
+        "Li Xu",
+        "Chang Wu",
+        "Yuqi Zhu",
+        "Pengyu Li"
+      ],
+      "published": "2026-11-23",
+      "links": [
+        "https://arxiv.org/abs/2611.30308v2"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yunhe Zhang"
+      ]
+    },
+    {
+      "title": "CrowdDirector: Runtime Orchestration of Crowd Simulation through Natural-Language Directives",
+      "authors": [
+        "Xiaohan Sun",
+        "Vuk Radovanovic",
+        "Merce Alvarez",
+        "Carol O'Sullivan",
+        "Yiorgos Chrysanthou",
+        "Panayiotis Charalambous"
+      ],
+      "published": "2026-11-05",
+      "links": [
+        "https://arxiv.org/abs/2611.08763v1",
+        "https://doi.org/10.1145/3828647.3857300"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Panayiotis Charalambous"
+      ]
+    },
+    {
+      "title": "Daily global sea surface ageostrophic current dataset from 1993–2023 via physics-informed deep learning",
+      "authors": [
+        "Guangxi Cui",
+        "Ka-Veng Yuen",
+        "Ying Chen",
+        "Zhiqiang Liu",
+        "Dingqi Yang",
+        "Guangliang Liu",
+        "Zhongya Cai"
+      ],
+      "published": "2026-11-6",
+      "links": [
+        "https://doi.org/10.5194/essd-18-8149-2026"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Dingqi Yang"
+      ]
+    },
+    {
+      "title": "Day‐29 Minimal Residual Disease and Candidate Adverse Molecular Alterations for Survival Stratification in a TARGET/cBioPortal Acute Lymphoblastic Leukemia Cohort",
+      "authors": [
+        "Yang Zhai",
+        "Hao Yuan",
+        "Lingjun Kong"
+      ],
+      "published": "2026-11",
+      "links": [
+        "https://doi.org/10.1002/hon.70297"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Hao Yuan"
+      ]
+    },
+    {
+      "title": "Decoupled Predictive Decision Making: A Shared Conditional Predictor for Agents",
+      "authors": [
+        "Lang Mo",
+        "Xingxuan Zhang",
+        "Qi Wang",
+        "Mingchao Hao",
+        "Hao Yuan",
+        "Chunjing Gan",
+        "Wang Lu",
+        "Peng Cui"
+      ],
+      "published": "2026-11-01",
+      "links": [
+        "https://arxiv.org/abs/2611.02075v1"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Hao Yuan"
+      ]
+    },
+    {
+      "title": "Degradation Mechanisms of Concrete Following High-Temperature Exposure and Different Cooling Methods",
+      "authors": [
+        "Shaojun Fu",
+        "Hao Yuan"
+      ],
+      "published": "2026-11-20",
+      "links": [
+        "https://doi.org/10.68304/as/76527"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Hao Yuan"
+      ]
+    },
+    {
+      "title": "Development and Validation of a Survival Machine Learning Model for Predicting Major Adverse Cardiovascular Events After Percutaneous Coronary Intervention in Patients With Coronary Artery Aneurysm or Ectasia",
+      "authors": [
+        "Yuhao Liu",
+        "Xiaopeng Dong",
+        "Zhichao Dong",
+        "Yuxin Yang",
+        "Bo Zhang"
+      ],
+      "published": "2026-11-18",
+      "links": [
+        "https://doi.org/10.21203/rs.3.rs-11572812/v1"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yuxin Yang"
+      ]
+    },
+    {
+      "title": "Disentangled Multimodal Region Representation Learning with Cross-Region Commonality Mining",
+      "authors": [
+        "Bangchao Deng",
+        "Liyan Huang",
+        "Xin Jing",
+        "Bingqing Qu",
+        "Dingqi Yang"
+      ],
+      "published": "2026",
+      "links": [
+        "https://doi.org/10.1109/tmc.2026.3756715"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Bangchao Deng",
+        "Bingqing Qu",
+        "Dingqi Yang"
+      ]
+    },
+    {
+      "title": "Domain-specific large language models with chain-of-thought prompting for antibiotic prescribing: a 2×2 factorial evaluation with automated scoring assessment",
+      "authors": [
+        "Yang Liu",
+        "Changjing Zhang",
+        "Feifei Wang",
+        "Wei Xu",
+        "Yunhe Zhang",
+        "Shaolin Ma",
+        "Haitao Zhang"
+      ],
+      "published": "2026-11",
+      "links": [
+        "https://doi.org/10.1136/bmjhci-2026-102418"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yunhe Zhang"
+      ]
+    },
+    {
+      "title": "Early Warning of Student Learning Risk Based on Online Learning Behavior Data",
+      "authors": [
+        "Hao Yuan"
+      ],
+      "published": "2026-7-24",
+      "links": [
+        "https://doi.org/10.1145/3856604.3856652"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Hao Yuan"
+      ]
+    },
+    {
+      "title": "Earth–Moon resonant halo-orbit design and optimal transfer strategy for solar sail spacecraft",
+      "authors": [
+        "Shaopu Liang",
+        "Jie Wang",
+        "Guanwei He",
+        "Hao Yuan",
+        "Pengfei Liu"
+      ],
+      "published": "2026-11",
+      "links": [
+        "https://doi.org/10.1016/j.asr.2026.10.091"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Hao Yuan"
+      ]
+    },
+    {
+      "title": "EAT: Environment-Aware Spectral Learning for Hyperspectral Object Tracking",
+      "authors": [
+        "Long Gao",
+        "Yunhe Zhang",
+        "Songyuheng Gao",
+        "Weiying Xie",
+        "Yunsong Li"
+      ],
+      "published": "2026",
+      "links": [
+        "https://doi.org/10.1109/tmm.2026.3753164"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yunhe Zhang"
+      ]
+    },
+    {
+      "title": "Effects of Oil-Soluble Molybdenum Catalysts on the Molecular Composition and Lightening Performance of Residue Slurry-Phase Hydrocracking Products",
+      "authors": [
+        "Yidi Wang",
+        "Bin Liu",
+        "Yongming Chai"
+      ],
+      "published": "2026-11-25",
+      "links": [
+        "https://doi.org/10.11648/j.ijees.20261106.12"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yidi Wang"
+      ]
+    },
+    {
+      "title": "Effects of shoe longitudinal bending stiffness and runner level on Achilles tendon loading through musculoskeletal modelling",
+      "authors": [
+        "Shixin Lin",
+        "Hao Yuan",
+        "Jiaying Shao",
+        "Dongwei Liu",
+        "Mianfang Ruan",
+        "Ye Ma"
+      ],
+      "published": "2026-11-7",
+      "links": [
+        "https://doi.org/10.1038/s41598-026-79775-6"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Hao Yuan"
+      ]
+    },
+    {
+      "title": "Evolution of the pore structure of activated coal-based activated carbon following activation pretreatment and its phased inhibition effect on spontaneous combustion",
+      "authors": [
+        "Qin Xu",
+        "Yiping Tan",
+        "Jie Guan",
+        "Hao Yuan",
+        "Shengqiang Yang",
+        "Yaoguang Guo"
+      ],
+      "published": "2026-11-23",
+      "links": [
+        "https://doi.org/10.21203/rs.3.rs-11539071/v1"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Hao Yuan"
+      ]
+    },
+    {
+      "title": "Fabrication and capillary performance enhancement of porous–grooved ceramic wick structures",
+      "authors": [
+        "Yuxin Yang",
+        "Guangzhao Yang",
+        "Yalong Sun",
+        "Yong Tang",
+        "Heng Tang"
+      ],
+      "published": "2026-12",
+      "links": [
+        "https://doi.org/10.1016/j.icheatmasstransfer.2026.113122"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yuxin Yang"
+      ]
+    },
+    {
+      "title": "Field measurement and CFD evaluation of adaptive attachment ventilation and tunnel ventilation in pig houses",
+      "authors": [
+        "Ou Han",
+        "Jianze Li",
+        "Yuxin Yang",
+        "Yao Zhang",
+        "Angui Li"
+      ],
+      "published": "2026",
+      "links": [
+        "https://doi.org/10.1051/e3sconf/202675703006"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yuxin Yang"
+      ]
+    },
+    {
+      "title": "Generative artificial intelligence-assisted education in emergency and resuscitation training: A systematic review of randomized studies",
+      "authors": [
+        "Junhao Du",
+        "Pengfei Zhang",
+        "Yuxin Yang",
+        "Junzhuo Wu",
+        "Zihang Yang",
+        "Xv Zhang",
+        "Yacun Liu",
+        "Minghao Ding"
+      ],
+      "published": "2026-12",
+      "links": [
+        "https://doi.org/10.1016/j.aiemed.2026.100041"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yuxin Yang"
+      ]
+    },
+    {
+      "title": "GPU Context-Aware Real-Time Scheduling: New Approaches and Improved Analysis",
+      "authors": [
+        "Yidi Wang",
+        "Cong Liu",
+        "Daniel Wong",
+        "Hyoseung Kim"
+      ],
+      "published": "2026",
+      "links": [
+        "https://doi.org/10.1109/tpds.2026.3757795"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yidi Wang"
+      ]
+    },
+    {
+      "title": "Gut microbiota-derived TMAO contributes to alcohol-induced osteonecrosis of the femoral head via IL-17 signaling-associated mechanisms",
+      "authors": [
+        "Yanan Wu",
+        "Yonghui Dong",
+        "Zhuang Sun",
+        "Pengyang Wang",
+        "Chunyao Huang",
+        "Xuyang Du",
+        "Zhipeng Dai",
+        "Hongkai Lian"
+      ],
+      "published": "2026-11-27",
+      "links": [
+        "https://doi.org/10.3389/fimmu.2026.2000320"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Pengyang Wang"
+      ]
+    },
+    {
+      "title": "HFDA-Net: A lightweight medical image segmentation network via Hybrid Frequency Domain Modeling and Dual-Granularity Attention",
+      "authors": [
+        "Ming Ye",
+        "Yunfeng Wan",
+        "Chun Li",
+        "Yuxin Yang",
+        "Qidong Song"
+      ],
+      "published": "2027-3",
+      "links": [
+        "https://doi.org/10.1016/j.bspc.2026.111676"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yuxin Yang"
+      ]
+    },
+    {
+      "title": "Hierarchical Adaptive Genetic Algorithm with DEM Constraints for Multi-UAV Mountain SAR Path Planning",
+      "authors": [
+        "Le Yang",
+        "Mei Luo",
+        "Yuxin Yang",
+        "Siming Han"
+      ],
+      "published": "2026-7-24",
+      "links": [
+        "https://doi.org/10.1145/3856389.3856416"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yuxin Yang"
+      ]
+    },
+    {
+      "title": "HIVE: Human Interaction-driven Evolutionary Learning for Embodied Navigation in Semi-Structured Environments",
+      "authors": [
+        "Xianyi Yan",
+        "Wenting Zeng",
+        "Weizhao Chen",
+        "Longbiao Chen"
+      ],
+      "published": "2026-9",
+      "links": [
+        "https://doi.org/10.1109/swc69865.2026.11763890"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Longbiao Chen"
+      ]
+    },
+    {
+      "title": "HQR-Net: Hierarchical quaternion representation learning for lossless color image compression",
+      "authors": [
+        "Xuxiang Feng",
+        "Pengyang Wang",
+        "An Li"
+      ],
+      "published": "2027-1",
+      "links": [
+        "https://doi.org/10.1016/j.jvcir.2026.105028"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Pengyang Wang"
+      ]
+    },
+    {
+      "title": "Immune Checkpoint-Related Gene Prognostic Signature Characterizes the Immunosuppressive Microenvironment and Predicts Immunotherapy Response in Clear Cell Renal Cell Carcinoma",
+      "authors": [
+        "Lei Dai",
+        "Lei Zheng",
+        "Hao Yuan",
+        "Jun Li",
+        "Jun Pang",
+        "Feng Yue"
+      ],
+      "published": "2026-11-11",
+      "links": [
+        "https://doi.org/10.3390/ijms272210115"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Hao Yuan"
+      ]
+    },
+    {
+      "title": "Injectable Zn\n                    <sup>2+</sup>\n                    ‐Alginate Hydrogel Delivering NT3 for Anti‐Inflammatory and Neuroregenerative Therapy in Spinal Cord Injury",
+      "authors": [
+        "Chao Wang",
+        "Quancheng Cheng",
+        "Jingyi Yang",
+        "Man Li",
+        "Yifan Yao",
+        "Ziyuan Wang",
+        "Xuan Fang",
+        "Chunhua Chen",
+        "Chuanda Zhu",
+        "Weiguang Zhang"
+      ],
+      "published": "2026-11",
+      "links": [
+        "https://doi.org/10.1002/sstr.70654"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Chunhua Chen"
+      ]
+    },
+    {
+      "title": "Mamba-3DT: Mamba-based feature enhancement and motion modeling for point cloud based 3D object tracking",
+      "authors": [
+        "Zhuoyan Liu",
+        "Long Gao",
+        "Yunhe Zhang",
+        "Gang He",
+        "Yunsong Li",
+        "Jifeng Ning"
+      ],
+      "published": "2026-11",
+      "links": [
+        "https://doi.org/10.1016/j.neucom.2026.135800"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yunhe Zhang"
+      ]
+    },
+    {
+      "title": "Mamba-Based Unified Cross-Depth and Temporal Spectral Learning for Hyperspectral Object Tracking",
+      "authors": [
+        "Long Gao",
+        "Yunhe Zhang",
+        "Songyuheng Gao",
+        "Yan Jiang",
+        "Weiying Xie",
+        "Yunsong Li"
+      ],
+      "published": "2026",
+      "links": [
+        "https://doi.org/10.1109/tcsvt.2026.3749425"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yunhe Zhang"
+      ]
+    },
+    {
+      "title": "Mixture-of-Experts Network-based Multi-modal Fake News Detection",
+      "authors": [
+        "Hao Yuan",
+        "Tianxiang Zhang",
+        "Kunming Jiang",
+        "Lingxin Sun",
+        "Shijia Huang",
+        "Ivonne Xu"
+      ],
+      "published": "2026-10",
+      "links": [
+        "https://doi.org/10.1109/smc63593.2026.11789292"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Hao Yuan"
+      ]
+    },
+    {
+      "title": "MoE-SOP: Sewer Overflow Prevention via Multimodal Mixture of Experts Large Language Model",
+      "authors": [
+        "Yanan Xiao",
+        "Xintao Wang",
+        "Yixiang Tang",
+        "Lu Jiang",
+        "Minghao Yin",
+        "Pengyang Wang"
+      ],
+      "published": "2026-11-27",
+      "links": [
+        "https://doi.org/10.1145/3862904"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Pengyang Wang"
+      ]
+    },
+    {
+      "title": "MoS2/PdSe2 van der waals heterojunction photodiode for Low-Dark-Current Visible-to-Near-Infrared photodetection",
+      "authors": [
+        "Yuxin Yang",
+        "Baicheng Chen",
+        "Weizhi Yu",
+        "Yingting Chen",
+        "Xin Xu",
+        "Haojie Lai"
+      ],
+      "published": "2027-2",
+      "links": [
+        "https://doi.org/10.1016/j.optlastec.2026.117160"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yuxin Yang"
+      ]
+    },
+    {
+      "title": "Multi-element inert doping regulates phase transition pathway and electrochemical performance of LiMn0.6Fe0.4PO4 cathodes",
+      "authors": [
+        "Sihan Zeng",
+        "Yida Wang",
+        "Yixin He",
+        "Rui Wang",
+        "Yuexin Li",
+        "Cheng Zhang",
+        "Long Ye",
+        "Bicai Pan",
+        "Chunhua Chen"
+      ],
+      "published": "2027-1",
+      "links": [
+        "https://doi.org/10.1016/j.est.2026.125332"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Chunhua Chen"
+      ]
+    },
+    {
+      "title": "Performance of SPECT myocardial perfusion imaging in fulminant myocarditis: comparison to cardiac magnetic resonance imaging",
+      "authors": [
+        "Yuxin Yang",
+        "Shuwen Wang",
+        "Zhifang Wu",
+        "Yinghui Ge",
+        "Chengyan Dong",
+        "Jing Cui"
+      ],
+      "published": "2026",
+      "links": [
+        "https://doi.org/10.62347/bwkz1047"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yuxin Yang"
+      ]
+    },
+    {
+      "title": "Phosphonate-functionalized activated carbon fiber electrode in membrane capacitive deionization for selective Ca\n                    <sup>2+</sup>\n                    removal from saline mine water",
+      "authors": [
+        "Ruihan Wang",
+        "Han Yan",
+        "Hao Liu",
+        "Bodi Xu",
+        "Yidi Wang",
+        "Xiao Wang",
+        "Qiang Guo",
+        "Jingfeng Li",
+        "Fayuan Chen",
+        "Chunmao Chen"
+      ],
+      "published": "2026",
+      "links": [
+        "https://doi.org/10.1039/d6ew01053a"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yidi Wang"
+      ]
+    },
+    {
+      "title": "Reactivation Mechanism of Creeping Ancient Landslides with Locked Segments: A Case Study of the Bogexi Landslide in the Batang Fault Zone, Eastern Tibetan Plateau",
+      "authors": [
+        "Hao Yuan",
+        "Changbao Guo",
+        "Yuwei Ling",
+        "Weimin Yang",
+        "Yiqiu Yan",
+        "Shichao Cao",
+        "Xinxia Yuan",
+        "Feng Bi"
+      ],
+      "published": "2026-11-22",
+      "links": [
+        "https://doi.org/10.3390/rs18234017"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Hao Yuan"
+      ]
+    },
+    {
+      "title": "Recent advances in multi-agent human trajectory prediction: A comprehensive review",
+      "authors": [
+        "Céline Finet",
+        "Stephane Da Silva Martins",
+        "Jean-Bernard Hayet",
+        "Ioannis Karamouzas",
+        "Sylvie Le Hégarat-Mascle",
+        "Julien Pettré",
+        "Emanuel Aldea"
+      ],
+      "published": "2026-11-21",
+      "links": [
+        "https://doi.org/10.1177/02783649261505482"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Ioannis Karamouzas"
+      ]
+    },
+    {
+      "title": "Research on grinding force modeling and surface morphology characteristics evaluation in dry grinding of Ti-6Al-4V machined by structured grinding wheel",
+      "authors": [
+        "Yao Sun",
+        "Tianwei He",
+        "Zhen Hui",
+        "Benjia Tang",
+        "BinTong Zhao",
+        "Jiahao Gao",
+        "Yidi Wang",
+        "Qigen Peng",
+        "Changyi Dong"
+      ],
+      "published": "2026-11-13",
+      "links": [
+        "https://doi.org/10.21203/rs.3.rs-11062152/v1"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yidi Wang"
+      ]
+    },
+    {
+      "title": "Research on the Urban Communication Mechanism of Low-altitude Media Integration from the Perspective of Media Convergence",
+      "authors": [
+        "Siyang Zhang",
+        "Wei Zeng",
+        "Yidi Wang",
+        "Yan Chen",
+        "Cong Zhang"
+      ],
+      "published": "2026-11-27",
+      "links": [
+        "https://doi.org/10.37420/j.emr.2026.017"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yidi Wang"
+      ]
+    },
+    {
+      "title": "Sage S2.1 Flash Technical Report",
+      "authors": [
+        "Kun Cai",
+        "Haodong Chen",
+        "Guangran Cheng",
+        "Qingxiu Cheng",
+        "Xu Dai",
+        "Guanting Dong",
+        "Qiming Ge",
+        "Lixin Gu",
+        "Tao Gui",
+        "Honglin Guo",
+        "Yuyang Hu",
+        "Zixian Huang",
+        "Jiajie Jin",
+        "Alexander Lam",
+        "Jiaqiang Li",
+        "Yining Li",
+        "Jiahang Lin",
+        "Yanjiang Liu",
+        "Xinyu Lu",
+        "Haijun Lv",
+        "Ningsheng Ma",
+        "Zerun Ma",
+        "Minlong Peng",
+        "Jianmin Qian",
+        "Huayu Sha",
+        "Junlin Shang",
+        "Shuo Shen",
+        "Qisheng Su",
+        "Jiajun Sun",
+        "Yanan Sun",
+        "Zhichao Sun",
+        "Ran Tao",
+        "Zhongbo Tian",
+        "Guoqiang Wang",
+        "Hui Wang",
+        "Rui Wang",
+        "Yiding Wang",
+        "Zhecan Wang",
+        "Hao Xiang",
+        "Xinchen Xie",
+        "Shuhao Xing",
+        "Xiaoyu Xing",
+        "Wanghan Xu",
+        "Xinyu Yang",
+        "Yajie Yang",
+        "Dingbo Yuan",
+        "Yuhang Zang",
+        "Hongjie Zhang",
+        "Chengfeng Zhao",
+        "Haoran Zhao",
+        "Penghao Zhao",
+        "Ruojun Zhou",
+        "Dongsheng Zhu",
+        "Yicheng Zou",
+        "Qiye Cai",
+        "Yifei Cao",
+        "Xinmeng Che",
+        "Hongji Chen",
+        "Jiabei Chen",
+        "Jiadong Chen",
+        "Jiahao Chen",
+        "Jiayi Chen",
+        "Xinjie Chen",
+        "Yujia Chen",
+        "Xin Deng",
+        "Yi Dong",
+        "Yichen Dong",
+        "Wenjie Fu",
+        "Jianing Geng",
+        "Chenyang Gu",
+        "Ding Han",
+        "Han Han",
+        "Feiyang Hao",
+        "Haotan He",
+        "Qiushi He",
+        "Xufeng He",
+        "Xin Hong",
+        "Jie Hou",
+        "Binze Hu",
+        "Yongkang Hu",
+        "Zijian Hu",
+        "Enfu Huang",
+        "Junhao Huang",
+        "Changhao Jiang",
+        "Huicheng Jiang",
+        "Jiazhen Jiang",
+        "Shufan Jiang",
+        "Wenqing Jing",
+        "Jiahao Kuang",
+        "Bowen Lai",
+        "Bo Li",
+        "Qi Li",
+        "Qilong Li",
+        "Zhuoqun Li",
+        "Tianhao Liang",
+        "Jiaxiang Liu",
+        "Junzhang Liu",
+        "Shaofan Liu",
+        "Shuainan Liu",
+        "Tong Liu",
+        "Yi Liu",
+        "Ziyu Liu",
+        "Zhonghang Lu",
+        "Jianwen Luo",
+        "Xuan Luo",
+        "Yanyi Luo",
+        "Huijie Lv",
+        "Mingyu Ma",
+        "Houcheng Min",
+        "Hongjun Mo",
+        "Songhao Ni",
+        "Chengjun Pan",
+        "Qiyuan Peng",
+        "Xiaoxuan Peng",
+        "Wanying Ren",
+        "Runhui Ruan",
+        "Jifei Shan",
+        "Zixin Shang",
+        "Bing Shao",
+        "Zhuohui Sheng",
+        "Jiayang Shi",
+        "Qingyun Shi",
+        "Yang Shu",
+        "Aierpanjiang Simayi",
+        "Sirui Song",
+        "Yuxiao Song",
+        "Jiahao Sun",
+        "Zhe Sun",
+        "Wenzhe Tan",
+        "Guoxiang Wang",
+        "Hanchen Wang",
+        "Jie Wang",
+        "Pengbo Wang",
+        "Qing Wang",
+        "Rui Wang",
+        "Weihang Wang",
+        "Xiaotao Wang",
+        "Yuhui Wang",
+        "Zhekai Wang",
+        "Zihan Wang",
+        "Zile Wang",
+        "Jinke Wu",
+        "Liwei Wu",
+        "Xuansheng Wu",
+        "Yida Wu",
+        "Yihao Wu",
+        "Yinqi Wu",
+        "Yue Wu",
+        "Yuhan Wu",
+        "Yuwa Wu",
+        "Zhiheng Xi",
+        "Ying Xiao",
+        "Zhide Xie",
+        "Caijun Xu",
+        "Xingle Xu",
+        "Yichen Xu",
+        "Yongfeng Xu",
+        "Xiaolei Yang",
+        "Zhixiong Yang",
+        "Jiacheng Yao",
+        "Dingcheng Yi",
+        "Shihong Yi",
+        "Jinhui Yin",
+        "Peizhou Yu",
+        "Shan Yu",
+        "Hao Yuan",
+        "Junjie Yuan",
+        "Xiongyao Zha",
+        "Bo Zhang",
+        "Caixian Zhang",
+        "Kaicheng Zhang",
+        "Pengxiang Zhang",
+        "Qiuyinzhe Zhang",
+        "Wei Zhang",
+        "Xiaoqian Zhang",
+        "Xinsen Zhang",
+        "Jiyuan Zhao",
+        "Shuyu Zhao",
+        "Pujun Zheng",
+        "Zheyu Zheng",
+        "Xiaoxue Zhong",
+        "Peiheng Zhou",
+        "Xiaohao Zhou",
+        "Xinyu Zhou",
+        "Fangyi Zhu",
+        "Guanru Zhu",
+        "Yulun Zhu",
+        "Jiabao Zhuang",
+        "Pengfei Cao",
+        "Zhicheng Dou",
+        "Xianpei Han",
+        "Ben He",
+        "Guoxiu He",
+        "Xuanjing Huang",
+        "Tao Ji",
+        "Yu-Gang Jiang",
+        "Dahua Lin",
+        "Hongyu Lin",
+        "Kang Liu",
+        "Yaojie Lu",
+        "Le Sun",
+        "Ji-Rong Wen",
+        "Jun Zhao",
+        "Yutao Zhu",
+        "Qi Zhang",
+        "Bowen Zhou"
+      ],
+      "published": "2026-11-16",
+      "links": [
+        "https://arxiv.org/abs/2611.21072v2"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Hao Yuan"
+      ]
+    },
+    {
+      "title": "Sensor-Informed Congestion Management for Campus Dining: A Preference-Aware Multi-Agent Approach",
+      "authors": [
+        "Shiyi Zhang",
+        "Weizhao Chen",
+        "Hongjie Fu",
+        "Wenting Zeng",
+        "Zhenghan Liao",
+        "Longbiao Chen"
+      ],
+      "published": "2026-9",
+      "links": [
+        "https://doi.org/10.1109/swc69865.2026.11764056"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Longbiao Chen"
+      ]
+    },
+    {
+      "title": "Single-cell Transcriptomics and Proteomic Imaging of Tumor- and Non-hematopoietic Signal-associated Hematopoietic Bias and Immune Suppression in Metastatic Bone Marrow",
+      "authors": [
+        "Zhilong Shen",
+        "Pengru Wang",
+        "Gan Xu",
+        "Hao Yuan",
+        "Hao Jiang",
+        "Juanhong Shi",
+        "Jianru Xiao",
+        "Wei Xu"
+      ],
+      "published": "2026-11-27",
+      "links": [
+        "https://doi.org/10.1007/s12015-026-11293-4"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Hao Yuan"
+      ]
+    },
+    {
+      "title": "SkillBridge: Cost-Aware Diagnosis and Repair of Cross-OS Compatibility Defects in Agent Skills",
+      "authors": [
+        "Anjie Xu",
+        "Zixing Wang",
+        "Yifeng Cai",
+        "Leye Wang"
+      ],
+      "published": "2026-11-19",
+      "links": [
+        "https://arxiv.org/abs/2611.26256v1"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Leye Wang"
+      ]
+    },
+    {
+      "title": "Social XR: Key technical, scientific, and ethical challenges",
+      "authors": [
+        "Marta Bieńkiewicz",
+        "Julia Ayache",
+        "Julien Laroche",
+        "Panayiotis Charalambous",
+        "Cristina Becchio",
+        "Marco Coraggio",
+        "Bertram Taetz",
+        "Francesco De Lellis",
+        "Antonio Grotta",
+        "Anna Server",
+        "Daniel Rammer",
+        "Richard Kulpa",
+        "Franck Multon",
+        "Azucena Garcia-Palacios",
+        "Jessica Sutherland",
+        "Kathleen Bryson",
+        "Kathleen Richardson",
+        "Stéphane Donikian",
+        "Didier Stricker",
+        "Benoît G. Bardy"
+      ],
+      "published": "2026-10-30",
+      "links": [
+        "https://doi.org/10.70401/ec.2026.0026"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Panayiotis Charalambous"
+      ]
+    },
+    {
+      "title": "Spatiotemporal crowd behavior modeling through adaptive whale optimized hybrid AI networks for campus length of stay prediction",
+      "authors": [
+        "Selvan C",
+        "Narendra Babu C R",
+        "Vidya J",
+        "Yashavanth T R",
+        "Madhu Chandra G"
+      ],
+      "published": "2026-11-24",
+      "links": [
+        "https://doi.org/10.1080/17489725.2026.2767306"
+      ],
+      "matched_topics": [
+        "campus sensing"
+      ],
+      "watched_authors": []
+    },
+    {
+      "title": "Stone-free rates after extracorporeal shock wave lithotripsy with or without adjunctive external physical vibration lithecbole for upper ureteric stones: a retrospective cohort study",
+      "authors": [
+        "Zijing Luo",
+        "Zhao Wang",
+        "Lingyun Ren",
+        "Hao Yuan",
+        "Zhe Xu",
+        "Jingyu Gao"
+      ],
+      "published": "2026-11-7",
+      "links": [
+        "https://doi.org/10.1186/s40001-026-05436-z"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Hao Yuan"
+      ]
+    },
+    {
+      "title": "Symbiotic Strategy and Organizational Growth in Complex Business Ecosystems",
+      "authors": [
+        "Chunhua Chen"
+      ],
+      "published": "2026-11-13",
+      "links": [
+        "https://doi.org/10.4324/9781042022359"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Chunhua Chen"
+      ]
+    },
+    {
+      "title": "Task‐Oriented: Dynamic Optimization Deployment Strategy of Intelligent Sensor Networks Based on Joint Probability Density",
+      "authors": [
+        "Hao Yuan",
+        "Rongfang Du",
+        "Naiyu Cui",
+        "Jiaxin Wu",
+        "Wei Wang"
+      ],
+      "published": "2026-1",
+      "links": [
+        "https://doi.org/10.1049/wss2.70044"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Hao Yuan"
+      ]
+    },
+    {
+      "title": "The clinical challenge of MRSA periprosthetic joint infection: significantly lower success rates and poorer functional outcomes compared to MSSA",
+      "authors": [
+        "Hao Sun",
+        "Yao Li",
+        "Pengyang Wang",
+        "Zilong Wang",
+        "Xiaoyang Chen",
+        "Yunke Liu",
+        "Jia Zheng",
+        "Yi Jin",
+        "Yonghui Dong"
+      ],
+      "published": "2026-11-23",
+      "links": [
+        "https://doi.org/10.3389/fcimb.2026.1866449"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Pengyang Wang"
+      ]
+    },
+    {
+      "title": "The Impact of Geopolitical Risks on Digital Innovation Among Small and Medium-Sized Enterprises in Beijing",
+      "authors": [
+        "Qingai Zhang",
+        "Han Zhang",
+        "Yunqian Cao",
+        "Yuxin Yang"
+      ],
+      "published": "2026-11-6",
+      "links": [
+        "https://doi.org/10.71204/txxsg368"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yuxin Yang"
+      ]
+    },
+    {
+      "title": "The sulfur cycle of an Eocene saline lacustrine system",
+      "authors": [
+        "Simon Brassell",
+        "Hao Yuan",
+        "Peter Sauer",
+        "Anna Szynkiewicz"
+      ],
+      "published": "2026",
+      "links": [
+        "https://doi.org/10.46427/gold2026.37626"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Hao Yuan"
+      ]
+    },
+    {
+      "title": "Threshold‐Voltage Ion Sieving in Ultrathin Polymeric Membranes for Energy‐Efficient Lithium Extraction",
+      "authors": [
+        "Danying Zhao",
+        "Wei Jiang",
+        "Jiale Zhou",
+        "Yan Ye",
+        "Yu Zhang",
+        "Zhenhua Jiang",
+        "Lei Jiang",
+        "Conghui Liu",
+        "Ke Zhou",
+        "Yahong Zhou",
+        "Yunhe Zhang"
+      ],
+      "published": "2026-11-5",
+      "links": [
+        "https://doi.org/10.1002/adma.75638"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yunhe Zhang"
+      ]
+    },
+    {
+      "title": "TW-Scale 1.8-Cycle $\\mathbf{2.8} \\boldsymbol{\\mu} \\mathbf{m}$ Pulses Generated by Spectrally Temporally Cascaded Optical Parametric Amplification",
+      "authors": [
+        "Tongyu Feng",
+        "Hao Yuan",
+        "Tianzhi Guo",
+        "Pei Huang",
+        "Huabao Cao",
+        "Yuxi Fu"
+      ],
+      "published": "2026-8",
+      "links": [
+        "https://doi.org/10.1109/cleo-pr70283.2026.11765895"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Hao Yuan"
+      ]
+    },
+    {
+      "title": "UMH-ID: Unifying Multi-Expert Attention and Hard Contrastive Learning for Robust IoT Intrusion Detection",
+      "authors": [
+        "Hao Yuan",
+        "Tianxiang Zhang",
+        "Kunming Jiang",
+        "Lingxin Sun",
+        "Shijia Huang",
+        "Ivonne Xu"
+      ],
+      "published": "2026-10",
+      "links": [
+        "https://doi.org/10.1109/smc63593.2026.11788242"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Hao Yuan"
+      ]
+    },
+    {
+      "title": "When the Outcome Is Uncertain: How Competition and Expectation Errors Increase Cheating",
+      "authors": [
+        "Yuxin Yang",
+        "Haiqi Zhou",
+        "Haibo Yang"
+      ],
+      "published": "2026-11-15",
+      "links": [
+        "https://doi.org/10.1002/bdm.70099"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yuxin Yang"
+      ]
+    }
+  ]
+}

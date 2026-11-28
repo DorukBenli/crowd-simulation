@@ -2,7 +2,7 @@
 
 The first experimental milestone is a one-building Sabancı pilot. Learn routines from other buildings, assign them to the held-out building, and compare the result with a calibrated timetable and a model that had access to that building’s training data. Build toward that comparison on the validation week before spending time on crowd rendering.
 
-The sections follow the twelve work items in §6 of the *Behaviour Retargeting Research Plan v2*. The *Technical Implementation Specification* supplies algorithms and tests. The *WI-0 Literature Sweep and Novelty Assessment* records the completed first pass and the papers still to check. Numbers described as proposed targets need to be fixed in the pre-registration.
+The sections follow the twelve work items in §6 of the *Behaviour Retargeting Research Plan v2*. The *Technical Implementation Specification* supplies algorithms and tests. The [project report](reports/behaviour-retargeting.md) records the findings and experiment results. Numbers described as proposed targets need to be fixed in the pre-registration. The [undergraduate research assignment](student-pilot-brief.md) starts with Gen-C and asks for a source-checked comparison of visual and quantitative evidence.
 
 ## Starting point in the Wi-Fi folder
 
@@ -10,26 +10,28 @@ The sections follow the twelve work items in §6 of the *Behaviour Retargeting R
 | --- | --- |
 | Raw input and six-week experiment | The Sabancı CSV is in [data/](data/). The saved extraction spans 22 weekly directories. The [pipeline configuration](pipeline/behavior-library/config.json) selects four training weeks beginning 17 October 2016 and two later weeks beginning 14 November. |
 | Group detection | The [graph implementation](implementation/wifi-group-graph/README.md) covers five-minute device states, coordinated movement and recurring co-presence. The eight authored group operations and their membership rules live in the [social behaviour library](implementation/social-behavior-library/README.md). |
-| Routes and replay | The [pipeline](pipeline/behavior-library/README.md) produced 90 base movement assets and a final campus catalog of 114 routes across 42 places. The [saved results](pipeline/behavior-library/final-report.md) cover route recurrence and schematic replay. Devices could recur across the original split. |
+| Routes and replay | The [pipeline](pipeline/behavior-library/README.md) produced 90 base movement assets and a final campus catalog of 114 routes across 42 places. The [saved results](reports/behaviour-retargeting.md#earlier-pipeline-results) cover route recurrence and schematic replay. Devices could recur across the original split. |
 | Previous work | [Research notes](research/), [reports](reports/) and the [earlier implementation checklist](pipeline/behavior-library/TODO.md) document the existing pipeline and its tests. Use them as references when extending the code. |
 
 **Working order.** Start WI-0 and WI-1 together. After data-use confirmation, WI-2 feeds WI-3 while WI-4 can proceed on scene descriptions. Develop WI-8 alongside the library, then use WI-3, WI-4 and WI-8 for the WI-5/WI-6 pilot. WI-9 covers several experiments: E1–E3 can use schematic replay. E4 requires the WI-7 navigation system, and E5 requires its renderer.
 
 ## WI-0 · Literature sweep and novelty confirmation
 
-The first-pass bibliography, coverage matrix and narrowed claim already exist. Extend those records so each comparison can be traced to what a paper actually evaluated.
+Completed 28 November 2026. The [literature review](reports/behaviour-retargeting.md#literature-evidence) and [search record](reports/behaviour-retargeting.md#search-and-screening-record) document the revised novelty claim and the sources screened.
 
-- [ ] Log searches from 2005 onward across the graphics, mobility and ubiquitous-computing venues named in the plan. Record queries, dates, inclusion decisions and backward/forward citations from the closest papers.
-- [ ] Read **Nomad** in full. Record its transition representation, which target inputs it needs, whether it tests indoor or campus scenes, and whether code is available for baseline B5.
-- [ ] Read **Pouke et al.** and finish **CrowdMirage**. For each, identify the source and target sites, whether transfer was tested against held-out observations, and what the virtual pedestrians or visualisations actually represent.
-- [ ] Compare Zhang et al.’s occupancy constraints with the proposed solver. Check Roglà and Jorgensen for agenda structure and real-schedule validation, CrowdES for the scope of geographic generalisation, and Smyth et al. for terminology and publication details.
-- [ ] Complete the plan’s close-reading set for Gen-C, Jorgensen & Lamarche, Normoyle et al., Santos et al. and MoveSim. Save a page or section reference for each finding used in the paper.
-- [ ] Update one evidence matrix with sensing source, time scale, group events, target data used, transfer constraints, output, held-out evaluation and code availability. Mark anything the paper leaves unknown.
-- [ ] Set up the proposed weekly literature and author checks for Nomad, CrowdMirage and Gen-C. Record new overlaps, and revise the four-part claim or baseline choice if a paper covers the same ground.
+- [x] Log searches from 2005 onward across the graphics, mobility and ubiquitous-computing venues named in the plan. Record queries, dates, inclusion decisions and backward/forward citations from the closest papers.
+- [x] Read **Nomad** in full. Record its transition representation, which target inputs it needs, whether it tests indoor or campus scenes, and whether code is available for baseline B5.
+- [x] Read **Pouke et al.** and finish **CrowdMirage**. For each, identify the source and target sites, whether transfer was tested against held-out observations, and what the virtual pedestrians or visualisations actually represent.
+- [x] Compare Zhang et al.’s occupancy constraints with the proposed solver. Check Roglà and Jorgensen for agenda structure and real-schedule validation, CrowdES for the scope of geographic generalisation, and Smyth et al. for terminology and publication details.
+- [x] Complete the plan’s close-reading set for Gen-C, Jorgensen & Lamarche, Normoyle et al., Santos et al. and MoveSim. Save a page or section reference for each finding used in the paper.
+- [x] Update one evidence matrix with sensing source, time scale, group events, target data used, transfer constraints, output, held-out evaluation and code availability. Mark anything the paper leaves unknown.
+- [x] Set up weekly topic and author checks for Nomad, CrowdMirage and Gen-C. The [local watch](research/wi-0-watch/README.md) runs Mondays at 09:00 Istanbul time. Review new hits for changes to the claim or baseline choice.
 
-**Done when** the bibliography and matrix support the wording of the claim, or identify exactly how the binding contribution must change.
+**Outcome.** Continue with the constrained-binding and timing-fidelity hypotheses. Prior work already covers motion retargeting, constrained schedule reuse and wireless-driven campus avatars. E1 and E4 must supply the distinguishing empirical evidence.
 
 ## WI-1 · Data governance, ethics and licences
+
+The [pilot data inventory](reports/behaviour-retargeting.md#pilot-data-and-splits) records the fields, derivatives and split available for local analysis. The original approval status is unverified.
 
 - [ ] Inventory raw association fields, device histories, day templates, aggregated motifs, scene metadata and proposed public outputs. Record who can access each and how long it is retained.
 - [ ] Obtain the original Sabancı approval and a written decision on secondary research use and publication of aggregate assets. Request an amendment if the proposed use falls outside its scope.
@@ -45,15 +47,17 @@ The first-pass bibliography, coverage matrix and narrowed claim already exist. E
 
 Start from the saved five-minute states and the existing [co-presence detector](implementation/wifi-group-graph/recurrence_graph.py).
 
-- [ ] Build a pair-statistics table with bins where both devices are known, bins at the same or different access points, distinct co-observed days and matched handoffs. Retain unknown intervals explicitly.
-- [ ] Implement the proposed candidate thresholds and cap a merged identity at three devices. Define deterministic handling for shared-office clusters, conflicting simultaneous locations and singleton devices.
-- [ ] Create the device-to-pseudo-person mapping and merged state histories. Fix how linking and threshold selection use the training period, and test that linked devices always stay on the same side of the A/B split.
+- [x] Build training-only pair statistics for jointly known bins, same/different APs, co-observed dates and matched handoffs. The [sparse evidence calculation](retarget/link_evidence.py) counts all fitting weeks for each candidate and requires at least one matched handoff.
+- [x] Implement the default thresholds and cap each group at three devices. Require all pairs in the group to qualify, retain singletons, and treat conflicting simultaneous locations as unknown. [Grouping and consensus](retarget/link_groups.py)
+- [x] Fit, save and verify a deterministic device-to-proxy mapping, merge weekly histories on read, and assign whole groups to A or B. Two inferred pairs crossed the original split. Both stay together after fitting. [Fitted map and dataset adapter](retarget/identity.py)
 - [ ] Build a device-class estimator from session length, handoff frequency, night activity and daily access-point diversity. Check cluster separation, retain uncertain labels, and measure how much walking evidence comes from each class.
-- [ ] Inject jittered duplicates for 5% of devices in a test fixture. Measure merge precision and recall against known pairs. Investigate false merges among co-located devices and misses when one device sleeps.
+- [x] Inject jittered duplicates for 5% of devices and measure precision/recall across ten seeds. Test sleeping and stationary devices, co-located colleagues, identical travelling companions and clock shifts. Overall recall was 0.84 against the proposed 0.95 criterion. [Benchmark](retarget/tests/test_link_benchmark.py)
 - [ ] Re-run both group detectors before and after merging. Vary the co-location, apart-time and overlap thresholds. Tabulate changes in group counts, sizes and lifetimes, and flag short-lived, high-activity identities.
 - [ ] Compare the walking-group size distribution with the plan’s field observations and zero-truncated Poisson check. Report this as a plausibility check, and carry the threshold sensitivity forward to the E1 result.
 
 **Done when** the merged histories and sensor report are versioned, planted-pair precision and recall are each at least 0.95, and group statistics remain stable under the documented threshold changes. If they vary materially, report the affected groups and carry that uncertainty into E1.
+
+**Status.** The reproducible split is available for sensitivity analysis. All 27 link-threshold settings ran, and both original group detectors ran before and after on a deliberately small first-week sample. Campus-wide detector sensitivity, device-class estimation and the recall criterion remain open. [Measured results](reports/behaviour-retargeting.md#device-linking-and-split)
 
 ## WI-3 · Freeze the second-generation motif library
 
@@ -74,6 +78,8 @@ Extend the [existing miner](implementation/social-behavior-library/social_behavi
 ## WI-4 · Build scene descriptions for the three campuses
 
 Use the [Sabancı place resolver](implementation/social-behavior-library/social_behaviors/campus_places.py) for names and aliases. The current schematic map needs measured or documented geometry before it can supply walking times.
+
+The [existing 3D model and map inventory](reports/behaviour-retargeting.md#campus-scene-inventory) identifies the available campus exterior, labelled buildings and the missing indoor measurements.
 
 - [ ] Define a common scene schema for regions, place types, building/floor, geometry, capacity over time, travel-time matrix and timetable. Record the source of each field.
 - [ ] Verify Sabancı room names and access-point aliases against plans. Digitise room regions and connect doors, stairs and outdoor paths. Record unmapped or ambiguous rooms.
@@ -139,17 +145,21 @@ Use the current [campus schedule compiler](implementation/social-behavior-librar
 
 Start this while WI-3 and WI-4 are taking shape. The tests and pre-registration must be ready before confirmatory access to the held-out data.
 
-- [ ] Build the Sabancı observation operator. Map simulated stays to access points and apply the existing five-minute binning, minimum coverage, conflict and short-run rules. Verify it with hand-computed fixtures.
-- [ ] Build the UPC operator to count devices by coverage cell at the recorded irregular timestamps. Build the IIIT operator to count by building each minute and take each ten-minute window’s maximum. Test both against small examples.
+- [x] Build the Sabancı observation operator. Map simulated stays to access points and apply the existing five-minute binning, minimum coverage, conflict and short-run rules. Verified on synthetic weekly states using the [Sabancı operator](retarget/observe/sabanci.py) and [hand-computed fixtures](retarget/tests/test_sabanci.py).
+- [x] Build the UPC and IIIT-Delhi observation operators. UPC samples each coverage cell on its own irregular clock. IIIT takes each building’s maximum across ten minute readings. Verified with [boundary and counting fixtures](retarget/tests/test_aggregate.py). The [usage guide](retarget/README.md) covers both operators and the campus replay adapter.
+- [x] Run a middle-stop timing-shuffle control on linked and independent synthetic routines and on a training-selected Sabancı route in the validation week. Compare joint and per-stop distances, check ordinary training-week variation, and run a paired synthetic doorway replay. [Findings and reproduction commands](reports/behaviour-retargeting.md#timing-pilot)
+- [x] Extend the control to every training-eligible exact three-stop route on the fitted proxy split. Of 488 routes, 79 had enough validation observations, and 35 of those scored better with intact timing. [Coverage and all-route results](reports/behaviour-retargeting.md#all-eligible-three-stop-routes)
 - [ ] Implement sequence and flow metrics for motif shapes, daily distinct places, popularity ranks and overlap of origin–destination counts. Implement dwell Wasserstein distance with censoring, sliced Wasserstein distance for joint durations, and group size and lifetime distances.
 - [ ] Implement occupancy-profile distance, normalised error and peak-time error. Fix units, smoothing, shared supports and seeds. Check identical inputs, disjoint supports and the uncensored limit against known answers.
-- [ ] Implement the fraction of the best-baseline-to-oracle gap closed, **G**. Select the eligible baseline on validation data for each metric. Return “undefined” if the baseline-to-oracle denominator is nonpositive or negligible. Specify how undefined values enter pooled summaries.
+- [x] Implement the fraction of the best-baseline-to-oracle gap closed, **G**. The [pilot scorer](retarget/pilot_score.py) selects the eligible baseline per metric using validation distances. It reports undefined counts and leaves the exploratory four-metric composite empty if any component is unestimable. [Scoring tests](retarget/tests/test_pilot_score.py)
 - [ ] Implement real-week noise floors by metric, region and motif as applicable. Bootstrap whole pseudo-person histories for Sabancı and report simulation-seed variability separately. Define uncertainty for aggregate-only targets in terms of their observable units.
 - [ ] Freeze the E1 primary composite of motif-shape divergence, censor-aware dwell distance, origin–destination distance and occupancy distance. Record eligible fold counts, the proposed minimum of 500 test-week device-days per evaluated partition/region, exclusions and the decision threshold.
 - [ ] Pre-register H1–H5, population swaps, ablations, fitting budgets, seeds, primary comparisons, multiple-testing correction, E3 calibration and E5 pilot/main-study rules. Specify which fold-eligibility counts can be checked before unblinding.
 - [ ] Version the metrics and synthetic fixtures. Extend the [pipeline’s manifest checks](pipeline/behavior-library/run.py) to record input, configuration and code hashes. Tag the frozen protocol and verify that a confirmatory run refers to that version.
 
 **Done when** the metric and sensor fixtures pass, each method is scored through the same implementation, and the pre-registration hash predates confirmatory E1/E3 evaluation.
+
+The [four pilot metrics](retarget/pilot_metrics.py) cover motif-shape divergence, right-censored dwell distance, directed origin–destination flow and occupancy timing. The complete WI-8 metric inventory also requires group metrics, place-ranking metrics, peak-time error, the fold-specific support rules and uncertainty estimates.
 
 ## WI-9 · Run E1–E4 and make the research decision
 

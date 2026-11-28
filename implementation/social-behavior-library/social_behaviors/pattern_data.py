@@ -45,21 +45,26 @@ class StateDataset:
             result[week] = {'sha256': actual, 'rows': meta['rows']}
         return result
 
+    def rows(self, week):
+        seen = set()
+        with gzip.open(self.path / 'weeks' / week / 'states.jsonl.gz', 'rt', encoding='utf-8') as handle:
+            for line in handle:
+                row = json.loads(line)
+                require(isinstance(row['id'], str) and row['id'] not in seen, 'Duplicate/invalid device row')
+                seen.add(row['id'])
+                yield row
+        require(len(seen) == self.weeks[week]['files']['states.jsonl.gz']['rows'], 'Row count mismatch')
+
     def days(self, weeks, stats=None):
         stats = stats if stats is not None else Counter()
         for week in sorted(weeks):
-            seen = set()
-            with gzip.open(self.path / 'weeks' / week / 'states.jsonl.gz', 'rt', encoding='utf-8') as handle:
-                for line in handle:
-                    row = json.loads(line)
-                    require(isinstance(row['id'], str) and row['id'] not in seen, 'Duplicate/invalid device row')
-                    seen.add(row['id'])
-                    stats['device_weeks'] += 1
-                    for day, spans in split_days(row, stats):
-                        stats['device_days'] += 1
-                        stats['spans'] += len(spans)
-                        yield row['id'], (date.fromisoformat(week) + timedelta(days=day)).isoformat(), spans
-            require(len(seen) == self.weeks[week]['files']['states.jsonl.gz']['rows'], 'Row count mismatch')
+            monday = date.fromisoformat(week)
+            for row in self.rows(week):
+                stats['device_weeks'] += 1
+                for day, spans in split_days(row, stats):
+                    stats['device_days'] += 1
+                    stats['spans'] += len(spans)
+                    yield row['id'], (monday + timedelta(days=day)).isoformat(), spans
 
 
 def split_days(row, stats=None):

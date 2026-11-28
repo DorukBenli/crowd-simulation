@@ -10,7 +10,7 @@ From the repository root:
 
 Open [the simulation](output/campus/campus.html). The runner automatically finds the single `*SabanciWifiLogs.csv` in `wifi/data`. On a fresh checkout, install dependencies once with `.venv\Scripts\python.exe -m pip install -e wifi/implementation/social-behavior-library`.
 
-For a different input, explicitly supply `--input path/to/raw.csv`. Required columns are `router_name,connect_at,disconnect_at,kbps,os,device_id`; timestamps use the existing extractor's month/day/year and AM/PM format. Set training and later evaluation Mondays in [config.json](config.json), or pass `--config path/to/config.json`. The defaults reproduce the six-week experiment described in [the final report](final-report.md). Use `--output path/to/new-output` for another source, configuration or code version.
+For a different input, explicitly supply `--input path/to/raw.csv`. Required columns are `router_name,connect_at,disconnect_at,kbps,os,device_id`; timestamps use the existing extractor's month/day/year and AM/PM format. Set training and later evaluation Mondays in [config.json](config.json), or pass `--config path/to/config.json`. The defaults reproduce the six-week experiment described in [the final report](../../reports/behaviour-retargeting.md#earlier-pipeline-results). Use `--output path/to/new-output` for another source, configuration or code version.
 
 ## One workflow, four saved stages
 
