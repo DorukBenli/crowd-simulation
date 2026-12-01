@@ -1,4 +1,4 @@
-# Wi-Fi behavior graph
+# Crowd Simulation group graph
 
 ## Explore the behavior results
 
@@ -16,9 +16,11 @@ Standing is still available in the current graph. The recurrence detector can ad
 The viewer keeps the implemented group-snapshot structure and displays the two detectors separately. Its build checks source fingerprints and counts; it does not run detection or change source files. To rebuild and verify the generated report:
 
 ```powershell
-python -B implementation/crowd-simulation-group-graph/build_behavior_viewer.py
-node implementation/crowd-simulation-group-graph/verify_behavior_viewer.js
-node implementation/crowd-simulation-group-graph/test_behavior_viewer_runtime.js
+$graph = "implementation/crowd-simulation-group-graph"
+$dataset = "pipeline/behavior-library/output/extraction"
+python -B "$graph/build_behavior_viewer.py" --dataset $dataset
+node "$graph/verify_behavior_viewer.js" "$graph/output/group-behavior.html" $dataset
+node "$graph/test_behavior_viewer_runtime.js"
 ```
 
 Python and Node use their standard libraries only. Verification compares embedded snapshots, temporal links, pairs, and member histories against the source dataset, reconstructs every behavior label, and exercises filter and application logic. The runtime harness checks logic without a browser; it does not verify visual layout. `output/group-behavior.build.json` records the generated file, source, and template fingerprints. Edit `behavior_viewer.template.html` and `behavior_viewer.js`, then rebuild. The template contains placeholders; `behavior_viewer.html` is the entry page and `output/group-behavior.html` is the self-contained report.
