@@ -1,14 +1,14 @@
 # Raw Wi-Fi to reusable behavior assets
 
-This folder, `wifi/pipeline/behavior-library`, is the canonical pipeline entry point. One command starts with the raw CSV, runs behavior extraction, mines reusable movement patterns, names their places/routes, assigns simulation roles and builds the offline mini simulation. No historical experiment directory is required.
+This folder, `pipeline/behavior-library`, is the canonical pipeline entry point. One command starts with the raw CSV, runs behavior extraction, mines reusable movement patterns, names their places/routes, assigns simulation roles and builds the offline mini simulation. No historical experiment directory is required.
 
 From the repository root:
 
 ```powershell
-.venv\Scripts\python.exe wifi/pipeline/behavior-library/run.py
+.venv\Scripts\python.exe pipeline/behavior-library/run.py
 ```
 
-Open [the simulation](output/campus/campus.html). The runner automatically finds the single `*SabanciWifiLogs.csv` in `wifi/data`. On a fresh checkout, install dependencies once with `.venv\Scripts\python.exe -m pip install -e wifi/implementation/social-behavior-library`.
+Open [the simulation](output/campus/campus.html). The runner automatically finds the single `*SabanciWifiLogs.csv` in `data`. On a fresh checkout, install dependencies once with `.venv\Scripts\python.exe -m pip install -e implementation/social-behavior-library`.
 
 For a different input, explicitly supply `--input path/to/raw.csv`. Required columns are `router_name,connect_at,disconnect_at,kbps,os,device_id`; timestamps use the existing extractor's month/day/year and AM/PM format. Set training and later evaluation Mondays in [config.json](config.json), or pass `--config path/to/config.json`. The defaults reproduce the six-week experiment described in [the final report](../../reports/behaviour-retargeting.md#earlier-pipeline-results). Use `--output path/to/new-output` for another source, configuration or code version.
 
@@ -55,7 +55,7 @@ Changed source/config/code or a corrupted artifact is rejected rather than silen
 
 The folder was relocated from the repository-root `pipeline/` on 2026-11-15. Existing outputs and API state moved with it. The local relocation audit preserves the original code/signature provenance and verifies that all algorithm files and saved stage artifacts are unchanged.
 
-The runner imports the existing implementations in `wifi/implementation/`; it does not duplicate those algorithms here. Raw data remain in `wifi/data`. Previous generated experiment runs have been retired; research reports, regression fixtures and the API expense ledger/cache are retained. The earlier optional LLM interpretation code remains available, but this route/naming pipeline uses the established local semantic rules and makes no external calls.
+The runner imports the existing implementations in `implementation/`; it does not duplicate those algorithms here. Raw data remain in `data`. Previous generated experiment runs have been retired; research reports, regression fixtures and the API expense ledger/cache are retained. The earlier optional LLM interpretation code remains available, but this route/naming pipeline uses the established local semantic rules and makes no external calls.
 
 ## What the labels establish
 
@@ -66,9 +66,9 @@ See [the simulation guide](campus-simulation-guide.md) for role controls and ass
 ## Verification
 
 ```powershell
-.venv\Scripts\python.exe -m unittest discover -s wifi/pipeline/behavior-library -p test_pipeline.py -v
-.venv\Scripts\python.exe -m unittest discover -s wifi/implementation/social-behavior-library -p "test_*.py" -v
-.venv\Scripts\python.exe wifi/pipeline/behavior-library/experiments/verify_parity.py
+.venv\Scripts\python.exe -m unittest discover -s pipeline/behavior-library -p test_pipeline.py -v
+.venv\Scripts\python.exe -m unittest discover -s implementation/social-behavior-library -p "test_*.py" -v
+.venv\Scripts\python.exe pipeline/behavior-library/experiments/verify_parity.py
 ```
 
 The integration tests create raw CSV fixtures with different weeks, run every stage from scratch, verify names/roles, resume without recomputation, inject a failure, and reject changed inputs, corrupt outputs and conflicting runs.

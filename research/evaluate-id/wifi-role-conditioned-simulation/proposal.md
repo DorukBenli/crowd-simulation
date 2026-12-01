@@ -36,7 +36,7 @@ Calling this a class requires a supplied classroom mapping and timetable. Withou
 
 ## 2 What the existing project contributes
 
-**[Input]** The established implementation supplies five-minute filtered AP histories, two alternative group detectors, half-hour group snapshots, and continuation/membership-change/merging/dispersing links. Standing, walking, and unclassified are operational Wi-Fi proxies. The [existing methodology comparison](../../../implementation/wifi-group-graph/METHODOLOGY_COMPARISON_AND_ROADMAP.md) defines that structure and records the completed dataset results.
+**[Input]** The established implementation supplies five-minute filtered AP histories, two alternative group detectors, half-hour group snapshots, and continuation/membership-change/merging/dispersing links. Standing, walking, and unclassified are operational Wi-Fi proxies. The [existing methodology comparison](../../../implementation/crowd-simulation-group-graph/METHODOLOGY_COMPARISON_AND_ROADMAP.md) defines that structure and records the completed dataset results.
 
 Use the full saved histories, including devices that never enter a detected group. The current HTML embeds histories for grouped devices and is an inspection tool; it is not the full population input for this engine. Do not sum all group snapshots to obtain a crowd size.
 
@@ -447,4 +447,4 @@ None is needed to begin the categorical routine-generation pilot. The first two 
 
 For detailed methods, actual numerical results, publication status, access limits, and the five omitted candidates, see the [eleven-paper literature review](../../wifi-role-conditioned-simulation-literature.md). All R1–R11 citations above refer to sources retrieved in this research; R1 remains abstract-only.
 
-For this project, read R2 for a direct campus schedule architecture, R5 for duration modeling, R11 for joint encounters, and R3–R4 for role provenance and observation limitations. Read R6–R10 when choosing learned-model comparisons. The existing [graph roadmap](../../../implementation/wifi-group-graph/METHODOLOGY_COMPARISON_AND_ROADMAP.md) remains the reference for current detector behavior, rather than a claim that this proposed engine already exists.
+For this project, read R2 for a direct campus schedule architecture, R5 for duration modeling, R11 for joint encounters, and R3–R4 for role provenance and observation limitations. Read R6–R10 when choosing learned-model comparisons. The existing [graph roadmap](../../../implementation/crowd-simulation-group-graph/METHODOLOGY_COMPARISON_AND_ROADMAP.md) remains the reference for current detector behavior, rather than a claim that this proposed engine already exists.

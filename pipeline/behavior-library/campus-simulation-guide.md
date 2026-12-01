@@ -31,7 +31,7 @@ Multiple APs in the same canonical room share one place. Consecutive changes bet
 From the repository root:
 
 ```powershell
-.venv\Scripts\python.exe wifi/pipeline/behavior-library/run.py
+.venv\Scripts\python.exe pipeline/behavior-library/run.py
 ```
 
 This command starts from the raw CSV, verifies or creates extraction, mines movements, names routes and creates the simulation. It no longer depends on a historical movement run. See [the pipeline README](README.md) for input/configuration, output paths and resume rules. The `experiments/run_campus.py` helper is only for explicitly running the semantic stage on already generated inputs; it now defaults to the canonical output folders.
@@ -39,7 +39,7 @@ This command starts from the raw CSV, verifies or creates extraction, mines move
 ## Reuse a role-specific schedule
 
 ```powershell
-.venv\Scripts\python.exe -m social_behaviors.campus instantiate --asset wifi/pipeline/behavior-library/output/campus/assets/pattern-ff01e35f9c46eac4-semantic.json --places wifi/pipeline/behavior-library/output/campus/places.json --role professor --seed 19 --time-scale 0.5 --output wifi/pipeline/behavior-library/output/campus/my-professor.json
+.venv\Scripts\python.exe -m social_behaviors.campus instantiate --asset pipeline/behavior-library/output/campus/assets/pattern-ff01e35f9c46eac4-semantic.json --places pipeline/behavior-library/output/campus/places.json --role professor --seed 19 --time-scale 0.5 --output pipeline/behavior-library/output/campus/my-professor.json
 ```
 
 Python:

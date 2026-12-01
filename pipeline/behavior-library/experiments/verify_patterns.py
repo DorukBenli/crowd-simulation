@@ -6,7 +6,6 @@ import subprocess
 import sys
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[4]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--run', type=Path, required=True)
 parser.add_argument('--installed', type=Path)

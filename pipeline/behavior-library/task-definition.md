@@ -20,7 +20,7 @@ Date: 2026-11-14. Confirmed objective: a usable end-to-end movement-to-intent-to
 
 Inputs: existing schema-1 Wi-Fi behavior graph, authored population/zone/schedule configuration, eight behavior cards, optional fitted proxy model and seed. Outputs: applicability queries, validated event plans, portable self-contained behavior assets, CLI and examples.
 
-Reuse `wifi/implementation/social-behavior-library` and upstream `wifi-group-graph`; preserve existing uncommitted work. Baseline: 26 tests pass on Python 3.12.1; 12 runs recorded before changes. Available graph: 8,289 snapshots and 7,205 links. No independent intention labels, metric coordinates, demographic labels or new environment dataset.
+Reuse `implementation/social-behavior-library` and upstream `crowd-simulation-group-graph`; preserve existing uncommitted work. Baseline: 26 tests pass on Python 3.12.1; 12 runs recorded before changes. Available graph: 8,289 snapshots and 7,205 links. No independent intention labels, metric coordinates, demographic labels or new environment dataset.
 
 Success: install a wheel into an isolated directory and run away from the repository; preserve all 12 baseline plan hashes and existing tests; bundle/reload/replay assets; reject malformed/tampered assets and accidental overwrite; document Python and CLI usage. Evaluate two authored geometries with seeds 7, 19, 41, with/without evidence. This tests portability and mechanical correctness, not social accuracy.
 

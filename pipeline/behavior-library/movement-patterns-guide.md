@@ -13,7 +13,7 @@ The completed local run is [movement-patterns-v2/catalog.html](output/movements/
 From the repository root, using the existing virtual environment:
 
 ```powershell
-.venv\Scripts\python.exe wifi/pipeline/behavior-library/experiments/run_patterns.py --output wifi/pipeline/behavior-library/experiments/my-patterns
+.venv\Scripts\python.exe pipeline/behavior-library/experiments/run_patterns.py --output pipeline/behavior-library/experiments/my-patterns
 ```
 
 Use a new output directory for each run. The runner verifies the source state-file hashes, trains on four weeks, evaluates on two later weeks, exports assets, and checks reuse. It makes no external API requests. Generated experiment directories are already ignored by Git.
@@ -21,10 +21,10 @@ Use a new output directory for each run. The runner verifies the source state-fi
 The module command also exposes split/support controls:
 
 ```powershell
-.venv\Scripts\python.exe -m social_behaviors.patterns discover --dataset wifi/pipeline/behavior-library/output/extraction --output wifi/pipeline/behavior-library/experiments/custom-patterns --min-support 20 --min-devices 5 --min-dates 3 --per-length 30
+.venv\Scripts\python.exe -m social_behaviors.patterns discover --dataset pipeline/behavior-library/output/extraction --output pipeline/behavior-library/experiments/custom-patterns --min-support 20 --min-devices 5 --min-dates 3 --per-length 30
 ```
 
-The package installs `movement-patterns` as an equivalent console command. Reinstall after adding the entry point with `python -m pip install --no-deps --no-build-isolation -e wifi/implementation/social-behavior-library` if using an older editable installation.
+The package installs `movement-patterns` as an equivalent console command. Reinstall after adding the entry point with `python -m pip install --no-deps --no-build-isolation -e implementation/social-behavior-library` if using an older editable installation.
 
 ## Inspect the assets
 
@@ -65,7 +65,7 @@ For a return pattern, create a binding file like this. Names and coordinates bel
 Define exactly the slots in the asset's `route`. Repeated L0 always returns to the same bound location. A context label requires a source and is marked `user_supplied_not_inferred` in the schedule.
 
 ```powershell
-.venv\Scripts\python.exe -m social_behaviors.patterns instantiate --asset path/to/pattern.json --binding path/to/binding.json --output wifi/pipeline/behavior-library/experiments/my-patterns/custom-schedule.json --trajectory-output wifi/pipeline/behavior-library/experiments/my-patterns/custom-trajectory.json --seed 19 --time-scale 0.5 --travel-minutes 2
+.venv\Scripts\python.exe -m social_behaviors.patterns instantiate --asset path/to/pattern.json --binding path/to/binding.json --output pipeline/behavior-library/experiments/my-patterns/custom-schedule.json --trajectory-output pipeline/behavior-library/experiments/my-patterns/custom-trajectory.json --seed 19 --time-scale 0.5 --travel-minutes 2
 ```
 
 `time-scale` scales observed stays and authored travel together. `travel-minutes` is the duration of each straight-line transition before scaling. `start-minute` offsets the schedule; otherwise it starts at zero. Original start-time/weekday samples are retained as contextual metadata, not automatically imposed on the new scenario. Reusing a seed selects the same joint timing sample. The output preserves location order; it does not interpolate over source observation gaps.

@@ -87,11 +87,11 @@ flowchart LR
 Depo kökünden çalıştır. Komutlar var olan çıktı dosyasını **ezmez**; tekrar çalıştırırken yeni dosya adı seç. Model olmadan da örnek plan üretilebilir; bu durumda tüm seçimler yazılmış tercihlere dayanır.
 
 ```powershell
-python wifi/implementation/social-behavior-library/behavior_cli.py fit --output wifi/implementation/social-behavior-library/output/my-model.json
-python wifi/implementation/social-behavior-library/behavior_cli.py catalog --model wifi/implementation/social-behavior-library/output/my-model.json --minute 240 --size 4
-python wifi/implementation/social-behavior-library/behavior_cli.py generate --model wifi/implementation/social-behavior-library/output/my-model.json --seed 7 --output wifi/implementation/social-behavior-library/output/my-plan.json
-python wifi/implementation/social-behavior-library/behavior_cli.py validate --model wifi/implementation/social-behavior-library/output/my-model.json --plan wifi/implementation/social-behavior-library/output/my-plan.json
-python wifi/implementation/social-behavior-library/behavior_cli.py compare --model wifi/implementation/social-behavior-library/output/my-model.json --seeds 7 19 41 --output wifi/implementation/social-behavior-library/output/my-comparison.json
+python implementation/social-behavior-library/behavior_cli.py fit --output implementation/social-behavior-library/output/my-model.json
+python implementation/social-behavior-library/behavior_cli.py catalog --model implementation/social-behavior-library/output/my-model.json --minute 240 --size 4
+python implementation/social-behavior-library/behavior_cli.py generate --model implementation/social-behavior-library/output/my-model.json --seed 7 --output implementation/social-behavior-library/output/my-plan.json
+python implementation/social-behavior-library/behavior_cli.py validate --model implementation/social-behavior-library/output/my-model.json --plan implementation/social-behavior-library/output/my-plan.json
+python implementation/social-behavior-library/behavior_cli.py compare --model implementation/social-behavior-library/output/my-model.json --seeds 7 19 41 --output implementation/social-behavior-library/output/my-comparison.json
 ```
 
 `compare`, varsayılan olarak `campus.json` ve `compact.json` üzerinde aynı seed'leri çalıştırır. Kendi varyantların için `--config config1.json config2.json` ver. Nüfus ve clock eşit olmalı; diğer farkları kontrollü tutmak deney tasarımının sorumluluğudur. Farklı koşullar farklı sayıda rastgele çekiliş tüketebilir; aynı seed birebir aynı olay dizisi garantisi değildir.
@@ -133,7 +133,7 @@ Pratik ürün değeri: içerik üreticisi tekrar tekrar serbest metin yazmak yer
 ## Doğrulama ve sınırlar
 
 ```powershell
-python -m unittest discover -s wifi/implementation/social-behavior-library -p test_social_behaviors.py -v
+python -m unittest discover -s implementation/social-behavior-library -p test_social_behaviors.py -v
 ```
 
 Testler sekiz üyelik işlemi, gerçekçi olmayan geçişlerin reddi, süre/alan/katılımcı bütçeleri, 12/24 saat, gece yarısı, boş pencereler, seed tekrarı, parametre duyarlılığı, model backoff, kanıt/özet tahrifatı ve çıktı ezmeme davranışını kapsar. `validate` planı baştan oynatır; olay semantiğini ve raporlanmış ana toplamları denetler. Ret gerekçesi sayaçları örneklenmiş aday denemelerinin tanısal sayılarıdır; farklı koşullar arasında bir başarı/ret olasılığı olarak okunmaz.

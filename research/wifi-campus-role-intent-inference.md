@@ -1,6 +1,6 @@
 # From campus Wi-Fi behavior to routines and role hypotheses
 
-Research date: **18 October 2026**, Europe/Istanbul. Scope confirmed by the user: **Wi-Fi logs only for now**. This extends [the group-behavior research](wifi-group-behavior/group-behavior-methods.md) and [the implemented detector](../implementation/wifi-group-graph/README.md). The accompanying [improvement plan](wifi-group-behavior/role-intent-improvement-plan.md) specifies the proposed implementation and evaluation.
+Research date: **18 October 2026**, Europe/Istanbul. Scope confirmed by the user: **Wi-Fi logs only for now**. This extends [the group-behavior research](crowd-simulation-group-behavior/group-behavior-methods.md) and [the implemented detector](../implementation/crowd-simulation-group-graph/README.md). The accompanying [improvement plan](crowd-simulation-group-behavior/role-intent-improvement-plan.md) specifies the proposed implementation and evaluation.
 
 ## Topic and recommendation
 
@@ -181,4 +181,4 @@ Three distinctions matter across the literature. First, direct campus studies us
 
 For this project, R1 is the strongest direct observation baseline; R4 and R5 motivate the temporal model; R2 motivates the evidence representation; R6 and R7 motivate cautious rule combination. R3 is a promising later reference requiring fuller inspection. R8 and R9 define an optional explanation experiment and its evaluation limits.
 
-The unresolved engineering/research questions are whether duration modeling survives network artifacts, whether recurrent event membership improves forecasting beyond individual habits, whether group relationships remain useful after controlling for a shared schedule, and how often occupational hypotheses are observationally indistinguishable. This review makes no novelty claim. The [implementation plan](wifi-group-behavior/role-intent-improvement-plan.md) turns these questions into experiments that can begin with the current CSV.
+The unresolved engineering/research questions are whether duration modeling survives network artifacts, whether recurrent event membership improves forecasting beyond individual habits, whether group relationships remain useful after controlling for a shared schedule, and how often occupational hypotheses are observationally indistinguishable. This review makes no novelty claim. The [implementation plan](crowd-simulation-group-behavior/role-intent-improvement-plan.md) turns these questions into experiments that can begin with the current CSV.

@@ -9,7 +9,7 @@ On this workstation the Windows scheduled task `AgenticResearch-Wifi-WI0-Literat
 To run the same check manually from the repository root:
 
 ```powershell
-.\.venv\Scripts\python.exe -B wifi\research\wi-0-watch\watch.py
+.\.venv\Scripts\python.exe -B research\wi-0-watch\watch.py
 ```
 
 **Queries.** The three arXiv topic queries cover cs.GR, cs.LG, cs.SI and cs.CY. The three arXiv author queries run across subject areas. Crossref searches three topic titles and each of the 14 unique author names individually. The dated log records the exact queries and intervals, provider hit totals, rows inspected, any result caps and errors. A source can expose abbreviated names or omit abstracts. An exact full-name match can also pick up a namesake, so check affiliation and coauthors when reviewing a candidate.

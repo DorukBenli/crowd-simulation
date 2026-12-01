@@ -2,7 +2,7 @@
 
 ## Topic and search
 
-Continue `wifi/pipeline/behavior-library`: extract recurring ordered movement patterns with empirical timing, then export and instantiate them as reusable behavior assets. Available observations are five-minute AP associations, not continuous trajectories or verified student/professor roles.
+Continue `pipeline/behavior-library`: extract recurring ordered movement patterns with empirical timing, then export and instantiate them as reusable behavior assets. Available observations are five-minute AP associations, not continuous trajectories or verified student/professor roles.
 
 Search date: 2026-11-14. Queries: (1) frequent time-aware human mobility sequence mining; (2) routine discovery sparse Wi-Fi location sequences; (3) trajectory motifs reusable movement primitives; (4) process discovery event logs missing timestamps; (5) contextual activity inference mobility patterns. General web and arXiv supplied the useful primary sources; targeted Semantic Scholar and ACL searches added no retained paper. Twelve candidates were screened, eight retained by relevance and access; comparable citation counts were unavailable. Coverage is 2022–2026, plus explicitly foundational PrefixSpan (2001). Dropped: older routine-predictability work outside the date window, redundant routine/anomaly abstracts, a redundant neural-DMP survey, and a procurement case study with weaker transfer to this task.
 

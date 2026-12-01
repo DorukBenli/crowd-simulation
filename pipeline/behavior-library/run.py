@@ -12,9 +12,9 @@ import tempfile
 import time
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
-EXTRACTOR = ROOT / 'wifi/implementation/wifi-group-graph'
-PACKAGE = ROOT / 'wifi/implementation/social-behavior-library'
+ROOT = HERE.parents[1]
+EXTRACTOR = ROOT / 'implementation/crowd-simulation-group-graph'
+PACKAGE = ROOT / 'implementation/social-behavior-library'
 sys.path.insert(0, str(PACKAGE))
 sys.path.insert(0, str(EXTRACTOR))
 
@@ -52,7 +52,7 @@ def validate_config(config):
 
 
 def code_hashes():
-    paths = [Path(__file__)] + list(EXTRACTOR.glob('*.py')) + [EXTRACTOR / 'taxonomy.json']
+    paths = [Path(__file__).resolve()] + list(EXTRACTOR.glob('*.py')) + [EXTRACTOR / 'taxonomy.json']
     paths += [p for p in (PACKAGE / 'social_behaviors').rglob('*')
               if p.is_file() and p.suffix in {'.py', '.json', '.html', '.js'}]
     return {p.relative_to(ROOT).as_posix(): digest(p) for p in sorted(paths)}
@@ -195,12 +195,12 @@ def run_stages(source_path, output, source, signature, signature_hash):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--input', type=Path, help='Raw Wi-Fi CSV; defaults to the single SabanciWifiLogs CSV in wifi/data')
+    parser.add_argument('--input', type=Path, help='Raw Wi-Fi CSV; defaults to the single SabanciWifiLogs CSV in data/')
     parser.add_argument('--output', type=Path, default=HERE / 'output')
     parser.add_argument('--config', type=Path, default=HERE / 'config.json')
     args = parser.parse_args()
     try:
-        candidates = list((ROOT / 'wifi/data').glob('*SabanciWifiLogs.csv'))
+        candidates = list((ROOT / 'data').glob('*SabanciWifiLogs.csv'))
         require(args.input is not None or len(candidates) == 1, 'Specify --input with the raw CSV path')
         execute(args.input or candidates[0], args.output, read(args.config))
     except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError) as error:

@@ -6,7 +6,7 @@
 
 Kullanıcının “şu an sadece behavior kısmına odaklanalım” yönlendirmesi uygulanmıştır. Motor/animasyon ve LLM entegrasyonu bu aşamaya alınmadı. Güncel davranış kapsamı tamamlandı; öğrenilmiş semantik insan rolleri veya gerçek sosyalleşme doğruluğu iddia edilmiyor.
 
-Başlangıç: [kütüphane rehberi](../../wifi/implementation/social-behavior-library/README.md), [davranış kartları](../../wifi/implementation/social-behavior-library/catalog.json), [örnek config](../../wifi/implementation/social-behavior-library/examples/campus.json).
+Başlangıç: [kütüphane rehberi](../../implementation/social-behavior-library/README.md), [davranış kartları](../../implementation/social-behavior-library/catalog.json), [örnek config](../../implementation/social-behavior-library/examples/campus.json).
 
 ## Task Status
 
@@ -29,7 +29,7 @@ Başlangıç: [kütüphane rehberi](../../wifi/implementation/social-behavior-li
 
 ## Research Findings
 
-`implement-task` ve onun zorunlu `research` skill'i okunup uygulandı; koddan önce [araştırma raporu](../../wifi/research/social-behavior-library-2026-11-02.md) yazıldı ve tamamı değerlendirildi. Sekiz makale tutuldu; üçünde tam metin erişim sınırları açıklandı. Semantic Scholar/arXiv API erişimleri başarısız olduğundan güncel atıf sayıları uydurulmadı.
+`implement-task` ve onun zorunlu `research` skill'i okunup uygulandı; koddan önce [araştırma raporu](../../research/social-behavior-library-2026-11-02.md) yazıldı ve tamamı değerlendirildi. Sekiz makale tutuldu; üçünde tam metin erişim sınırları açıklandı. Semantic Scholar/arXiv API erişimleri başarısız olduğundan güncel atıf sayıları uydurulmadı.
 
 - **Temel bulgu:** ortak AP, sosyal niyet etiketi değildir; eksik gözlem dağılma değildir. [Swain ve diğerleri](https://link.springer.com/article/10.1140/epjds/s13688-023-00398-2).
 - **Temsil:** sınırlı olay sözlüğü ve yapılandırılmış plan, tüm olasılıkları serbest metne dönüştürmekten daha denetlenebilir bir başlangıç sunuyor. Bu uygulama seçimi, [Gen-C](https://arxiv.org/html/2504.01924v4), [Event-Driven Storytelling](https://arxiv.org/html/2507.19232v1) ve [GROVE](https://arxiv.org/html/2606.25504v1) yöntemlerinin incelenmesinden çıkarılmış mühendislik tercihidir; bu sistemlerin replikasyonu değildir.
@@ -48,7 +48,7 @@ Başlangıç: [kütüphane rehberi](../../wifi/implementation/social-behavior-li
 
 | File / Module | Change | Reason |
 | --- | --- | --- |
-| `wifi/implementation/social-behavior-library/catalog.json` | Sekiz davranış kartı | Yeniden kullanım ve açık koşul/etki sözleşmesi |
+| `implementation/social-behavior-library/catalog.json` | Sekiz davranış kartı | Yeniden kullanım ve açık koşul/etki sözleşmesi |
 | `.../evidence.py` | Grafiği doğrula, kesim tarihine göre say, boyut/saat profili ve support/backoff üret | Gözlemle varsayımı ayırma |
 | `.../library.py` | Config sözleşmesi, boyut/alan/zaman uygunluğu, kart sorgusu | Content creator girişini somutlaştırma |
 | `.../planner.py` | Sınırlı adaylar, üyelik işlemleri, interval planı, replay validator | Kişi korunumu ve eşzamanlı bütçeler |
@@ -56,9 +56,9 @@ Başlangıç: [kütüphane rehberi](../../wifi/implementation/social-behavior-li
 | `.../examples/campus.json`, `.../examples/compact.json` | Eş nüfus/schedule, farklı sosyal alan/genişlik | Kontrollü model duyarlılığı örneği |
 | `.../test_social_behaviors.py` | 26 davranış testi | Bozuk veri/plan ve sınır durumlarının denetlenmesi |
 | `.../README.md` | Kart rehberi, config sözlüğü, yöntem, RQ ve sınırlamalar | Araştırmacı ve içerik üreticisi için kullanılabilir giriş |
-| `wifi/README.md`, `wifi/implementation/wifi-group-graph/README.md` | Yeni modüle bağlantı | Mevcut projede bulunabilirlik |
+| `README.md`, `implementation/crowd-simulation-group-graph/README.md` | Yeni modüle bağlantı | Mevcut projede bulunabilirlik |
 
-`.../`, bu tabloda `wifi/implementation/social-behavior-library/` anlamındadır. Kaynak CSV, detector kodu, mevcut graph çıktıları ve viewer değiştirilmedi. Çıktı yazımı mevcut dosyaları ezmeyi reddediyor; `output/` mevcut Git ignore kuralında kalıyor.
+`.../`, bu tabloda `implementation/social-behavior-library/` anlamındadır. Kaynak CSV, detector kodu, mevcut graph çıktıları ve viewer değiştirilmedi. Çıktı yazımı mevcut dosyaları ezmeyi reddediyor; `output/` mevcut Git ignore kuralında kalıyor.
 
 ## Validation
 
@@ -66,8 +66,8 @@ Aşağıdaki komutlar depo kökünden gerçekten çalıştırıldı. İlk yeni t
 
 | Check | Result | Notes |
 | --- | --- | --- |
-| `python -m unittest discover -s wifi/implementation/social-behavior-library -p test_social_behaviors.py -v` | Pass | 26 test; sekiz etki, kişi korunumu, geometri, 12/24 saat, gece yarısı, boş pencereler, cutoff, destek dışı boyut, parametre etkisi, tahrifat ve ezmeme |
-| `python -m unittest discover -s wifi/implementation/wifi-group-graph -p test_local_graph.py -v` | Pass | Mevcut 5 test; graph detection/export/persistence regresyonu |
+| `python -m unittest discover -s implementation/social-behavior-library -p test_social_behaviors.py -v` | Pass | 26 test; sekiz etki, kişi korunumu, geometri, 12/24 saat, gece yarısı, boş pencereler, cutoff, destek dışı boyut, parametre etkisi, tahrifat ve ezmeme |
+| `python -m unittest discover -s implementation/crowd-simulation-group-graph -p test_local_graph.py -v` | Pass | Mevcut 5 test; graph detection/export/persistence regresyonu |
 | `git diff --check` | Pass | Takipli README değişikliklerinde whitespace hatası yok; yalnız LF/CRLF bilgilendirmesi |
 | Tam recurrence grafiği `fit` | Pass | 8.289 node / 7.205 edge; 794 unclassified ve 119 membership_change korunuyor |
 | 1 Aralık öncesi `fit` | Pass | 5.360 node / 4.702 edge, 2.929 node dışarıda; boundary filtresi |
@@ -79,15 +79,15 @@ Aşağıdaki komutlar depo kökünden gerçekten çalıştırıldı. İlk yeni t
 Gerçek veri komutları:
 
 ```powershell
-python wifi/implementation/social-behavior-library/behavior_cli.py fit --output wifi/implementation/social-behavior-library/output/evidence.json
-python wifi/implementation/social-behavior-library/behavior_cli.py fit --before 2016-12-01T00:00:00 --output wifi/implementation/social-behavior-library/output/evidence-before-december.json
-python wifi/implementation/social-behavior-library/behavior_cli.py catalog --model wifi/implementation/social-behavior-library/output/evidence.json --minute 240 --size 4 --output wifi/implementation/social-behavior-library/output/lunch-context.json
-python wifi/implementation/social-behavior-library/behavior_cli.py generate --model wifi/implementation/social-behavior-library/output/evidence.json --seed 7 --output wifi/implementation/social-behavior-library/output/scenario-7.json
-python wifi/implementation/social-behavior-library/behavior_cli.py validate --model wifi/implementation/social-behavior-library/output/evidence.json --plan wifi/implementation/social-behavior-library/output/scenario-7.json
-python wifi/implementation/social-behavior-library/behavior_cli.py compare --model wifi/implementation/social-behavior-library/output/evidence.json --seeds 7 19 41 --output wifi/implementation/social-behavior-library/output/geometry-comparison-v1.json
+python implementation/social-behavior-library/behavior_cli.py fit --output implementation/social-behavior-library/output/evidence.json
+python implementation/social-behavior-library/behavior_cli.py fit --before 2016-12-01T00:00:00 --output implementation/social-behavior-library/output/evidence-before-december.json
+python implementation/social-behavior-library/behavior_cli.py catalog --model implementation/social-behavior-library/output/evidence.json --minute 240 --size 4 --output implementation/social-behavior-library/output/lunch-context.json
+python implementation/social-behavior-library/behavior_cli.py generate --model implementation/social-behavior-library/output/evidence.json --seed 7 --output implementation/social-behavior-library/output/scenario-7.json
+python implementation/social-behavior-library/behavior_cli.py validate --model implementation/social-behavior-library/output/evidence.json --plan implementation/social-behavior-library/output/scenario-7.json
+python implementation/social-behavior-library/behavior_cli.py compare --model implementation/social-behavior-library/output/evidence.json --seeds 7 19 41 --output implementation/social-behavior-library/output/geometry-comparison-v1.json
 ```
 
-Bu dosyalar artık mevcut; yeniden üretimde yeni çıktı adı kullanılmalıdır. Final örnek: [scenario-7.json](../../wifi/implementation/social-behavior-library/output/scenario-7.json); karşılaştırma: [geometry-comparison-v1.json](../../wifi/implementation/social-behavior-library/output/geometry-comparison-v1.json).
+Bu dosyalar artık mevcut; yeniden üretimde yeni çıktı adı kullanılmalıdır. Final örnek: [scenario-7.json](../../implementation/social-behavior-library/output/scenario-7.json); karşılaştırma: [geometry-comparison-v1.json](../../implementation/social-behavior-library/output/geometry-comparison-v1.json).
 
 ### Somut örnek sonuç
 

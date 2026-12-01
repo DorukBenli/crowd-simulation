@@ -6,9 +6,9 @@ from pathlib import Path
 from social_behaviors import BehaviorLibrary, example_config
 from social_behaviors.evidence import fingerprint
 
-root=Path(__file__).resolve().parents[4]
+root=Path(__file__).resolve().parents[3]
 baseline=json.loads((Path(__file__).parent/'baseline/results.json').read_text())
-library=BehaviorLibrary.from_graph(root/'wifi/pipeline/behavior-library/output/behaviors/graph.json')
+library=BehaviorLibrary.from_graph(root/'pipeline/behavior-library/output/behaviors/graph.json')
 rows=[]
 for item in baseline['runs']:
     selected=library if item['mode']=='evidence' else BehaviorLibrary()

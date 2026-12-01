@@ -27,10 +27,10 @@ flowchart LR
 
 This is illustrative. Roster growth alone does not establish merging: the current rule additionally requires observed approach evidence. Continuation describes unchanged membership; behavior can change across a continuation edge.
 
-The new [exporter](../implementation/wifi-group-graph/export_behavior_graph.py) projects existing results into this graph. It changes representation, not detection accuracy. It selects **one detector per export**. Movement and recurrence remain separate alternatives; combining their detections would require an explicit reconciliation policy for overlapping rosters and conflicting evidence.
+The new [exporter](../implementation/crowd-simulation-group-graph/export_behavior_graph.py) projects existing results into this graph. It changes representation, not detection accuracy. It selects **one detector per export**. Movement and recurrence remain separate alternatives; combining their detections would require an explicit reconciliation policy for overlapping rosters and conflicting evidence.
 
 ```powershell
-python wifi/implementation/wifi-group-graph/export_behavior_graph.py --method recurrence --output wifi/implementation/wifi-group-graph/output/behavior-graph.json
+python implementation/crowd-simulation-group-graph/export_behavior_graph.py --method recurrence --output implementation/crowd-simulation-group-graph/output/behavior-graph.json
 ```
 
 Omit `--week` for the full semester. Use `--method movement` and another output filename for the movement baseline. Existing output files are not overwritten. Source snapshot/event checksums, manifest fingerprint, taxonomy, parameters, and observation diagnostics accompany the export.

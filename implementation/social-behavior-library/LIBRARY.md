@@ -10,8 +10,8 @@ From the repository root (Python 3.10+; validated on 3.12):
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e "./wifi/implementation/social-behavior-library[llm]"
-.\.venv\Scripts\movement-behavior.exe --demo --graph wifi/implementation/wifi-group-graph/output/behavior-graph.json --llm --llm-synthetic-only --env-file .env --state-dir wifi/pipeline/behavior-library/api-state --budget 2 --output outputs/movement-demo
+.\.venv\Scripts\python.exe -m pip install -e "./implementation/social-behavior-library[llm]"
+.\.venv\Scripts\movement-behavior.exe --demo --graph implementation/crowd-simulation-group-graph/output/behavior-graph.json --llm --llm-synthetic-only --env-file .env --state-dir pipeline/behavior-library/api-state --budget 2 --output outputs/movement-demo
 ```
 
 Open `outputs/movement-demo/demo.html`. It shows observations, extracted features, baseline/context interpretations, LLM explanations, parameters and generated trajectories. JSON assets and rollouts are in the corresponding subdirectories. `evaluation.json` contains measured synthetic classification, group detection, fidelity, control and API usage results. Choose a new output directory for each run. Reuse the **same state directory** across all experiments to share the total budget and cache. Cache hits cost nothing. Omitting `--llm` runs the explicit template baseline. Failed LLM calls are labeled and return exit code 2; they are never presented as successful model outputs.
@@ -64,7 +64,7 @@ Motion recipes contain behavior category, explanation, alternatives, uncertainty
 ```python
 from social_behaviors import BehaviorLibrary, BehaviorAsset, example_config
 
-library = BehaviorLibrary.from_graph("wifi/implementation/wifi-group-graph/output/behavior-graph.json")
+library = BehaviorLibrary.from_graph("implementation/crowd-simulation-group-graph/output/behavior-graph.json")
 config = example_config("campus")
 recipe = library.asset(config, name="Campus social scenario")
 recipe.save("campus.asset.json")
@@ -77,7 +77,7 @@ assert recipe.validate(plan)["valid"]
 ## Validation and limitations
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s wifi/implementation/social-behavior-library -p "test_*.py" -v
+.\.venv\Scripts\python.exe -m unittest discover -s implementation/social-behavior-library -p "test_*.py" -v
 ```
 
 Synthetic labels test expected mechanics, not real social recognition. Evidence-reference validation checks that a cited feature exists, not that every prose claim is grounded. Human evaluation, real annotated group/intent datasets, obstacle-aware execution, and genuine source-to-target transfer remain necessary for stronger claims. Portable checksums detect accidental modifications; they are not authenticity signatures. Custom behavior cards can tune the eight existing operations but cannot add executable operation types by naming them.

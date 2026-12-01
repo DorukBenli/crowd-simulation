@@ -9,7 +9,7 @@ The sections follow the twelve work items in §6 of the *Behaviour Retargeting R
 | Existing asset | Where to pick up the work |
 | --- | --- |
 | Raw input and six-week experiment | The Sabancı CSV is in [data/](data/). The saved extraction spans 22 weekly directories. The [pipeline configuration](pipeline/behavior-library/config.json) selects four training weeks beginning 17 October 2016 and two later weeks beginning 14 November. |
-| Group detection | The [graph implementation](implementation/wifi-group-graph/README.md) covers five-minute device states, coordinated movement and recurring co-presence. The eight authored group operations and their membership rules live in the [social behaviour library](implementation/social-behavior-library/README.md). |
+| Group detection | The [graph implementation](implementation/crowd-simulation-group-graph/README.md) covers five-minute device states, coordinated movement and recurring co-presence. The eight authored group operations and their membership rules live in the [social behaviour library](implementation/social-behavior-library/README.md). |
 | Routes and replay | The [pipeline](pipeline/behavior-library/README.md) produced 90 base movement assets and a final campus catalog of 114 routes across 42 places. The [saved results](reports/behaviour-retargeting.md#earlier-pipeline-results) cover route recurrence and schematic replay. Devices could recur across the original split. |
 | Previous work | [Research notes](research/), [reports](reports/) and the [earlier implementation checklist](pipeline/behavior-library/TODO.md) document the existing pipeline and its tests. Use them as references when extending the code. |
 
@@ -45,13 +45,13 @@ The [pilot data inventory](reports/behaviour-retargeting.md#pilot-data-and-split
 
 ## WI-2 · Identity resolution and sensor characterisation
 
-Start from the saved five-minute states and the existing [co-presence detector](implementation/wifi-group-graph/recurrence_graph.py).
+Start from the saved five-minute states and the existing [co-presence detector](implementation/crowd-simulation-group-graph/recurrence_graph.py).
 
-- [x] Build training-only pair statistics for jointly known bins, same/different APs, co-observed dates and matched handoffs. The [sparse evidence calculation](retarget/link_evidence.py) counts all fitting weeks for each candidate and requires at least one matched handoff.
-- [x] Implement the default thresholds and cap each group at three devices. Require all pairs in the group to qualify, retain singletons, and treat conflicting simultaneous locations as unknown. [Grouping and consensus](retarget/link_groups.py)
-- [x] Fit, save and verify a deterministic device-to-proxy mapping, merge weekly histories on read, and assign whole groups to A or B. Two inferred pairs crossed the original split. Both stay together after fitting. [Fitted map and dataset adapter](retarget/identity.py)
+- [x] Build training-only pair statistics for jointly known bins, same/different APs, co-observed dates and matched handoffs. The [sparse evidence calculation](crowd_simulation/retarget/link_evidence.py) counts all fitting weeks for each candidate and requires at least one matched handoff.
+- [x] Implement the default thresholds and cap each group at three devices. Require all pairs in the group to qualify, retain singletons, and treat conflicting simultaneous locations as unknown. [Grouping and consensus](crowd_simulation/retarget/link_groups.py)
+- [x] Fit, save and verify a deterministic device-to-proxy mapping, merge weekly histories on read, and assign whole groups to A or B. Two inferred pairs crossed the original split. Both stay together after fitting. [Fitted map and dataset adapter](crowd_simulation/retarget/identity.py)
 - [x] Fit device behaviour profiles from closed-session duration, handoff frequency, night activity and daily AP diversity. Compare two to four clusters, retain uncertain and insufficient-history cases, and measure each profile's share of subsequent stable AP changes. Hardware labels and walking truth remain unverified. [Device profile experiment](reports/behaviour-retargeting.md#device-profiles-and-later-movement)
-- [x] Inject jittered duplicates for 5% of devices and measure precision/recall across ten seeds. Test sleeping and stationary devices, co-located colleagues, identical travelling companions and clock shifts. Overall recall was 0.84 against the proposed 0.95 criterion. [Benchmark](retarget/tests/test_link_benchmark.py)
+- [x] Inject jittered duplicates for 5% of devices and measure precision/recall across ten seeds. Test sleeping and stationary devices, co-located colleagues, identical travelling companions and clock shifts. Overall recall was 0.84 against the proposed 0.95 criterion. [Benchmark](crowd_simulation/retarget/tests/test_link_benchmark.py)
 - [ ] Re-run both group detectors before and after merging. Vary the co-location, apart-time and overlap thresholds. Tabulate changes in group counts, sizes and lifetimes, and flag short-lived, high-activity identities.
 - [ ] Compare the walking-group size distribution with the plan’s field observations and zero-truncated Poisson check. Report this as a plausibility check, and carry the threshold sensitivity forward to the E1 result.
 
@@ -150,13 +150,13 @@ Use the current [campus schedule compiler](implementation/social-behavior-librar
 
 Start this while WI-3 and WI-4 are taking shape. The tests and pre-registration must be ready before confirmatory access to the held-out data.
 
-- [x] Build the Sabancı observation operator. Map simulated stays to access points and apply the existing five-minute binning, minimum coverage, conflict and short-run rules. Verified on synthetic weekly states using the [Sabancı operator](retarget/observe/sabanci.py) and [hand-computed fixtures](retarget/tests/test_sabanci.py).
-- [x] Build the UPC and IIIT-Delhi observation operators. UPC samples each coverage cell on its own irregular clock. IIIT takes each building’s maximum across ten minute readings. Verified with [boundary and counting fixtures](retarget/tests/test_aggregate.py). The [usage guide](retarget/README.md) covers both operators and the campus replay adapter.
+- [x] Build the Sabancı observation operator. Map simulated stays to access points and apply the existing five-minute binning, minimum coverage, conflict and short-run rules. Verified on synthetic weekly states using the [Sabancı operator](crowd_simulation/retarget/observe/sabanci.py) and [hand-computed fixtures](crowd_simulation/retarget/tests/test_sabanci.py).
+- [x] Build the UPC and IIIT-Delhi observation operators. UPC samples each coverage cell on its own irregular clock. IIIT takes each building’s maximum across ten minute readings. Verified with [boundary and counting fixtures](crowd_simulation/retarget/tests/test_aggregate.py). The [usage guide](crowd_simulation/retarget/README.md) covers both operators and the campus replay adapter.
 - [x] Run a middle-stop timing-shuffle control on linked and independent synthetic routines and on a training-selected Sabancı route in the validation week. Compare joint and per-stop distances, check ordinary training-week variation, and run a paired synthetic doorway replay. [Findings and reproduction commands](reports/behaviour-retargeting.md#timing-pilot)
 - [x] Extend the control to every training-eligible exact three-stop route on the fitted proxy split. Of 488 routes, 79 had enough validation observations, and 35 of those scored better with intact timing. [Coverage and all-route results](reports/behaviour-retargeting.md#all-eligible-three-stop-routes)
 - [ ] Implement sequence and flow metrics for motif shapes, daily distinct places, popularity ranks and overlap of origin–destination counts. Implement dwell Wasserstein distance with censoring, sliced Wasserstein distance for joint durations, and group size and lifetime distances.
 - [ ] Implement occupancy-profile distance, normalised error and peak-time error. Fix units, smoothing, shared supports and seeds. Check identical inputs, disjoint supports and the uncensored limit against known answers.
-- [x] Implement the fraction of the best-baseline-to-oracle gap closed, **G**. The [pilot scorer](retarget/pilot_score.py) selects the eligible baseline per metric using validation distances. It reports undefined counts and leaves the exploratory four-metric composite empty if any component is unestimable. [Scoring tests](retarget/tests/test_pilot_score.py)
+- [x] Implement the fraction of the best-baseline-to-oracle gap closed, **G**. The [pilot scorer](crowd_simulation/retarget/pilot_score.py) selects the eligible baseline per metric using validation distances. It reports undefined counts and leaves the exploratory four-metric composite empty if any component is unestimable. [Scoring tests](crowd_simulation/retarget/tests/test_pilot_score.py)
 - [ ] Implement real-week noise floors by metric, region and motif as applicable. Bootstrap whole pseudo-person histories for Sabancı and report simulation-seed variability separately. Define uncertainty for aggregate-only targets in terms of their observable units.
 - [ ] Freeze the E1 primary composite of motif-shape divergence, censor-aware dwell distance, origin–destination distance and occupancy distance. Record eligible fold counts, the proposed minimum of 500 test-week device-days per evaluated partition/region, exclusions and the decision threshold.
 - [ ] Pre-register H1–H5, population swaps, ablations, fitting budgets, seeds, primary comparisons, multiple-testing correction, E3 calibration and E5 pilot/main-study rules. Specify which fold-eligibility counts can be checked before unblinding.
@@ -164,7 +164,7 @@ Start this while WI-3 and WI-4 are taking shape. The tests and pre-registration 
 
 **Done when** the metric and sensor fixtures pass, each method is scored through the same implementation, and the pre-registration hash predates confirmatory E1/E3 evaluation.
 
-The [four pilot metrics](retarget/pilot_metrics.py) cover motif-shape divergence, right-censored dwell distance, directed origin–destination flow and occupancy timing. The complete WI-8 metric inventory also requires group metrics, place-ranking metrics, peak-time error, the fold-specific support rules and uncertainty estimates.
+The [four pilot metrics](crowd_simulation/retarget/pilot_metrics.py) cover motif-shape divergence, right-censored dwell distance, directed origin–destination flow and occupancy timing. The complete WI-8 metric inventory also requires group metrics, place-ranking metrics, peak-time error, the fold-specific support rules and uncertainty estimates.
 
 ## WI-9 · Run E1–E4 and make the research decision
 
