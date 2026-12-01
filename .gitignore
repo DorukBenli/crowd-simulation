@@ -2,6 +2,7 @@
 /data/
 output/
 outputs/
+reports/
 api-state/
 *SabanciWifiLogs.csv
 .env
