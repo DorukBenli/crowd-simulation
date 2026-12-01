@@ -15,16 +15,22 @@ Record new findings in the [behaviour retargeting report](reports/behaviour-reta
 
 Open [the offline behavior viewer](implementation/wifi-group-graph/behavior_viewer.html) to explore the existing results. Start with [the implementation README](implementation/wifi-group-graph/README.md) for usage, or [the research guide](research/wifi-group-behavior/README.md) for methodology and the data audit.
 
-Run these commands from the repository root:
+Run these commands in the standalone repository with Python 3.12. The diffusion sampler uses PyTorch, NumPy, SciPy and Pillow. The full-data pipeline uses the local CSV under `data/`.
 
 ```powershell
-.venv\Scripts\python.exe wifi/pipeline/behavior-library/run.py
-python wifi/implementation/wifi-group-graph/read_graph.py --dataset wifi/pipeline/behavior-library/output/extraction
-python -m unittest discover -s wifi/implementation/wifi-group-graph -p test_local_graph.py -v
-node wifi/implementation/wifi-group-graph/verify_behavior_viewer.js
-node wifi/implementation/wifi-group-graph/test_behavior_viewer_runtime.js
+python -m retarget.campus_diffusion sample --start 521 1389 --end 1509 993 --draws 4 --seed 73
+python pipeline/behavior-library/run.py --help
+python implementation/wifi-group-graph/read_graph.py --dataset pipeline/behavior-library/output/extraction
+python -m unittest discover -s implementation/wifi-group-graph -p test_local_graph.py -v
 ```
 
-The exporter finds the source CSV in `wifi/data/` by default. The unified pipeline resolves its input, implementation code and outputs relative to the project, so it also works from other working directories. Use the explicit dataset path above when inspecting its extraction with `read_graph.py`.
+Historical examples that start with `wifi/` or `python -m wifi.retarget` use the directory containing this checkout as their working directory. For the retargeting test suite, run the following from this repository, with a checkout named `wifi`.
+
+```powershell
+Push-Location ..
+try { python -m unittest discover -s wifi/retarget/tests -v } finally { Pop-Location }
+```
+
+The raw CSV, local extracts, device mappings and API state are available in the workstation copy and excluded from Git. The trained campus checkpoint and the walkway viewer are versioned. A fresh clone can sample routes with those two assets. Reproducing the full-data results also requires the local inputs.
 
 The source CSV and generated artifacts were moved without changing their contents. Existing manifests and cleanup records retain their original provenance, including historical paths and extraction-code hashes. For a new extraction, use a fresh output directory as described in [the dataset guide](implementation/wifi-group-graph/LOCAL_GRAPH_GUIDE.md).

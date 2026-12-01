@@ -1,0 +1,25 @@
+# Local campus records, derived histories and generated simulation outputs.
+/data/
+output/
+outputs/
+api-state/
+*SabanciWifiLogs.csv
+.env
+.env.*
+!.env.example
+*.sqlite3*
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+# Local LaTeX compilation intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.xdv

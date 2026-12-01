@@ -1,6 +1,6 @@
 # Research-to-component mapping
 
-See [review](../../../research/behavior-library-2026-11-14.md) for verified references and access limits.
+See [review](../../research/behavior-library-2026-11-14.md) for verified references and access limits.
 
 | Technique / source | Purpose and evidence | Applicability / limitation | Decision |
 | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ See [review](../../../research/behavior-library-2026-11-14.md) for verified refe
 Proposed independently: Python packaging, facade API, asset envelope, canonical JSON checksum, compatibility shims, installation/parity tests. None are attributed as algorithms from these papers.
 # Extension: reusable observed movement patterns
 
-Source report: [eight-paper review](../../../research/reusable-movement-patterns-2026-11-14.md). Read before designing this extension. Historical analysis follows below.
+Source report: [eight-paper review](../../research/reusable-movement-patterns-2026-11-14.md). Read before designing this extension. Historical analysis follows below.
 
 | Technique | Source | Purpose / evidence | Decision and limitation |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Source report: [eight-paper review](../../../research/reusable-movement-patterns
 
 # Named-campus extension: research decisions
 
-See [semantic-campus review](../../../research/semantic-campus-movement-2026-11-14.md), read before design.
+See [semantic-campus review](../../research/semantic-campus-movement-2026-11-14.md), read before design.
 
 | Technique | Source | Purpose/evidence | Decision and limit |
 |---|---|---|---|

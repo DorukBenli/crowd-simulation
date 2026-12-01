@@ -12,7 +12,7 @@ Kullanıcının son kapsam talebi doğrultusunda burada animasyon, motor adaptö
 - [Content creator başlangıç config'i](examples/campus.json): 24 sentetik kişi, iki bölge, 08:00–20:00.
 - [Dar sosyal alan config'i](examples/compact.json): aynı nüfus/schedule; yalnız alan ve genişlik değişir.
 - [Araştırma](../../research/social-behavior-library-2026-11-02.md): sekiz kaynak, erişim sınırları, yöntem seçimi.
-- [Uygulama raporu](../../../reports/implement-task/social-behavior-library.md): tamamlanan işler ve gerçek test sonuçları.
+- [Uygulama raporu](../../reports/implement-task/social-behavior-library.md): tamamlanan işler ve gerçek test sonuçları.
 
 ## Kütüphane: hangi durumda hangi davranış?
 
