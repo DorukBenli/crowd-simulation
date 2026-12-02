@@ -31,15 +31,16 @@ Completed 28 November 2026. The [literature review](reports/behaviour-retargetin
 
 ## WI-1 · Data governance, ethics and licences
 
-The [pilot data inventory](reports/behaviour-retargeting.md#pilot-data-and-splits) records the fields, derivatives and split available for local analysis. The original approval status is unverified.
+**Status, 2 December 2026.** The [governance record](research/wi-1/governance.md) documents the 2021 study, local identifier handling, access review, proposed retention and outstanding institutional decisions. WI-3 has been exercised on synthetic histories. The custodian's decision on the historical export and its aggregate outputs is still open.
 
 - [ ] Inventory raw association fields, device histories, day templates, aggregated motifs, scene metadata and proposed public outputs. Record who can access each and how long it is retained.
 - [ ] Obtain the original Sabancı approval and a written decision on secondary research use and publication of aggregate assets. Request an amendment if the proposed use falls outside its scope.
 - [ ] Verify how device identifiers were pseudonymised and how keys are handled. If re-keying is needed, carry it out in the restricted data environment and document the migration.
-- [ ] Check the actual UPC Mendeley/Zenodo data records and the I-BLEND figshare record. Record reuse terms, redistribution terms and attribution alongside licences for maps, software, characters and motion assets.
-- [ ] Build an export validator for aggregate motifs. Require at least 20 device-days, five devices and three dates. Reject device IDs, access-point IDs, timestamps finer than five minutes and individual day templates. Test each rejection on a small fixture and run the validator in CI.
-- [ ] Draft the ethics and data-availability statement. Describe the support floor, the treatment of uncertain group labels, and which outputs require restricted data to reproduce.
-- [ ] Prepare the separate E5 human-subjects application, including stimuli, consent, recruitment and response handling. Obtain approval before recruiting pilot or main-study participants.
+- [x] Check the actual UPC Mendeley/Zenodo data records and the I-BLEND figshare record. Record reuse terms, redistribution terms and attribution alongside licences for maps, software, characters and motion assets. [Licence and attribution register](research/wi-1/licences.md)
+- [x] Build an export validator for aggregate motifs. Require at least 20 device-days, five devices and three dates. Reject device IDs, access-point IDs, timestamps finer than five minutes and individual day templates. Test each rejection on a small fixture and run the validator in CI. [File validator](crowd_simulation/retarget/validate_motif_export.py) · [Push and PR workflow](.github/workflows/wi3-motifs.yml). The workflow commands passed locally. A hosted run awaits a push or pull request.
+- [x] Draft the ethics and data-availability statement. Describe the support floor, the treatment of uncertain group labels, and which outputs require restricted data to reproduce. [Draft statement](research/wi-1/governance.md#draft-ethics-and-data-availability-statement)
+- [x] Prepare the separate E5 human-subjects application, including stimuli, consent, recruitment and response handling. [Application draft and participant materials](research/wi-1/e5-application.md)
+- [ ] Obtain E5 approval before recruiting pilot or main-study participants. The application requires the investigator's details and institutional submission. Track the signed decision through WI-10.
 
 **Done when** the data-use decision is documented, the licence register covers the intended uses and the export validator passes its tests. Track the separate study approval through WI-10.
 
@@ -63,11 +64,13 @@ Start from the saved five-minute states and the existing [co-presence detector](
 
 Extend the [existing miner](implementation/social-behavior-library/social_behaviors/pattern_data.py) and [asset builder](implementation/social-behavior-library/social_behaviors/pattern_assets.py). The first catalog selected 114 routes. WI-3 needs libraries that can be rebuilt independently for every evaluation fold.
 
+**Status, 2 December 2026.** The [WI-3 runner](crowd_simulation/retarget/README.md#freeze-a-wi-3-motif-library) reproduces all five synthetic libraries for one held-out building, including the WI-2 merge, both group detectors and the aggregate export validator. The [synthetic results](reports/behaviour-retargeting.md#wi-3-synthetic-library-freeze) give counts and timing coverage by fold and place type. Applying the mapping, building the campus libraries, and reporting Sabancı coverage remain pending the WI-1 data-use decision.
+
 - [ ] Fix the shared place-type vocabulary with WI-4. Map Sabancı places to it, record ambiguous assignments as “other”, and report their share.
-- [ ] Convert merged states to stays. Collapse access points belonging to the same place. Preserve unknown intervals, day boundaries and left/right censor flags.
-- [ ] Mine contiguous two- to four-stay motifs keyed by slot pattern and place types. Preserve return visits such as A → B → A. Remove the old per-length selection cap and apply the support floor from WI-1.
-- [ ] Store up to 128 complete joint timing samples per motif, including duration vectors, start minute, weekday, censor flags and inter-stay gaps. Resample whole vectors to retain correlations.
-- [ ] Estimate censor-aware dwell distributions and weekday-conditioned start times. Encode each handoff gap as an interval consistent with five-minute observations and test the interval logic on adjacent and missing bins.
+- [x] Convert merged states to stays. Collapse access points belonging to the same place. Preserve unknown intervals, day boundaries and left/right censor flags.
+- [x] Mine contiguous two- to four-stay motifs keyed by slot pattern and place types. Preserve return visits such as A → B → A. Remove the old per-length selection cap and apply the support floor from WI-1.
+- [x] Store up to 128 complete joint timing samples per motif, including duration vectors, start minute, weekday, censor flags and inter-stay gaps. Resample whole vectors to retain correlations.
+- [x] Estimate censor-aware dwell distributions and weekday-conditioned start times. Encode each handoff gap as an interval consistent with five-minute observations and test the interval logic on adjacent and missing bins.
 - [ ] Build one training library per population partition and held-out region. Preserve breaks when a masked region is removed so two surrounding stays cannot become a fabricated transition.
 - [ ] Build the in-region training library for the E1 oracle and the full training-only library for E3. Export internal whole-day templates for WI-5 and keep a separate aggregate-motif export for release.
 - [ ] Re-run the two group detectors on merged histories. Attach roster, time window, anchor place and member motif references to each derived event. Record which operation labels come from authored rules.

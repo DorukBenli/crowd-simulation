@@ -21,7 +21,7 @@ def normalized(text):
     return ''.join(c for c in unicodedata.normalize('NFKD', text) if not unicodedata.combining(c))
 
 
-def parse_ap_name(name, classroom_convention=True):
+def parse_ap_name(name, classroom_convention=True, *, ambiguous_as_unknown=False):
     require(isinstance(name, str) and name.strip(), 'AP name must be nonempty')
     core = html.unescape(name.split('@')[0]).strip()
     core = re.sub(r'[_:](?:n)?[0-9a-f]{2}:[0-9a-f]{2}$', '', core, flags=re.I).strip('_ ')
@@ -48,6 +48,8 @@ def parse_ap_name(name, classroom_convention=True):
         place_type, source = 'library', 'router_building_prefix'
     if place_type == 'unknown' and building == 'YURT':
         place_type, source = 'residence', 'router_building_prefix'
+    if ambiguous_as_unknown and len({kind for token, kind in rules if token in lower}) > 1:
+        place_type, source = 'unknown', 'conflicting_router_name_tokens'
     # Coalesce only named room endpoints with trailing AP/instance markers.
     is_room_instance = room and re.fullmatch(re.escape(room) + r'(?:_(?:AP)?\d+)?', tail, re.I)
     if is_room_instance:
@@ -67,7 +69,7 @@ def parse_ap_name(name, classroom_convention=True):
             'encoding_warning': '\ufffd' in core, 'rule_version': RULE_VERSION}
 
 
-def resolve_places(dataset, overrides=None, classroom_convention=True):
+def resolve_places(dataset, overrides=None, classroom_convention=True, *, ambiguous_as_unknown=False):
     path = dataset.path / 'access_points.jsonl.gz'
     expected = dataset.manifest['staging']['catalogs']['access_points.jsonl.gz']
     actual = file_hash(path)
@@ -77,9 +79,14 @@ def resolve_places(dataset, overrides=None, classroom_convention=True):
         for line in handle:
             row = json.loads(line)
             require(row['id'] not in ap_map, 'Duplicate AP identifier')
-            place = parse_ap_name(row['name'], classroom_convention)
+            place = parse_ap_name(row['name'], classroom_convention, ambiguous_as_unknown=ambiguous_as_unknown)
             key = place['id']
             if key in places:
+                if ambiguous_as_unknown:
+                    places[key]['encoding_warning'] |= place['encoding_warning']
+                    if places[key]['place_type'] != place['place_type']:
+                        places[key].update(place_type='unknown', type_source='conflicting_alias_types')
+                        place['place_type'] = 'unknown'
                 require(all(place[k] == places[key][k] for k in ('room', 'building', 'place_type')), 'Ambiguous normalized place')
                 places[key]['router_aliases'] = sorted(set(places[key]['router_aliases'] + place['router_aliases']))
                 places[key]['router_count'] += 1

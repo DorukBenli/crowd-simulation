@@ -85,6 +85,29 @@ The fitted key keeps every accepted group on one side of the A/B split. A device
 
 The sweep chooses all exact three-place routes in a single building with complete observations on at least 20 fitting-A days **counted per identity**, from five identities and three dates. It reports how many also meet the retained support floors in validation B. `--limit 10` runs a smaller check using the first ten routes ranked on fitting data. Routes use independent, reproducible reservoirs. [Methods, accuracy and limitations](../../reports/behaviour-retargeting.md#device-linking-and-split)
 
+## Freeze a WI-3 motif library
+
+From the repository root, this runs the entire freeze on synthetic histories. It generates a three-week extraction, fits the WI-2 identity map, and builds both population swaps outside and inside the fixture's FENS building, plus the pooled E3 source.
+
+```powershell
+python -m crowd_simulation.retarget.freeze_motifs --synthetic --output pipeline/behavior-library/output/retarget/wi3-synthetic
+python -m unittest crowd_simulation.retarget.tests.test_freeze_motifs
+```
+
+For an authorised local extraction, omit `--synthetic`, pass the fitted `--identity-map`, and specify each E1 building with `--building`. A JSON object supplied via `--regions` can also name wings or floors and list their exact resolved place IDs. Use `--fold A-outside-FENS` together with `--building FENS` to rebuild one source fold independently. The runner reads the first three configured training weeks. The fourth week remains available for validation.
+
+Each fold is written under `<output>/<fold>/<manifest-sha256>/`. Repeating a build checks the bytes of an existing version. The manifest records the fitted map, weekly state and AP catalog hashes, configuration, code hashes, output checksums, counts and timing coverage by place type.
+
+| File | Contents |
+| --- | --- |
+| `aggregate/motifs.json` | Validated two- through four-stay motifs with typed location slots, support counts and up to 128 joint timing vectors. `draw_joint` samples an entire vector. |
+| `internal/days-<week>.jsonl` | One row per retained pseudo-person and date. Each span contains ordered `[place, start_bin, end_bin]` stays, using zero-based, five-minute day bins and exclusive ends. Each span's first stay is left-censored and its last stay is right-censored. The unrepresented intervals are unknown or masked. A repeated place ID binds to the same slot across the day. |
+| `internal/timing-estimates.json` | By motif, weekday histograms of known start minutes and position-specific Kaplan–Meier dwell curves. One randomly selected occurrence per supporting identity-day contributes before the reservoir cap. Unknown arrivals are excluded from both estimates. Observed arrivals with unknown departures contribute right-censored follow-up. Curves end at the last supported duration. |
+| `internal/events-<week>.jsonl` | Detector snapshots and membership links with rosters, half-hour windows, anchor place when supported, and matching member motif occurrences. Each reference locates a span and first stay in that member's day. An empty reference list means the window overlaps no supported motif. Operation IDs come from the authored catalog's proxy rules. |
+| `internal/place-types.json` | Fold-allowed place IDs, common types and resolver evidence. Generic rooms, unresolved or conflicting functions and encoding-damaged names map to `other`. |
+
+The handoff bound uses the last and first observed bin centres as reference times. For adjacent bins it assigns 0–5 minutes of possible travel. One missing bin widens that observation envelope to 0–10 minutes and splits the sequence. Only adjacent-bin transitions enter the mined motifs. Both detectors reuse their original evidence thresholds with contiguous same-day handoffs and up to two preceding weeks of fold-local recurrence history. [Synthetic fold counts and timing coverage](../../reports/behaviour-retargeting.md#wi-3-synthetic-library-freeze)
+
 ## Timing-shuffle experiment
 
 Run the synthetic positive control, independent-stops control and queue simulation with `python -m crowd_simulation.retarget.timing_shuffle`. Run `python -m crowd_simulation.retarget.validation_timing` locally from the repository root to score a three-stop route selected using the first three Sabancı fitting weeks against a distinct device partition in the fourth week. The commands print aggregate JSON. [Pilot results, assumptions and seeds](../../reports/behaviour-retargeting.md#timing-pilot)

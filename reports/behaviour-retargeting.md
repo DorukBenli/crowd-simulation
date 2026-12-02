@@ -104,14 +104,38 @@ Rank qualifying pairs by agreement and days of overlap. Require direct evidence 
 
 The local map records the fitting weeks, input and source hashes, thresholds, mapping and checksum. Three full fits produced the same mapping digest, `fe6dbffdc12190748a7bc8a827bc41403df9fec60c481f4760378c3ee0a1e178`. The raw map lives in the ignored pipeline output directory. The CLI prints aggregate counts. [Reproduction commands](../crowd_simulation/retarget/README.md#training-only-device-linking) · [Pair evidence](../crowd_simulation/retarget/link_evidence.py) · [Grouping and consensus](../crowd_simulation/retarget/link_groups.py) · [Planted-pair experiment](../crowd_simulation/retarget/tests/test_link_benchmark.py)
 
+## WI-3 synthetic library freeze
+
+On 2 December 2026 the WI-3 runner rebuilt five libraries from synthetic histories. The fixture uses 16 identities over 21 fitting dates, a duplicate device merged by WI-2, two named academic buildings and 16 unresolved annex places. Its handoffs include AP aliases, return visits and unknown intervals. The validation and test weeks have no files in the fixture. Two fresh command-line runs with mining seed 7 and different Python hash seeds produced matching manifests and output checksums in every fold. This run establishes software reproducibility. The Sabancı freeze awaits the WI-1 data-use decision. [Runner and file formats](../crowd_simulation/retarget/README.md#freeze-a-wi-3-motif-library)
+
+| Synthetic fold | Identity-days | Stays | Supported motifs | Retained timing vectors | Movement / recurrence event records |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A outside FENS | 168 | 1,008 | 4 | 512 | 816 / 816 |
+| B outside FENS | 168 | 1,008 | 4 | 512 | 816 / 816 |
+| A inside FENS (oracle) | 168 | 672 | 6 | 768 | 636 / 636 |
+| B inside FENS (oracle) | 168 | 672 | 6 | 768 | 636 / 636 |
+| E3 full training population | 336 | 3,360 | 18 | 2,304 | 3,144 / 3,144 |
+
+The table below counts fully observed positions divided by all positions in the retained joint vectors. A stay can occur in multiple overlapping motifs. The outside and inside columns each give the count for one partition. A and B have equal counts in this fixture. A dash indicates no sampled positions of that type.
+
+| Place type | Outside per partition | Inside per partition | E3 full |
+| --- | ---: | ---: | ---: |
+| Classroom | 0 / 640 | 0 / 768 | 2,876 / 3,328 |
+| Café | 384 / 384 | — | 708 / 1,024 |
+| Lecture theatre | — | 640 / 640 | 1,152 / 1,152 |
+| Stairs | — | 640 / 640 | 1,024 / 1,024 |
+| Other | 0 / 128 | — | 0 / 128 |
+
+In the pooled fixture, 16 of 21 catalog places (76.2%) map to `other`, accounting for 336 of 3,360 observed stays (10%). The outside folds classify 16 of 18 places and one-sixth of stays as `other`. The inside folds have three typed places and zero `other` stays. An inside classroom visit sits at each boundary of the four-stay span, so both visits carry censoring. This gives the binder an explicit distinction between well-observed and boundary-limited timing. [Boundary, leakage and release tests](../crowd_simulation/retarget/tests/test_freeze_motifs.py)
+
 ## Pilot data and splits
 
-The timing pilot uses saved weekly extracts on local CPU. The status of the original institutional approval is unverified. The three-campus observation operators and pilot scorer run on synthetic fixtures. [Observation operators](../crowd_simulation/retarget/README.md) · [Gap-closed score](../crowd_simulation/retarget/pilot_score.py)
+The timing pilot used saved weekly extracts on local CPU. Orman et al. published a study of the 2016–17 Sabancı logs in 2021 and described assigning each device MAC address a unique study ID. The transfer record linking this particular export to that study and a written determination for the current use are outstanding. The WI-3 freeze and export checks use synthetic histories. [Original study, §4.1](https://arxiv.org/pdf/2206.12678#page=8) · [WI-1 access, retention and release record](../research/wi-1/governance.md) · [External dataset licences](../research/wi-1/licences.md)
 
 | Asset | Contents and sensitivity | Intended use |
 | --- | --- | --- |
 | Source CSV in `data/` | Six fields. `device_id` is a persistent identifier of unconfirmed provenance. `router_name` conveys location. `connect_at` and `disconnect_at` locate a device in time. `os` and `kbps` are device and traffic attributes. | The timing control can start from the weekly extracts. No reread of the raw CSV is necessary for it. |
-| Weekly extracts, device/AP dictionaries and group histories | The extractor writes linkable device and AP labels. Its local pseudonym function takes the first 16 hex digits of an unkeyed SHA-256 digest. The upstream treatment of the supplied device field is unknown. Weekly states contain five-minute locations, and group rosters link histories across devices. | Use the designated week locally for the exploratory diagnostic. The later transfer pilot needs training-derived identity resolution and disjoint A/B populations. A/B membership and individual day templates stay internal. |
+| Weekly extracts, device/AP dictionaries and group histories | The extractor writes linkable device and AP labels using the first 16 hex digits of an unkeyed SHA-256 digest. Upstream mapping custody for this copy is unverified. Weekly states contain five-minute locations, and group rosters link histories across devices. | The exploratory diagnostic used the designated week. Further campus analysis awaits the custodian's decision. The transfer pilot needs training-derived identity resolution and disjoint A/B populations. A/B membership and individual day templates stay internal. |
 | Existing campus and movement catalogs | Timing reservoirs pool the four original training weeks across buildings and recurring devices. Each saved sample has duration vector, censor flags, start minute and weekday. It lacks the source week and device partition needed to reconstruct this split. | Reuse their format and mining code. Rebuild a fold-specific library from the designated histories. Scoring the pooled catalog as a week-four holdout would leak validation observations into its own reference. |
 | Proposed pilot outputs | Internal per-fold schedules, joint dwell vectors, group rosters and aggregate scores. Published tables and candidate motif exports are distinct output types. | The diagnostic reports aggregate summaries. For future public motif exports the plan defines support floors of 20 device-days, five devices and three dates, plus removal of device/AP IDs and timestamps finer than five minutes. |
 

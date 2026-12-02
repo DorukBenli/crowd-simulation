@@ -79,7 +79,7 @@ def load_sessions(path, start, max_hours):
     return sessions, routers, stats
 
 
-def make_states(sessions, stats):
+def make_states(sessions, stats, *, contiguous_handoffs=False):
     """Union same-AP intervals; conflicting AP minutes make a whole bin unknown."""
     states, masks, transitions = {}, {}, defaultdict(list)
     for dev, intervals in sessions.items():
@@ -126,6 +126,9 @@ def make_states(sessions, stats):
             continue
         states[dev], masks[dev] = state, (known, dict(per_ap))
         for left, right in zip(runs, runs[1:]):
+            if contiguous_handoffs and (right[0] != left[1] or
+                                        (left[1] - 1) // 288 != right[0] // 288):
+                continue
             if left[2] != right[2] and right[0] - left[1] <= 2:
                 transitions[left[2], right[2]].append((right[0], dev))
     stats['devices_with_known_bins'] = len(states)
