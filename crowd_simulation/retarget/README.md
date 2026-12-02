@@ -12,6 +12,10 @@ python -m crowd_simulation.retarget.campus_walkways "$env:USERPROFILE/Desktop/Sa
 
 ### Run the campus diffusion checkpoint
 
+Open the [interactive destination viewer](../../reports/campus-destination-inference.html) locally. It runs the bundled campus denoiser in the browser. Select a starting place, click the last-seen location on the map, then press **Run inference**. Select a destination in the results to see its raw diffusion sample and the corresponding legal walkway route. Keyboard users can focus the map and move the observation with the arrow keys.
+
+The checkpoint is conditioned on both endpoints. The viewer compares five new samples for each of three candidate destinations, ranking candidates by the median of the shortest distances from the observation to each sampled polyline. Scores are in map pixels. Several destinations can fit a shared stretch of walkway equally well. The initial point is a synthetic example and the first run uses seed 73. Subsequent clicks use fresh noise. The HTML embeds the weights, geometry and base map and runs offline. Rebuild it from the versioned checkpoint and campus map with `python -m crowd_simulation.retarget.destination_viewer`.
+
 The [fitted checkpoint](models/campus-walkways.pt) works offline on CPU with PyTorch, NumPy, SciPy and Pillow. From the repository root, this command returns four draws for the Main Gate to the dormitories. For another trip, use the two pixel coordinates shown after clicking the map. Endpoints must lie on the same connected walkable area.
 
 ```powershell

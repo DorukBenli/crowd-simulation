@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus destination inference · Sabancı</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182d30;background:#f4f5f1;font:16px/1.45 Inter,"Segoe UI",sans-serif}
+main{max-width:1470px;margin:auto;padding:clamp(16px,3vw,48px)}header{margin-bottom:22px}
+h1,h2,p{margin:0}h1{font-size:clamp(27px,3.4vw,46px);font-weight:650;letter-spacing:-.05em}
+header p,.muted{color:#516768}header p{margin-top:4px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(292px,350px);align-items:start;gap:20px}
+.panel{border:1px solid #c7d0cb;border-radius:14px;background:white;overflow:hidden}.map-head,.legend{padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 18px}
+h2{font-weight:650;letter-spacing:-.025em;font-size:19px}.map-head span,.legend,.muted,small{font-size:13px}
+.frame{background:#edf1eb;display:grid;place-items:center;border-block:1px solid #d8dfd9}
+svg{display:block;max-height:66vh;width:100%;cursor:crosshair;touch-action:manipulation}
+svg:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #e59b48;outline-offset:-3px}
+.legend{justify-content:flex-start}.legend span{display:inline-flex;align-items:center;gap:7px}
+.swatch{width:22px;border-top:3px solid #096b59}.swatch.raw{border-top:3px dashed #b15b12}
+.obs{width:10px;height:10px;border:2px solid #302865;transform:rotate(45deg);background:#ddd8ff}
+aside{padding:20px}label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+button,select{font:inherit}select{width:100%;padding:9px;border:1px solid #a8b8b0;border-radius:6px;background:white;color:inherit}
+#run{margin:14px 0 8px;width:100%;border:0;border-radius:7px;background:#125d50;color:white;padding:11px;font-weight:650;cursor:pointer}
+#run:hover{background:#0a4b40}button:disabled{opacity:.6;cursor:wait}
+.coords{margin-top:11px;font-size:14px}.coords output{font-variant-numeric:tabular-nums;font-weight:600}
+.results{border-top:1px solid #dee4de;margin-top:16px;padding-top:16px}
+#ranking{list-style:none;margin:12px 0;padding:0}#ranking li+li{margin-top:5px}
+.choice{cursor:pointer;width:100%;display:flex;align-items:center;gap:9px;text-align:left;color:inherit;background:#fff;border:1px solid #d4dcd6;border-radius:7px;padding:9px}
+.choice[aria-pressed=true]{background:#e4f2eb;border-color:#57917d}
+.rank{font:12px/1.4 Consolas,monospace;color:#5c7069}.distance{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+#details{min-height:1.5em;font-size:13px;color:#4a625a}#status{font-size:13px}footer{margin-top:10px;font-size:12px;color:#50655e}a{color:inherit}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.map-head,.legend{padding:9px 12px}svg{max-height:53vh}aside{padding:16px}}
+</style></head>
+<body><main>
+<header><h1>Campus destination inference</h1><p>Compare simulated walks to three destinations on the Sabancı campus.</p></header>
+<div class="layout"><section class="panel" aria-labelledby="map-title">
+  <div class="map-head"><h2 id="map-title">Campus map</h2><span>Click to set the last-seen point</span></div>
+  <div class="frame"><svg id="map" tabindex="0" aria-label="Campus map. Click to set an observation or use the arrow keys to move it.">
+    <image id="base" href="__BASEMAP__"></image>
+    <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <polyline id="halo" stroke="white" stroke-width="6" vector-effect="non-scaling-stroke"/>
+      <polyline id="walk" stroke="#096b59" stroke-width="3" vector-effect="non-scaling-stroke"/>
+      <polyline id="raw" stroke="#ae5410" stroke-dasharray="5 4" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    </g>
+    <g id="places"></g>
+    <circle id="start" r="16" fill="#153631" stroke="white" stroke-width="5"><title>Starting place</title></circle>
+    <path id="last" d="M0 -18 L18 0 L0 18 L-18 0 Z" fill="#ddd8ff" stroke="#302865" stroke-width="5"><title>Last-seen point</title></path>
+  </svg></div>
+  <div class="legend"><span><i class="obs"></i>Last seen</span><span><i class="swatch raw"></i>Diffusion sample</span><span><i class="swatch"></i>Walkway projection</span></div>
+</section><aside class="panel">
+  <h2>Trip observation</h2><label for="origin">Starting place</label><select id="origin"></select>
+  <p class="coords">Last seen at <output id="coords"></output></p>
+  <button id="run" type="button">Run inference</button><p id="status" role="status" aria-live="polite"></p>
+  <section class="results"><h2>Destination ranking</h2>
+    <p class="muted">Each destination gets five fresh route samples. Lower median distance to the last-seen point means a closer fit.</p>
+    <ol id="ranking"></ol><p id="details"></p>
+  </section>
+</aside></div>
+<footer>Distances use map pixels. The checkpoint takes a destination as input for each draw. The ranking compares those conditional draws. · <a href="https://www.sabanciuniv.edu/sites/default/files/kampus_haritasi.pdf">University site plan</a></footer>
+</main>
+<script id="data" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+__SAMPLER__
+const data = JSON.parse(document.getElementById("data").textContent);
+const el = id => document.getElementById(id);
+const originSelect = el("origin"), runButton = el("run"), map = el("map");
+const [w,h] = data.size;
+map.setAttribute("viewBox", "0 0 "+w+" "+h); map.style.aspectRatio = w+"/"+h;
+el("base").setAttribute("width",w); el("base").setAttribute("height",h);
+data.origins.forEach((origin, i) => originSelect.add(new Option(origin.name, i)));
+const pins = data.destinations.map(dest => {
+  const pin = document.createElementNS(map.namespaceURI,"circle");
+  const title = document.createElementNS(map.namespaceURI,"title"); title.textContent=dest.name;
+  pin.append(title); pin.setAttribute("cx",dest.xy[0]); pin.setAttribute("cy",dest.xy[1]);
+  pin.setAttribute("stroke","#fff");pin.setAttribute("stroke-width",5);el("places").append(pin);return pin;
+});
+let origin, observation, ranked = [], revision = 0, busy = false;
+function selectResult(index) {
+  const item = ranked[index];
+  const points = item ? origin.trips[item.destination].paths[item.routeIndex] : [];
+  const toPoints = path => path.map(([x,y]) => x+","+y).join(" ");
+  for (const id of ["walk","halo"]) el(id).setAttribute("points",toPoints(points));
+  el("raw").setAttribute("points",item ? toPoints(item.raw) : "");
+  pins.forEach((pin, i) => { const chosen = item && i===item.destination;
+    pin.setAttribute("fill",chosen ? "#096b59" : "#526e78"); pin.setAttribute("r",chosen ? 20 : 12); });
+  for (const [i,button] of Array.from(el("ranking").querySelectorAll("button")).entries()) {
+    button.setAttribute("aria-pressed",String(i===index));
+  }
+  el("details").textContent = item ? "Showing the median-fit sample to "+data.destinations[item.destination].name+"." : "";
+}
+function setObservation(xy) {
+  revision++; observation = xy; ranked = [];
+  el("coords").textContent = xy.join(", ")+" px";
+  el("last").setAttribute("transform","translate("+xy.join(" ")+")");
+  el("ranking").replaceChildren(); selectResult(-1);
+  el("status").textContent = "Ready to sample routes.";
+}
+function setOrigin() {
+  origin=data.origins[Number(originSelect.value)];el("start").setAttribute("cx",origin.xy[0]);el("start").setAttribute("cy",origin.xy[1]);
+  setObservation(origin.observation.slice());
+}
+originSelect.addEventListener("change",setOrigin);
+map.addEventListener("click",event=>{
+  const p=new DOMPoint(event.clientX,event.clientY).matrixTransform(map.getScreenCTM().inverse());
+  if(p.x>=0 && p.x<w && p.y>=0 && p.y<h)setObservation([Math.floor(p.x),Math.floor(p.y)]);
+});
+map.addEventListener("keydown",event=>{
+  const offset={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];
+  if(!offset)return;event.preventDefault();const step=event.shiftKey?25:5;
+  setObservation(observation.map((v,i)=>Math.min(data.size[i]-1,Math.max(0,v+step*offset[i]))));
+});
+async function infer(seed) {
+  if(busy)return;
+  const version=revision;busy=true;runButton.disabled=true;el("status").textContent="Sampling campus routes…";
+  try{
+    await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
+    if(version!==revision)return;
+    const before=performance.now(); ranked=rankDestinations(data,origin,observation,seed);
+    el("ranking").replaceChildren();
+    ranked.forEach((item,i)=>{
+      const li=document.createElement("li"), button=document.createElement("button");
+      button.className="choice";button.type="button";
+      for(const [cls,value] of [["rank",String(i+1)],["name",data.destinations[item.destination].name],["distance",item.distance.toFixed(1)+" px"]]){
+        const span=document.createElement("span");span.className=cls;span.textContent=value;button.append(span);
+      }
+      button.addEventListener("click",()=>selectResult(i));li.append(button);el("ranking").append(li);
+    });
+    selectResult(0);el("status").textContent="Seed "+seed+" · "+Math.round(performance.now()-before)+" ms · 16 denoising steps";
+  }catch(error){ranked=[];el("ranking").replaceChildren();selectResult(-1);el("status").textContent="Inference failed: "+error.message;}
+  finally{runButton.disabled=false;busy=false;}
+}
+runButton.addEventListener("click",()=>infer(crypto.getRandomValues(new Uint32Array(1))[0]));
+setOrigin();infer(73);
+</script></body></html>
