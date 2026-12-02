@@ -1,0 +1,78 @@
+{
+  "device": "NVIDIA L4",
+  "torch": "2.14.1+cu130",
+  "seed": 317,
+  "mesh_hash": "76f674b42fc307afab19bcb44d0710b663372c089bc00418d8bdd497f9daf0e6",
+  "pairs_train_val_test": [
+    512,
+    64,
+    96
+  ],
+  "scenarios_per_pair": 4,
+  "test_draws_per_scenario": 64,
+  "flow_parameters": 2593,
+  "ddim_parameters": 32676,
+  "updates": 1400,
+  "flow_steps": 8,
+  "validation_TV": {
+    "3": 0.10886085033416748,
+    "5": 0.0754314512014389,
+    "8": 0.06817711889743805
+  },
+  "baseline_pixels_per_m": 1.7384878396987915,
+  "bootstrap_OD_mean_TV_improvement_95ci": [
+    0.15232579931616783,
+    0.19859233312308788
+  ],
+  "methods": {
+    "flow": {
+      "mean_TV": 0.07248324155807495,
+      "ordinary_TV": 0.07892795652151108,
+      "congestion_TV": 0.0703350082039833,
+      "event_shift_TV": 0.1873914897441864,
+      "event_exposure_diameters": 0.5186557769775391,
+      "mean_raw_to_executed_waypoints_m": 0.06725539267063141,
+      "cached_tensor_single_draw": {
+        "p50_ms": 2.7841004999800134,
+        "p95_ms": 2.8269082499605247
+      }
+    },
+    "existing_ddim": {
+      "mean_TV": 0.24796822667121887,
+      "ordinary_TV": 0.17445097863674164,
+      "congestion_TV": 0.2724739611148834,
+      "event_shift_TV": 0.0,
+      "event_exposure_diameters": 0.704389214515686,
+      "mean_raw_to_executed_waypoints_m": 12.976008415222168,
+      "cached_tensor_single_draw": {
+        "p50_ms": 13.090246999979627,
+        "p95_ms": 18.114239099992346
+      }
+    },
+    "shortest": {
+      "mean_TV": 0.4638378620147705,
+      "ordinary_TV": 0.4227500855922699,
+      "congestion_TV": 0.477533757686615,
+      "event_shift_TV": 0.0,
+      "event_exposure_diameters": 0.6918537616729736
+    },
+    "uniform": {
+      "mean_TV": 0.35993146896362305,
+      "ordinary_TV": 0.3181265592575073,
+      "congestion_TV": 0.373866468667984,
+      "event_shift_TV": 0.0,
+      "event_exposure_diameters": 0.7276635766029358
+    },
+    "analytic_policy": {
+      "mean_TV": 0.0,
+      "ordinary_TV": 0.0,
+      "congestion_TV": 0.0,
+      "event_shift_TV": 0.18375195562839508,
+      "event_exposure_diameters": 0.5177305340766907
+    }
+  },
+  "host_precomputation_bank_ms_p50_p95": [
+    7.920449977973476,
+    9.211350014084019
+  ]
+}

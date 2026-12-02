@@ -1,0 +1,43 @@
+{
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+  "torch": "2.3.1+cu118",
+  "intra_op_threads": 1,
+  "inter_op_threads": 1,
+  "trips": 96,
+  "timed_single_agent_calls_per_model_per_mode": 384,
+  "quality_draws_per_model": 24576,
+  "route_choice_total_variation": {
+    "flow": 0.07129348814487457,
+    "existing_ddim": 0.2440129518508911
+  },
+  "latency_ms": {
+    "flow": {
+      "prepared": {
+        "median": 1.01475,
+        "p95": 1.6062099999999992
+      },
+      "cached_routes": {
+        "median": 1.84665,
+        "p95": 3.0038799999999997
+      },
+      "fresh_routes": {
+        "median": 12.3784,
+        "p95": 17.628089999999997
+      }
+    },
+    "existing_ddim": {
+      "prepared": {
+        "median": 4.2151499999999995,
+        "p95": 6.579534999999998
+      },
+      "cached_routes": {
+        "median": 4.7585,
+        "p95": 6.9485249999999965
+      },
+      "fresh_routes": {
+        "median": 15.473600000000001,
+        "p95": 21.31977
+      }
+    }
+  }
+}
