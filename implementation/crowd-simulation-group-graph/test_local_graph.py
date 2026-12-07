@@ -19,6 +19,27 @@ from read_graph import verify
 ARGS = SimpleNamespace(recurrence_days=3, recurrence_minutes=45, recurrence_threshold=0.5)
 
 
+def campus_stamp(moment):
+    """Campus-time source stamp: the export's Turkish ÖÖ/ÖS markers are campus time."""
+    return moment.strftime('%m/%d/%Y %I:%M ') + ('ÖS' if moment.hour >= 12 else 'ÖÖ')
+
+
+class ClockTests(unittest.TestCase):
+    def test_turkish_markers_are_campus_time(self):
+        self.assertEqual(bg.parse_minute('10/17/2016 9:05 ÖÖ') % 1440, 9 * 60 + 5)
+        self.assertEqual(bg.parse_minute('10/17/2016 1:30 ÖS') % 1440, 13 * 60 + 30)
+
+    def test_english_markers_are_us_pacific_time(self):
+        base = datetime(2016, 1, 1).toordinal() * 1440
+        # PDT (UTC-7) to Istanbul (UTC+3): +10 h, crossing into the next day.
+        pdt = bg.parse_minute('11/5/2016 11:00 PM')
+        self.assertEqual(divmod(pdt - base, 1440)[1], 9 * 60)
+        self.assertEqual(pdt // 1440, datetime(2016, 11, 6).toordinal())
+        # After the 6 Nov 2016 US fall-back, PST (UTC-8): +11 h.
+        pst = bg.parse_minute('11/7/2016 12:00 AM')
+        self.assertEqual((pst // 1440, pst % 1440), (datetime(2016, 11, 7).toordinal(), 11 * 60))
+
+
 def stationary(days, devices=(0, 1, 2)):
     sessions = {d: {(day * 1440 + 540, day * 1440 + 600, 0) for day in days} for d in devices}
     states, masks, transitions = bg.make_states(sessions, Counter())
@@ -95,7 +116,7 @@ class LocalGraphTests(unittest.TestCase):
             writer = csv.writer(handle)
             writer.writerow(['router_name', 'connect_at', 'disconnect_at', 'kbps', 'os', 'device_id'])
             for row in reversed(rows):  # Unsorted source.
-                writer.writerow([v.strftime('%m/%d/%Y %I:%M %p') if isinstance(v, datetime) else v for v in row])
+                writer.writerow([campus_stamp(v) if isinstance(v, datetime) else v for v in row])
         command = [sys.executable, str(bg.HERE / 'export_dataset.py'), '--input', str(source), '--output', str(output)]
         completed = subprocess.run(command, capture_output=True, text=True)
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)

@@ -349,7 +349,7 @@ def main():
         manifest = {'schema_version': 1, 'complete': False, 'source': source, 'parameters': parameters,
                     'code_sha256': code_hashes, 'code_revisions': [{'code_sha256': code_hashes, 'reason': 'Initial extraction'}],
                     'weeks': [], 'bin_minutes': 5, 'window_minutes': 30,
-                    'time_basis': 'recorded clock, timezone unverified; minute = Gregorian ordinal day * 1440 + clock minute',
+                    'time_basis': 'campus time (Europe/Istanbul): Turkish-marker rows as recorded, English AM/PM rows converted from US Pacific; minute = Gregorian ordinal day * 1440 + clock minute',
                     'method_versions': {'movement': 'existing-daily-handoff-v1', 'recurrence': 'ap-recurrence-adaptation-v1'},
                     'recurrence_reference': rg.SOURCE, 'taxonomy': dataset_taxonomy()}
         write_json(out / 'manifest.json', manifest)

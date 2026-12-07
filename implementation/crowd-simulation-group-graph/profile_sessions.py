@@ -11,18 +11,41 @@ from collections import Counter
 from datetime import date, datetime, timedelta
 from functools import lru_cache
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+
+PACIFIC, CAMPUS = ZoneInfo('America/Los_Angeles'), ZoneInfo('Europe/Istanbul')
+
+
+@lru_cache(maxsize=None)
+def _pacific_hour_to_campus(year, month, dom, hour):
+    """Campus-time minute (ordinal * 1440 + clock) for the start of a US Pacific clock hour."""
+    moment = datetime(year, month, dom, hour, tzinfo=PACIFIC).astimezone(CAMPUS)
+    return moment.date().toordinal() * 1440 + moment.hour * 60 + moment.minute
 
 
 @lru_cache(maxsize=65536)
 def parse_minute(value):
+    """Return campus (Europe/Istanbul) minutes: Gregorian ordinal day * 1440 + clock minute.
+
+    The export uses two clocks. Turkish \u00d6\u00d6/\u00d6S rows (to 19 Oct 2016) are campus
+    time. English AM/PM rows (from 19 Oct 2016) are US Pacific time: every
+    negative-duration session ends in the 01:00 hour of 6 Nov 2016 (US fall
+    back), and their daily activity profile matches Turkish rows only after a
+    -10 h (PDT) / -11 h (PST) shift. The repeated 01:00 hour is read as PDT.
+    """
     day, clock, period = value.strip().split()
+    english = period in ('AM', 'PM')
     period = {'\u00d6\u00d6': 'AM', '\u00d6S': 'PM',
               '\u00c3\u0096\u00c3\u0096': 'AM', '\u00c3\u0096S': 'PM'}.get(period, period)
     month, dom, year = map(int, day.split('/'))
     hour, minute = map(int, clock.split(':'))
     if not (1 <= hour <= 12 and 0 <= minute < 60 and period in ('AM', 'PM')):
         raise ValueError('Unexpected clock format')
-    return date(year, month, dom).toordinal() * 1440 + (hour % 12 + 12 * (period == 'PM')) * 60 + minute
+    hour = hour % 12 + 12 * (period == 'PM')
+    if english:
+        return _pacific_hour_to_campus(year, month, dom, hour) + minute
+    return date(year, month, dom).toordinal() * 1440 + hour * 60 + minute
 
 
 def format_minute(value):
@@ -140,7 +163,7 @@ def main():
         'input_file': args.input.name,
         'input_bytes': args.input.stat().st_size,
         'scope': 'All CSV data rows; no deduplication or per-device interval union performed',
-        'timestamp_interpretation': 'Naive M/D/YYYY h:mm; AM/PM, Turkish OO/OS (O with umlaut), and observed Latin-1 mojibake variants normalized; timezone unverified',
+        'timestamp_interpretation': 'Naive M/D/YYYY h:mm; AM/PM, Turkish OO/OS (O with umlaut), and observed Latin-1 mojibake variants normalized; Turkish-marker rows are campus time, English AM/PM rows are US Pacific converted to Europe/Istanbul',
         'counts': dict(counts),
         'missing_by_column': {key: missing[key] for key in required},
         'dash_placeholders_by_column': {key: placeholders[key] for key in required},
