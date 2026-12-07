@@ -12,6 +12,7 @@ from types import SimpleNamespace
 
 import build_graph as bg
 import recurrence_graph as rg
+import week_trial
 from export_dataset import state_records
 from graph_files import GraphDataset, write_records
 from read_graph import verify
@@ -124,6 +125,12 @@ class LocalGraphTests(unittest.TestCase):
         self.assertEqual(dataset.weeks, ['2016-11-07', '2016-11-14', '2016-11-21', '2016-11-28'])
         self.assertEqual(dataset.manifest['totals']['movement']['snapshots'], 0)
         self.assertEqual(dataset.manifest['totals']['recurrence']['snapshots'], 6)
+        # The single-week runner must reproduce the exporter on the same input.
+        trial = week_trial.run(SimpleNamespace(
+            input=source, week='2016-11-07', raw_clock=False, history_weeks=3, max_session_hours=24,
+            min_shared_minutes=15, score_threshold=0.5, **vars(ARGS)))
+        self.assertEqual((trial['movement']['snapshots'], trial['recurrence']['snapshots']), (0, 6))
+        self.assertEqual(trial['recurrence']['accepted_pairs'], 3)
         self.assertEqual(len(list(dataset.catalog('devices'))), 6)
         self.assertEqual(len(list(dataset.observations())), 13)
         self.assertEqual(list(dataset.read('states', '2016-11-21')), [])
