@@ -48,6 +48,7 @@ from itertools import combinations
 from pathlib import Path
 
 import build_graph as bg
+import planted_scenarios as ps
 import week_trial as wt
 
 DAY = 1440
@@ -88,7 +89,7 @@ def cut(intervals, lo, hi):
 def noisy_copy(intervals, lo, hi, noise, aps, rng, shift=0):
     p_drop, jitter, p_swap = noise
     out = set()
-    for a, b, ap in intervals:
+    for a, b, ap in sorted(intervals):  # sorted: set order varies between runs
         a, b = max(a, lo), min(b, hi)
         if b <= a or rng.random() < p_drop:
             continue
@@ -114,7 +115,7 @@ def handoff_bins(intervals):
 
 def choose_windows(intervals, rng, n_days):
     """Together windows on n_days weekdays where the leader is observed for >= half the window."""
-    active = [d for d, m in weekday_minutes(intervals).items() if m >= 120]
+    active = sorted(d for d, m in weekday_minutes(intervals).items() if m >= 120)
     rng.shuffle(active)
     windows = []
     for day in active:
@@ -297,14 +298,23 @@ def run(args):
                          'one_week': sum(not p['weekly'] for p in plants if p['kind'] == 'positive'),
                          'movement_detectable': sum(f['movement_detectable'] for p, f in zip(plants, facts)
                                                     if p['kind'] == 'positive')},
-              'results': {}}
+              'results': {}, 'scenario_results': {}}
+    scenarios = []
+    if not args.no_scenarios:
+        used = {d for p in plants for d in [p['leader'], *p['followers']]}
+        scenarios = ps.plan_scenarios(by_week, start, starts, used, args, args.seed)
+        report['scenario_truth'] = ps.describe_plants(scenarios, start)
     for level in args.levels:
         weeks = inject(by_week, start, plants, NOISE[level])
+        if scenarios:
+            weeks = ps.inject_scenarios(weeks, scenarios, NOISE[level])
         ranks, aliases = {}, {}
         with tempfile.TemporaryDirectory() as tmp:
             history = wt.write_history(weeks, starts[:-1], ranks, aliases, tmp)
             found = wt.detect_week(weeks[start], start, ranks, aliases, history, args)
         report['results'][level] = score(plants, facts, found, ranks)
+        if scenarios:
+            report['scenario_results'][level] = ps.score_scenarios(scenarios, start, found, ranks)
         print(f'{level}: done ({time.perf_counter() - started:.0f}s)', flush=True)
     report['elapsed_seconds'] = round(time.perf_counter() - started, 1)
     return report
@@ -333,6 +343,21 @@ def table(report):
             n = r['negative']
             lines.append(f"{level:7s} {method:10s} {'negatives (FP)':24s} {n['pairs']:>4d} "
                          f"{n['accepted_as_relationship']:>7.3f} {n['grouped_in_a_snapshot']:>7.3f}")
+    if report.get('scenario_results'):
+        lines += ['', f"{'level':7s} {'method':10s} {'scenario':36s} {'n':>5s} {'recall':>7s} {'window':>7s} {'exact':>7s}"
+                      f"   (negatives: accepted, grouped)"]
+        for level, methods in report['scenario_results'].items():
+            for method, rows in methods.items():
+                for name, s in rows.items():
+                    if s['polarity'] == 'positive':
+                        vals = (s['pair_recall'], s['window_recall'], s['exact_roster_rate'])
+                        n = s['groups']
+                    else:
+                        vals = (s['accepted_as_relationship'], s['grouped_in_a_snapshot'])
+                        n = s['pairs']
+                    tag = '+' if s['polarity'] == 'positive' else '-'
+                    lines.append(f"{level:7s} {method:10s} {tag} {name:34s} {n:>5d} " + ' '.join(
+                        f'{c:>7.3f}' if c is not None else f"{'—':>7s}" for c in vals))
     return '\n'.join(lines)
 
 
@@ -345,6 +370,13 @@ def main():
     parser.add_argument('--weekly-share', type=float, default=0.5, help='Share of positives that recur weekly')
     parser.add_argument('--levels', nargs='+', default=list(NOISE), choices=list(NOISE))
     parser.add_argument('--seed', type=int, default=7)
+    parser.add_argument('--no-scenarios', action='store_true',
+                        help='Only the original plants (reproduces the first baseline run)')
+    parser.add_argument('--cohorts', type=int, default=5, help='Lecture cohorts (each with a 3-friend group)')
+    parser.add_argument('--cohort-size', type=int, default=40)
+    parser.add_argument('--flexible', type=int, default=50, help='Flexible weekly cafe meetings')
+    parser.add_argument('--cafe-groups', type=int, default=5, help='Sets of independent cafe regulars')
+    parser.add_argument('--cafe-size', type=int, default=10)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--history-weeks', type=int, default=3)
     parser.add_argument('--max-session-hours', type=float, default=24)

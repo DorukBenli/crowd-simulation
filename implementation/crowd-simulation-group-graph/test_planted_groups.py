@@ -65,6 +65,24 @@ class InjectTests(unittest.TestCase):
                          pg.inject(self.weeks, T, plants, pg.NOISE['heavy']))
 
 
+class ReproducibilityTests(unittest.TestCase):
+    def test_plan_and_noise_do_not_depend_on_python_hash_order(self):
+        """Python randomises set iteration order per process; results must not change."""
+        import subprocess
+        import sys
+        code = (
+            "import json, planted_groups as pg\n"
+            "week = {f'd{i}': {(d * 1440 + 540 + 30 * k, d * 1440 + 570 + 30 * k, f'AP{(i + k) % 5}')"
+            " for d in range(5) for k in range(5)} for i in range(200)}\n"
+            "plants = pg.plan(week, 10, 5, 0.5, 7)\n"
+            "out = pg.inject({0: week}, 0, plants, pg.NOISE['heavy'])[0]\n"
+            "print(json.dumps([plants, sorted((d, sorted(v)) for d, v in out.items())]))\n")
+        runs = {subprocess.run([sys.executable, '-c', code], capture_output=True, text=True, check=True,
+                               cwd=str(pg.bg.HERE), env={'PYTHONHASHSEED': str(seed)}).stdout
+                for seed in (1, 2, 3)}
+        self.assertEqual(len(runs), 1)
+
+
 class DescribeTests(unittest.TestCase):
     def test_movement_detectability_and_walking_windows(self):
         moving = pg.describe(plant('positive', 'F'), routine(540))           # X/Y every 30 min
