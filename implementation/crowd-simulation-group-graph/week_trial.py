@@ -97,42 +97,61 @@ def summarize(nodes, links, edges):
     }
 
 
-def run(args):
-    started = time.perf_counter()
+def week_starts(args):
     target = date.fromisoformat(args.week)
     if target.weekday() != 0:
         raise SystemExit('--week must be a Monday (YYYY-MM-DD)')
     start = target.toordinal() * 1440
-    starts = [start - k * WEEK for k in range(args.history_weeks - 1, -1, -1)]
+    return start, [start - k * WEEK for k in range(args.history_weeks - 1, -1, -1)]
+
+
+def write_history(by_week, history_starts, ranks, aliases, tmp):
+    """Recurrence history weeks, written exactly as export_dataset does. Returns their directories."""
+    history = []
+    for w in history_starts:
+        sessions, ap_ids = encode(by_week[w], ranks)
+        aliases.update({d: f'd{d}' for d in sessions})
+        states, masks, _ = bg.make_states(sessions, Counter())
+        directory = Path(tmp) / date.fromordinal(w // 1440).isoformat()
+        write_records(directory / 'states.jsonl.gz', state_records(sessions, states, masks, aliases, ap_ids))
+        pairs = rg.co_presence(masks, ap_ids, Counter())
+        write_records(directory / 'co_presence.jsonl.gz', rg.presence_records(pairs, aliases))
+        history.append(directory)
+    return history
+
+
+def detect_week(by_device, start, ranks, aliases, history, args):
+    """Both detectors on one week of {device: {(a, b, ap_name)}}; same steps as export_dataset.analyze."""
+    stats = Counter()
+    sessions, ap_ids = encode(by_device, ranks)
+    aliases.update({d: f'd{d}' for d in sessions})
+    states, masks, transitions = bg.make_states(sessions, stats)
+    movement_edges, movement_activity = bg.pair_evidence(
+        transitions, masks, args.min_shared_minutes, args.score_threshold, stats)
+    movement_nodes, movement_links = bg.group_snapshots(movement_activity, masks, states, start)
+    pairs = rg.co_presence(masks, ap_ids, stats)
+    recurrence_edges, recurrence_activity = rg.detect(pairs, masks, ap_ids, aliases, history, movement_activity, args)
+    recurrence_nodes, recurrence_links = bg.group_snapshots(recurrence_activity, masks, states, start)
+    return {'devices': len(sessions), 'stats': stats,
+            'movement': (movement_edges, movement_nodes, movement_links),
+            'recurrence': (recurrence_edges, recurrence_nodes, recurrence_links)}
+
+
+def run(args):
+    started = time.perf_counter()
+    start, starts = week_starts(args)
     parse = raw_clock_minute if args.raw_clock else bg.parse_minute
     quality = Counter()
     by_week = read_weeks(args.input, starts, parse, args.max_session_hours, quality)
 
-    ranks = {}
-    aliases = {}
+    ranks, aliases = {}, {}
     with tempfile.TemporaryDirectory() as tmp:
-        history = []
-        for w in starts[:-1]:  # recurrence history, written exactly as export_dataset does
-            sessions, ap_ids = encode(by_week.pop(w), ranks)
-            aliases.update({d: f'd{d}' for d in sessions})
-            states, masks, _ = bg.make_states(sessions, Counter())
-            directory = Path(tmp) / date.fromordinal(w // 1440).isoformat()
-            write_records(directory / 'states.jsonl.gz', state_records(sessions, states, masks, aliases, ap_ids))
-            pairs = rg.co_presence(masks, ap_ids, Counter())
-            write_records(directory / 'co_presence.jsonl.gz', rg.presence_records(pairs, aliases))
-            history.append(directory)
+        history = write_history(by_week, starts[:-1], ranks, aliases, tmp)
+        found = detect_week(by_week[start], start, ranks, aliases, history, args)
 
-        stats = Counter()
-        sessions, ap_ids = encode(by_week.pop(start), ranks)
-        aliases.update({d: f'd{d}' for d in sessions})
-        states, masks, transitions = bg.make_states(sessions, stats)
-        movement_edges, movement_activity = bg.pair_evidence(
-            transitions, masks, args.min_shared_minutes, args.score_threshold, stats)
-        movement_nodes, movement_links = bg.group_snapshots(movement_activity, masks, states, start)
-        pairs = rg.co_presence(masks, ap_ids, stats)
-        recurrence_edges, recurrence_activity = rg.detect(pairs, masks, ap_ids, aliases, history, movement_activity, args)
-        recurrence_nodes, recurrence_links = bg.group_snapshots(recurrence_activity, masks, states, start)
-
+    stats = found['stats']
+    movement_edges, movement_nodes, movement_links = found['movement']
+    recurrence_edges, recurrence_nodes, recurrence_links = found['recurrence']
     baseline = {(n['window'], tuple(n['members'])) for n in movement_nodes}
     result = {
         'week': args.week, 'clock': 'raw (uncorrected)' if args.raw_clock else 'campus (corrected)',
@@ -140,7 +159,7 @@ def run(args):
         'parameters': {k: getattr(args, k) for k in ('max_session_hours', 'min_shared_minutes', 'score_threshold',
                                                       'recurrence_days', 'recurrence_minutes', 'recurrence_threshold')},
         'input_quality': dict(quality),
-        'target_week': {'devices': len(sessions), 'devices_with_known_bins': stats['devices_with_known_bins'],
+        'target_week': {'devices': found['devices'], 'devices_with_known_bins': stats['devices_with_known_bins'],
                         'known_device_bins': stats['known_device_bins'],
                         'ambiguous_device_bins': stats['ambiguous_device_bins'],
                         'stable_ap_transitions': stats['stable_ap_transitions']},
