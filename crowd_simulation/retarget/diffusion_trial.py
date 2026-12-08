@@ -184,7 +184,8 @@ def run(args):
         torch.set_num_threads(1)
     train, holdout, info = load_tracks(args.data_dir, steps=20)
     started = perf_counter()
-    model, training = fit(train, epochs=args.epochs, seed=args.seed, device=args.device)
+    model, training = fit(train, epochs=args.epochs, seed=args.seed, device=args.device,
+                          hidden=getattr(args, "hidden", 128))
     training["elapsed_s"] = perf_counter() - started
     checkpoint = getattr(args, "save_checkpoint", None)
     if checkpoint is not None:
@@ -203,6 +204,7 @@ if __name__ == "__main__":
     parser.add_argument("--data-dir", required=True, type=Path)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--epochs", default=30, type=int)
+    parser.add_argument("--hidden", default=128, type=int, help="Hidden width in both denoiser layers")
     parser.add_argument("--seed", default=17, type=int)
     parser.add_argument("--draws", default=16, type=int)
     parser.add_argument("--steps", default=16, type=int)

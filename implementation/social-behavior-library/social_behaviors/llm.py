@@ -99,8 +99,12 @@ class SemanticClient:
     def interpret(self, records):
         require(1<=len(records)<=8,'Batch requires 1..8 records')
         public=[public_record(r,'r'+str(i)) for i,r in enumerate(records)]
-        payload={'model':self.model,'instructions':PROMPT,'input':json.dumps(public,ensure_ascii=True),
-                 'text':{'format':{'type':'json_schema','name':'movement_interpretations','strict':True,'schema':BATCH_SCHEMA}},
+        return self.structured('movement_interpretations', PROMPT, json.dumps(public,ensure_ascii=True),
+                               BATCH_SCHEMA, lambda result: validate_interpretations(result,public))
+
+    def structured(self, name, instructions, user_input, schema, validate):
+        payload={'model':self.model,'instructions':instructions,'input':user_input,
+                 'text':{'format':{'type':'json_schema','name':name,'strict':True,'schema':schema}},
                  'max_output_tokens':self.output_limit,'reasoning':{'effort':'none'},'store':False,
                  'service_tier':'default'}
         # A byte per input token plus 4096 framing tokens, a 2x input-price allowance
@@ -114,7 +118,7 @@ class SemanticClient:
             if cache.exists():
                 entry=read_json(cache)
                 require(entry['request_sha256']==key,'Cache key mismatch')
-                validate_interpretations(entry['result'],public)
+                validate(entry['result'])
                 return {'result':entry['result'],'cache_hit':True,'usage':self.usage()}
             if self.client is None:
                 from openai import OpenAI
@@ -153,7 +157,7 @@ class SemanticClient:
                     require(getattr(response,'status',None)=='completed','Response incomplete or refused')
                     require(bool(response.output_text),'Response has no structured text')
                     result=json.loads(response.output_text)
-                    validate_interpretations(result,public)
+                    validate(result)
                 except Exception as error:
                     row['status']='invalid_output'
                     row['error_type']=type(error).__name__

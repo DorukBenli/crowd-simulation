@@ -75,9 +75,9 @@ class CampusBridgeDiffusion(BridgeDiffusion):
         return model
 
 
-def fit(paths, *, epochs=30, seed=17, device="cpu", batch_size=256, min_chord=.25):
+def fit(paths, *, epochs=30, seed=17, device="cpu", batch_size=256, min_chord=.25, hidden=128):
     """Fit a velocity-parameterized Gaussian DDPM on [N,T,2] metric track windows."""
-    return _fit(paths, epochs, seed, device, batch_size, min_chord)
+    return _fit(paths, epochs, seed, device, batch_size, min_chord, hidden=hidden)
 
 
 def fit_campus(paths, guides, pretrained, *, epochs=30, seed=17, device="cpu", batch_size=256,
@@ -94,7 +94,7 @@ def fit_campus(paths, guides, pretrained, *, epochs=30, seed=17, device="cpu", b
     return _fit(paths, epochs, seed, device, batch_size, min_chord, guides, pretrained)
 
 
-def _fit(paths, epochs, seed, device, batch_size, min_chord, guides=None, pretrained=None):
+def _fit(paths, epochs, seed, device, batch_size, min_chord, guides=None, pretrained=None, hidden=128):
     if epochs < 1 or batch_size < 1 or not math.isfinite(min_chord) or min_chord <= 0:
         raise ValueError("epochs, batch size and minimum chord must be positive")
     paths = torch.as_tensor(paths, device=device, dtype=torch.float32).detach()
@@ -123,7 +123,7 @@ def _fit(paths, epochs, seed, device, batch_size, min_chord, guides=None, pretra
     # Initialize parameters on CPU without changing the caller's RNG state.
     with torch.random.fork_rng(devices=[]):
         torch.default_generator.manual_seed(seed)
-        model = (BridgeDiffusion(paths.shape[1]) if pretrained is None
+        model = (BridgeDiffusion(paths.shape[1], hidden=hidden) if pretrained is None
                  else CampusBridgeDiffusion.from_public(pretrained)).to(device)
     model.residual_mean.copy_(local.mean(0, keepdim=True))
     model.residual_scale.copy_((local - model.residual_mean).square().mean((0, 1), keepdim=True)

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus animation study</title>
+<style>
+body{font:17px/1.5 system-ui,sans-serif;max-width:1150px;margin:auto;padding:2rem;color:#183345;background:#f8f9f8}
+main{margin-top:2rem} section{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0;flex:1 1 230px}
+video{width:100%;background:#172834} button{padding:.65rem 1rem;margin:.3rem .4rem .3rem 0;font:inherit;cursor:pointer}
+nav{margin-top:2rem} figcaption{font-weight:650} [hidden]{display:none}
+</style>
+<main><h1>Campus animation study</h1><p id="progress"></p><h2 id="prompt"></h2>
+<section id="media"></section><div id="answers"></div>
+<nav><button id="skip">Skip trial</button><button id="finish">Stop and save responses</button></nav>
+<p id="status" role="status"></p></main>
+<script>
+"use strict";
+const trials = /*TRIALS*/null;
+const prompts = {abx:"Does X belong with A or B?", identification:"Which clip appears to follow an observed routine?",
+  preference:"Which clip looks more believable?", rating:"How believable is this clip? (1 = least, 7 = most)"};
+const code = crypto.randomUUID();
+const responses = [];
+let index = 0, stopped = false;
+function save() {
+  const result = {design_id:"DESIGN_ID",response_code:code,complete:index === trials.length,responses};
+  const link = document.createElement("a");
+  const url = URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:"application/json"}));
+  link.href = url; link.download = "responses-" + code + ".json"; link.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+function finish() {
+  if (stopped) {save();return;}
+  stopped = true;
+  for (const id of ["progress","prompt","media","answers","skip"]) document.getElementById(id).hidden=true;
+  document.querySelectorAll("video").forEach(v=>v.pause());
+  document.getElementById("finish").textContent="Download responses again";
+  document.getElementById("status").textContent="Your response code is " + code + ".";
+  save();
+}
+function answer(choice) {
+  if (stopped) return;
+  const row=trials[index];
+  responses.push({trial:row.trial,task:row.task,clips:row.clips,choice,skipped:choice===null});
+  index++;
+  if (index===trials.length) finish(); else show();
+}
+function show() {
+  const row=trials[index], media=document.getElementById("media"), buttons=document.getElementById("answers");
+  media.replaceChildren(); buttons.replaceChildren();
+  document.getElementById("status").textContent="";
+  document.getElementById("progress").textContent="Trial " + (index+1) + " of " + trials.length;
+  document.getElementById("prompt").textContent=prompts[row.task];
+  row.clips.forEach((path,i)=>{
+    const f=document.createElement("figure"), label=document.createElement("figcaption"), v=document.createElement("video");
+    label.textContent=row.task==="rating" ? "Clip" : "ABX"[i];
+    v.controls=true; v.preload="metadata";
+    v.onerror=()=>{document.getElementById("status").textContent="A clip could not be played. Skip this trial or stop and save your responses.";};
+    v.src=path;
+    f.append(label,v); media.append(f);
+  });
+  const choices=row.task==="rating" ? [1,2,3,4,5,6,7] : ["A","B"];
+  choices.forEach(choice=>{
+    const b=document.createElement("button"); b.textContent=choice; b.onclick=()=>answer(choice); buttons.append(b);
+  });
+}
+document.getElementById("skip").onclick=()=>answer(null);
+document.getElementById("finish").onclick=finish;
+show();
+</script></html>

@@ -32,7 +32,7 @@ def mask_signature(mask):
 
 def load_public(path):
     saved = torch.load(path, map_location="cpu", weights_only=True)
-    prior = BridgeDiffusion(saved["window"])
+    prior = BridgeDiffusion(saved["window"], hidden=saved["model_state_dict"]["denoiser.0.weight"].shape[0])
     prior.load_state_dict(saved["model_state_dict"])
     return prior.eval()
 
@@ -73,7 +73,8 @@ def load_model(path, mask):
     checkpoint = torch.load(path, map_location="cpu", weights_only=True)
     if checkpoint["format"] != 1 or checkpoint["map_training"]["mask"] != mask_signature(mask):
         raise ValueError("Checkpoint and walkway map differ. Use the map on which this model was fitted.")
-    model = CampusBridgeDiffusion(checkpoint["window"])
+    model = CampusBridgeDiffusion(checkpoint["window"],
+                                 hidden=checkpoint["model_state_dict"]["denoiser.0.weight"].shape[0])
     model.load_state_dict(checkpoint["model_state_dict"])
     return model.eval(), checkpoint
 

@@ -6,6 +6,8 @@ The sections follow the twelve work items in §6 of the *Behaviour Retargeting R
 
 ## Starting point in the Wi-Fi folder
 
+**Implementation audit, 7 December 2026.** The corrected-campus noon milestone runs end to end on synthetic routines. This pass completed 22 existing checklist entries. The [project report](reports/behaviour-retargeting.md#corrected-campus-noon-release) records the measured results and remaining empirical questions. The [run guide](crowd_simulation/retarget/README.md#run-the-corrected-campus-noon-release) rebuilds the outputs.
+
 | Existing asset | Where to pick up the work |
 | --- | --- |
 | Raw input and six-week experiment | The Sabancı CSV is in [data/](data/). The saved extraction spans 22 weekly directories. The [pipeline configuration](pipeline/behavior-library/config.json) selects four training weeks beginning 17 October 2016 and two later weeks beginning 14 November. |
@@ -80,17 +82,19 @@ Extend the [existing miner](implementation/social-behavior-library/social_behavi
 
 ## WI-4 · Build scene descriptions for the three campuses
 
+**7 December evidence.** The [scene schema and validator](crowd_simulation/retarget/campus_scene.py) cover metre geometry, typed regions, floors, capacity in 96 quarter-hours, travel times, timetable boundaries and field provenance. The [UPC converter](crowd_simulation/retarget/upc_scene.py) verified 247 polygons and preserved every AP clock. Three fully annotated campus descriptors, indoor measurements and the external calendars remain open.
+
 Use the [Sabancı place resolver](implementation/social-behavior-library/social_behaviors/campus_places.py) for names and aliases. The current schematic map needs measured or documented geometry before it can supply walking times.
 
 The [existing 3D model and map inventory](reports/behaviour-retargeting.md#campus-scene-inventory) identifies the available campus exterior, labelled buildings and the missing indoor measurements.
 
-- [ ] Define a common scene schema for regions, place types, building/floor, geometry, capacity over time, travel-time matrix and timetable. Record the source of each field.
+- [x] Define a common scene schema for regions, place types, building/floor, geometry, capacity over time, travel-time matrix and timetable. Record the source of each field.
 - [ ] Verify Sabancı room names and access-point aliases against plans. Digitise room regions and connect doors, stairs and outdoor paths. Record unmapped or ambiguous rooms.
 - [x] Extract grey paving inside the campus boundary from the 2022 Sabancı site plan and use it for outdoor point-to-point routing up to the Main Gate (9). [Walkway map](reports/campus-walkways.html)
 - [ ] For the live pilot, survey the two outdoor branches between the Information Center and FENS. Pair timestamped, independently verified walks with controller event and arrival times, including stationary and missing-observation periods. Check AP-to-segment coverage and compare against the prior-only route probabilities. For the indoor extension, reconcile the 2020 FASS annex and 2025 reconstruction with the relevant deployment date. [Map, prototype and validation design](reports/behaviour-retargeting.md#real-time-movement-and-2d-trajectories)
 - [ ] Compute floor-aware walking times for Sabancı. Vary speed and vertical traversal penalties, then compare the ordering of predicted travel times with well-supported training-period handoff gaps.
 - [ ] Encode the autumn 2016 teaching slots from the timetable. If unavailable, infer boundaries from training-week classroom occupancy and record the fallback.
-- [ ] Convert UPC’s per-floor coverage rasters into access-point polygons. Verify that polygon areas reproduce the source cell counts and preserve the original irregular observation timestamps.
+- [x] Convert UPC’s per-floor coverage rasters into access-point polygons. Verify that polygon areas reproduce the source cell counts and preserve the original irregular observation timestamps.
 - [ ] Have two annotators independently label the functions of UPC’s 24 buildings and mixed-use floors. Record initial agreement, disagreements and adjudicated labels.
 - [ ] Map the seven IIIT-Delhi buildings to the common types, connect their entrances with walking paths, and use the institute calendar to select one semester. Set teaching-week and holiday rules for both external campuses.
 - [ ] Collect public room capacities. Resolve the plan’s maximum-count fallback versus the spec’s 95th-percentile UPC fallback before fitting. Identify any target-derived capacity in the transfer protocol and restrict estimates to the designated calibration period.
@@ -100,29 +104,35 @@ The [existing 3D model and map inventory](reports/behaviour-retargeting.md#campu
 
 ## WI-5 · Build and validate the constrained binding solver
 
+**7 December evidence for WI-5.** All nine implementation and synthetic benchmark tasks have runnable code. The 24-person planted case recovered 100% of visits, versus 66.7% without travel cost and 83.3% without capacity. The largest replicated scene revealed beam sensitivity and lower recovery. The solver offers hierarchy, source dwell and source-transition costs. Its handoff likelihood uses an authored measurement-error scale. The hypothesis about real transfer remains open. [Fold runner](crowd_simulation/retarget/bind_days.py) · [Benchmarks](reports/behaviour-retargeting.md#binding-and-synthetic-transfer)
+
 Use the slot representation and replay interface in the [asset builder](implementation/social-behavior-library/social_behaviors/pattern_assets.py). The new solver must choose destinations for a population whose routines compete for the same rooms at the same times.
 
-- [ ] Implement two assignment inputs. The primary input is a whole-day template with repeated-place identities. The comparison assembles a day by chaining short motifs. Emit both in the same bound-schedule format.
-- [ ] Define the semantic substitution cost. Compare the authored type hierarchy with the source-data alternatives in the documents (type transitions and differences in dwell distributions). Fit costs on source training data.
-- [ ] Generate candidate assignments per template with beam search. Enforce that repeated slots use the same region and distinct slots use different regions. Score candidate walks using the handoff-gap likelihood from WI-3.
-- [ ] Precompute occupancy by region and time for each candidate. Build the time-indexed integer program in HiGHS with population demand, a penalty for capacity overflow and a term controlling changes to the source mix of day plans.
-- [ ] Implement the timetable warp from source teaching slots to target slots. Add switches to disable the warp and to fix the template mixture so their effects can be measured independently.
-- [ ] Implement a greedy assignment, an LP relaxation with rounding and capacity repair, and a Lagrangian solver. Return the same bindings, schedules, feasibility statistics and runtime measurements for each.
-- [ ] Bind members of a shared group event to compatible regions and times. Test repeated meetings and overlapping rosters. Count events dropped because members are missing.
-- [ ] Build a synthetic campus with a known assignment. Test recovery, capacity feasibility and same-seed determinism. Remove travel cost and capacity cost separately, then run semantic-only and random type-consistent assignment.
-- [ ] Benchmark solver runtime, beam width, optimality gaps and overflow as the population and scene grow. Write up the single-slot transportation special case and report any broader complexity result only if proved.
+- [x] Implement two assignment inputs. The primary input is a whole-day template with repeated-place identities. The comparison assembles a day by chaining short motifs. Emit both in the same bound-schedule format.
+- [x] Define the semantic substitution cost. Compare the authored type hierarchy with the source-data alternatives in the documents (type transitions and differences in dwell distributions). Fit costs on source training data.
+- [x] Generate candidate assignments per template with beam search. Enforce that repeated slots use the same region and distinct slots use different regions. Score candidate walks using the handoff-gap likelihood from WI-3.
+- [x] Precompute occupancy by region and time for each candidate. Build the time-indexed integer program in HiGHS with population demand, a penalty for capacity overflow and a term controlling changes to the source mix of day plans.
+- [x] Implement the timetable warp from source teaching slots to target slots. Add switches to disable the warp and to fix the template mixture so their effects can be measured independently.
+- [x] Implement a greedy assignment, an LP relaxation with rounding and capacity repair, and a Lagrangian solver. Return the same bindings, schedules, feasibility statistics and runtime measurements for each.
+- [x] Bind members of a shared group event to compatible regions and times. Test repeated meetings and overlapping rosters. Count events dropped because members are missing.
+- [x] Build a synthetic campus with a known assignment. Test recovery, capacity feasibility and same-seed determinism. Remove travel cost and capacity cost separately, then run semantic-only and random type-consistent assignment.
+- [x] Benchmark solver runtime, beam width, optimality gaps and overflow as the population and scene grow. Write up the single-slot transportation special case and report any broader complexity result only if proved.
 
 **Done when** a solver library and benchmark report exist, the full solver recovers over 90% of planted slot types in the spec’s test, and recovery drops when travel time or capacity is removed. E1 then tests the research plan’s criterion that the full solver significantly outperforms the preregistered ablations.
 
 ## WI-6 · Implement the baselines and reference models
 
+**7 December evidence.** B1, both B2 orders, B4, G1 and G2 emit observer-ready schedule rows. B4 fits weights over four authored occupant roles and timetable variants using source hourly occupancy. The [synthetic E1 rehearsal](crowd_simulation/retarget/synthetic_transfer.py) runs both population swaps. The [E3 weekday oracle](crowd_simulation/retarget/weekday_oracle.py) passes irregular UPC and ten-minute IIIT fixtures. Historical E1, E3 teaching-week evaluation, the remaining competitors and common-budget fitting logs remain outstanding.
+
 Start with B4 and the E1 oracle for the pilot. Existing [transition evaluation](implementation/social-behavior-library/social_behaviors/pattern_eval.py) can supply checks for B2.
 
+The [classical and neural gravity models](crowd_simulation/retarget/gravity_baseline.py) also run on synthetic flows and preserve supplied origin totals. The B6 item below retains the empirical OD evaluation.
+
 - [ ] Define a shared schedule schema, scene input, seed interface and scoring path. Give each generator the inputs permitted for its condition. Give flow-only methods an origin–destination output.
-- [ ] **B4, calibrated timetable.** Build the LBNL-style occupant-type × space-type generator. Sample arrivals, classes, lunch, meetings and departures. Fit its parameters to hourly occupancy in the training data.
+- [x] **B4, calibrated timetable.** Build the LBNL-style occupant-type × space-type generator. Sample arrivals, classes, lunch, meetings and departures. Fit its parameters to hourly occupancy in the training data.
 - [ ] **E1 oracle.** Run the proposed method with a library trained on partition A *inside* the held-out region during training weeks. Verify that evaluation still uses partition B in later weeks, and reverse the roles for the swap.
-- [ ] **B1, random destinations.** Sample type-consistent goals, arrivals and dwell durations from the source training distributions. Check generated schedules for valid region types and time order.
-- [ ] **B2, Markov schedules.** Adapt the existing first- and second-order transition counts to place types. Add backoff for unseen contexts and sample dwell times independently by type.
+- [x] **B1, random destinations.** Sample type-consistent goals, arrivals and dwell durations from the source training distributions. Check generated schedules for valid region types and time order.
+- [x] **B2, Markov schedules.** Adapt the existing first- and second-order transition counts to place types. Add backoff for unseen contexts and sample dwell times independently by type.
 - [ ] **B3, LLM agendas.** Build prompts from the scene, timetable, weekday and role. Implement the proposed open-weight and API variants, fix model versions and seeds, validate JSON and travel feasibility, and record repairs and dropped agendas.
 - [ ] **B5, Nomad-style transfer.** Use the WI-0 code-availability finding to choose a released implementation or a documented adaptation. Fit relative transitions on source data and ground them on the target with exploration and return.
 - [ ] **B6, gravity models.** Fit gravity and deep-gravity origin–destination models. Evaluate them on flow metrics where real origin–destination counts exist. Record their eligibility separately when selecting a best baseline for each metric.
@@ -133,16 +143,18 @@ Start with B4 and the E1 oracle for the pilot. Existing [transition evaluation](
 
 ## WI-7 · Compile schedules into timing-preserving crowd animation
 
+**7 December evidence.** The outdoor compiler, three dwell rules and quantile rendezvous have delayed-arrival, group-window, prefix-preservation and deterministic replay tests. The travel table uses length and released population as a density proxy. Held-out seeds met the one-percentage-point calibration tolerance in 11 of 24 conditions. Blender is the verified pilot renderer. A 3,000-agent synthetic day from 06:00 to 15:05 took 4.19 seconds with graph routing and 21.99 seconds with flow. The full physical throughput test still requires local avoidance and corridor and crossing tests. Indoor Recast/Detour links, formations, measured local densities and production playback remain open. [Timing results](reports/behaviour-retargeting.md#comparison-across-populations-and-timing-controllers)
+
 Use the current [campus schedule compiler](implementation/social-behavior-library/social_behaviors/campus_assets.py) as a reference for event order and the [group planner](implementation/social-behavior-library/social_behaviors/planner.py) for roster changes. Full navigation work follows the routine-transfer decision in WI-9.
 
 - [x] Pilot endpoint-conditioned diffusion on measured public paths and compare projected proposals with a graph planner on the same two-agent schedules. At the campus fork both deadline-aware planners met 139 of 192 appointments on CPU and on the Colab L4. [Experiment and limits](reports/behaviour-retargeting.md#wi-7-diffusion-pilot)
 - [x] Fine-tune the trajectory model on the approved campus walkways up to Gate 9. Verify every segment on held-out trips and expose sample routes in the campus map. All 512 executed walks stayed on the paving. [Campus-wide model and checks](reports/behaviour-retargeting.md#campus-wide-map-conditioned-diffusion)
 
-- [ ] Define the schedule-to-trajectory contract. Log planned and realised arrival, departure, region, route position, group roster and event window so E4 can compare them directly.
+- [x] Define the schedule-to-trajectory contract. Log planned and realised arrival, departure, region, route position, group roster and event window so E4 can compare them directly.
 - [ ] Build the deterministic headless navigation core with Recast/Detour and reciprocal collision avoidance. Connect indoor and outdoor navigation with doors and floor-change links. Use timers for agents staying inside rooms.
-- [ ] Implement meet, socialise, join, leave, split, merge, walk together and disperse. Test roster transitions, rendezvous windows and walking formations under congestion.
-- [ ] Reconcile the controller lists before freezing E4. The plan proposes slack absorption, pre-compensation and online quantile coupling. The spec proposes arrival-anchored dwell with travel-time budgets and makes pre-compensation optional. Record which mechanisms will be compared and why.
-- [ ] Implement a naïve scheduled clock and the agreed alternatives behind one interface. Create a delayed-arrival fixture that distinguishes each controller’s behaviour. The written naïve and slack rules coincide when planned end equals planned start plus sampled dwell and clipping is identical.
+- [ ] Implement meet, socialise, join, leave, split, merge, walk together and disperse. Test roster transitions, rendezvous windows and walking formations under congestion. Shared routing now runs for co-departing roster members, with individual admissions and separate onward routes when clocks or destinations diverge. [Group prediction results](reports/behaviour-retargeting.md#one-route-prediction-per-walking-group)
+- [x] Reconcile the controller lists before freezing E4. The plan proposes slack absorption, pre-compensation and online quantile coupling. The spec proposes arrival-anchored dwell with travel-time budgets and makes pre-compensation optional. Record which mechanisms will be compared and why.
+- [x] Implement a naïve scheduled clock and the agreed alternatives behind one interface. Create a delayed-arrival fixture that distinguishes each controller’s behaviour. The written naïve and slack rules coincide when planned end equals planned start plus sampled dwell and clipping is identical.
 - [ ] For the proposed arrival-anchored controller, estimate travel-time quantiles by leg length and density. Validate the fraction of late arrivals on separate pilot runs, log waiting near anchored events, and write down the assumptions behind the timing bound.
 - [ ] Test zero-noise dwell preservation, deterministic trajectory hashes, circle crossings, corridor traffic and full-day throughput. Benchmark the spec’s proposed target of roughly 3,000 agents in 30 minutes on one server node.
 - [ ] Choose Unreal or Unity for playback. Import the headless trajectories, add locomotion, idle clips and level of detail, and verify that the renderer keeps route order and group events at their recorded times.
@@ -157,8 +169,8 @@ Start this while WI-3 and WI-4 are taking shape. The tests and pre-registration 
 - [x] Build the UPC and IIIT-Delhi observation operators. UPC samples each coverage cell on its own irregular clock. IIIT takes each building’s maximum across ten minute readings. Verified with [boundary and counting fixtures](crowd_simulation/retarget/tests/test_aggregate.py). The [usage guide](crowd_simulation/retarget/README.md) covers both operators and the campus replay adapter.
 - [x] Run a middle-stop timing-shuffle control on linked and independent synthetic routines and on a training-selected Sabancı route in the validation week. Compare joint and per-stop distances, check ordinary training-week variation, and run a paired synthetic doorway replay. [Findings and reproduction commands](reports/behaviour-retargeting.md#timing-pilot)
 - [x] Extend the control to every training-eligible exact three-stop route on the fitted proxy split. Of 488 routes, 79 had enough validation observations, and 35 of those scored better with intact timing. [Coverage and all-route results](reports/behaviour-retargeting.md#all-eligible-three-stop-routes)
-- [ ] Implement sequence and flow metrics for motif shapes, daily distinct places, popularity ranks and overlap of origin–destination counts. Implement dwell Wasserstein distance with censoring, sliced Wasserstein distance for joint durations, and group size and lifetime distances.
-- [ ] Implement occupancy-profile distance, normalised error and peak-time error. Fix units, smoothing, shared supports and seeds. Check identical inputs, disjoint supports and the uncensored limit against known answers.
+- [x] Implement sequence and flow metrics for motif shapes, daily distinct places, popularity ranks and overlap of origin–destination counts. Implement dwell Wasserstein distance with censoring, sliced Wasserstein distance for joint durations, and group size and lifetime distances.
+- [x] Implement occupancy-profile distance, normalised error and peak-time error. Fix units, smoothing, shared supports and seeds. Check identical inputs, disjoint supports and the uncensored limit against known answers.
 - [x] Implement the fraction of the best-baseline-to-oracle gap closed, **G**. The [pilot scorer](crowd_simulation/retarget/pilot_score.py) selects the eligible baseline per metric using validation distances. It reports undefined counts and leaves the exploratory four-metric composite empty if any component is unestimable. [Scoring tests](crowd_simulation/retarget/tests/test_pilot_score.py)
 - [ ] Implement real-week noise floors by metric, region and motif as applicable. Bootstrap whole pseudo-person histories for Sabancı and report simulation-seed variability separately. Define uncertainty for aggregate-only targets in terms of their observable units.
 - [ ] Freeze the E1 primary composite of motif-shape divergence, censor-aware dwell distance, origin–destination distance and occupancy distance. Record eligible fold counts, the proposed minimum of 500 test-week device-days per evaluated partition/region, exclusions and the decision threshold.
@@ -167,11 +179,13 @@ Start this while WI-3 and WI-4 are taking shape. The tests and pre-registration 
 
 **Done when** the metric and sensor fixtures pass, each method is scored through the same implementation, and the pre-registration hash predates confirmatory E1/E3 evaluation.
 
-The [four pilot metrics](crowd_simulation/retarget/pilot_metrics.py) cover motif-shape divergence, right-censored dwell distance, directed origin–destination flow and occupancy timing. The complete WI-8 metric inventory also requires group metrics, place-ranking metrics, peak-time error, the fold-specific support rules and uncertainty estimates.
+The [four pilot metrics](crowd_simulation/retarget/pilot_metrics.py) cover motif-shape divergence, right-censored dwell distance, directed origin–destination flow and occupancy timing. The [additional metrics](crowd_simulation/retarget/evaluation.py) now cover distinct-place counts, matched-place Kendall τ-b, rank-frequency JSD, group size and lifetime W1, occupancy NRMSE and 15-minute-smoothed peak error. Whole-history bootstrap and week-pair noise-floor calculations have analytic tests. Fold-specific supports, noise floors and uncertainty estimates still need to be established for the empirical protocol.
 
 ## WI-9 · Run E1–E4 and make the research decision
 
 **Validation-week pilot**
+
+The 7 December FENS rehearsal produced 56 synthetic validation identity-days per swap. The four-component G was undefined in both because the occupancy oracle lost to the timetable. The outdoor physical sweep ran 240 conditions using 12–96 agents and five seeds. The separate quantile audit used disjoint fitting and validation seeds. The items below track the empirical experiments. [Results](reports/behaviour-retargeting.md#corrected-campus-noon-release)
 
 - [ ] Pick the best-covered eligible Sabancı building using the agreed eligibility rule. On the validation week, compare the full binder, B4 and the in-region oracle. Save the three distances, denominator, G and a per-place-type breakdown.
 - [ ] Inspect the largest errors in place typing, candidate assignments and template mix. The spec proposes positive pilot G before expanding the run. Record how an undefined or nonpositive pilot result was handled and freeze changes before confirmatory testing.
@@ -202,10 +216,12 @@ The [four pilot metrics](crowd_simulation/retarget/pilot_metrics.py) cover motif
 
 ## WI-10 · Run the perceptual study E5
 
+**7 December evidence.** The [offline instrument](crowd_simulation/retarget/perception_trials.py) builds matched, blinded sessions and a separate scoring key. Software fixtures tested independent takes, attention, order and the exported response-to-condition join. Participant sessions await approval.
+
 - [ ] Confirm WI-1 human-subjects approval. Define five stimulus conditions: two held-out real weeks, retargeted routines, LLM schedules (B3) and timetable schedules (B4).
 - [ ] Render each condition through the same navigation, characters, camera paths and lighting. Prepare six wide time-lapse clips and six individual or group follow-shots per condition, with matching encoding and no identifying labels.
-- [ ] Build the ABX discrimination task, where viewers match a clip X to A or B. Include a real-week versus real-week control so the experiment measures how distinguishable two genuine weeks already are.
-- [ ] Build a separate two-alternative “which is real?” task and a seven-point believability rating. Counterbalance presentation order, add attention checks and test that the response log identifies the clip and condition correctly.
+- [x] Build the ABX discrimination task, where viewers match a clip X to A or B. Include a real-week versus real-week control so the experiment measures how distinguishable two genuine weeks already are.
+- [x] Build a separate two-alternative “which is real?” task and a seven-point believability rating. Counterbalance presentation order, add attention checks and test that the response log identifies the clip and condition correctly.
 - [ ] Pilot the study (the spec suggests around 20 participants). Use pilot data to choose the equivalence margin and power the main study. Freeze the sample size, exclusions and analysis rules before main recruitment.
 - [ ] Recruit naïve viewers and crowd/animation experts. Record Sabancı familiarity, apply the prespecified exclusions and track the eligible sample in each group.
 - [ ] Analyse discrimination separately from identification and ratings. Fit the planned mixed-effects model with participant and clip effects. Test whether the discrimination difference between real–retargeted and real–real falls inside the equivalence margin.
@@ -215,7 +231,7 @@ The [four pilot metrics](crowd_simulation/retarget/pilot_metrics.py) cover motif
 
 ## WI-11 · Write the paper, produce the video and package the release
 
-- [ ] Build a claim-to-evidence table. Link each proposed abstract and contribution claim to an experiment, figure, table or proved proposition. Narrow claims that lack supporting evidence.
+- [x] Build a claim-to-evidence table. Link each proposed abstract and contribution claim to an experiment, figure, table or proved proposition. Narrow claims that lack supporting evidence.
 - [ ] Draft the representation, constrained binding, timing-preserving compilation and evaluation sections. Explain what can be inferred from five-minute device observations and what the aggregate external counts can establish.
 - [ ] Assemble the supplement with full metric definitions, annotation agreement, split manifests, per-fold and per-type results, baseline fitting curves, solver runtimes, sensitivity analyses and negative results.
 - [ ] Produce the video: a day-long time-lapse, an individual follow-shot, a group event, a matched real replay versus retargeted comparison, and a solver ablation. Label game-level or other unmeasured demonstrations as qualitative.

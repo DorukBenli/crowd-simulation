@@ -15,9 +15,11 @@ def _records(path, records):
     return dict(rows=len(records), sha256=hashlib.sha256(packed).hexdigest(), bytes=len(packed))
 
 
-def synthetic_extraction(root, config):
+def synthetic_extraction(root, config, *, include_validation=False):
     extraction = root / "synthetic"
-    weeks, _ = week_split(config)
+    weeks, validation = week_split(config)
+    if include_validation:
+        weeks = [*weeks, validation]
     names = {"a": "FASS_1001", "alias": "FASS_1001_AP2", "b": "FASS_Cafe",
              "c": "FENS_2001", "d": "FENS_Amfi", "e": "FENS_Merdiven"}
     people = []
@@ -36,7 +38,7 @@ def synthetic_extraction(root, config):
             runs = []
             for day in range(7):
                 t = day * 288
-                start = 72 + 12 * (i // 2) + day % 3
+                start = 72 + 12 * (i // 2) + day % 3 + (2 if week == validation else 0)
                 dwell = 5 + day % 3
                 # An AP alias within a stay, two returns, a masked excursion,
                 # one unknown bin and a long personal stationary observation.

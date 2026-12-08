@@ -13,6 +13,80 @@ The project asks whether a routine learned from campus Wi-Fi can be assigned to 
 
 [Reproduction commands](#reproduce-the-pilot) · [Search and screening record](#search-and-screening-record) · [Prior editions](#prior-editions) · [Project TODO](../behaviour-retargeting-todo.md) · [Student reading assignment](../student-pilot-brief.md)
 
+## Corrected campus noon release
+
+On 7 December 2026 the synthetic WI-3 library drove a two-class release on the corrected Blender walkmesh. Every pair shares one sampled Monday timing vector and retains its classroom → café → same classroom sequence. The class-release event shifts the first departure to noon. Speeds range from 1.15 to 1.55 m/s. Engineering and the School of Languages serve as the class exits. The University Centre and Library forecourts serve as authored lunch stands. The Arts and Social Sciences marker lies on a separate component of the current mesh. Building functions, population, service rates, pair rosters and travel speeds in this experiment are scenario inputs.
+
+The University Centre entrance serves one person every eight seconds at its ordinary rate. From noon to 12:20 the slowdown multiplies service time by four. The other entrance admits without delay. Arrivals enter a FIFO queue, with ties broken by agent ID. Queue length counts people waiting to start service. Lunch lateness measures positive delay between planned arrival and actual admission. Retained group dwell is the time all members shared the planned location inside the planned meeting window, divided by the planned duration and pooled across pairs. [Execution](../crowd_simulation/retarget/noon_simulation.py) · [Commands and track format](../crowd_simulation/retarget/README.md#run-the-corrected-campus-noon-release)
+
+### One route prediction per walking group
+
+The default executor draws one route from the corrected-campus checkpoint for roster members who are ready to leave the same anchor at the same instant for the same next anchor. Each member follows the shared centreline at the slowest member’s preferred speed. An entrance event triggers one new draw for the party from its current position. Each person receives a separate FIFO admission. Different onward destinations or departure times split the party. In an imported schedule, retained meeting rosters apply to the walks into and out of the corresponding visit. This is an assumption about co-travel, and member spacing remains unmodelled.
+
+On seed 73, 24 people in 12 pairs walked to lunch and back. The flow model made 24 calls for 48 person-legs. In the matched individual-routing run it made 48 calls. The shared-route run had a peak queue of six, mean lunch lateness of 117.0 seconds and 91.7% retained group dwell. All 24 walkers completed their planned visit order. The six-person bound-schedule replay used 20 calls for 30 person-legs, including ten shared decisions. [Decisions and tracks](../output/noon/shared/paired.json) · [Matched individual run](../output/noon/shared/individual.json) · [Bound-schedule replay](../output/noon/shared/bound.json) · [Shared-route Blender replay](../output/noon/shared/noon-flow.blend)
+
+### Earlier individual-routing comparison
+
+The comparison below, its figure and the five-seed sweep used one route decision per walker. The paired runner reproduces this mode with `--individual-routes`.
+
+| Seed 73, 24 agents, scheduled departures | Graph | Scene flow |
+|---|---:|---:|
+| Maximum entrance queue, people | 7 | 5 |
+| Mean lunch queue wait, seconds | 52.9 | 42.5 |
+| Mean lunch lateness, seconds | 76.5 | 90.4 |
+| Retained group dwell | 93.2% | 92.0% |
+| Route-order violations / completely missed windows | 0 / 0 | 0 / 0 |
+
+The scene-flow routes spread arrivals enough to reduce the peak queue. Longer journeys consumed some of the time the pairs could otherwise spend together. In the Blender replay, wait and service segments hold the character root stationary. Reopening both saved scenes and evaluating the midpoint of every track segment gave a maximum 3D discrepancy below 0.00027 m. This checks the playback clock and geometry. Agents still share point entrances and can overlap. The figures do not establish collision-free traffic, biomechanics, indoor accessibility or human branch preferences. [Graph replay](../output/noon/noon-graph.blend) · [Flow replay](../output/noon/noon-flow.blend) · [Full track log](../output/noon/paired.json)
+
+![Peak queues, arrival lateness and retained group dwell in the synthetic noon release](../research/figures/noon-release.png)
+
+### Comparison across populations and timing controllers
+
+The sweep ran 240 conditions. Each combination of 12, 24, 48 or 96 agents and five seeds used the same schedules for graph, scene flow, 128-wide DDIM and 192-wide DDIM. Each planner ran with scheduled departures, slack absorption and arrival-anchored dwell. At 24 agents, median scheduled-clock lateness was **76.5, 87.1, 83.4 and 81.7 seconds** respectively. At 96 agents the graph and flow medians reached 332.6 and 339.4 seconds. These crowd loads count agents in the release. They do not measure pedestrians per square metre. [Seed-level results](../output/noon/density.json) · [Sweep implementation](../crowd_simulation/retarget/noon_sweep.py)
+
+A separate 3,000-agent run bound 18,000 synthetic stays in 0.12 seconds. The tracks covered 06:00 to 15:05 on the fixture clock. With one PyTorch CPU thread, graph execution took 4.19 seconds for 199,322 timestamped rows and scene flow took 21.99 seconds for 244,897 rows. Both preserved visit order. The timings include track construction and hashing. Rendering and physical interactions between agents remain outside this benchmark. [Throughput measurements](../output/noon/throughput.json)
+
+The scheduled controller leaves at the planned end or immediately when already late. Slack subtracts positive start delay from sampled dwell; an early arrival can therefore distinguish it from the scheduled controller. The two agree for late arrivals when the planned interval equals sampled dwell. The arrival controller preserves the full sampled dwell after admission. The quantile variant also schedules departure against an anchored meeting, respects the hard class release, waits for the last member and clips the meeting at its planned end. Pre-compensation requires a separately estimated disturbance law. It remains outside this pilot comparison.
+
+For quantiles 0.8, 0.9 and 0.95, a second run fitted budgets to five release seeds and tested five disjoint seeds. Budgets cover travel **through admission**, stratified by shortest-leg length and released population. Only **11 of 24** planner × population × quantile comparisons met the proposed one-percentage-point tolerance on budget exceedance. At 24 agents and q = 0.9, 8.3% of graph trips and 6.7% of flow trips exceeded their budgets. A q-quantile guarantees at most 1−q exceedance only under the applicable travel-time distribution. Meeting lateness also depends on whether early departure is permitted and on the last roster member. Measured local density, a real-week noise floor and calibrated E4 coverage remain open. [Validation results](../output/noon/travel-budgets.json)
+
+### Does a wider diffusion network help?
+
+Both widths received 30 public-training epochs on the same 12,879 HERMES windows and 80 campus epochs on the same 767 map routes and their reversals, with training seed 17. On 256 matched windows sampled from the disjoint T-junction recordings, mean displacement error across sampled draws was 0.684 m at width 128 and 0.682 m at width 192. The energy score changed from 0.542 to 0.545 m, where lower is better. On 32 fresh 2D endpoint pairs with 16 draws each, the wider model improved raw paving coverage from 45.85% to 47.13%. Both produced 512 legal projected walks. This single training seed gives mixed evidence for increasing width. Neither DDIM model conditions on the entrance event. The corrected-scene flow model uses a different architecture and the metric walkmesh. [Paired training results](../output/noon/widths/comparison.json) · [Eight-paper review](../research/trajectory-control-and-campus-execution.md)
+
+### Binding and synthetic transfer
+
+The beam binds each distinct slot to a different region and reuses that assignment for return visits. The HiGHS integer program allocates population across candidate days using source frequency, quarter-hour capacity, semantic substitution and handoff interval costs. With one slot and one occupied time bin per assignment, fixed template supplies and region capacities, this reduces to transportation. Connect a supply node for each template to its allowed region nodes with assignment-cost arcs. Connect each region to a sink with its capacity, and use a parallel paid overflow arc if desired. Integer supplies and capacities admit an integral minimum-cost flow. A multi-stop candidate consumes several region-time resources simultaneously, so that construction establishes only the single-slot case.
+
+| Planted 4-region fixture, 24 agents, beam 20 | Correct planted visits | Overflow, person-bins |
+|---|---:|---:|
+| Full HiGHS assignment | 100% | 0 |
+| Without travel cost | 66.7% | 0 |
+| Without capacity cost | 83.3% | 12 |
+| Semantic only / random type-consistent | 66.7% / 66.7% | 0 / 0 |
+| Greedy / LP with repair / Lagrangian with repair | 66.7% / 100% / 100% | 0 / 0 / 0 |
+
+Nine benchmark configurations spanned 24, 96 and 384 agents and beam widths 10, 20 and 50. At 384 agents, width 10 incurred 288 overflow person-bins. Widths 20 and 50 eliminated overflow but recovered only 83.3% of planted visits. A solver optimum is relative to its candidate beam and authored costs. On a six-person WI-3 cohort, 32 of 64 source group snapshots had a missing member after cohort sampling. The remaining 32 bound meetings retained positive overlap on both outdoor replays. [Benchmark](../output/noon/binding-benchmark.json) · [Roster assignments](../output/noon/G2-groups.json)
+
+The FENS rehearsal trained the source method and B4 on one synthetic population outside the target building and the oracle on that same population inside it. Both swaps scored the other population in week four through the Sabancı observation operator. Each swap had 56 observed identity-days. The synthetic fixture assigns start times by population order, which shifts the oracle’s occupancy clock. The oracle exactly reproduced shape and directed-flow distributions but had worse occupancy-timing distance than B4 in both swaps. The occupancy denominators were −148.49 and −75.67 minutes, leaving both four-metric composites undefined. This exercises the handling of a failed oracle comparison. Human campus transfer and the proposed 500-device-day threshold remain untested. [Per-type distances and fold manifests](../output/noon/transfer.json)
+
+### External scene and study preparation
+
+The UPC conversion checked all three 335 × 125 one-metre rasters, dissolved contiguous source cells into valid floor/AP polygons, and verified exact area for every polygon. It produced **247 polygons covering 54,546 m²** across floors. The original AP clocks contain **1,267,357 timestamps over 62 files**, with zero duplicate AP/time pairs. X is the source row and Y the source column in a local grid. Room semantics and independent building annotation still need verification. No confirmatory external scores were produced. Dataset authors are Olga Ruiz, Juan Sánchez-González, Jordi Pérez-Romero, Oriol Sallent and Irene Vilà. The derived geometry follows the deposit’s CC BY 4.0 terms. [Source and licence](https://zenodo.org/records/17815293) · [Study describing the data](https://doi.org/10.1016/j.comnet.2024.110329) · [Conversion manifest](../output/noon/upc/manifest.json)
+
+The E5 instrument implements independent-take ABX, a real-week versus real-week control, separate identification and believability choices, a seven-point rating and an exact-repeat attention trial. The participant view uses opaque media names and downloads local responses. Automated dry runs recovered each clip and condition via a separate scoring key. Actual stimuli, participant approval, a powered sample and human judgments remain pending. [Study builder](../crowd_simulation/retarget/perception_trials.py)
+
+### Claim-to-evidence record
+
+| Proposed claim | Evidence available | Scope |
+|---|---|---|
+| Typed routines can be bound to a scene under capacity and travel costs | Planted recovery table and nine scaling configurations above | Synthetic software validation |
+| Learned paths change queue timing for the same schedules | Paired sweep, queue traces and verified Blender clocks above | Outdoor demonstration with authored service and no body clearance |
+| A wider denoiser improves empirical campus route prediction | HERMES and site-plan comparisons above | Small change in raw geometry; independent campus branch measurements needed |
+| Routines transfer to unseen real buildings while retaining group timing | Synthetic swaps, including two undefined composites | E1–E4 remain open for this claim |
+| Viewers find retargeted routines as plausible as observed-week replays | Offline response instrumentation | E5 requires approved stimuli, participants and equivalence analysis |
+
 ## Timing pilot
 
 Shuffling the middle stay had little effect on the most frequent eligible Sabancı three-stop route. Its Wi-Fi place labels were **café → stairs → the same café**. The joint timing distance to an earlier reference was **2.916 minutes intact** and **2.849 minutes after shuffling** (median of 31 shuffles). Lower is closer. Keeping the original pairing gave no advantage on this route in the validation week. The same metric detected a relationship deliberately introduced in synthetic data.
