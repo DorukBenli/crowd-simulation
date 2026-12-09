@@ -65,12 +65,6 @@ import build_graph as bg
 import recurrence_graph as rg
 import week_trial as wt
 
-sys.path.insert(0, str(bg.ROOT / 'implementation' / 'social-behavior-library'))
-try:
-    from social_behaviors.campus_places import parse_ap_name
-finally:
-    sys.path.pop(0)
-
 GAP_BINS = 2
 MIN_TOGETHER_BINS = 3
 LOOK_BINS = 6
@@ -360,8 +354,10 @@ def evidence(episodes):
     }
 
 
-def summarize(episodes, ap_ids):
-    place_type = {code: parse_ap_name(name)['place_type'] for code, name in ap_ids.items()}
+def summarize(episodes, ap_ids, table=None):
+    """table: {ap_name: (place_id, place_type, label)} from place_map.read; types default to 'unknown'."""
+    table = table or {}
+    place_type = {code: table[name][1] if name in table else 'unknown' for code, name in ap_ids.items()}
     pairs = Counter((e['u'], e['v']) for e in episodes)
     by_type = defaultdict(list)
     for e in episodes:
@@ -405,6 +401,13 @@ def read_occupancy(path):
         return {ap: dict(map(tuple, rows)) for ap, rows in json.load(handle)['occupancy'].items()}
 
 
+def read_place_map(path):
+    if path is None:
+        return None
+    import place_map
+    return place_map.read(path)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--input', type=lambda p: Path(p).expanduser(), required=True)
@@ -413,6 +416,7 @@ def main():
     parser.add_argument('--episodes-out', type=Path, help='All episodes as gzipped JSON lines (local, git-ignored)')
     parser.add_argument('--max-session-hours', type=float, default=24)
     parser.add_argument('--candidates', choices=('exact', 'prefilter'), default='exact')
+    parser.add_argument('--place-map', type=Path, help='AP -> place CSV (place_map.py), for place-type summaries')
     parser.add_argument('--occupancy-out', type=Path,
                         help='Devices per AP and bin as gzipped JSON (counts only, no device ids)')
     parser.add_argument('--audit-candidates', type=int, default=0, metavar='N',
@@ -422,6 +426,12 @@ def main():
     args.history_weeks = 1
     start, starts = wt.week_starts(args)
     by_week = wt.read_weeks(args.input, starts, bg.parse_minute, args.max_session_hours, Counter())
+    table = read_place_map(args.place_map)
+    if table:
+        import place_map
+        by_week, excluded_sessions = place_map.drop_excluded(by_week, table)
+    else:
+        excluded_sessions = 0
     episodes, ap_ids, _, stats = extract(by_week[start], start, audit=args.audit_candidates,
                                          candidates=args.candidates)
     report = {'week': args.week, 'candidates': args.candidates, 'gap_bins': GAP_BINS, 'min_together_bins': MIN_TOGETHER_BINS,
@@ -429,7 +439,8 @@ def main():
               'stats': {k: stats[k] for k in ('devices_with_known_bins', 'candidate_pairs', 'episodes',
                                                'largest_candidate_ap_window', 'candidate_pair_window_checks')},
               'candidate_audit': stats.get('candidate_audit'),
-              'summary': summarize(episodes, ap_ids),
+              'excluded_sessions': excluded_sessions,
+              'summary': summarize(episodes, ap_ids, table),
               'elapsed_seconds': round(time.perf_counter() - started, 1)}
     text = json.dumps(report, indent=1)
     if args.output:

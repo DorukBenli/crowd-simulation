@@ -219,7 +219,7 @@ def describe(plant, leader):
 
 def score(plants, facts, found, ranks):
     result = {}
-    for method in ('movement', 'recurrence'):
+    for method in [m for m in ('movement', 'recurrence', 'groups_v0') if m in found]:
         edges, nodes, _ = found[method]
         accepted = {frozenset((e['source'], e['target'])) for e in edges}
         by_window = defaultdict(list)
@@ -312,6 +312,11 @@ def run(args):
         with tempfile.TemporaryDirectory() as tmp:
             history = wt.write_history(weeks, starts[:-1], ranks, aliases, tmp)
             found = wt.detect_week(weeks[start], start, ranks, aliases, history, args)
+        if args.with_v0:
+            import groups as gr
+            import place_map as pm
+            table = pm.read(args.place_map) if args.place_map else None
+            found['groups_v0'] = gr.as_found(gr.detect(pm.drop_excluded(weeks, table)[0], start, table), ranks)
         report['results'][level] = score(plants, facts, found, ranks)
         if scenarios:
             report['scenario_results'][level] = ps.score_scenarios(scenarios, start, found, ranks)
@@ -379,6 +384,8 @@ def main():
     parser.add_argument('--cafe-size', type=int, default=10)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--history-weeks', type=int, default=3)
+    parser.add_argument('--with-v0', action='store_true', help='Also score the new group extractor (groups.py)')
+    parser.add_argument('--place-map', type=Path, help='AP -> place CSV for the new extractor')
     parser.add_argument('--max-session-hours', type=float, default=24)
     parser.add_argument('--min-shared-minutes', type=int, default=15)
     parser.add_argument('--score-threshold', type=float, default=0.5)

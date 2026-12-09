@@ -217,7 +217,7 @@ def overlap_minutes(left, right):
 def score_scenarios(plants, target_start, found, ranks):
     """Per detector and scenario: positive recall, negative acceptance and co-grouping."""
     result = {}
-    for method in ('movement', 'recurrence'):
+    for method in [m for m in ('movement', 'recurrence', 'groups_v0') if m in found]:
         edges, nodes, _ = found[method]
         accepted = {frozenset((e['source'], e['target'])) for e in edges}
         by_window = defaultdict(list)
