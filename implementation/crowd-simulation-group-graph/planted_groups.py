@@ -219,7 +219,7 @@ def describe(plant, leader):
 
 def score(plants, facts, found, ranks):
     result = {}
-    for method in [m for m in ('movement', 'recurrence', 'groups_v0') if m in found]:
+    for method in [m for m in found if m in ('movement', 'recurrence') or m.startswith('groups_')]:
         edges, nodes, _ = found[method]
         accepted = {frozenset((e['source'], e['target'])) for e in edges}
         by_window = defaultdict(list)
@@ -312,11 +312,27 @@ def run(args):
         with tempfile.TemporaryDirectory() as tmp:
             history = wt.write_history(weeks, starts[:-1], ranks, aliases, tmp)
             found = wt.detect_week(weeks[start], start, ranks, aliases, history, args)
-        if args.with_v0:
+        variants = args.variants or (['v0'] if args.with_v0 else [])
+        diagnostics = {}
+        if variants:
             import groups as gr
             import place_map as pm
             table = pm.read(args.place_map) if args.place_map else None
-            found['groups_v0'] = gr.as_found(gr.detect(pm.drop_excluded(weeks, table)[0], start, table), ranks)
+            recurrence, classify_inputs, flexible = gr.needs(variants)
+            base = gr.prepare(pm.drop_excluded(weeks, table)[0], start, table, recurrence=recurrence,
+                              classify_inputs=classify_inputs, flexible=flexible)
+            for v in variants:
+                evaluated = gr.evaluate(base, v)
+                found[f'groups_{v}'] = gr.as_found(evaluated, ranks)
+                if evaluated.get('labels'):
+                    diagnostics[f'groups_{v}'] = {'episode_classes': dict(gr.Counter(evaluated['labels'])),
+                                                  **evaluated['diagnostics']}
+            del base
+        report.setdefault('volume', {})[level] = {
+            m: {'accepted_pairs': len(found[m][0]), 'snapshots': len(found[m][1])}
+            for m in found if m in ('movement', 'recurrence') or m.startswith('groups_')}
+        if diagnostics:
+            report.setdefault('classification', {})[level] = diagnostics
         report['results'][level] = score(plants, facts, found, ranks)
         if scenarios:
             report['scenario_results'][level] = ps.score_scenarios(scenarios, start, found, ranks)
@@ -385,6 +401,7 @@ def main():
     parser.add_argument('--output', type=Path)
     parser.add_argument('--history-weeks', type=int, default=3)
     parser.add_argument('--with-v0', action='store_true', help='Also score the new group extractor (groups.py)')
+    parser.add_argument('--variants', nargs='+', help='groups.py variants to score, e.g. v0 v0-A v1 v2 v3 v4 v4-direct v4.1 v4.2')
     parser.add_argument('--place-map', type=Path, help='AP -> place CSV for the new extractor')
     parser.add_argument('--max-session-hours', type=float, default=24)
     parser.add_argument('--min-shared-minutes', type=int, default=15)

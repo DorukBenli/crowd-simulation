@@ -24,6 +24,30 @@ Rules (hand-set, fixed a priori; nothing is learned):
               leaves; a new group carrying >= 2 members of a live group is a
               split, an ending group whose >= 2 members continue in another
               group is a merge. Groups shorter than MIN_GROUP_BINS are dropped.
+  classes     (v4 only) every episode is labelled coordinated, scheduled or
+              passive. Coordination signals (joint AP change, arriving from /
+              leaving to the same place, arriving / leaving within one logging
+              period) are each weighted by crowd_factor = min(1, CROWD_REF /
+              (others present)), so a shared move inside a 50-device flow counts
+              about a tenth of the same move by two people alone. Earlier weeks
+              add RECUR_BONUS per week in which the pair met somewhere else, or
+              at the same place outside the episode's time of day (+-
+              RECUR_MARGIN_BINS); roommates and office mates repeating the same
+              place and hours get nothing. coordination >= COORD_MIN ->
+              coordinated; otherwise scheduled if inside a cohort event, else
+              passive. Only coordinated episodes become companions.
+              The v4 family differs only in how earlier weeks count:
+                v4-direct  none (direct signals only)
+                v4         weeks with >= RECUR_MIN_BINS shared bins elsewhere or
+                           at another time of day
+                v4.1       as v4, but a week counts only when those bins carry
+                           >= RECUR_CROWD_MIN crowd-weighted minutes (1/(n-1)
+                           per 5 minutes, from that week's occupancy)
+                v4.2       at the episode's own place only: co-visit days
+                           outside the time window x their share of the two
+                           devices' visit days there (co^2 / union); a pair
+                           that only ever comes together scores its co-visit
+                           days, regulars who often come alone score little
   censoring   formation is observed when a founding pair episode starts with
               'apart'; dissolution is observed when a final pair episode ends
               with 'apart'. Lifetimes use Kaplan-Meier with unobserved
@@ -34,6 +58,7 @@ Rules (hand-set, fixed a priori; nothing is learned):
         --place-map output/group-trial/place-map-sabanci.csv
 """
 import argparse
+import gzip
 import json
 import time
 from collections import Counter, defaultdict
@@ -44,6 +69,7 @@ import build_graph as bg
 import cohorts as co
 import episodes as ep
 import place_map as pm
+import segments as sg
 import week_trial as wt
 
 EVIDENCE_MIN = 10.0
@@ -55,6 +81,78 @@ TRACK_JACCARD = 0.5
 GAP_BINS = ep.GAP_BINS
 MIN_GROUP_BINS = 3
 DAY_BINS = ep.DAY_BINS
+SYNC_MINUTES = 10          # one logging period: arrivals/departures this close count as together
+RECUR_MIN_BINS = ep.MIN_TOGETHER_BINS
+# v4 classification (hand-set, a priori)
+COORD_MIN = 10.0
+CROWD_REF = 5              # a signal counts in full when at most this many others could have produced it
+SYNC_BONUS = 5.0
+RECUR_BONUS = 5.0
+RECUR_MARGIN_BINS = 12     # one hour either side of the episode's time of day
+RECUR_CROWD_MIN = 5.0      # v4.1: crowd-weighted minutes an earlier week needs (90 min among ~13 devices = 7.5)
+CLASSES = ('coordinated', 'scheduled', 'passive')
+
+# Variants change only the evidence rule. v0 is the reference and must not change.
+VARIANTS = {
+    'v0': dict(cohort_discount=COHORT_DISCOUNT, crowd='inverse', sync_bonus=0.0, recur_bonus=0.0),
+    'v0-A': dict(cohort_discount=1.0, crowd='inverse', sync_bonus=0.0, recur_bonus=0.0),     # no cohort discount
+    'v1': dict(cohort_discount=COHORT_DISCOUNT, crowd='inverse', sync_bonus=5.0, recur_bonus=0.0),  # synchrony
+    'v2': dict(cohort_discount=COHORT_DISCOUNT, crowd='inverse', sync_bonus=0.0, recur_bonus=5.0),  # recurrence
+    'v3': dict(cohort_discount=COHORT_DISCOUNT, crowd='sqrt', sync_bonus=0.0, recur_bonus=0.0),     # softer crowd
+    # v4 family: coordinated / scheduled / passive; only coordinated episodes are companions.
+    'v4': dict(cohort_discount=COHORT_DISCOUNT, crowd='inverse', sync_bonus=0.0, recur_bonus=0.0,
+               classify=True, recur='flexible'),
+    'v4-direct': dict(cohort_discount=COHORT_DISCOUNT, crowd='inverse', sync_bonus=0.0, recur_bonus=0.0,
+                      classify=True, recur=None),
+    'v4.1': dict(cohort_discount=COHORT_DISCOUNT, crowd='inverse', sync_bonus=0.0, recur_bonus=0.0,
+                 classify=True, recur='crowd'),
+    'v4.2': dict(cohort_discount=COHORT_DISCOUNT, crowd='inverse', sync_bonus=0.0, recur_bonus=0.0,
+                 classify=True, recur='local'),
+}
+
+
+def needs(variants):
+    """What prepare must compute: (pair recurrence for v2, classification inputs, earlier-week history)."""
+    cfgs = [VARIANTS[v] for v in variants]
+    return (any(c['recur_bonus'] > 0 for c in cfgs), any(c.get('classify') for c in cfgs),
+            any(c.get('classify') and c.get('recur') for c in cfgs))
+
+
+def crowd_factor(devices):
+    """Weight of a coordination signal seen while `devices` (the pair included) share the AP."""
+    return min(1.0, CROWD_REF / max(1, devices - 1))
+
+
+def coordination(e, occupancy, flexible_weeks=0):
+    """Crowd-weighted coordination evidence of one episode (v4)."""
+    at = lambda ap, t: occupancy[ap].get(t, 0)
+    first, last = e['aps'][0], e['aps'][-1]
+    arrive, leave = crowd_factor(at(first, e['start_bin'])), crowd_factor(at(last, e['end_bin'] - 1))
+    score = 0.0
+    for t, origin in zip(e['ap_change_bins'], e['aps']):
+        score += MOVE_BONUS * crowd_factor(at(origin, t - 1))
+    score += CONTEXT_BONUS * (e['came_from_same_place'] * arrive + e['left_to_same_place'] * leave)
+    sync = lambda lag: lag is not None and lag <= SYNC_MINUTES
+    score += SYNC_BONUS * (sync(e['arrival_lag_minutes']) * arrive + sync(e['departure_lag_minutes']) * leave)
+    return score + RECUR_BONUS * flexible_weeks
+
+
+def classify(score, cohort_hit):
+    if score >= COORD_MIN:
+        return 'coordinated'
+    return 'scheduled' if cohort_hit else 'passive'
+
+
+def time_window_mask(e, margin=RECUR_MARGIN_BINS):
+    """Week bit mask of the episode's time of day (+- margin) on every day of the week."""
+    length = e['end_bin'] - e['start_bin'] + 2 * margin
+    if length >= DAY_BINS:
+        return (1 << (7 * DAY_BINS)) - 1
+    first, week = (e['start_bin'] - margin) % DAY_BINS, 7 * DAY_BINS
+    run, mask = (1 << length) - 1, 0
+    for day in range(7):
+        mask |= run << (day * DAY_BINS + first)
+    return (mask & ((1 << week) - 1)) | (mask >> week)      # wrap past the end of the week
 
 
 def cohort_events(anchors, target_week):
@@ -78,8 +176,14 @@ def in_cohort_event(e, names, place, index):
     return False
 
 
-def evidence(e, cohort_hit):
-    return (e['weighted_minutes'] * (COHORT_DISCOUNT if cohort_hit else 1)
+def evidence(e, cohort_hit, cfg=None, recurring_weeks=0):
+    """Companion evidence of one episode under a variant (default v0)."""
+    cfg = cfg or VARIANTS['v0']
+    discount = cfg['cohort_discount'] if cohort_hit else 1.0
+    crowd = e['weighted_minutes'] if cfg['crowd'] == 'inverse' else e['sqrt_weighted_minutes']
+    sync = sum(lag is not None and lag <= SYNC_MINUTES
+               for lag in (e['arrival_lag_minutes'], e['departure_lag_minutes']))
+    return (discount * (crowd + cfg['sync_bonus'] * sync + cfg['recur_bonus'] * recurring_weeks)
             + MOVE_BONUS * e['moves_together']
             + CONTEXT_BONUS * (e['came_from_same_place'] + e['left_to_same_place']))
 
@@ -202,8 +306,110 @@ def kaplan_meier_median(durations):
     return None
 
 
-def detect(by_week, start, table=None, stats=None):
-    """{week_start: {device: {(a, b, ap)}}} -> dict with companions, tracks, names, ap_ids, place info."""
+def history_recurrence(by_week, start, pairs):
+    """{(name, name): number of earlier weeks in which the pair shared >= RECUR_MIN_BINS AP-bins}."""
+    counts = Counter()
+    for w in sorted(by_week):
+        if w == start:
+            continue
+        ranks = {}
+        sessions, _ = wt.encode(by_week[w], ranks)
+        _, masks, _ = bg.make_states(sessions, Counter())
+        for a, b in pairs:
+            if a not in ranks or b not in ranks or ranks[a] not in masks or ranks[b] not in masks:
+                continue
+            au, av = masks[ranks[a]][1], masks[ranks[b]][1]
+            if len(au) > len(av):
+                au, av = av, au
+            shared = sum((bits & av.get(ap, 0)).bit_count() for ap, bits in au.items())
+            counts[a, b] += shared >= RECUR_MIN_BINS
+    return counts
+
+
+DAY_MASK = (1 << DAY_BINS) - 1
+
+
+def bins_of(bits):
+    while bits:
+        low = bits & -bits
+        yield low.bit_length() - 1
+        bits ^= low
+
+
+def day_counts(bits):
+    """{day: bins set} of a week bit mask."""
+    return {d: n for d in range(7) if (n := ((bits >> (d * DAY_BINS)) & DAY_MASK).bit_count())}
+
+
+def history(by_week, start, episodes, names, place_of_episode, place_of_name):
+    """Per episode, e['recur'] = {'flexible': weeks (v4), 'crowd': weeks (v4.1), 'local': score (v4.2)}."""
+    by_pair = defaultdict(list)
+    for e in episodes:
+        e['recur'], e['_local'] = {'flexible': 0, 'crowd': 0, 'local': 0.0}, [0, 0, 0]
+        by_pair[names[e['u']], names[e['v']]].append(e)
+    windows = {}
+    for w in sorted(by_week):
+        if w == start:
+            continue
+        ranks = {}
+        sessions, routers = wt.encode(by_week[w], ranks)
+        states, masks, _ = bg.make_states(sessions, Counter())
+        crowd = ep.occupancy(states)
+        pid = {code: place_of_name(name) for code, name in routers.items()}
+        cache = {}
+
+        def visits(rank, place):
+            if (rank, place) not in cache:
+                per_day = Counter()
+                for ap, bits in masks[rank][1].items():
+                    if pid[ap] == place:
+                        per_day.update(day_counts(bits))
+                cache[rank, place] = sum(n >= RECUR_MIN_BINS for n in per_day.values())
+            return cache[rank, place]
+
+        for (a, b), eps in by_pair.items():
+            if a not in ranks or b not in ranks or ranks[a] not in masks or ranks[b] not in masks:
+                continue
+            ra, rb = ranks[a], ranks[b]
+            au, av = masks[ra][1], masks[rb][1]
+            small, large = (au, av) if len(au) <= len(av) else (av, au)
+            shared = {ap: bits & large.get(ap, 0) for ap, bits in small.items()}
+            shared = {ap: bits for ap, bits in shared.items() if bits}
+            for e in eps:
+                here = place_of_episode(e)
+                for p in here:
+                    e['_local'][1] += visits(ra, p)
+                    e['_local'][2] += visits(rb, p)
+                if not shared:
+                    continue
+                if id(e) not in windows:
+                    windows[id(e)] = time_window_mask(e)
+                outside = ~windows[id(e)]
+                qual = {ap: bits if pid[ap] not in here else bits & outside for ap, bits in shared.items()}
+                qual = {ap: bits for ap, bits in qual.items() if bits}
+                if sum(bits.bit_count() for bits in qual.values()) >= RECUR_MIN_BINS:
+                    e['recur']['flexible'] += 1
+                    weighted = sum(bg.BIN / max(1, crowd[ap].get(t, 0) - 1)
+                                   for ap, bits in qual.items() for t in bins_of(bits))
+                    e['recur']['crowd'] += weighted >= RECUR_CROWD_MIN
+                co = Counter()
+                for ap, bits in qual.items():
+                    if pid[ap] in here:
+                        co.update(day_counts(bits))
+                e['_local'][0] += sum(n >= RECUR_MIN_BINS for n in co.values())
+    for e in episodes:
+        co, vu, vv = e.pop('_local')
+        union = vu + vv - co
+        e['recur']['local'] = round(co * co / union, 3) if union > 0 else 0.0
+        e['flexible_weeks'] = e['recur']['flexible']
+
+
+def recurrence_of(e, cfg):
+    return e['recur'][cfg['recur']] if cfg.get('recur') else 0
+
+
+def prepare(by_week, start, table=None, stats=None, recurrence=False, classify_inputs=False, flexible=False):
+    """Everything the variants share: episodes, cohorts, cohort flags, crowd profiles, recurrence."""
     stats = Counter() if stats is None else stats
     episodes, ap_ids, ranks, _ = ep.extract(by_week[start], start, stats)
     names = {r: d for d, r in ranks.items()}
@@ -213,24 +419,81 @@ def detect(by_week, start, table=None, stats=None):
         a['cohort'] = [co_names[r] for r in a['cohort']]
     place = {code: (table.get(name) if table else None) or pm.own_place(name) for code, name in ap_ids.items()}
     index = cohort_events(anchors, start)
-    companions, reasons = [], {'start': defaultdict(dict), 'end': defaultdict(dict)}
+    occupancy = stats['occupancy']
     for e in episodes:
         pair = (names[e['u']], names[e['v']])
-        hit = in_cohort_event(e, pair, place[e['aps'][0]][0], index)
-        e['cohort_event'] = hit
-        e['evidence'] = round(evidence(e, hit), 3)
-        stats['episodes_in_cohort_events'] += hit
-        if e['evidence'] >= EVIDENCE_MIN:
+        e['cohort_event'] = in_cohort_event(e, pair, place[e['aps'][0]][0], index)
+        e['sqrt_weighted_minutes'] = sum(bg.BIN / max(1, n - 1) ** 0.5 for n in ep.crowd_profile(e, occupancy))
+        stats['episodes_in_cohort_events'] += e['cohort_event']
+    recur = history_recurrence(by_week, start, {(names[e['u']], names[e['v']]) for e in episodes}) \
+        if recurrence else Counter()
+    if flexible:
+        place_of_name = lambda name: ((table.get(name) if table else None) or pm.own_place(name))[0]
+        history(by_week, start, episodes, names, lambda e: {place[ap][0] for ap in e['aps']}, place_of_name)
+    if classify_inputs or flexible:
+        for e in episodes:
+            e.setdefault('recur', {'flexible': 0, 'crowd': 0, 'local': 0.0})
+            e.setdefault('flexible_weeks', 0)
+            e['direct'] = coordination(e, occupancy)
+            e['coordination'] = e['direct'] + RECUR_BONUS * e['flexible_weeks']
+            e['label'] = classify(e['coordination'], e['cohort_event'])      # the v4 reading
+    stats['anchors'] = len(anchors)
+    return {'episodes': episodes, 'names': names, 'ap_ids': ap_ids, 'place': place, 'anchors': anchors,
+            'recurrence': recur, 'start': start, 'occupancy': occupancy}
+
+
+def exposure(occupancy, place):
+    """Device-hours present by place type, day type and hour of day (stage F denominator).
+
+    Occupancy holds only observed devices, so unobserved time is already excluded. The first
+    GAP_BINS + 1 bins of the week are dropped: a formation there cannot be observed."""
+    out = defaultdict(lambda: defaultdict(lambda: [0.0] * 24))
+    for ap, bins in occupancy.items():
+        ptype = place[ap][1]
+        for t, n in bins.items():
+            if t <= GAP_BINS:
+                continue
+            day_type = 'weekday' if t // DAY_BINS < 5 else 'weekend'
+            out[ptype][day_type][(t % DAY_BINS) * bg.BIN // 60] += n * bg.BIN / 60
+    return {p: {d: [round(h, 2) for h in hours] for d, hours in days.items()} for p, days in out.items()}
+
+
+def evaluate(base, variant='v0', stats=None):
+    """Companions, assembly and tracking under one variant of the evidence rule."""
+    cfg = VARIANTS[variant]
+    names = base['names']
+    companions, reasons = [], {'start': defaultdict(dict), 'end': defaultdict(dict)}
+    labels, diag = [], Counter()
+    for e in base['episodes']:
+        if cfg.get('classify'):
+            label = classify(e['direct'] + RECUR_BONUS * recurrence_of(e, cfg), e['cohort_event'])
+            labels.append(label)
+            accepted = label == 'coordinated'
+            if accepted and e['direct'] < COORD_MIN:
+                diag['recurrence_only'] += 1
+                diag['recurrence_only_in_cohort_event'] += e['cohort_event']
+                diag['recurrence_only_at_' + base['place'][e['aps'][0]][1]] += 1
+        else:
+            weeks = base['recurrence'].get((names[e['u']], names[e['v']]), 0)
+            accepted = evidence(e, e['cohort_event'], cfg, weeks) >= EVIDENCE_MIN
+        if accepted:
             companions.append(e)
             reasons['start'][e['start_bin']][e['u'], e['v']] = e['start_reason']
             reasons['end'][e['end_bin']][e['u'], e['v']] = e['end_reason']
-    stats['companion_episodes'] = len(companions)
     tracks = [tr for tr in track(assemble(companions)) if tr['last'] - tr['first'] + 1 >= MIN_GROUP_BINS]
     for tr in tracks:
         tr['formation_observed'], tr['dissolution_observed'] = censoring(tr, reasons)
-    stats['anchors'] = len(anchors)
-    return {'companions': companions, 'tracks': tracks, 'names': names, 'ap_ids': ap_ids, 'place': place,
-            'anchors': anchors}
+    if stats is not None:
+        stats['companion_episodes'] = len(companions)
+    return {**base, 'variant': variant, 'companions': companions, 'tracks': tracks,
+            'labels': labels or None, 'diagnostics': dict(diag) if cfg.get('classify') else None}
+
+
+def detect(by_week, start, table=None, stats=None, variant='v0'):
+    """{week_start: {device: {(a, b, ap)}}} -> companions, tracks, names, ap_ids, place info."""
+    stats = Counter() if stats is None else stats
+    recurrence, classify_inputs, flexible = needs([variant])
+    return evaluate(prepare(by_week, start, table, stats, recurrence, classify_inputs, flexible), variant, stats)
 
 
 def as_found(result, ranks):
@@ -263,7 +526,11 @@ def summarize(result):
     lifetimes = [((tr['last'] - tr['first'] + 1) * bg.BIN, tr['dissolution_observed']) for tr in tracks]
     sizes = [max(len(r) for _, r, _ in tr['rosters']) for tr in tracks]
     moving = [len(tr['aps']) > 1 for tr in tracks]
+    labels = Counter(result['labels']) if result.get('labels') else None
     return {
+        'variant': result.get('variant', 'v0'),
+        'episode_classes': {c: labels[c] for c in CLASSES} if labels else None,
+        'classification_diagnostics': result.get('diagnostics'),
         'companion_episodes': len(result['companions']),
         'companion_pairs': len({(e['u'], e['v']) for e in result['companions']}),
         'groups': len(tracks),
@@ -290,7 +557,16 @@ def main():
     parser.add_argument('--weeks', type=int, default=3, help='Target week plus earlier weeks for anchors')
     parser.add_argument('--place-map', type=Path)
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--variant', choices=list(VARIANTS), default='v0')
     parser.add_argument('--max-session-hours', type=float, default=24)
+    parser.add_argument('--instances', type=Path,
+                        help='Write segmented group instances (.jsonl.gz). Local only: holds place ids, never commit')
+    parser.add_argument('--segment-level', choices=pm.LEVELS, default='place',
+                        help='Segment groups by place, zone or building (zone/building need a table with levels)')
+    parser.add_argument('--exposure', type=Path,
+                        help='Write device-hours by place type, day type and hour (stage F denominator; no ids)')
+    parser.add_argument('--salt', type=Path, default=Path('output/group-trial/.member-salt'),
+                        help='Local key for member pseudonyms in --instances (created if missing; never commit)')
     args = parser.parse_args()
     started = time.perf_counter()
     start, starts = wt.week_starts(SimpleNamespace(week=args.week, history_weeks=args.weeks))
@@ -298,14 +574,30 @@ def main():
     table = pm.read(args.place_map) if args.place_map else None
     by_week, excluded = pm.drop_excluded(by_week, table)
     stats = Counter()
-    result = detect(by_week, start, table, stats)
+    result = detect(by_week, start, table, stats, args.variant)
     report = {'week': args.week, 'rules': {'evidence_min': EVIDENCE_MIN, 'cohort_discount': COHORT_DISCOUNT,
                                            'move_bonus': MOVE_BONUS, 'context_bonus': CONTEXT_BONUS,
                                            'density': DENSITY, 'track_jaccard': TRACK_JACCARD,
                                            'min_group_bins': MIN_GROUP_BINS},
               'excluded_sessions': excluded,
               'stats': {k: stats[k] for k in ('episodes', 'episodes_in_cohort_events', 'companion_episodes', 'anchors')},
+              'v4_rules': {'coord_min': COORD_MIN, 'crowd_ref': CROWD_REF, 'sync_bonus': SYNC_BONUS,
+                           'recur_bonus': RECUR_BONUS, 'recur_margin_bins': RECUR_MARGIN_BINS,
+                           'recur_crowd_min': RECUR_CROWD_MIN},
               'summary': summarize(result), 'elapsed_seconds': round(time.perf_counter() - started, 1)}
+    if args.instances:
+        levels = pm.read_levels(args.place_map) if args.place_map else None
+        instances = sg.segment_tracks(result, cohort_events(result['anchors'], start), levels, args.segment_level)
+        instances = sg.pseudonymize(instances, sg.load_salt(args.salt), args.week)
+        args.instances.parent.mkdir(parents=True, exist_ok=True)
+        with gzip.open(args.instances, 'wt', encoding='utf-8') as f:
+            for record in instances:
+                f.write(json.dumps(record, separators=(',', ':')) + '\n')
+        report['instances'] = sg.summarize(instances)
+    if args.exposure:
+        args.exposure.parent.mkdir(parents=True, exist_ok=True)
+        args.exposure.write_text(json.dumps({'week': args.week, 'units': 'device-hours present',
+                                             'exposure': exposure(result['occupancy'], result['place'])}) + '\n')
     text = json.dumps(report, indent=1)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

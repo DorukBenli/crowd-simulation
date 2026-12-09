@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" font-family="Helvetica, Arial, sans-serif">
+<rect width="960" height="470" fill="#ffffff"/>
+<text x="30" y="36" font-size="20" font-weight="bold" fill="#1f2430">Örnek: bir öğle arası nasıl etiketlenir</text>
+<text x="30" y="58" font-size="13" fill="#5b6475">Ayşe ile Can (temsili örnek) dersten çıkıp birlikte kafeye gidiyor; Can ayrılıyor, Ayşe kütüphaneye geçiyor.</text>
+<!-- time axis -->
+<g font-size="12" fill="#5b6475">
+<line x1="170" y1="300" x2="920" y2="300" stroke="#c4cad4"/>
+<text x="170" y="318" text-anchor="middle">10:10</text><text x="420" y="318" text-anchor="middle">12:00</text>
+<text x="500" y="318" text-anchor="middle">12:10</text><text x="680" y="318" text-anchor="middle">12:50</text><text x="900" y="318" text-anchor="middle">13:40</text>
+</g>
+<g font-size="13">
+<text x="30" y="112" font-weight="bold" fill="#1f2430">Ayşe</text>
+<text x="30" y="172" font-weight="bold" fill="#1f2430">Can</text>
+<rect x="170" y="92" width="250" height="30" rx="4" fill="#d7e3f7"/><text x="295" y="112" text-anchor="middle" fill="#1f2430">derslik (40 kişi)</text>
+<rect x="500" y="92" width="180" height="30" rx="4" fill="#d5efdd"/><text x="590" y="112" text-anchor="middle" fill="#1f2430">kafe</text>
+<rect x="700" y="92" width="200" height="30" rx="4" fill="#eee3f6"/><text x="800" y="112" text-anchor="middle" fill="#1f2430">kütüphane</text>
+<rect x="170" y="152" width="250" height="30" rx="4" fill="#d7e3f7"/><text x="295" y="172" text-anchor="middle" fill="#1f2430">derslik (40 kişi)</text>
+<rect x="500" y="152" width="180" height="30" rx="4" fill="#d5efdd"/><text x="590" y="172" text-anchor="middle" fill="#1f2430">kafe</text>
+<rect x="700" y="152" width="200" height="30" rx="4" fill="#f1f2f4"/><text x="800" y="172" text-anchor="middle" fill="#8a919e">başka yer</text>
+<text x="460" y="204" text-anchor="middle" fill="#3c9a5f" font-size="12">↑ birlikte yer değiştirme</text>
+<path d="M425,128 C450,150 470,150 495,128" fill="none" stroke="#3c9a5f" stroke-width="2"/>
+</g>
+<!-- episodes -->
+<g font-size="13">
+<text x="30" y="232" font-weight="bold" fill="#1f2430">Etiket</text>
+<rect x="170" y="212" width="250" height="34" rx="6" fill="#4a7bd0"/><text x="295" y="234" text-anchor="middle" fill="#ffffff" font-weight="bold">scheduled</text>
+<rect x="500" y="212" width="180" height="34" rx="6" fill="#3c9a5f"/><text x="590" y="234" text-anchor="middle" fill="#ffffff" font-weight="bold">coordinated</text>
+<text x="295" y="270" text-anchor="middle" fill="#5b6475" font-size="12">her hafta aynı saatte tekrar eden ders</text>
+<text x="590" y="270" text-anchor="middle" fill="#5b6475" font-size="12">birlikte yer değiştirdiler, kafe sakin</text>
+</g>
+<!-- evidence table -->
+<g font-size="13">
+<rect x="30" y="342" width="900" height="110" rx="8" fill="#f6f7f9" stroke="#dde1e7"/>
+<text x="48" y="366" font-weight="bold" fill="#1f2430">Koordinasyon kanıtı kalabalığa göre ölçülür: ağırlık = min(1, 5/(n−1)), eşik 10</text>
+<text x="48" y="392" fill="#1f2430">• Ders çıkışında 40 kişi aynı geçişi yapıyor → ağırlık 5/39 ≈ 0,13 → ortak geçiş neredeyse hiç puan getirmez</text>
+<text x="48" y="414" fill="#1f2430">• İkisi dersten kafeye birlikte geçiyor, kafe sakin → tam puan → coordinated</text>
+<text x="48" y="436" fill="#1f2430">• Starbucks'ta yan masadaki 50 kişi → passive (gerçek veride bölümlerin %89'u)</text>
+</g>
+</svg>
