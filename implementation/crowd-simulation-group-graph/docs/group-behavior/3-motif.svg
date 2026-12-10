@@ -1,51 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Helvetica, Arial, sans-serif">
 <rect width="960" height="560" fill="#ffffff"/>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6475"/></marker></defs>
-<text x="30" y="36" font-size="20" font-weight="bold" fill="#1f2430">Bir olaydan motife</text>
-<text x="30" y="58" font-size="13" fill="#5b6475">Kimlikler atılır, roller kanonik sıralanır; aynı yapıdaki yüzlerce olay tek motifte toplanır.</text>
+<text x="30" y="36" font-size="20" font-weight="bold" fill="#1f2430">From an event to a motif</text>
+<text x="30" y="58" font-size="13" fill="#5b6475">Identities are dropped and roles put in canonical order; hundreds of events with one structure form one motif.</text>
 <g font-size="13">
-<text x="30" y="96" font-weight="bold" fill="#1f2430">1. Olay (yerel)</text>
-<rect x="30" y="108" width="190" height="56" rx="6" fill="#d7e3f7"/><text x="125" y="130" text-anchor="middle" fill="#1f2430">derslik · 110 dk</text><text x="125" y="150" text-anchor="middle" fill="#5b6475">A, B, C</text>
-<rect x="240" y="108" width="150" height="56" rx="6" fill="#d5efdd"/><text x="315" y="130" text-anchor="middle" fill="#1f2430">kafe · 40 dk</text><text x="315" y="150" text-anchor="middle" fill="#5b6475">A, B, C</text>
-<rect x="410" y="108" width="150" height="56" rx="6" fill="#eee3f6"/><text x="485" y="130" text-anchor="middle" fill="#1f2430">kütüphane · 60 dk</text><text x="485" y="150" text-anchor="middle" fill="#5b6475">A, B  (C ayrıldı)</text>
+<text x="30" y="96" font-weight="bold" fill="#1f2430">1. Event (local)</text>
+<rect x="30" y="108" width="190" height="56" rx="6" fill="#d7e3f7"/><text x="125" y="130" text-anchor="middle" fill="#1f2430">classroom · 110 min</text><text x="125" y="150" text-anchor="middle" fill="#5b6475">A, B, C</text>
+<rect x="240" y="108" width="150" height="56" rx="6" fill="#d5efdd"/><text x="315" y="130" text-anchor="middle" fill="#1f2430">cafe · 40 min</text><text x="315" y="150" text-anchor="middle" fill="#5b6475">A, B, C</text>
+<rect x="410" y="108" width="150" height="56" rx="6" fill="#eee3f6"/><text x="485" y="130" text-anchor="middle" fill="#1f2430">library · 60 min</text><text x="485" y="150" text-anchor="middle" fill="#5b6475">A, B  (C left)</text>
 <path d="M300,180 L300,210" stroke="#5b6475" stroke-width="2" marker-end="url(#a)"/>
-<text x="312" y="200" fill="#5b6475" font-size="12">kimlik → anonim rol (önce erken bulunanlar)</text>
-<text x="30" y="236" font-weight="bold" fill="#1f2430">2. Yapısal anahtar</text>
+<text x="312" y="200" fill="#5b6475" font-size="12">identity → anonymous role (present early first)</text>
+<text x="30" y="236" font-weight="bold" fill="#1f2430">2. Structural key</text>
 <rect x="30" y="248" width="530" height="96" rx="8" fill="#f6f7f9" stroke="#dde1e7"/>
-<text x="48" y="274" font-family="Menlo, monospace" fill="#1f2430">mekân tipleri  classroom &gt; cafe &gt; library</text>
-<text x="48" y="296" font-family="Menlo, monospace" fill="#1f2430">slotlar        L0 &gt; L1 &gt; L2   (aynı yere dönüş = aynı slot)</text>
-<text x="48" y="318" font-family="Menlo, monospace" fill="#1f2430">bulunma        {r0,r1,r2} &gt; {r0,r1,r2} &gt; {r0,r1}</text>
-<text x="48" y="338" font-family="Menlo, monospace" fill="#3c9a5f">olaylar        move_together · leave r2 (1&gt;2)</text>
+<text x="48" y="274" font-family="Menlo, monospace" fill="#1f2430">place types   classroom &gt; cafe &gt; library</text>
+<text x="48" y="296" font-family="Menlo, monospace" fill="#1f2430">slots         L0 &gt; L1 &gt; L2   (return to a place = same slot)</text>
+<text x="48" y="318" font-family="Menlo, monospace" fill="#1f2430">presence      {r0,r1,r2} &gt; {r0,r1,r2} &gt; {r0,r1}</text>
+<text x="48" y="338" font-family="Menlo, monospace" fill="#3c9a5f">events        move_together · leave r2 (1&gt;2)</text>
 <path d="M300,352 L300,382" stroke="#5b6475" stroke-width="2" marker-end="url(#a)"/>
-<text x="312" y="372" fill="#5b6475" font-size="12">≥ 20 roster-gün · ≥ 5 cihaz · ≥ 3 tarih ise dışa aktar</text>
+<text x="312" y="372" fill="#5b6475" font-size="12">export if ≥ 20 roster-days · ≥ 5 devices · ≥ 3 dates</text>
 <text x="30" y="408" font-weight="bold" fill="#1f2430">3. Motif (group-motifs.json)</text>
 <rect x="30" y="420" width="530" height="120" rx="8" fill="#e8f5ec" stroke="#3c9a5f" stroke-width="2"/>
-<text x="48" y="444" fill="#1f2430">• anahtar + roller + üyelik olayları</text>
-<text x="48" y="466" fill="#1f2430">• başlangıç türleri: buluşma / birlikte gelme / gözlenmedi / daha uzun grubun içinde</text>
-<text x="48" y="488" fill="#1f2430">• oluşma oranı ve görülme oranı (100 cihaz-saat başına)</text>
-<text x="48" y="510" fill="#1f2430">• ≤ 128 bütün örnek: başlangıç saati, segment süreleri, ayrılma anı</text>
-<text x="48" y="530" fill="#1f2430">• üyeler nereden geldi, nereye gitti (mekân tipi)</text>
+<text x="48" y="444" fill="#1f2430">• key + roles + membership events</text>
+<text x="48" y="466" fill="#1f2430">• start kinds: meet / arrive together / unobserved / inside a longer group</text>
+<text x="48" y="488" fill="#1f2430">• formation rate and occurrence rate (per 100 device-hours)</text>
+<text x="48" y="510" fill="#1f2430">• ≤ 128 whole samples: start time, segment durations, leave time</text>
+<text x="48" y="530" fill="#1f2430">• where members came from and went to (place type)</text>
 </g>
 <!-- binder side -->
 <g font-size="13">
 <rect x="600" y="80" width="330" height="460" rx="10" fill="#fbf7ee" stroke="#c98a2b"/>
-<text x="618" y="108" font-weight="bold" fill="#1f2430">Binder yeni kampüste ne yapar</text>
-<text x="618" y="140" fill="#1f2430">1. Kaç grup?</text>
-<text x="636" y="160" fill="#5b6475">oluşma oranı × ajan-saat</text>
-<text x="636" y="178" fill="#5b6475">(mekân tipi × saat × gün tipi)</text>
-<text x="618" y="212" fill="#1f2430">2. Hangi zamanlama?</text>
-<text x="636" y="232" fill="#5b6475">bir örneği bütün olarak seç</text>
-<text x="618" y="266" fill="#1f2430">3. Kime, nereye?</text>
-<text x="636" y="286" fill="#5b6475">r0, r1, r2 → ajanlar</text>
-<text x="636" y="304" fill="#5b6475">L0, L1, L2 → tipi uyan bölgeler</text>
-<text x="636" y="322" fill="#5b6475">(derse giren ajanlardan seç)</text>
-<text x="618" y="356" fill="#1f2430">4. Üyelik</text>
-<text x="636" y="376" fill="#5b6475">r2'yi kafe → kütüphane</text>
-<text x="636" y="394" fill="#5b6475">geçişinde gruptan çıkar</text>
-<text x="618" y="428" fill="#1f2430">5. Yaz</text>
+<text x="618" y="108" font-weight="bold" fill="#1f2430">What the binder does on a new campus</text>
+<text x="618" y="140" fill="#1f2430">1. How many groups?</text>
+<text x="636" y="160" fill="#5b6475">formation rate × agent-hours</text>
+<text x="636" y="178" fill="#5b6475">(place type × hour × day type)</text>
+<text x="618" y="212" fill="#1f2430">2. Which timing?</text>
+<text x="636" y="232" fill="#5b6475">draw one whole sample</text>
+<text x="618" y="266" fill="#1f2430">3. Who, where?</text>
+<text x="636" y="286" fill="#5b6475">r0, r1, r2 → agents</text>
+<text x="636" y="304" fill="#5b6475">L0, L1, L2 → regions of that type</text>
+<text x="636" y="322" fill="#5b6475">(choose among agents in the lecture)</text>
+<text x="618" y="356" fill="#1f2430">4. Membership</text>
+<text x="636" y="376" fill="#5b6475">r2 leaves the group</text>
+<text x="636" y="394" fill="#5b6475">at the cafe → library move</text>
+<text x="618" y="428" fill="#1f2430">5. Write</text>
 <text x="636" y="448" fill="#5b6475">stays: agent_id, region_id,</text>
 <text x="636" y="466" fill="#5b6475">planned_start_s, stay_s</text>
-<text x="618" y="508" fill="#a33a37" font-size="12">G2 (group_binding.py) şu an kaynak kadroyu</text>
-<text x="618" y="526" fill="#a33a37" font-size="12">kopyalıyor; motif girdisi netleştirilecek.</text>
+<text x="618" y="508" fill="#a33a37" font-size="12">G2 (group_binding.py) currently copies the source</text>
+<text x="618" y="526" fill="#a33a37" font-size="12">roster; the motif input is still to be decided.</text>
 </g>
 </svg>

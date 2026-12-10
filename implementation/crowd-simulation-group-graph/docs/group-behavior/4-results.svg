@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="Helvetica, Arial, sans-serif">
 <rect width="960" height="600" fill="#ffffff"/>
-<text x="30" y="36" font-size="20" font-weight="bold" fill="#1f2430">Gerçek veride ne çıktı (geçici kütüphane)</text>
-<text x="30" y="58" font-size="13" fill="#5b6475">24 Ekim – 13 Kasım 2016 (3 eğitim haftası), v4-direct, bölge düzeyi, yapısal anahtar. 43.867 grup olayı, 316 motif.</text>
-<text x="30" y="98" font-size="14" font-weight="bold" fill="#1f2430">Oluşumdaki grup boyutu (%)</text>
-<text x="60" y="131" font-size="13" text-anchor="end" fill="#1f2430">2</text><rect x="70" y="116" width="265.3" height="20" rx="3" fill="#4a7bd0"/><text x="343.3" y="131" font-size="12" fill="#5b6475">82,9</text>
-<text x="60" y="161" font-size="13" text-anchor="end" fill="#1f2430">3</text><rect x="70" y="146" width="47.7" height="20" rx="3" fill="#4a7bd0"/><text x="125.7" y="161" font-size="12" fill="#5b6475">14,9</text>
-<text x="60" y="191" font-size="13" text-anchor="end" fill="#1f2430">4</text><rect x="70" y="176" width="5.1" height="20" rx="3" fill="#4a7bd0"/><text x="83.1" y="191" font-size="12" fill="#5b6475">1,6</text>
-<text x="60" y="221" font-size="13" text-anchor="end" fill="#1f2430">5</text><rect x="70" y="206" width="2.0" height="20" rx="3" fill="#4a7bd0"/><text x="79.6" y="221" font-size="12" fill="#5b6475">0,5</text>
-<text x="60" y="251" font-size="13" text-anchor="end" fill="#1f2430">6+</text><rect x="70" y="236" width="2.0" height="20" rx="3" fill="#4a7bd0"/><text x="78.3" y="251" font-size="12" fill="#5b6475">0,1</text>
-<text x="30" y="290" font-size="13" fill="#1f2430">Ömür (Kaplan–Meier): ortanca 50 dk, p90 205 dk</text>
-<text x="30" y="310" font-size="13" fill="#1f2430">Birlikteliklerin %1,0 coordinated, %10,1 scheduled, %88,9 passive</text>
-<text x="500" y="98" font-size="14" font-weight="bold" fill="#1f2430">Tek segment: 2 kişi, mekân tipine göre (roster-gün)</text>
-<text x="640" y="131" font-size="13" text-anchor="end" fill="#1f2430">yurt</text><rect x="650" y="116" width="250.0" height="20" rx="3" fill="#3c9a5f"/><text x="906.0" y="131" font-size="12" fill="#5b6475">16.454</text>
-<text x="640" y="161" font-size="13" text-anchor="end" fill="#1f2430">bilinmeyen</text><rect x="650" y="146" width="138.3" height="20" rx="3" fill="#3c9a5f"/><text x="794.3" y="161" font-size="12" fill="#5b6475">9.104</text>
-<text x="640" y="191" font-size="13" text-anchor="end" fill="#1f2430">koridor/açık alan</text><rect x="650" y="176" width="132.5" height="20" rx="3" fill="#3c9a5f"/><text x="788.5" y="191" font-size="12" fill="#5b6475">8.720</text>
-<text x="640" y="221" font-size="13" text-anchor="end" fill="#1f2430">derslik</text><rect x="650" y="206" width="78.4" height="20" rx="3" fill="#3c9a5f"/><text x="734.4" y="221" font-size="12" fill="#5b6475">5.158</text>
-<text x="640" y="251" font-size="13" text-anchor="end" fill="#1f2430">kafe</text><rect x="650" y="236" width="76.4" height="20" rx="3" fill="#3c9a5f"/><text x="732.4" y="251" font-size="12" fill="#5b6475">5.027</text>
-<text x="640" y="281" font-size="13" text-anchor="end" fill="#1f2430">ofis</text><rect x="650" y="266" width="58.6" height="20" rx="3" fill="#3c9a5f"/><text x="714.6" y="281" font-size="12" fill="#5b6475">3.858</text>
-<text x="30" y="366" font-size="14" font-weight="bold" fill="#1f2430">En sık iki segmentli motifler: 2 kişi birlikte yer değiştiriyor (roster-gün)</text>
-<text x="210" y="399" font-size="13" text-anchor="end" fill="#1f2430">yurt › yurt</text><rect x="220" y="384" width="560.0" height="20" rx="3" fill="#c98a2b"/><text x="786.0" y="399" font-size="12" fill="#5b6475">2.059</text>
-<text x="210" y="429" font-size="13" text-anchor="end" fill="#1f2430">bilinmeyen › koridor</text><rect x="220" y="414" width="374.5" height="20" rx="3" fill="#c98a2b"/><text x="600.5" y="429" font-size="12" fill="#5b6475">1.377</text>
-<text x="210" y="459" font-size="13" text-anchor="end" fill="#1f2430">koridor › bilinmeyen</text><rect x="220" y="444" width="373.2" height="20" rx="3" fill="#c98a2b"/><text x="599.2" y="459" font-size="12" fill="#5b6475">1.372</text>
-<text x="210" y="489" font-size="13" text-anchor="end" fill="#1f2430">yurt › kafe</text><rect x="220" y="474" width="366.1" height="20" rx="3" fill="#c98a2b"/><text x="592.1" y="489" font-size="12" fill="#5b6475">1.346</text>
-<text x="210" y="519" font-size="13" text-anchor="end" fill="#1f2430">derslik › derslik</text><rect x="220" y="504" width="364.4" height="20" rx="3" fill="#c98a2b"/><text x="590.4" y="519" font-size="12" fill="#5b6475">1.340</text>
-<text x="210" y="549" font-size="13" text-anchor="end" fill="#1f2430">kafe › kafe</text><rect x="220" y="534" width="261.6" height="20" rx="3" fill="#c98a2b"/><text x="487.6" y="549" font-size="12" fill="#5b6475">962</text>
-<text x="30" y="580" font-size="12" fill="#5b6475">Haftadan haftaya dizi JSD 0,010; held-out haftada motifler çok segmentli segmentlerin %93'ünü, tam dizilerin %87'sini kapsıyor.</text>
+<text x="30" y="36" font-size="20" font-weight="bold" fill="#1f2430">What the real data shows (provisional library)</text>
+<text x="30" y="58" font-size="13" fill="#5b6475">24 Oct – 13 Nov 2016 (3 training weeks), v4-direct, zone level, structural key. 43,867 group events, 316 motifs.</text>
+<text x="30" y="98" font-size="14" font-weight="bold" fill="#1f2430">First-segment size, groups with an observed start (%)</text>
+<text x="60" y="131" font-size="13" text-anchor="end" fill="#1f2430">2</text><rect x="70" y="116" width="265.3" height="20" rx="3" fill="#4a7bd0"/><text x="343.3" y="131" font-size="12" fill="#5b6475">82.9</text>
+<text x="60" y="161" font-size="13" text-anchor="end" fill="#1f2430">3</text><rect x="70" y="146" width="47.7" height="20" rx="3" fill="#4a7bd0"/><text x="125.7" y="161" font-size="12" fill="#5b6475">14.9</text>
+<text x="60" y="191" font-size="13" text-anchor="end" fill="#1f2430">4</text><rect x="70" y="176" width="5.1" height="20" rx="3" fill="#4a7bd0"/><text x="83.1" y="191" font-size="12" fill="#5b6475">1.6</text>
+<text x="60" y="221" font-size="13" text-anchor="end" fill="#1f2430">5</text><rect x="70" y="206" width="2.0" height="20" rx="3" fill="#4a7bd0"/><text x="79.6" y="221" font-size="12" fill="#5b6475">0.5</text>
+<text x="60" y="251" font-size="13" text-anchor="end" fill="#1f2430">6+</text><rect x="70" y="236" width="2.0" height="20" rx="3" fill="#4a7bd0"/><text x="78.3" y="251" font-size="12" fill="#5b6475">0.1</text>
+<text x="30" y="290" font-size="13" fill="#1f2430">Lifetime (Kaplan–Meier): median 50 min, p90 205 min</text>
+<text x="30" y="310" font-size="13" fill="#1f2430">Episodes: 1.0% coordinated, 10.1% scheduled, 88.9% passive</text>
+<text x="500" y="98" font-size="14" font-weight="bold" fill="#1f2430">Single segment, 2 people, by place type (roster-days)</text>
+<text x="640" y="131" font-size="13" text-anchor="end" fill="#1f2430">residence</text><rect x="650" y="116" width="250.0" height="20" rx="3" fill="#3c9a5f"/><text x="906.0" y="131" font-size="12" fill="#5b6475">16,454</text>
+<text x="640" y="161" font-size="13" text-anchor="end" fill="#1f2430">unknown</text><rect x="650" y="146" width="138.3" height="20" rx="3" fill="#3c9a5f"/><text x="794.3" y="161" font-size="12" fill="#5b6475">9,104</text>
+<text x="640" y="191" font-size="13" text-anchor="end" fill="#1f2430">circulation/open area</text><rect x="650" y="176" width="132.5" height="20" rx="3" fill="#3c9a5f"/><text x="788.5" y="191" font-size="12" fill="#5b6475">8,720</text>
+<text x="640" y="221" font-size="13" text-anchor="end" fill="#1f2430">classroom</text><rect x="650" y="206" width="78.4" height="20" rx="3" fill="#3c9a5f"/><text x="734.4" y="221" font-size="12" fill="#5b6475">5,158</text>
+<text x="640" y="251" font-size="13" text-anchor="end" fill="#1f2430">cafe</text><rect x="650" y="236" width="76.4" height="20" rx="3" fill="#3c9a5f"/><text x="732.4" y="251" font-size="12" fill="#5b6475">5,027</text>
+<text x="640" y="281" font-size="13" text-anchor="end" fill="#1f2430">office</text><rect x="650" y="266" width="58.6" height="20" rx="3" fill="#3c9a5f"/><text x="714.6" y="281" font-size="12" fill="#5b6475">3,858</text>
+<text x="30" y="366" font-size="14" font-weight="bold" fill="#1f2430">Most frequent two-segment motifs: 2 people change place together (roster-days)</text>
+<text x="210" y="399" font-size="13" text-anchor="end" fill="#1f2430">residence › residence</text><rect x="220" y="384" width="560.0" height="20" rx="3" fill="#c98a2b"/><text x="786.0" y="399" font-size="12" fill="#5b6475">2,059</text>
+<text x="210" y="429" font-size="13" text-anchor="end" fill="#1f2430">unknown › circulation</text><rect x="220" y="414" width="374.5" height="20" rx="3" fill="#c98a2b"/><text x="600.5" y="429" font-size="12" fill="#5b6475">1,377</text>
+<text x="210" y="459" font-size="13" text-anchor="end" fill="#1f2430">circulation › unknown</text><rect x="220" y="444" width="373.2" height="20" rx="3" fill="#c98a2b"/><text x="599.2" y="459" font-size="12" fill="#5b6475">1,372</text>
+<text x="210" y="489" font-size="13" text-anchor="end" fill="#1f2430">residence › cafe</text><rect x="220" y="474" width="366.1" height="20" rx="3" fill="#c98a2b"/><text x="592.1" y="489" font-size="12" fill="#5b6475">1,346</text>
+<text x="210" y="519" font-size="13" text-anchor="end" fill="#1f2430">classroom › classroom</text><rect x="220" y="504" width="364.4" height="20" rx="3" fill="#c98a2b"/><text x="590.4" y="519" font-size="12" fill="#5b6475">1,340</text>
+<text x="210" y="549" font-size="13" text-anchor="end" fill="#1f2430">cafe › cafe</text><rect x="220" y="534" width="261.6" height="20" rx="3" fill="#c98a2b"/><text x="487.6" y="549" font-size="12" fill="#5b6475">962</text>
+<text x="30" y="580" font-size="12" fill="#5b6475">Week-to-week sequence JSD 0.010; on a held-out week the motifs cover 93% of multi-segment segments and 87% of full sequences.</text>
 </svg>

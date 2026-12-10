@@ -110,6 +110,20 @@ VARIANTS = {
                  classify=True, recur='local'),
 }
 
+# Descriptive names for the version ids above (the ids stay, for reproducibility). These are detector
+# versions of this module; motifs.py key modes ('detailed', 'structural') are a separate choice.
+DETECTOR_NAMES = {
+    'v0': 'crowd_weighted_presence',
+    'v0-A': 'no_cohort_discount',
+    'v1': 'synchronisation_enhanced',
+    'v2': 'historical_recurrence',
+    'v3': 'relaxed_crowd_penalty',
+    'v4': 'contextual_classification',
+    'v4-direct': 'direct_coordination',
+    'v4.1': 'crowd_adjusted_recurrence',
+    'v4.2': 'visit_normalised_recurrence',
+}
+
 
 def needs(variants):
     """What prepare must compute: (pair recurrence for v2, classification inputs, earlier-week history)."""
@@ -575,7 +589,7 @@ def main():
     by_week, excluded = pm.drop_excluded(by_week, table)
     stats = Counter()
     result = detect(by_week, start, table, stats, args.variant)
-    report = {'week': args.week, 'rules': {'evidence_min': EVIDENCE_MIN, 'cohort_discount': COHORT_DISCOUNT,
+    report = {'week': args.week, 'variant': args.variant, 'detector_name': DETECTOR_NAMES[args.variant], 'rules': {'evidence_min': EVIDENCE_MIN, 'cohort_discount': COHORT_DISCOUNT,
                                            'move_bonus': MOVE_BONUS, 'context_bonus': CONTEXT_BONUS,
                                            'density': DENSITY, 'track_jaccard': TRACK_JACCARD,
                                            'min_group_bins': MIN_GROUP_BINS},

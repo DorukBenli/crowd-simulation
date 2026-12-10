@@ -66,6 +66,10 @@ def found_friends(result):
 
 
 class VariantTests(unittest.TestCase):
+    def test_every_variant_has_a_descriptive_name(self):
+        self.assertEqual(set(gr.DETECTOR_NAMES), set(gr.VARIANTS))
+        self.assertEqual(len(set(gr.DETECTOR_NAMES.values())), len(gr.DETECTOR_NAMES))
+
     def test_v0_is_unchanged_by_the_variant_machinery(self):
         self.assertEqual(gr.VARIANTS['v0'], dict(cohort_discount=0.25, crowd='inverse', sync_bonus=0.0,
                                                  recur_bonus=0.0))

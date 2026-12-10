@@ -1,469 +1,1026 @@
-# Grup davranışı çıkarımı: aktarım notu
+# Group behavior extraction: handoff note
 
-Hazırlanış: 9 Aralık 2026 (son güncelleme aynı gün: v4 ailesi, A–H aşamalarının hepsi, geçici motif kütüphanesi). Kod `group-behavior-motifs` branch'inde. Üretilen dosyalar (`output/`) yerel kalıyor ve git'e girmiyor.
+**Status.** Written 9 December 2026 and updated 11 December 2026. It now
+covers:
+- the v4 family;
+- all stages A–I;
+- the provisional motif library;
+- the size-conditioned behavior profile.
 
-## 1. Ne yapıyoruz, neden?
+The code is on the `group-behavior-motifs` branch. Generated files
+(`output/`) stay local and are not tracked by git.
 
-Eski iki grup dedektörü (`build_graph.py` = hareket, `recurrence_graph.py` = tekrarlanan birliktelik) **değiştirilmedi**. Baseline olarak duruyorlar. Planted benchmark iki sorun gösterdi:
+## 1. What we are doing, and why
 
-- **Tekrarlanan birliktelik dedektörü** bütün güne bakan bir benzerlik ölçüyor. Yerel ve tekrarlanan grupları reddediyor: yapay grupların en yüksek skoru 0,178, eşik 0,5. Buna karşın aynı dersi alan yabancı çiftlerin yaklaşık %2'sini kabul ediyor.
-- **Hareket dedektörü** birlikte yürüyen grupları buluyor. Ama gürültü altında çöküyor ve tek başına duran grupları kaçırıyor.
+The two old group detectors were **not changed** and remain as baselines:
+- `build_graph.py`: movement;
+- `recurrence_graph.py`: repeated co-presence.
 
-Yeni pipeline bütün günün benzerliğini ölçmüyor. Grupların günün belirli bölümlerinde nasıl oluştuğunu, birlikte hareket ettiğini ve dağıldığını çıkarıyor. Çıktısı kişi kişi bir tekrar oynatma değil, simülasyon için grup olayları ve dağılımlar. Etiketler sadece Wi-Fi'nin destekleyebildiği şeylerle sınırlı: `co_dwelling` (birlikte bulunma) ve `co_movement` (birlikte yer değiştirme). Sosyal ilişki ya da niyet iddiası yok. Bu, makale taslağındaki 4.5'teki "sadece co-presence istatistiklerini üretiyoruz" ifadesiyle uyumlu.
+The planted benchmark showed two problems:
 
-Bütün eşikler elle ve önceden belirlendi. Öğrenen bir model yok. Ayarlama sadece eğitim haftalarında yapıldı. 14 ve 21 Kasım test haftalarına dokunulmadı.
+- **The repeated co-presence detector** measures a similarity over the whole
+  day.
+  - It rejects local, repeated groups: the highest score of a planted group
+    is 0.178 against a threshold of 0.5.
+  - Yet it accepts about 2% of stranger pairs who attend the same lecture.
+- **The movement detector** finds groups walking together, but it collapses
+  under noise and misses groups that stay in one place.
 
-Aşamalar:
+**The new pipeline.**
+- **What it measures.** Not whole-day similarity: how groups form, move
+  together and dissolve during specific parts of the day.
+- **What it outputs.** Group events and distributions for the simulation, not
+  a person-by-person replay.
+- **Labels.** Only what Wi-Fi can support: `co_dwelling` (being together) and
+  `co_movement` (changing place together).
+- **No social claims.** It makes no claim about social relations or intent.
+  This matches section 4.5 of the paper draft: "we only produce co-presence
+  statistics".
+- **Thresholds.** All thresholds were set by hand in advance; there is no
+  learned model.
+- **Data used.** Tuning used the training weeks only. The test weeks of 14 and
+  21 November were not touched.
+
+Stages:
 
 ```
-A  episodes.py   çift birliktelik bölümleri (episode), censoring, geliş/ayrılış, önceki/sonraki yer
-   cohorts.py    kalış → ortak etkinlik → haftalık anchor → cohort
-B  groups.py     (v4) her episode'a etiket: coordinated / scheduled / passive
-C  groups.py     5 dakikalık grup kurma → izleme (v4'te yalnız coordinated episode'lardan)
-D  segments.py   grup izi → mekân segmentleri, roller, üyelik olayları, sansür  → group-instances (yerel)
-E  motifs.py     segmentlerden tekrar eden grup motifleri                        → group-motifs.json
-F  groups.py --exposure + motifs.py --exposure: motif oranı (gözlenen başlangıç / cihaz-saat)
-G  group_statistics.py  değerlendirme istatistikleri ve group_od                → group-statistics.json
-H  validate.py   planted özeti, gerçek hafta sağlık kontrolü, birini-dışarıda-bırak held-out
-   place_map.py  AP → mekân tablosu (mekâna özgü tek girdi)
+A  episodes.py   pair co-presence episodes, censoring, arrival / departure, place before / after
+   cohorts.py    stay → shared event → weekly anchor → cohort
+B  groups.py     (v4) a label per episode: coordinated / scheduled / passive
+C  groups.py     5-minute group assembly → tracking (from coordinated episodes only in v4)
+D  segments.py   group track → place segments, roles, membership events, censoring → group-instances (local)
+E  motifs.py     recurring group motifs from segments                              → group-motifs.json
+F  groups.py --exposure + motifs.py --exposure: motif rates (observed starts / device-hours)
+G  group_statistics.py  evaluation statistics and group_od                         → group-statistics.json
+H  validate.py   planted summary, real-week sanity check, leave-one-week-out held-out
+I  behavior_profile.py  size-conditioned next event, dwell, transitions, rates     → group-behavior-profile.json
+   place_map.py  AP → place table (the only place-specific input)
 ```
 
-Çıktının biçimi ve tasarım gerekçeleri ayrı bir belgede: [GROUP_OUTPUT_FORMAT.md](GROUP_OUTPUT_FORMAT.md) (v4, son tasarım). Kısaca: amaç gözlenen olayları yeniden oynatmak değil, arkalarındaki tekrar eden grup davranış yapılarını çıkarmak. Simülasyon girdisi `group-motifs.json`; `group-statistics.json` değerlendirme referansı; `group-instances` yalnızca yerel. Tam generative model (`group-model.json`) ertelendi; yalnızca motif kapsaması %70'in altında kalırsa ya da W1 gürültü tabanını aşarsa eklenecek. Kapsam gerekçesi: makalenin katkısı retargeting ve constrained binding, yeni bir davranış üretim modeli değil.
+**Output format.** The format and its design reasons are in a separate
+document: [GROUP_OUTPUT_FORMAT.md](GROUP_OUTPUT_FORMAT.md) (v4, final
+design). In short:
+- **Goal.** Not to replay observed events, but to extract the recurring group
+  behavior structures behind them.
+- **Files.**
+  - `group-motifs.json` is the simulation input.
+  - `group-behavior-profile.json` characterises behavior by group size.
+  - `group-statistics.json` is the evaluation reference.
+  - `group-instances` stays local.
+- **Deferred model.** A full generative model (`group-model.json`) is
+  deferred. It will be added only if motif coverage falls below 70% or W1
+  exceeds the noise floor.
+- **Scope reason.** The paper's contribution is retargeting and constrained
+  binding, not a new behavior generation model.
 
-## 2. Önce bilinmesi gerekenler (veri)
+## 2. What to know first (data)
 
-1. **Saat düzeltmesi** (commit `517e8a7`, `profile_sessions.py`). İngilizce AM/PM satırları (19 Ekim 2016'dan itibaren) **ABD Pasifik saati** ile kaydedilmiş. Bunlar Europe/Istanbul saatine çevriliyor: yaz saatinde 10, kışın 11 saat fark var; `zoneinfo` bunu otomatik hallediyor. Türkçe ÖÖ/ÖS satırları zaten kampüs saatinde. **Bu düzeltme olmadan gerçek veriyle yapılan her E1 sonucu (özellikle occupancy W1 ve B4) saatler kaymış veriyle çalışır.** Veri seti raporundaki saatlik grafikler de bu kaymayı gösteriyor: binalar gece 1–2'de en dolu görünüyor.
-2. **CSV sadece mobil cihazları içeriyor.** Ham verinin `os` alanında Windows, Linux gibi değerler var. Bizim 6 sütunlu dosya iOS ve Android'e filtrelenmiş. iPad de iOS olduğu için tabletler veride var, laptop'lar yok. Plan ve taslaktaki "telefon + laptop" varsayımı (WI-2) bu veri için geçerli değil; olası kopyalar telefon + tablet. Orijinal pipeline ve plandaki sayılar (9.036.763 satır, 68.114 cihaz, 613 AP) da bu filtrelenmiş dosyadan.
-3. **`device_id` = anonimleştirilmiş MAC** (Orman vd. 2021, J. Stat. Mech.). Yaklaşık %8 kimlik dönem içinde iOS ile Android arasında değişiyor ve iki OS'lu oturumlar zamanda hiç çakışmıyor. Yani `os` gürültülü bir parmak izi etiketi, donanım bilgisi olarak kullanılmamalı.
-4. **Loglama 10 dakikada bir.** Oturum sürelerinin büyük kısmı 10 dakikanın katı (+0/1 dk). 10 dakikadan kısa oturum neredeyse yok. Kod eski `BIN = 5`'i devraldı (`build_graph.py`). 10 dakikanın altındaki farklar (geliş/ayrılış farkı, aynı bin'de handoff) sensörün çözünürlüğünün altında.
-5. **Karaköy AP'leri kapsam dışı.** Şehir merkezindeki bina. Eşleme tablosunda `excluded` olarak işaretli ve okunurken atılıyor.
+1. **Clock fix** (commit `517e8a7`, `profile_sessions.py`).
+   - English AM/PM rows (from 19 October 2016) were recorded in **US Pacific
+     time**. They are converted to Europe/Istanbul: 10 hours in summer time,
+     11 in winter; `zoneinfo` handles this.
+   - Turkish ÖÖ/ÖS rows are already in campus time.
+   - **Without this fix every E1 result on real data (especially occupancy W1
+     and B4) runs on shifted clocks.** The hourly plots of the dataset report
+     show the shift: buildings look fullest at 1–2 am.
+2. **The CSV holds mobile devices only.**
+   - The raw data's `os` field has values such as Windows and Linux, but our
+     6-column file is filtered to iOS and Android. iPads are iOS, so tablets
+     are in the data and laptops are not.
+   - The "phone + laptop" assumption of the plan and draft (WI-2) does not
+     hold for this data; possible duplicates are phone + tablet.
+   - The figures of the original pipeline and the plan (9,036,763 rows,
+     68,114 devices, 613 APs) come from this filtered file.
+3. **`device_id` = anonymised MAC** (Orman et al. 2021, J. Stat. Mech.).
+   About 8% of ids switch between iOS and Android during the term, and
+   sessions with the two OSs never overlap in time. So `os` is a noisy
+   fingerprint label, not hardware information.
+4. **Logging happens every 10 minutes.**
+   - Most session durations are multiples of 10 minutes (+0/1 min), and
+     sessions shorter than 10 minutes barely exist.
+   - The code inherited the old `BIN = 5` (`build_graph.py`).
+   - Differences below 10 minutes (arrival / departure gaps, handoffs in the
+     same bin) are below the sensor's resolution.
+5. **Karaköy APs are out of scope.** The city-centre building is marked
+   `excluded` in the mapping table and dropped on reading.
 
-## 3. Yeni dosyalar
+## 3. New files
 
-### `place_map.py`: AP → mekân tablosu
+### `place_map.py`: AP → place table
 
-**Ne işe yarar:** Mekâna özgü bilgiyi koddan ayırıyor. Algoritmalar AP adlarının nasıl yazıldığına bağlı olmasın diye bu bilgi bir CSV tablosunda duruyor. Yeni bir mekân (UPC, IIIT, başka kampüs) kendi tablosunu verir.
+**Purpose.** Separates place-specific knowledge from the code. The
+algorithms should not depend on how AP names are written, so this knowledge
+lives in a CSV table. A new site (UPC, IIIT, another campus) supplies its own
+table.
 
-- Tablo sütunları: `ap_name, place_id, place_type, label, rule, source_type`
-  - Aynı `place_id`'yi taşıyan AP'ler tek mekân sayılır (iki AP'li bir amfi gibi).
-  - `place_type` planın sınıflarını kullanır: `classroom, library, cafe, office, residence, circulation, unknown`, ayrıca `excluded`.
-  - Tabloda olmayan AP kendi mekânı sayılır ve tipi `unknown` olur.
-- `propose(ap_names)`: Sabancı için ilk tabloyu router adlarından önerir. Ayrıştırma `social_behaviors.campus_places.parse_ap_name` ile yapılıyor. Sadece oda kodundan sonra yalnızca numara ya da MAC farkı olan AP'ler birleşir (`FASS_G062_1`, `FASS_G062_2` → `fass-g062`). Oda kodu olmayanlar ayrı kalır (`SGM_27:ec` ve `SGM_28:9e` birleşmez). Karaköy `excluded` olur.
-- `read(path)`, `write(path, rows)`, `own_place(name)`, `drop_excluded(by_week, table)`
-- Sabancı sonucu: 613 AP → 603 mekân. Sadece 9 mekânda birden fazla AP var. 13 Karaköy AP'si hariç. 164 AP'nin tipi `unknown`; bunların 99'u ofis mi derslik mi olduğu adından anlaşılmayan "room" tipinde ve plan WI-4'e göre elle doğrulanmalı.
-- Kullanım:
-  `python3 implementation/crowd-simulation-group-graph/place_map.py --input ~/Downloads/1617Güz_SabanciWifiLogs.csv --output output/group-trial/place-map-sabanci.csv`
-- İlgili dosya: `router_names_detaylı.csv` 525 AP'yi 17 bölgeye eşliyor. Bu bölgeler AP adlarının `@` sonrasındaki takma adla aynı; tabloya `building` sütunu olarak girdi.
+**Table columns:** `ap_name, place_id, place_type, label, rule, source_type`.
+- APs with the same `place_id` are one place (an auditorium with two APs, for
+  example).
+- `place_type` uses the plan's classes: `classroom, library, cafe, office,
+  residence, circulation, unknown`, plus `excluded`.
+- An AP missing from the table is its own place, of type `unknown`.
 
-**Güncelleme (bina, bölge, tip önerileri):** Tabloya üç sütun eklendi: `type_source`, `zone`, `building`. Eski tablolar yüklenmeye devam ediyor (bölge ve bina = `place_id`). Eski tablo `output/group-trial/place-map-sabanci-v1.csv` olarak saklandı.
+**Functions:**
+- `propose(ap_names)` proposes a first Sabancı table from router names.
+  - Parsing uses `social_behaviors.campus_places.parse_ap_name`.
+  - APs are merged only when they differ by a number or MAC after the room
+    code (`FASS_G062_1`, `FASS_G062_2` → `fass-g062`).
+  - APs without a room code stay apart (`SGM_27:ec` and `SGM_28:9e` are not
+    merged).
+  - Karaköy becomes `excluded`.
+- `read(path)`, `write(path, rows)`, `own_place(name)`,
+  `drop_excluded(by_week, table)`.
 
-| Ne | Kural (Sabancı önerisi; tabloda, kodda değil) |
+**Sabancı result:**
+- 613 APs → 603 places; only 9 places have more than one AP.
+- 13 Karaköy APs are excluded.
+- 164 APs are of type `unknown`. 99 of them are "room" types whose name does
+  not tell office from classroom; they must be checked by hand (plan WI-4).
+
+**Usage:**
+`python3 implementation/crowd-simulation-group-graph/place_map.py --input ~/Downloads/1617Güz_SabanciWifiLogs.csv --output output/group-trial/place-map-sabanci.csv`
+
+**Related file:** `router_names_detaylı.csv` maps 525 APs to 17 areas. These
+areas are the alias after `@` in AP names; they entered the table as the
+`building` column.
+
+**Update (building, zone, type proposals).** Three columns were added:
+`type_source`, `zone` and `building`. Old tables still load (zone and
+building = `place_id`). The old table is kept as
+`output/group-trial/place-map-sabanci-v1.csv`.
+
+| What | Rule (Sabancı proposal; in the table, not in the code) |
 |---|---|
-| `building` | AP adındaki `@` sonrası takma ad; `-` ise aynı önekli AP'lerin en sık takma adı. 19 bina. |
-| `zone` | İçinde yer değiştirmenin "başka mekâna gitmek" sayılmadığı alan: yurtta blok × kat (`Yurt-B3-1-residence`), kütüphanede kat, binanın koridor/açık alanları tek bölge, ofis ve tipi bilinmeyen odalar bina × kat; derslik ve kafe kendi mekânı. 603 mekân → 206 bölge. |
-| İsimden tip (`name_token`) | `parse_ap_name`'in bıraktığı 26 AP: IT/hizmet/depo/banka/öğrenci birliği → `office`; `IC_7/24`, `Kut_20..` → `library`; `Simacafe` → `cafe`; balkon, yeşil alan, çardak → `circulation`. |
-| Kullanımdan tip önerisi (`usage`) | Oda kodlu ve hâlâ `unknown` AP'ler için, eğitim haftası verisinden: en az 2 tekrar eden programlı etkinlik (anchor) → `classroom`; hafta içi 09–18 ortanca doluluk ≤ 4 ve en az 4 gün kullanım → `office`. 35 AP (34 ofis, 1 derslik). **Elle doğrulanmalı.** |
-| Sonuç | `unknown` 154 → 93. Kalanlar büyük ölçüde LC (dil merkezi), SNM, SGM, FENS G/L odaları: ne düzenli etkinlik ne küçük sabit doluluk var. Derslik/ofis ayrımı için oda listesi (ders programı odaları) gerekiyor; `DersSaatleri.txt` yalnız saatleri içeriyor. |
+| `building` | The alias after `@` in the AP name; for `-`, the most frequent alias of APs with the same prefix. 19 buildings. |
+| `zone` | An area inside which changing AP is not "going to another place": a residence block × floor (`Yurt-B3-1-residence`); a library floor; a building's circulation and open areas as one zone; offices and unknown rooms as building × floor; classrooms and cafes as their own place. 603 places → 206 zones. |
+| Type from the name (`name_token`) | 26 APs that `parse_ap_name` leaves: IT / service / storage / bank / student union → `office`; `IC_7/24`, `Kut_20..` → `library`; `Simacafe` → `cafe`; balcony, green area, gazebo → `circulation`. |
+| Type proposal from usage (`usage`) | For room-coded APs still `unknown`, from training-week data: at least 2 recurring scheduled events (anchors) → `classroom`; weekday 09–18 median occupancy ≤ 4 and used on at least 4 days → `office`. 35 APs (34 offices, 1 classroom). **Must be checked by hand.** |
+| Result | `unknown` 154 → 93. Most of the rest are LC (language centre), SNM, SGM and FENS G/L rooms, with neither regular events nor small stable occupancy. Telling classrooms from offices needs a room list (timetable rooms); `DersSaatleri.txt` only holds times. |
 
-Kullanım: `place_map.py --input <csv> --output output/group-trial/place-map-sabanci.csv --anchors output/group-trial/anchors-2016-11-07.json.gz --occupancy output/group-trial/occupancy-2016-11-07.json.gz`
+Usage: `place_map.py --input <csv> --output output/group-trial/place-map-sabanci.csv --anchors output/group-trial/anchors-2016-11-07.json.gz --occupancy output/group-trial/occupancy-2016-11-07.json.gz`
 
-Segmentleme artık `groups.py --segment-level place|zone|building` ile seçilebiliyor; cohort ve episode aşamaları oda düzeyinde kalıyor (bölge düzeyinde aynı kattaki farklı dersler tek etkinlik görünürdü).
+Segmentation level is chosen with `groups.py --segment-level
+place|zone|building`. The cohort and episode stages stay at room level: at
+zone level, different lectures on one floor would look like one event.
 
-### `cohorts.py`: ortak etkinlikler, anchor'lar, cohort'lar (2. aşama)
+### `cohorts.py`: shared events, anchors and cohorts (stage 2)
 
-**Ne işe yarar:** Birlikteliğin ortak bir programdan (ders gibi) mi yoksa arkadaşlıktan mı geldiğini ayırt etmek için tekrarlanan programlı etkinlikleri ve katılımcılarını (cohort) buluyor. Varsayılan olarak hedef hafta ve önceki 2 hafta okunuyor.
+**Purpose.** Finds repeated scheduled events (such as lectures) and their
+attendees (cohorts). This separates co-presence that comes from a shared
+schedule from co-presence that comes from friendship. By default it reads the
+target week and the 2 weeks before.
 
-Kurallar (sabit):
+Rules (fixed):
 
-| Adım | Kural |
+| Step | Rule |
 |---|---|
-| Kalış | Bir cihaz aynı mekânda en az 30 dk (`MIN_STAY_BINS = 6`). En fazla 2 bin'lik bilinmeyen boşluk köprüleniyor. |
-| Etkinlik (tek hafta) | Aynı mekân ve gün, en az 8 kalış (`MIN_EVENT_SIZE`), başlangıçları ve bitişleri ±15 dk içinde (`SYNC_BINS = 3`). Bu çekirdeğin ortanca başlangıç/bitişi etkinlik aralığını belirliyor. Aralığın en az yarısında orada olan herkes, geç gelenler dahil, katılımcı sayılıyor (`ATTEND_SHARE`). Yani eşzamanlılık sadece etkinliği tanımlamak için kullanılıyor, katılımcı olmak için şart değil. |
-| Anchor | Farklı haftalarda aynı mekân ve haftanın günü, başlangıcı ±15 dk içinde (`MATCH_START_BINS`), katılımcıların örtüşme katsayısı en az 0,3 (`MIN_MEMBER_OVERLAP`) ve en az 2 haftada görülmüş. |
-| Birleştirme | Aynı mekân ve gündeki iki anchor'da kısa olanın en az %80'i uzunun içindeyse (`NEST_SHARE`) ve cohort'ların örtüşmesi en az 0,5 ise (`MERGE_OVERLAP`) tek anchor sayılıyor. Örnek: 2 saatlik bir ders bazı haftalarda sadece ikinci saatiyle yakalanmışsa. Art arda gelen iki ders ayrı kalıyor. |
-| Etiket | Anchor → `scheduled_event`, tekrarlanmayan → `non_recurring`. Ders saati ızgarası bilerek kullanılmıyor: plana göre çizelge (T) ortamın girdisi, çıkarmanın parçası değil. "Ders mi toplantı mı" Wi-Fi'den bilinemez. |
-| Cohort | Bir anchor'a en az 2 hafta katılan cihazlar. |
+| Stay | A device at the same place for at least 30 min (`MIN_STAY_BINS = 6`). Unknown gaps of up to 2 bins are bridged. |
+| Event (one week) | Same place and day, at least 8 stays (`MIN_EVENT_SIZE`), starts and ends within ±15 min (`SYNC_BINS = 3`). The median start and end of this core define the event interval. Everyone present for at least half of the interval counts as an attendee, late arrivals included (`ATTEND_SHARE`). So synchrony only defines the event; it is not required to attend. |
+| Anchor | The same place and weekday in different weeks, start within ±15 min (`MATCH_START_BINS`), attendee overlap coefficient at least 0.3 (`MIN_MEMBER_OVERLAP`), seen in at least 2 weeks. |
+| Merge | Two anchors at the same place and day are one if at least 80% of the shorter lies inside the longer (`NEST_SHARE`) and their cohorts overlap by at least 0.5 (`MERGE_OVERLAP`). Example: a 2-hour lecture caught only in its second hour in some weeks. Back-to-back lectures stay apart. |
+| Label | Anchor → `scheduled_event`; non-recurring → `non_recurring`. The timetable grid is deliberately not used: in the plan the timetable (T) is an input of the environment, not part of extraction. "Lecture or meeting" cannot be known from Wi-Fi. |
+| Cohort | Devices attending an anchor in at least 2 weeks. |
 
-Çıktılar:
-- `--output`: özet JSON, cihaz kimliği içermez.
-- `--anchors-out`: anchor'lar ve üyeleri (sadece yerel).
+Outputs:
+- `--output`: summary JSON without device ids.
+- `--anchors-out`: anchors and their members (local only).
 
-Sabancı, 24 Ekim – 7 Kasım: haftada 1.500–1.900 etkinlik ve 720 anchor (birleştirmeden sonra). Ortanca cohort 20 kişi, cohort'a giren yaklaşık 4.100 cihaz. Anchor'ların neredeyse hepsi hafta içinde ve 08–18 arasında. Anchor'lar resmî ders saatinden 5–10 dk sonra başlıyor ve :30–:40'ta bitiyor. Kafelerde 937 etkinlik var ama sadece 6'sı anchor; öğle kalabalığı her hafta aynı kişilerden oluşmuyor.
+**Sabancı, 24 October – 7 November:**
+- 1,500–1,900 events per week and 720 anchors (after merging).
+- Median cohort of 20 people; about 4,100 devices are in a cohort.
+- Almost all anchors are on weekdays between 08 and 18.
+- Anchors start 5–10 min after the official lecture times and end at
+  :30–:40.
+- Cafes have 937 events but only 6 anchors: the lunch crowd is not the same
+  people every week.
 
-Kullanım:
+Usage:
 `python3 implementation/crowd-simulation-group-graph/cohorts.py --input <csv> --week 2016-11-07 --place-map output/group-trial/place-map-sabanci.csv --output output/group-trial/cohorts-2016-11-07.json --anchors-out output/group-trial/anchors-2016-11-07.json.gz`
 
-Bilinen eksik: Dil binasındaki (LC) anchor'lar :10/:50'de başlıyor; farklı bir program olabilir, doğrulanmadı. Planted ders cohort'larıyla anchor recall'u henüz ölçülmedi.
+**Known gaps:**
+- Anchors in the language building (LC) start at :10/:50. This may be a
+  different schedule; it is not verified.
+- Anchor recall has not yet been measured with planted lecture cohorts.
 
-### `groups.py`: companion kanıtı, grup kurma, grup olayları (3–4. aşama, v0)
+### `groups.py`: companion evidence, group assembly, group events (stages 3–4, v0)
 
-**Ne işe yarar:** Episode'lardan ve cohort'lardan grup olaylarını çıkarıyor: üye listesi, zaman penceresi, yer, katılma/ayrılma, bölünme/birleşme, oluşma ve dağılmanın gözlenip gözlenmediği. Ayrıca grup büyüklüğü ve ömrü dağılımlarını veriyor. E1'deki Group W1 metriği ve binding'deki üye listesi (roster) için girdi bu.
+**Purpose.** Extracts group events from episodes and cohorts: member list,
+time window, place, join / leave, split / merge, and whether formation and
+dissolution were observed. It also gives group-size and lifetime
+distributions. It is the input for the Group W1 metric of E1 and for the
+roster in binding.
 
-Kurallar (sabit):
+Rules (fixed):
 
-| Adım | Kural |
+| Step | Rule |
 |---|---|
-| Kanıt (episode başına) | Kalabalık ağırlıklı dakika: her 5 dk, o AP'de n cihaz varsa 1/(n−1) ağırlık alıyor. Episode bir anchor etkinliğinin en az yarısının içindeyse ve iki cihaz da o cohort'taysa bu ×0,25 (`COHORT_DISCOUNT`); kanıt silinmiyor, azaltılıyor. Her ortak AP değişimi +10 (`MOVE_BONUS`). Aynı yerden gelme +5 ve aynı yere gitme +5 (`CONTEXT_BONUS`). |
-| Companion | Kanıt en az 10 (`EVIDENCE_MIN`): kalabalık olmayan bir ortamda yaklaşık 10 dk baş başa. Geliş/ayrılış eşzamanlılığı eşik değil. |
-| Grup kurma | Her 5 dk, o anda aktif companion bağlantılarının bileşenleri. Yoğunluk kuralı: her üye grubun en az yarısına bağlı olmalı (`DENSITY`). Zincirlenmeyi engelliyor. |
-| İzleme | Üye listesi Jaccard ≥ 0,5 ise grup devam ediyor (`TRACK_JACCARD`). En fazla 2 bin boşluk tolere ediliyor. Gelen üyeler join, giden üyeler leave sayılıyor. Yaşayan bir gruptan en az 2 üye taşıyan yeni bir grup split, en az 2 üyesi başka bir grupta devam eden biten grup merge. 3 bin'den kısa gruplar atılıyor (`MIN_GROUP_BINS`). |
-| Censoring | Kurucu çift episode'u `apart` ile başlıyorsa oluşma gözlenmiş sayılıyor; son çift episode'u `apart` ile bitiyorsa dağılma gözlenmiş. Ömür Kaplan–Meier ile hesaplanıyor; dağılması gözlenmemiş gruplar censored. |
+| Evidence (per episode) | Crowd-weighted minutes: every 5 minutes, with n devices at that AP, the weight is 1/(n−1). If the episode lies inside at least half of an anchor event and both devices are in that cohort, this is ×0.25 (`COHORT_DISCOUNT`); the evidence is reduced, not deleted. Every shared AP change +10 (`MOVE_BONUS`). Arriving from the same place +5 and leaving to the same place +5 (`CONTEXT_BONUS`). |
+| Companion | Evidence at least 10 (`EVIDENCE_MIN`): about 10 minutes alone together in an uncrowded setting. Arrival / departure synchrony is not a threshold. |
+| Group assembly | Every 5 minutes, the components of the companion links active at that moment. Density rule: every member must be linked to at least half of the group (`DENSITY`). This prevents chaining. |
+| Tracking | A group continues if the member lists have Jaccard ≥ 0.5 (`TRACK_JACCARD`). Gaps of up to 2 bins are tolerated. New members are joins, departing members are leaves. A new group carrying at least 2 members of a live group is a split; an ending group with at least 2 members continuing in another group is a merge. Groups shorter than 3 bins are dropped (`MIN_GROUP_BINS`). |
+| Censoring | Formation is observed if the founding pair episode starts with `apart`; dissolution is observed if the last pair episode ends with `apart`. Lifetime uses Kaplan–Meier; groups whose dissolution was not observed are censored. |
 
-Fonksiyonlar:
-- `detect(by_week, start, table)`: tüm aşamaları çalıştırır, companion'ları ve izlenen grupları döner.
-- `as_found(result, ranks)`: sonucu benchmark'ın beklediği biçime çevirir (kabul edilen çiftler ve 30 dakikalık grup anlık görüntüleri).
-- `summarize(result)`: dağılımları üretir.
+Functions:
+- `detect(by_week, start, table)`: runs all stages and returns companions and
+  tracked groups.
+- `as_found(result, ranks)`: converts the result into the form the benchmark
+  expects (accepted pairs and 30-minute group snapshots).
+- `summarize(result)`: produces the distributions.
+- `DETECTOR_NAMES`: a descriptive name for every version id (see 5d).
 
-Kullanım:
+Usage:
 `python3 implementation/crowd-simulation-group-graph/groups.py --input <csv> --week 2016-11-07 --place-map output/group-trial/place-map-sabanci.csv --output output/group-trial/groups-2016-11-07.json`
 
-Not: Hedef hafta için episode çıkarımı yaklaşık 3–4 dk sürüyor ve yaklaşık 4 GB bellek kullanıyor.
+Note: episode extraction for a target week takes about 3–4 min and about
+4 GB of memory.
 
-#### v4: episode sınıflandırması (B aşaması)
+#### v4: episode classification (stage B)
 
-`VARIANTS['v4']`. v0 ve diğer varyantlar değişmedi. v4'te kanıt toplamı yerine her episode'a üç etiketten biri veriliyor; grup kurma yalnızca `coordinated` episode'lardan yapılıyor.
+`VARIANTS['v4']`. v0 and the other variants are unchanged. Instead of an
+evidence sum, v4 gives every episode one of three labels, and groups are
+assembled from `coordinated` episodes only.
 
-| Kural | Değer |
+| Rule | Value |
 |---|---|
-| Koordinasyon sinyalleri | Ortak AP geçişi 10 (`MOVE_BONUS`); aynı yerden gelme / aynı yere gitme 5'er (`CONTEXT_BONUS`); bir loglama periyodu (10 dk) içinde birlikte geliş / gidiş 5'er (`SYNC_BONUS`) |
-| Kalabalık ağırlığı | Her sinyal `min(1, 5 / (orada bulunan diğer cihaz))` ile çarpılıyor (`CROWD_REF = 5`). 53 cihazlık akıştaki ortak geçiş yaklaşık 1 puan, iki kişi yalnızken 10 puan. |
-| Esnek tekrar | Önceki haftalarda başka bir mekânda ya da aynı mekânda bu episode'un günün saatinden ±1 saat dışında (`RECUR_MARGIN_BINS = 12`) en az 3 ortak bin varsa hafta başına +5 (`RECUR_BONUS`). Aynı yer ve aynı saati tekrarlayan oda/ofis arkadaşları almıyor. |
-| Etiket | Toplam ≥ 10 (`COORD_MIN`) → `coordinated`; değilse cohort etkinliği içindeyse `scheduled`; değilse `passive`. |
+| Coordination signals | Shared AP change 10 (`MOVE_BONUS`); arriving from the same place / leaving to the same place 5 each (`CONTEXT_BONUS`); arriving / leaving together within one logging period (10 min) 5 each (`SYNC_BONUS`) |
+| Crowd weight | Each signal is multiplied by `min(1, 5 / (other devices present))` (`CROWD_REF = 5`). A shared move in a flow of 53 devices is worth about 1 point; two people alone get 10. |
+| Flexible recurrence | +5 per earlier week (`RECUR_BONUS`) with at least 3 shared bins at another place, or at the same place outside ±1 hour of this episode's time of day (`RECUR_MARGIN_BINS = 12`). Room or office mates who repeat the same place and time do not get it. |
+| Label | Total ≥ 10 (`COORD_MIN`) → `coordinated`; otherwise `scheduled` if inside a cohort event; otherwise `passive`. |
 
-**v4 ailesi** (yalnızca önceki haftaların nasıl sayıldığı değişiyor; doğrudan sinyaller ve etiket kuralı aynı):
+**The v4 family.** Only how earlier weeks count changes; the direct signals
+and the label rule are the same.
 
-| Varyant | Önceki haftalar |
+| Variant | Detector name | Earlier weeks |
+|---|---|---|
+| `v4` | `contextual_classification` | +5 for every week with at least 3 shared bins elsewhere or outside ±1 hour |
+| `v4-direct` | `direct_coordination` | Not counted; direct signals only |
+| `v4.1` | `crowd_adjusted_recurrence` | As v4, but the crowd-weighted shared minutes of that week (with that week's occupancy) must be at least 5 (`RECUR_CROWD_MIN`). 90 min among 13 people in a busy cafe = 7.5 passes; 110 min in a lecture of 40 ≈ 2.8 does not. |
+| `v4.2` | `visit_normalised_recurrence` | At the episode's own place only: shared visit days outside ±1 hour × their share of the two devices' total visit days at that place (`co² / union`). A pair that always comes together scores its number of shared days; regulars who often come alone score very little. |
+
+The benchmark report also gives the class distribution and the episodes
+"accepted only thanks to recurrence" (by place type and cohort event) under
+`classification`. False positives from scheduled and passive episodes are
+tracked there.
+
+**Why.** In the real week of 7 November, of the 325 thousand episodes v0
+accepted:
+- 39% were long stays together with no coordination signal (86% of them in
+  residences);
+- 40% were accepted for a single shared AP change in a crowd with a median of
+  53 devices. `MOVE_BONUS` equalled the threshold, so one move was enough.
+
+The part with strong coordination evidence was about 12%.
+
+**Known risks.**
+- If the same strangers spend long times in the same cafe at different hours
+  every week, they can earn the flexible recurrence bonus. The
+  `cafe_regulars` negative of the planted benchmark measures this.
+- If the first observation of the week starts a group, the arrival counts as
+  "unobserved" and the evidence of synchronous arrival is lost.
+
+Usage: `groups.py ... --variant v4 --instances output/group-trial/instances-<week>.jsonl.gz` (`--instances` also runs stage D).
+
+**Known gaps (v0):**
+- The thresholds have only been checked with the planted benchmark.
+- Split / merge detection is simple. Stage I shows that most split-off
+  instances start where another instance merges away (section 5g).
+- Group events are not yet mapped to the 8 planner operations (meet, join,
+  leave, …).
+- Identity resolution is not applied (deferred for now), but phone + tablet
+  duplicates can inflate small groups.
+
+### `segments.py`: cutting group tracks into segments (stage D)
+
+**Purpose.** Cuts every group track into place segments. The output is the
+`group-instances` layer: for local analysis and evaluation only, not a
+simulation input, never committed.
+
+| Rule | Value |
 |---|---|
-| `v4` | Başka yerde ya da ±1 saat dışında en az 3 ortak bin olan her hafta +5 |
-| `v4-direct` | Hiç sayılmıyor; yalnızca doğrudan sinyaller |
-| `v4.1` | v4 gibi, ama o haftanın doluluğuyla kalabalık ağırlıklı ortak dakika en az 5 (`RECUR_CROWD_MIN`) olmalı. Kalabalık kafede 13 kişi arasında 90 dk = 7,5 geçer; 40 kişilik derste 110 dk ≈ 2,8 geçmez. |
-| `v4.2` | Yalnız episode'un kendi mekânında: ±1 saat dışındaki ortak ziyaret günleri × bu günlerin iki cihazın o mekâna toplam ziyaret günleri içindeki payı (`co² / union`). Hep birlikte gelen çift ortak gün sayısı kadar puan alır; sık tek başına gelen müdavimler çok az alır. |
+| Segment | A continuous run at one `place_id`. A different-AP sighting shorter than 2 bins between two runs at the same place is absorbed (a radio handoff). |
+| Roles | Members are `m0, m1, …` in order of first sighting |
+| Presence and size | A role is "present" in at least half of the segment's bins. Size is an exact integer; no bands. |
+| Events | `join`, `leave`, `move_together` (at least 2 shared roles), split, merge |
+| Label | `scheduled` if half of the segment lies inside a cohort event and every present role is in that cohort; otherwise `coordinated` |
+| Censoring | Start and end separately; the last segment is censored if dissolution was not observed; gaps between segments are recorded |
+| Context | Formation at most 15 min after an event ends; arriving together from the same place; the place type each role came from and went to |
 
-Benchmark rapor ayrıca sınıf dağılımını ve "yalnız tekrar sayesinde kabul edilen" episode'ları (mekân tipine ve cohort etkinliğine göre) `classification` altında veriyor; scheduled ve passive kaynaklı yanlış pozitifler buradan izleniyor.
+**Privacy.**
+- The records hold no device ids.
+- So that motif support can count distinct devices, the local file holds
+  members as pseudonyms (HMAC) made with the key
+  `output/group-trial/.member-salt`.
+- Under the same key the pseudonyms are consistent from week to week; without
+  the key they cannot be linked to devices.
+- `output/` is ignored by git.
 
-Neden: Gerçek 7 Kasım haftasında v0'ın kabul ettiği 325 bin episode'un %39'u hiç koordinasyon sinyali olmayan uzun birlikte kalış (%86'sı yurtta), %40'ı da ortanca 53 cihazlık bir kalabalıkta tek bir ortak AP geçişiyle kabul edilmişti (`MOVE_BONUS` eşiğe eşit olduğu için tek geçiş yetiyordu). Güçlü koordinasyon kanıtı olan kısım yaklaşık %12'ydi.
+**Observation.** Classmates' lecture and cafe co-presence is one episode, so
+the group starts inside the lecture and its first segment is marked
+`scheduled`. That is why the context "formed after an event ended" rarely
+fires. The motifs also report the share of first segments that are
+scheduled.
 
-Bilinen risk: Aynı yabancılar her hafta farklı saatlerde uzun süre aynı kafede bulunursa esnek tekrar bonusu alabilir. Planted benchmark'taki `cafe_regulars` negatifi bunu ölçüyor. Ayrıca haftanın ilk gözlemi bir grubun başlangıcıysa geliş "gözlenmemiş" sayıldığından eşzamanlı geliş kanıtı kayboluyor.
+### `motifs.py`: group motif mining (stage E)
 
-Kullanım: `groups.py ... --variant v4 --instances output/group-trial/instances-<hafta>.jsonl.gz` (`--instances` D aşamasını da çalıştırır).
+**Purpose.** Builds `group-motifs.json` from the training weeks' instance
+files.
 
-Bilinen eksikler (v0):
-- Eşikler henüz sadece planted benchmark ile kontrol edildi.
-- Split/merge tespiti basit.
-- Grup olaylarını 8 planner işlemine (meet, join, leave…) eşleme henüz yapılmadı.
-- Kimlik çözümleme uygulanmadı (şimdilik ertelendi), ama telefon + tablet kopyaları küçük grupları şişirebilir.
-
-### `segments.py`: grup izlerini segmentlere bölme (D aşaması)
-
-**Ne işe yarar:** Her grup izini mekân segmentlerine böler. Çıktı `group-instances` katmanıdır: yerel analiz ve değerlendirme içindir, simülasyon girdisi değildir, commit edilmez.
-
-| Kural | Değer |
+| Rule | Value |
 |---|---|
-| Segment | Aynı `place_id`'de kesintisiz parça. Aynı mekânın iki parçası arasındaki 2 bin'den kısa başka-AP görünmesi yutulur (radyo geçişi). |
-| Roller | Üyeler ilk görülme sırasına göre `m0, m1…` |
-| Bulunma ve boyut | Segment bin'lerinin en az yarısında olan rol "var". Boyut tam sayıdır, bant kullanılmaz. |
-| Olaylar | `join`, `leave`, `move_together` (en az 2 ortak rol), split, merge |
-| Etiket | Segmentin yarısı bir cohort etkinliğinin içindeyse ve var olan bütün roller o cohort'taysa `scheduled`, değilse `coordinated` |
-| Sansür | Başlangıç / bitiş ayrı; son segment, dağılma gözlenmediyse sansürlü; segmentler arası boşluk kaydedilir |
-| Bağlam | Etkinlik bitişinden en fazla 15 dk sonra oluşma; aynı yerden birlikte gelme; her rolün geldiği ve gittiği mekân tipi |
+| Windows | 1–4 consecutive segments of every event, with at least one `coordinated` segment (a lecture segment alone is timetable behavior) |
+| Key | Structural (default): slot pattern (a return to the same place reuses its slot), place types and presence per segment. Detailed (`--key detailed`): also exact size per segment (6+ as one) and the event sequence: start (`form:arrive_together / form:meet / form:unobserved` or `continuing`), every boundary (`move_together` / `apart`, plus `leave` / `join`), end (`dissolve / unobserved_end` or `continues`) |
+| Support | WI-1 floor: at least 20 roster-days, 5 distinct devices, 3 distinct days |
+| Samples | One per roster-day, at most 128 per motif (seed 7). A whole vector: start, segment durations, gaps, sizes, leave times, censor flags |
+| Never exported | Device ids, pseudonyms, AP names, `place_id` (a test checks this) |
+| Summary | Candidate and exported motif counts and **motif coverage** (the share of coordinated segments covered by exported motifs) |
 
-**Gizlilik:** Kayıtlarda cihaz kimliği yok. Motif desteği farklı cihazları sayabilsin diye, yerel dosyada üyeler `output/group-trial/.member-salt` anahtarıyla üretilen takma kimliklerle (HMAC) tutuluyor. Aynı anahtarla haftadan haftaya tutarlı, anahtar olmadan cihaza bağlanamıyor. `output/` git'te yok sayılıyor.
+**Rates (stage F):**
+- **Denominator.** `groups.py --exposure` writes, for every week, the
+  presence time of all devices (device-hours) by place type × day type
+  (weekday / weekend) × hour.
+  - Its source is the occupancy table, which holds only observed devices, so
+    invisible time is already absent.
+  - The first 3 bins of the week are dropped, because a formation cannot be
+    observed there.
+  - The file holds no ids.
+- **Numerator.** Instances of the motif with an observed start. A window at
+  the start of an event counts only if the formation was observed;
+  `form:unobserved` motifs have no rate.
+- **Context.** Place type of the first segment × hour band × day type.
+  - The hour bands are a priori: 00–06, 06–09, 09–12, 12–15, 15–18, 18–24.
+  - Exposure is stored hourly, so the bands can be recomputed later.
+- **Output.** Every motif has `rates.formation` and `rates.occurrence`:
+  counts per context, device-hours and the rate per 100 device-hours, plus an
+  overall rate. Expected instances in the target environment = rate ×
+  agent-hours in the same context.
+- **Week check.** `motifs.py` requires the exposure weeks to match the
+  instance file weeks.
 
-Gözlem: Sınıf arkadaşlarının ders ve kafe birlikteliği tek bir episode olduğundan grup dersin içinde başlıyor; ilk segment `scheduled` olarak işaretleniyor. Bu yüzden "etkinlik bitişinden sonra oluştu" bağlamı nadiren tetikleniyor; motiflerde "ilk segment programlı mı" payı da ayrıca raporlanıyor.
-
-### `motifs.py`: grup motifi madenciliği (E aşaması)
-
-**Ne işe yarar:** Eğitim haftalarının olay dosyalarından `group-motifs.json`'ı üretir.
-
-| Kural | Değer |
-|---|---|
-| Pencereler | Her olayın 1–4 ardışık segmenti; en az bir `coordinated` segment şart (tek başına ders segmenti timetable davranışıdır) |
-| Anahtar | Slot deseni (aynı yere dönüş aynı slot), mekân tipleri, segment başına tam boyut (6+ tek), olay dizisi: başlangıç (`form:arrive_together / form:meet / form:unobserved` ya da `continuing`), her geçiş (`move_together` / `apart`, artı `leave` / `join`), bitiş (`dissolve / unobserved_end` ya da `continues`) |
-| Destek | WI-1 eşiği: en az 20 roster-gün, 5 farklı cihaz, 3 farklı gün |
-| Örnekler | Roster-gün başına bir örnek, motif başına en fazla 128 (seed 7). Bütün vektör: başlangıç, segment süreleri, boşluklar, boyutlar, ayrılma anları, sansür bayrakları |
-| Dışa aktarımda yok | Cihaz kimliği, takma kimlik, AP adı, `place_id` (test kontrol ediyor) |
-| Özet | Aday / dışa aktarılan motif sayısı ve **motif kapsaması** (koordineli segmentlerin dışa aktarılan motiflerle kapsanan payı) |
-
-**Oran (F aşaması):**
-- **Payda:** `groups.py --exposure` her hafta için, tüm cihazların bulunma süresini (cihaz-saat) mekân tipi × gün tipi (hafta içi / hafta sonu) × saat olarak yazar. Kaynak doluluk tablosu; yalnızca gözlenen cihazları içerdiği için görünmez süre zaten yok. Haftanın ilk 3 bin'i atılıyor, çünkü orada oluşum gözlenemez. Dosyada kimlik yok.
-- **Pay:** Motifin başlangıcı gözlenmiş örnekleri. Olayın başındaki pencere yalnızca oluşum gözlendiyse sayılır; `form:unobserved` motiflerin oranı yok.
-- **Bağlam:** İlk segmentin mekân tipi × saat bandı × gün tipi. Saat bantları a-priori: 00–06, 06–09, 09–12, 12–15, 15–18, 18–24. Maruziyet saat saat saklandığı için bantlar sonradan yeniden hesaplanabilir.
-- **Çıktı:** Her motifte `rate`: bağlam başına örnek sayısı, cihaz-saat ve 100 cihaz-saat başına oran, ayrıca genel oran. Hedef ortamda beklenen örnek sayısı = oran × aynı bağlamdaki ajan-saat.
-- `motifs.py`, maruziyet haftalarının olay dosyası haftalarıyla aynı olmasını şart koşuyor.
-
-Kullanım (eğitim haftaları tek tek `groups.py --variant v4 --instances ... --exposure ...` ile çalıştırıldıktan sonra):
+Usage (after running `groups.py --variant v4-direct --instances ...
+--exposure ...` for each training week):
 `python3 implementation/crowd-simulation-group-graph/motifs.py --instances output/group-trial/instances-2016-10-24.jsonl.gz ... --exposure output/group-trial/exposure-2016-10-24.json ... --output output/group-trial/group-motifs.json`
 
-Henüz gerçek veride çalıştırılmadı. Tek hafta destek eşiği için yetersiz kalabilir.
+### `group_statistics.py`: evaluation statistics (stage G)
 
-### `group_statistics.py`: değerlendirme istatistikleri (G aşaması)
+**Purpose.** Builds `group-statistics.json` from instance and exposure files.
+The same code will run on real weeks and on the simulation's synthetic logs,
+so real and simulated groups are compared under the same observation
+conditions. (It is named `group_` so as not to shadow Python's `statistics`
+module.)
 
-**Ne işe yarar:** Olay ve maruziyet dosyalarından `group-statistics.json`'ı üretir. Aynı kod gerçek haftalarda ve simülasyonun sentetik loglarında çalışacak; gerçek ve simüle edilen gruplar aynı gözlem koşullarında karşılaştırılacak. (Adı, Python'un `statistics` modülünü gölgelemesin diye `group_`.)
-
-| İstatistik | Tanım |
+| Statistic | Definition |
 |---|---|
-| `size_at_formation` | Oluşumu gözlenmiş grupların başlangıç boyutu (2–5, 6+) |
-| `lifetime_minutes` | Kaplan–Meier çeyreklikleri; gözlenmeyen sonlar sansürlü |
-| `formation_rate` | Mekân tipi × saat bandı × gün tipi başına, 100 cihaz-saat başına gözlenen oluşum |
-| `participation` | Bulunan cihaz-saatin grup içinde geçen payı, aynı kırılımla |
-| `transitions` | Grup bir mekândan ayrılınca: birlikte gittiği mekân tipi, `apart`, `dissolve`, `unobserved_end` |
-| `group_od` | Köken tipi × hedef tipi × bağlam (saat bandı, gün tipi, köken programlı mı): hareket eden grubun tam boyut dağılımı, hedefte ortak kalış çeyreklikleri ve sansürlü payı, sonrasında ne olduğu |
-| `membership_change` | Mekân tipi başına, riskteki üye-saat başına ayrılma ve katılma |
-| `sequence_frequencies` | Olayların tamamının (en fazla 4 segment) motif anahtarı sıklıkları |
-| `motif_coverage`, `class_shares` | Motif kapsaması; episode sınıf payları (`--groups-reports` verilirse) |
+| `size_at_formation` | Size of groups whose start was observed, as roles present in at least half of the first segment (2–5, 6+); not the founding roster (see `behavior_profile.py`) |
+| `lifetime_minutes` | Kaplan–Meier quartiles; unobserved ends are censored |
+| `formation_rate` | Observed formations per 100 device-hours, per place type × hour band × day type |
+| `participation` | Share of present device-hours spent inside a group, same breakdown |
+| `transitions` | When a group leaves a place: the place type it moves to together, `apart`, `dissolve`, `unobserved_end` |
+| `group_od` | Origin type × destination type × context (hour band, day type, scheduled origin): exact size distribution of the moving group, shared-dwell quartiles at the destination and censored share, and what happens next |
+| `membership_change` | Leaves and joins per member-hour at risk, per place type |
+| `sequence_frequencies` | Motif key frequencies of whole events (at most 4 segments) |
+| `motif_coverage`, `class_shares` | Motif coverage; episode class shares (with `--groups-reports`) |
 
-Bağlama göre kırılan tablolarda 20'den az gözlemli hücreler çıkarılıyor ve `suppressed_cells` altında sayılıyor (WI-1 destek tabanı mantığı).
+In tables split by context, cells with fewer than 20 observations are
+removed and counted under `suppressed_cells` (the WI-1 support logic).
 
-Kullanım: `python3 implementation/crowd-simulation-group-graph/group_statistics.py --instances ... --exposure ... --groups-reports ... --output output/group-trial/provisional/group-statistics.json`
+Usage: `python3 implementation/crowd-simulation-group-graph/group_statistics.py --instances ... --exposure ... --groups-reports ... --output output/group-trial/provisional-zone/group-statistics.json`
 
-### `validate.py`: doğrulama (H aşaması)
+### `validate.py`: validation (stage H)
 
-| Kontrol | Ne ölçer |
+| Check | What it measures |
 |---|---|
-| H.1 planted | `planted_groups.py` raporundan kısa tablo: enjekte gruplarda pair / window / tam roster recall; negatif senaryoların kabul ve gruplanma oranları; kabul hacmi; v4 ailesi için episode sınıfları ve yalnız tekrar sayesinde kabul edilenler |
-| H.2 sağlık | Gerçek haftaların `groups.py` raporlarından: sınıf payları, companion episode / çift, grup sayısı, 6+ boyut payı, KM ömür ortancası, birlikte hareket payı |
-| H.3 held-out | Eğitim haftaları içinde birini dışarıda bırak: kütüphane diğer haftalardan çıkarılır, dışarıdaki haftada **motif kapsaması**, dizi sıklıkları JSD (5'ten az görülen anahtarlar "other"), başlangıç boyutu W1, Kaplan–Meier eğrileri arasındaki alan (sansür farkındalıklı ömür W1, dakika), mekân tipine göre "sonra nereye" JSD'si ölçülür |
+| H.1 planted | A short table from the `planted_groups.py` report: pair / window / exact-roster recall on planted groups; acceptance and grouping rates of the negative scenarios; acceptance volume; for the v4 family, episode classes and those accepted only thanks to recurrence |
+| H.2 sanity | From the `groups.py` reports of real weeks: class shares, companion episodes / pairs, group count, share of size 6+, KM lifetime median, share of moving together |
+| H.3 held-out | Leave one training week out: the library is built from the other weeks, and on the held-out week we measure **motif coverage**, sequence-frequency JSD (keys seen fewer than 5 times are "other"), start-size W1, the area between Kaplan–Meier curves (censoring-aware lifetime W1, minutes) and "where next" JSD by place type |
 
-H.3'teki haftadan haftaya uzaklıklar aynı zamanda simülasyonun karşılaştırılacağı **gürültü tabanı**. 14 ve 21 Kasım test haftaları hiçbir yerde okunmuyor; araç yalnız verilen eğitim haftalarını kullanıyor.
+The week-to-week distances of H.3 are also the **noise floor** that the
+simulation will be compared against. The test weeks of 14 and 21 November
+are never read; the tool uses only the training weeks it is given.
 
-Kullanım: `python3 implementation/crowd-simulation-group-graph/validate.py --instances ... --groups-reports ... --planted output/group-trial/planted-v4family-2016-11-07.json --output output/group-trial/provisional/validation.json`
+Usage: `python3 implementation/crowd-simulation-group-graph/validate.py --instances ... --groups-reports ... --planted output/group-trial/planted-v4family-2016-11-07.json --output output/group-trial/provisional-zone/validation.json`
 
-### `test_cohorts.py`, `test_groups.py`, `test_segments.py`, `test_motifs.py`, `test_group_statistics.py`, `test_validate.py`
+### `behavior_profile.py`: size-conditioned behavior profile (stage I)
 
-- `test_cohorts.py`: kalış köprüleme; eşzamanlı çekirdeğin etkinliği tanımlaması ve geç gelenlerin katılımcı sayılması; kafedeki dağınık ziyaretlerin etkinlik oluşturmaması; haftalık dersin anchor olması; aynı saatte farklı kişilerin anchor olmaması; iç içe anchor'ların birleşmesi; art arda derslerin ayrı kalması; tablo önerisi; iki AP'li amfinin tek mekân olması; Karaköy'ün atılması.
-- `test_groups.py`: kafeden kütüphaneye birlikte yürüyen arkadaşların tek grup olması ve oluşma/dağılmanın gözlenmesi; haftalık dersteki 12 yabancının (66 çift) cohort indirimiyle grup sayılmaması; kafeden derse birlikte gelen iki sınıf arkadaşının grup kalması; zincir budama; katılma/ayrılma/bölünme sayımı; Kaplan–Meier'in censoring'i doğru işlemesi.
-- `test_groups.py` (varyantlar): v0'ın sabit kalması; v0-A'nın ders yabancılarını gruplaması; kalabalık kafedeki arkadaşların v1/v3'te bulunması; v2'nin önceki haftalardaki buluşmaları kullanması. v4: birlikte yer değiştiren küçük grup `coordinated`; 40 kişilik akıştaki tek ortak geçiş grup değil (v0 grupluyor); kalabalık kafedeki uzun süreli yabancılar `passive`; ders yabancıları `scheduled`; farklı gün ve saatlerde buluşan arkadaşlar `coordinated`; her gece aynı AP'deki oda arkadaşları tekrar bonusu almıyor.
-- `test_segments.py`: ders → kafe → kütüphane (tipler, boyutlar 3/3/2, etiketler, olaylar); dersten kafeye giden sınıf arkadaşları (karışık durum); kısa geçişin yutulması; "etkinlik sonrası" kuralı; kayıtlarda cihaz kimliği olmaması ve takma kimliklerin haftalar arası tutarlılığı.
-- `test_motifs.py`: pencere kuralı; tam anahtar; iç pencerede `continuing/continues`; destek eşiği (20 geçer, 19 geçmez); aynı roster-günün tek sayılması; örnek sınırı ve dışa aktarımda kimlik olmaması. Oran: saat bandı ve gün tipi; haftaların toplanması; tam motifin bağlam başına ve genel oranı; gözlenmemiş oluşumun oranının olmaması.
-- `test_groups.py` (maruziyet): mekân tipi × gün tipi × saat cihaz-saati ve hafta başı bin'lerinin atılması.
-- `test_groups.py` (v4 ailesi): kalabalık kafede farklı gün ve saatlerde buluşan arkadaşları v4-direct kaçırıyor, v4 / v4.1 / v4.2 buluyor; kafeye her gün yalnız gelip haftada bir tesadüfen çakışan iki müdavimi yalnızca v4 grup yapıyor; tanı sayacı yalnızca tekrar sayesinde kabul edilen episode'ları sayıyor.
-- `test_place_map.py`: kat çıkarımı; yurt katının tek bölge olması, dersliklerin ayrı kalması; isim ve kullanım önerilerinin işaretlenmesi; eski tabloların yüklenmesi.
-- `test_segments.py` (bölge): yan yana iki yurt AP'si oda düzeyinde iki segment, bölge düzeyinde tek segment.
-- `test_motifs.py` (düzeltmeler): kimin ayrıldığından bağımsız aynı rolün ayrılan olması; olayların ham olaylara değil bulunmaya göre türetilmesi ve tutarlılık denetimi; yapısal anahtarın başlangıç/bitiş işaretlerini birleştirmesi; oluşma ve görülme oranlarının ayrı olması; kapsamanın dörde ayrılması.
-- `test_validate.py`: JSD, kesikli W1 ve Kaplan–Meier alanı (sansürün eğriyi değiştirmesi dahil); aynı haftalarda uzaklıkların 0 ve kapsamın 1 olması; değişmiş bir haftanın yakalanması; kapsamın yalnız koordineli segmentleri sayması.
-- `test_group_statistics.py`: Kaplan–Meier çeyreklikleri; boyut, ömür, geçiş ve oluşma oranı; group_od (boyut, devam); üyelik değişimi ve katılım payı; küçük hücrelerin çıkarılması ve kimlik sızmaması; dizi sıklıkları.
-- Tüm testler: `python3 -m unittest discover -s implementation/crowd-simulation-group-graph -p 'test_*.py'`. Şu an 105 test, hepsi geçiyor.
+**Purpose.** Builds `group-behavior-profile.json`: P(behavior | group size,
+place type, context). Instances are cut into spells (a run of one segment
+with an unchanged roster). Each spell has a dwell and a next event. Full
+description, denominators and results: [BEHAVIOR_PROFILE.md](BEHAVIOR_PROFILE.md).
 
-## 4. Değişen dosyalar
+Usage: `python3 implementation/crowd-simulation-group-graph/behavior_profile.py --instances ... --exposure ... --motifs group-motifs.json --output group-behavior-profile.json --preview group-behavior-profile-preview.csv`
 
-### `episodes.py` (1. aşama; ilk sürüm commit `a3efa0c`)
+### Tests
 
-Ne yapar: İki cihazın aynı AP'de birlikte görüldüğü kesintisiz dönemleri (episode) çıkarır. Her episode için şunları kaydeder:
-- birlikte geçen dakika ve bilinmeyen dakika (köprülenen boşluklar birlikte sayılmaz);
-- kalabalık ağırlıklı dakika, ortanca ve en büyük kalabalık;
-- ortak AP değişimleri, `co_dwelling` / `co_movement`;
-- başlangıç ve bitişin nasıl olduğu (`apart` = gözlendi, `unobserved` = censored, `week_edge`);
-- iki cihazın geliş ve ayrılış farkı, önceki ve sonraki AP, aynı çiftin bir sonraki episode'una kalan süre.
+- **`test_cohorts.py`:**
+  - bridging stays;
+  - a synchronous core defining an event, with late arrivals counted as
+    attendees;
+  - scattered cafe visits not forming an event;
+  - a weekly lecture becoming an anchor, and different people at the same
+    time not;
+  - nested anchors merging and back-to-back lectures staying apart;
+  - the table proposal;
+  - a two-AP auditorium being one place;
+  - Karaköy being dropped.
+- **`test_groups.py`:**
+  - friends walking from a cafe to the library together are one group, with
+    formation and dissolution observed;
+  - 12 strangers in a weekly lecture (66 pairs) are not grouped, thanks to
+    the cohort discount;
+  - two classmates coming from a cafe to a lecture together stay a group;
+  - chain pruning;
+  - join / leave / split counting;
+  - Kaplan–Meier handling censoring correctly.
+- **`test_groups.py` (variants):**
+  - v0 stays fixed; v0-A groups lecture strangers;
+  - friends in a crowded cafe are found by v1 / v3; v2 uses meetings in
+    earlier weeks.
+  - v4:
+    - a small group changing place together is `coordinated`;
+    - one shared move in a flow of 40 is not a group (v0 groups it);
+    - long-staying strangers in a crowded cafe are `passive`;
+    - lecture strangers are `scheduled`;
+    - friends meeting on different days and hours are `coordinated`;
+    - room mates at the same AP every night get no recurrence bonus.
+  - Every variant has a unique descriptive detector name.
+- **`test_groups.py` (exposure):** device-hours by place type × day type ×
+  hour; the bins at the start of the week are dropped.
+- **`test_groups.py` (v4 family):**
+  - friends meeting in a crowded cafe on different days and hours: v4-direct
+    misses them, v4 / v4.1 / v4.2 find them;
+  - two regulars who come alone daily and overlap by chance once a week are
+    grouped by v4 only;
+  - the diagnostic counter counts only episodes accepted thanks to
+    recurrence.
+- **`test_segments.py`:**
+  - lecture → cafe → library (types, sizes 3/3/2, labels, events);
+  - classmates going from a lecture to a cafe (the mixed case);
+  - a short handoff being absorbed;
+  - the "after event" rule;
+  - no device ids in records, and pseudonyms consistent across weeks;
+  - zone level: two neighbouring residence APs are two segments at place
+    level and one at zone level.
+- **`test_motifs.py`:**
+  - the window rule; the full key; `continuing / continues` in inner windows;
+  - the support floor (20 passes, 19 does not); one roster-day counted once;
+  - the sample cap and no identities in the export.
+  - Rates:
+    - hour band and day type;
+    - weeks summed;
+    - per-context and overall rates of a full motif;
+    - no rate for an unobserved formation.
+  - Fixes:
+    - the same role is the leaver whoever leaves;
+    - events are derived from presence, not raw events, with a consistency
+      check;
+    - the structural key pools start / end markers;
+    - formation and occurrence rates are separate;
+    - coverage is split four ways.
+- **`test_place_map.py`:**
+  - floor inference;
+  - a residence floor being one zone while classrooms stay apart;
+  - name and usage proposals being flagged;
+  - old tables loading.
+- **`test_validate.py`:**
+  - JSD, discrete W1 and the Kaplan–Meier area (including censoring changing
+    the curve);
+  - identical weeks giving distances of 0 and coverage of 1;
+  - a changed week being caught;
+  - coverage counting only coordinated segments.
+- **`test_group_statistics.py`:**
+  - Kaplan–Meier quartiles;
+  - size, lifetime, transitions and formation rate;
+  - `group_od` (size, continuation);
+  - membership change and participation share;
+  - small cells being removed with no identity leak;
+  - sequence frequencies.
+- **`test_behavior_profile.py`:**
+  - same-place join and leave kept as spells;
+  - a move with a leave as one event;
+  - stay not being an event;
+  - censoring and observed dwell starts;
+  - split / merge linked by members;
+  - probabilities excluding censored endings and summing to 1, with all
+    events listed;
+  - rows under the floor not exported;
+  - rates over non-grouped device-hours;
+  - formation and founding size;
+  - size transitions with `unchanged`;
+  - rare place sequences pooled;
+  - no member keys in the export.
+- **Run all tests:** `python3 -m unittest discover -s
+  implementation/crowd-simulation-group-graph -p 'test_*.py'`. All tests pass.
 
-Bu commit'teki değişiklikler ve nedenleri:
-- **Mekân tipi artık sadece tablodan geliyor** (`--place-map`). Daha önce özet, Sabancı'ya özgü ad ayrıştırıcıyı doğrudan çağırıyordu. Neden: yöntem mekânın adlandırma biçimine bağlı olmamalı; mekân tipine göre koşullanmış ve taşınabilir çıktı planın H1a hipotezinin şartı.
-- **Hariç tutulan AP'ler okunurken atılıyor** (Karaköy).
+## 4. Changed files
 
-Önceki commit'teki önemli kararlar:
-- **Tam aday üretici.** Eski dedektörün ön filtresi bölümlerin yaklaşık %6'sını, ortak AP değiştiren bölümlerin ise yaklaşık %27'sini kaçırıyordu (101 bin yerine 139 bin). Yeni üretici, aynı AP ve 5 dakikada en az 3 kez birlikte görülen her çifti aday alıyor; kayıp yok. Eski filtre `--candidates prefilter` ile hâlâ kullanılabiliyor, `--audit-candidates N` farkı ölçüyor.
-- **Doluluk tablosu bir kez yazılıyor** (`--occupancy-out`). Her episode'un 5 dakikalık kalabalık profili `crowd_profile()` ile yeniden kurulabiliyor. Exposure normalizasyonu için de gerekli.
+### `episodes.py` (stage 1; first version in commit `a3efa0c`)
 
-### `planted_groups.py` ve `planted_scenarios.py` (benchmark)
+**What it does.** Extracts the continuous periods (episodes) in which two
+devices are seen together at one AP. For every episode it records:
+- minutes together and unknown minutes (bridged gaps are not counted as
+  together);
+- crowd-weighted minutes, and the median and largest crowd;
+- shared AP changes, `co_dwelling` / `co_movement`;
+- how the start and end happened (`apart` = observed, `unobserved` =
+  censored, `week_edge`);
+- the arrival and departure gaps of the two devices, the AP before and
+  after, and the time to the same pair's next episode.
 
-- **Değişiklik:** Puanlama fonksiyonları (`score`, `score_scenarios`) artık sadece movement ve recurrence'ı değil, yeni çıkarıcının varyantlarını da (`groups_v0`, `groups_v4`…) puanlıyor. `planted_groups.py`'ye seçenekler eklendi: `--with-v0`, `--variants v0 v0-A v1 v2 v3 v4` (ortak hazırlık bir kez yapılıp her varyant aynı veride değerlendiriliyor), `--place-map`. Rapora `volume` eklendi: her yöntemin kabul ettiği çift (companion episode) ve snapshot sayısı; recall'un "herkesi grup sanmaktan" gelip gelmediğini görmek için.
-- **Neden:** Eski ve yeni yöntemi aynı yapay gruplar ve aynı veri üzerinde karşılaştırmak için. Eski dedektörlerin puanlaması aynen kalıyor.
-- Kullanım:
+Changes in that commit, and why:
+- **Place type now comes only from the table** (`--place-map`). Before, the
+  summary called the Sabancı-specific name parser directly. The method should
+  not depend on how a place is named; output conditioned on place type, and
+  so transferable, is a requirement of the plan's hypothesis H1a.
+- **Excluded APs are dropped on reading** (Karaköy).
+
+Important decisions of the earlier commit:
+- **Complete candidate generator.**
+  - The old detector's prefilter missed about 6% of episodes, and about 27%
+    of those with a shared AP change (101 thousand instead of 139
+    thousand).
+  - The new generator takes every pair seen together at least 3 times at the
+    same AP within 5 minutes as a candidate, with no loss.
+  - The old filter is still available with `--candidates prefilter`, and
+    `--audit-candidates N` measures the difference.
+- **The occupancy table is written once** (`--occupancy-out`).
+  - The 5-minute crowd profile of every episode can be rebuilt with
+    `crowd_profile()`.
+  - Exposure normalisation needs it too.
+
+### `planted_groups.py` and `planted_scenarios.py` (benchmark)
+
+- **Change.**
+  - The scoring functions (`score`, `score_scenarios`) now score not only
+    movement and recurrence but also the new extractor's variants
+    (`groups_v0`, `groups_v4`, …).
+  - New options in `planted_groups.py`: `--with-v0`, `--variants v0 v0-A v1
+    v2 v3 v4` (shared preparation runs once and every variant is evaluated
+    on the same data), and `--place-map`.
+  - The report gained `volume`: the pairs (companion episodes) and snapshots
+    each method accepts. It shows whether recall comes from "thinking
+    everyone is a group".
+- **Why.** To compare the old and new methods on the same planted groups and
+  the same data. The scoring of the old detectors is unchanged.
+- **Usage:**
   `python3 implementation/crowd-simulation-group-graph/planted_groups.py --input <csv> --week 2016-11-07 --cohorts 20 --levels clean --with-v0 --place-map output/group-trial/place-map-sabanci.csv --output output/group-trial/planted-v0-2016-11-07.json`
-- Bilinen sorun: Senaryolar (`planted_scenarios.py`) hâlâ Sabancı varsayımlarını kodluyor: :40 ders başlangıçları, 50 ve 110 dk süreler, %85 katılım, kafe ve kütüphane AP adlarından seçiliyor. Yöntemi kendi varsayımlarıyla test etme riski var. Parametreler rastgele yapılmalı.
+- **Known problem.** The scenarios (`planted_scenarios.py`) still encode
+  Sabancı assumptions:
+  - lectures starting at :40;
+  - durations of 50 and 110 min;
+  - 85% attendance;
+  - cafes and libraries chosen from AP names.
 
-## 5. Benchmark sonucu (7 Kasım haftası, gürültüsüz, seed 7, 6 dakika)
+  This risks testing the method with its own assumptions; the parameters
+  should be randomised. The controlled population benchmark (Task B) answers
+  this with an independent synthetic world.
 
-Aynı enjekte edilmiş veri: 200 yapay grup (lider + takipçiler aynı oturumları paylaşıyor), 200 negatif (180 dk gecikmeli kopya, hiç aynı anda değil), 20 ders cohort'u (40'ar kişi, içlerinde 3 arkadaş), 50 esnek arkadaş çifti, 5 kafe müdavimi grubu.
+## 5. Benchmark result (week of 7 November, noise-free, seed 7, 6 minutes)
 
-| Senaryo | Ölçü | movement | recurrence | **groups_v0** |
+**Injected data** (the same for every method):
+- 200 planted groups: a leader and followers share sessions;
+- 200 negatives: 180-minute lagged copies, never at the same time;
+- 20 lecture cohorts of 40 people, each with 3 friends inside;
+- 50 flexible friend pairs;
+- 5 groups of cafe regulars.
+
+| Scenario | Measure | movement | recurrence | **groups_v0** |
 |---|---|---|---|---|
-| Yapay gruplar (200) | pair recall | 0,354 | 0,000 | **0,980** |
-| | window recall (Jaccard ≥ 0,5) | 0,279 | 0,000 | **0,619** |
-| | tam roster | 0,139 | 0,000 | **0,314** |
-| | walking/standing etiket uyumu | 0,939 | – | 0,865 |
-| Negatifler (200) | ilişki kabul / aynı grupta | 0 / 0 | 0 / 0 | 0 / 0 |
-| Cohort içindeki arkadaşlar (20) | pair / window / tam roster | 0,65 / 0,87 / 0,42 | 0 / 0 / 0 | **0,95 / 0,97 / 0,90** |
-| Ders cohort'undaki yabancılar (15.540 çift) | ilişki kabul / aynı grupta | 0 / 0 | 0,014 / 0,009 | 0,004 / 0,002 |
-| Kafe müdavimleri (çakışma yok / ≥15 dk) | ilişki kabul / aynı grupta | 0 / 0 | 0 / 0 | 0,016 ve 0,028 / 0 |
-| **Esnek arkadaşlar** (50) | pair / window | 0 / 0 | 0,013 / 0,024 | **0,026 / 0,024** |
+| Planted groups (200) | pair recall | 0.354 | 0.000 | **0.980** |
+| | window recall (Jaccard ≥ 0.5) | 0.279 | 0.000 | **0.619** |
+| | exact roster | 0.139 | 0.000 | **0.314** |
+| | walking / standing label agreement | 0.939 | – | 0.865 |
+| Negatives (200) | relation accepted / same group | 0 / 0 | 0 / 0 | 0 / 0 |
+| Friends inside a cohort (20) | pair / window / exact roster | 0.65 / 0.87 / 0.42 | 0 / 0 / 0 | **0.95 / 0.97 / 0.90** |
+| Strangers in a lecture cohort (15,540 pairs) | relation accepted / same group | 0 / 0 | 0.014 / 0.009 | 0.004 / 0.002 |
+| Cafe regulars (no overlap / ≥15 min) | relation accepted / same group | 0 / 0 | 0 / 0 | 0.016 and 0.028 / 0 |
+| **Flexible friends** (50) | pair / window | 0 / 0 | 0.013 / 0.024 | **0.026 / 0.024** |
 
-Okuma:
-- Yeni çıkarıcı yapay grupların neredeyse hepsini ilişki olarak buluyor ve doğru zaman pencerelerinin %62'sinde grubu doğru üyelerle kuruyor. Bu, eski en iyi dedektörün (movement) yaklaşık 2 katı. Negatif örneklerin hiçbirini grup yapmıyor.
-- Aynı dersteki 15.540 yabancı çiftin %0,2'si gruplanıyor. Recurrence dedektöründe bu oran %0,9. Aynı ders içindeki gerçek arkadaşlar ise %90 tam roster ile bulunuyor. **Ancak 5b'deki v0-A sonucu, bu ayrımı cohort indiriminin değil kalabalık cezasının yaptığını gösteriyor.**
-- **Zayıf nokta: kalabalık bir kafede buluşan arkadaşlar.** Esnek arkadaş senaryosunda iki kişi haftada bir, farklı gün ve saatte, aynı kafede 60–120 dk birlikte oturuyor; birlikte geliyorlar, birlikte gidiyorlar ama hiç yer değiştirmiyorlar. Gerçek veride kafelerdeki kalabalık hafta içi 09–18 arası ortanca olarak Starbucks'ta 54, Yurt Cafe1'de 42 cihaz. Bu kalabalıkta 1/(n−1) ağırlığı 90 dakikayı yaklaşık 2–3 dakikaya indiriyor ve eşik (10) aşılmıyor. Kalabalık ağırlığı burada gerçek grupları fazla cezalandırıyor.
-- Olası düzeltme (henüz denenmedi): birlikte gelme ve birlikte gitme kanıtı eklemek, cohort etkinliklerinde ×0,25 indirimle. Risk: cohort'u olmayan, tek seferlik kalabalık etkinliklerde yabancılar da birlikte geliyor. Ayrıca 10 dakikalık loglama nedeniyle "aynı bin'de geldi" bilgisi gürültülü. Bu düzeltme denenmeli ve aynı benchmark'la ölçülmeli.
-- Sınırlar: sadece gürültüsüz seviye ve tek seed. Senaryolar Sabancı varsayımlarını taşıyor. Sonuçlar bu yüzden iyimser olabilir.
+Reading:
+- **Planted groups.**
+  - The new extractor finds almost all planted groups as relations and
+    builds the group with the right members in 62% of the true windows.
+  - That is about twice the best old detector (movement).
+  - It groups none of the negatives.
+- **Lecture strangers.**
+  - 0.2% of the 15,540 stranger pairs in the same lecture are grouped; the
+    recurrence detector groups 0.9%.
+  - Real friends inside the same lecture are found with 90% exact roster.
+  - **But the v0-A result in 5b shows that the crowd penalty, not the cohort
+    discount, makes this separation.**
+- **Weak point: friends meeting in a crowded cafe.**
+  - In the flexible-friend scenario two people sit together in the same cafe
+    for 60–120 min once a week, on different days and at different times.
+    They arrive together and leave together but never change place.
+  - On real data the weekday 09–18 median crowd in cafes is 54 devices at
+    Starbucks and 42 at Yurt Cafe1.
+  - In such a crowd the 1/(n−1) weight turns 90 minutes into about 2–3, and
+    the threshold (10) is not reached. The crowd weight over-penalises real
+    groups here.
+- **Possible fix (not yet tried).** Add arriving-together and
+  leaving-together evidence, with the ×0.25 discount in cohort events.
+  - Risk: in one-off crowded events without a cohort, strangers also arrive
+    together.
+  - With 10-minute logging, "arrived in the same bin" is noisy.
+  - This fix should be tried and measured with the same benchmark.
+- **Limits.**
+  - Only the noise-free level and one seed.
+  - The scenarios carry Sabancı assumptions, so the results may be
+    optimistic.
 
-## 5a. Gerçek haftada v0 fazla cömert
+## 5a. v0 is too generous on a real week
 
-Planted benchmark'ta precision ölçülemiyor; negatifler kolay (gecikmeli kopyalar) ya da dar (ders yabancıları, kafe müdavimleri). Gerçek 7 Kasım haftasında v0:
+Precision cannot be measured on the planted benchmark: the negatives are
+easy (lagged copies) or narrow (lecture strangers, cafe regulars). On the
+real week of 7 November, v0 gives:
 
 | | |
 |---|---|
-| Companion çifti | 183.719 (episode'u olan 1,69 milyon çiftin %11'i) |
-| Cihaz başına companion | **~37** |
-| Grup | 35.158; en büyük boyutu 6+ olan 3.049 |
-| Ömür | ortanca 40 dk, Kaplan–Meier ortancası 65 dk, p99 1.245 dk |
-| Mekân | yurt %31, bilinmeyen %29, geçiş %13, derslik %13, kafe %10, kütüphane %4 |
+| Companion pairs | 183,719 (11% of the 1.69 million pairs with an episode) |
+| Companions per device | **~37** |
+| Groups | 35,158; 3,049 with a largest size of 6+ |
+| Lifetime | median 40 min, Kaplan–Meier median 65 min, p99 1,245 min |
+| Places | residence 31%, unknown 29%, circulation 13%, classroom 13%, cafe 10%, library 4% |
 
-Bir cihazın haftada 37 "birlikte vakit geçirdiği kişi" olması gerçekçi değil. Muhtemel kaynaklar: oda/ofis arkadaşları, küçük kalabalıkta uzun süre yan yana oturan yabancılar, yurtta gece aynı AP'deki cihazların zincirlenmesi (20+ saatlik ömürler). **Bu düzeltilmeden group-size ve lifetime W1 anlamlı olmaz.**
+37 "people one spends time with" per device per week is not realistic.
 
-## 5b. Varyantlar (aynı enjekte veri, gürültüsüz, seed 7)
+Likely sources:
+- room and office mates;
+- strangers sitting side by side for a long time in a small crowd;
+- chaining of devices at the same residence AP at night (lifetimes of 20+
+  hours).
 
-v0 korunuyor; her varyant tek bir bileşeni değiştiriyor (`groups.py`, `VARIANTS`; `planted_groups.py --variants ...`).
+**Until this is fixed, group-size and lifetime W1 are not meaningful.**
 
-| | v0 | v0-A (cohort indirimi yok) | v1 (+ birlikte geliş/gidiş) | v2 (+ önceki haftalarda buluşma) | v3 (kalabalık cezası 1/√n) |
+## 5b. Variants (same injected data, noise-free, seed 7)
+
+v0 is kept; every variant changes one component (`groups.py`, `VARIANTS`;
+`planted_groups.py --variants ...`).
+
+| | v0 | v0-A (no cohort discount) | v1 (+ arriving / leaving together) | v2 (+ meetings in earlier weeks) | v3 (crowd penalty 1/√n) |
 |---|---|---|---|---|---|
-| Yapay gruplar: pair / window / tam roster | 0,980 / 0,619 / 0,314 | aynı | 0,982 / 0,422 / 0,166 | 0,984 / 0,372 / 0,150 | 0,998 / 0,393 / 0,168 |
-| Negatifler: kabul / grup | 0 / 0 | 0 / 0 | 0,025 / 0 | 0 / 0 | 0,005 / 0,015 |
-| Cohort içi arkadaşlar: pair / window / tam | 0,95 / 0,97 / 0,90 | aynı | 0,95 / 0,71 / 0,60 | 0,95 / 0,61 / 0,60 | 0,95 / 0,66 / 0,56 |
-| Ders yabancıları: kabul / grup | 0,004 / 0,002 | aynı | 0,011 / 0,004 | 0,019 / 0,004 | 0,021 / 0,005 |
-| Kafe müdavimi (≥15 dk çakışma): kabul / grup | 0,028 / 0 | aynı | 0,056 / 0,028 | 0,056 / 0,028 | **0,361 / 0,333** |
-| **Esnek arkadaşlar: pair / window / tam** | 0,026 / 0,024 / 0,012 | aynı | 0,154 / 0,078 / 0,018 | **1,000 / 0,482 / 0,452** | 0,872 / 0,223 / 0,084 |
-| Kabul edilen companion episode (hafta + ekilenler) | 324.302 | 324.416 | 696.400 | 642.941 | 695.475 |
+| Planted groups: pair / window / exact roster | 0.980 / 0.619 / 0.314 | same | 0.982 / 0.422 / 0.166 | 0.984 / 0.372 / 0.150 | 0.998 / 0.393 / 0.168 |
+| Negatives: accepted / grouped | 0 / 0 | 0 / 0 | 0.025 / 0 | 0 / 0 | 0.005 / 0.015 |
+| Friends inside a cohort: pair / window / exact | 0.95 / 0.97 / 0.90 | same | 0.95 / 0.71 / 0.60 | 0.95 / 0.61 / 0.60 | 0.95 / 0.66 / 0.56 |
+| Lecture strangers: accepted / grouped | 0.004 / 0.002 | same | 0.011 / 0.004 | 0.019 / 0.004 | 0.021 / 0.005 |
+| Cafe regulars (≥15 min overlap): accepted / grouped | 0.028 / 0 | same | 0.056 / 0.028 | 0.056 / 0.028 | **0.361 / 0.333** |
+| **Flexible friends: pair / window / exact** | 0.026 / 0.024 / 0.012 | same | 0.154 / 0.078 / 0.018 | **1.000 / 0.482 / 0.452** | 0.872 / 0.223 / 0.084 |
+| Accepted companion episodes (week + planted) | 324,302 | 324,416 | 696,400 | 642,941 | 695,475 |
 
-Okuma:
-- **Pair recall ayırt edici değil** (her varyantta ~0,98). Cömertliği window/tam roster ve kabul hacmi gösteriyor.
-- **v0-A = v0:** cohort indirimi şu an ölçülebilir bir iş yapmıyor; derslerdeki yabancıları zaten kalabalık cezası eliyor (indirimsiz hâlde yalnızca 114 episode fazladan kabul ediliyor).
-- **v2 esnek buluşma sorununu çözüyor** ama hacmi 2 katına çıkarıyor; önceki haftalarda aynı yerde görülen herkes (oda/ofis arkadaşları) bonus alıyor. Window ve tam roster düşüyor, çünkü gruplara fazladan üye giriyor.
-- **v3 kafe yabancılarını gruplamaya başlıyor** (%33). Kalabalık cezasını yumuşatmak tek başına kabul edilemez.
-- **v1** esnek arkadaşlara az katkı veriyor (10 dk loglama nedeniyle geliş/gidiş sinyali kaba) ve hacmi yine 2 katına çıkarıyor.
-- Hiçbir varyant tek başına kabul edilebilir değil. Cihaz başına sınır (top-k) fikri bırakıldı: amaç bir arkadaşlık ağı değil, zaman içindeki grup davranışları. Bunun yerine v4 (bölüm 3, `groups.py`) episode düzeyinde coordinated / scheduled / passive ayrımı yapıyor. v4 sonuçları bölüm 5c ve 5d'de.
+Reading:
+- **Pair recall does not discriminate** (about 0.98 for every variant).
+  Generosity shows in window / exact roster and in the accepted volume.
+- **v0-A = v0.** The cohort discount currently does no measurable work: the
+  crowd penalty already removes strangers in lectures (without the discount
+  only 114 more episodes are accepted).
+- **v2 solves flexible meetings but doubles the volume.**
+  - Everyone seen at the same place in earlier weeks (room and office mates)
+    gets the bonus.
+  - Window and exact roster drop because extra members enter groups.
+- **v3 starts grouping cafe strangers** (33%). Softening the crowd penalty is
+  not acceptable on its own.
+- **v1 adds little for flexible friends and doubles the volume again.** With
+  10-minute logging the arrival / departure signal is coarse.
+- **Conclusion: no variant is acceptable on its own.**
+  - A per-device cap (top-k) was dropped: the goal is group behavior over
+    time, not a friendship network.
+  - Instead v4 (section 3, `groups.py`) separates coordinated / scheduled /
+    passive at episode level. The v4 results are in 5c and 5d.
 
-## 5c. v4 sonuçları: esnek tekrar bonusu fazla güçlü
+## 5c. v4 results: the flexible recurrence bonus is too strong
 
-Planted benchmark (aynı enjekte veri, gürültüsüz, seed 7):
+Planted benchmark (same injected data, noise-free, seed 7):
 
 | | v0 | v4 |
 |---|---|---|
-| Yapay gruplar: pair / window / tam roster | 0,980 / 0,619 / 0,314 | 0,860 / 0,424 / 0,247 |
-| Negatifler: kabul / grup | 0 / 0 | 0 / 0 |
-| **Esnek arkadaşlar: pair / window / tam** | 0,026 / 0,024 / 0,012 | **0,654 / 0,289 / 0,271** |
-| Cohort içi arkadaşlar: pair / window / tam | 0,95 / 0,97 / 0,90 | 0,40 / 0,41 / 0,39 |
-| Ders yabancıları: kabul / grup | 0,004 / 0,002 | 0,020 / 0,005 |
-| Kafe müdavimi (≥15 dk çakışma): kabul / grup | 0,028 / 0 | 0,028 / 0 |
-| Kabul edilen episode (hafta + ekilenler) | 324.302 | **413.755** |
+| Planted groups: pair / window / exact roster | 0.980 / 0.619 / 0.314 | 0.860 / 0.424 / 0.247 |
+| Negatives: accepted / grouped | 0 / 0 | 0 / 0 |
+| **Flexible friends: pair / window / exact** | 0.026 / 0.024 / 0.012 | **0.654 / 0.289 / 0.271** |
+| Friends inside a cohort: pair / window / exact | 0.95 / 0.97 / 0.90 | 0.40 / 0.41 / 0.39 |
+| Lecture strangers: accepted / grouped | 0.004 / 0.002 | 0.020 / 0.005 |
+| Cafe regulars (≥15 min overlap): accepted / grouped | 0.028 / 0 | 0.028 / 0 |
+| Accepted episodes (week + planted) | 324,302 | **413,755** |
 
-Gerçek 7 Kasım haftası, v4: 2,56 milyon episode'un 411.200'ü `coordinated`, 143.185'i `scheduled`, 2.006.713'ü `passive`. 31.013 grup (6+ boyutlu 2.645), KM ömür ortancası 55 dk, birlikte hareket payı %22, yurt grupları 13.730 (v0'da 10.944).
+**Real week of 7 November, v4:**
+- Of 2.56 million episodes, 411,200 are `coordinated`, 143,185 `scheduled`
+  and 2,006,713 `passive`.
+- 31,013 groups (2,645 of size 6+).
+- KM lifetime median 55 min; share moving together 22%.
+- 13,730 residence groups (10,944 in v0).
 
-**Teşhis:** Esnek tekrar bonusu olmadan aynı haftada yalnızca **27.074** episode `coordinated` oluyor. Yani v4'ün kabul ettiği episode'ların ~%93'ü yalnızca tekrar bonusuyla geçiyor. Neden: iki önceki hafta × 5 = 10 = eşik, yani tekrar tek başına yetiyor; ve "önceki haftada başka bir yerde ya da başka bir saatte en az 15 dk aynı AP" çok zayıf bir kanıt. Aynı bölümden öğrencilerin başka derslerde, yurt komşularının yan AP'lerde, kalabalık koridorlarda rastlaşması bunu kolayca sağlıyor. Kanıt kalabalığa göre ağırlıklandırılmadığı için, bugünkü episode'da kullandığımız ilke önceki haftalarda uygulanmamış oluyor.
+**Diagnosis.**
+- Without the flexible recurrence bonus, only **27,074** episodes of the same
+  week are `coordinated`. So ~93% of the episodes v4 accepts pass only
+  thanks to the bonus.
+- Why:
+  - two earlier weeks × 5 = 10 = the threshold, so recurrence alone is
+    enough;
+  - "at least 15 min at the same AP elsewhere or at another time in an
+    earlier week" is very weak evidence. Students of one department meeting
+    in other lectures, residence neighbours on adjacent APs and crowded
+    corridors satisfy it easily.
+- The principle we use for today's episode (crowd weighting) is not applied
+  to earlier weeks.
 
-Doğrudan sinyallerin kendisi işliyor: 27 bin episode'un dağılımı ortak geçiş + eşzamanlılık 8.758, aynı yer + eşzamanlılık 5.038, yalnız eşzamanlılık 4.781, yalnız geçiş 3.151.
+The direct signals themselves work. The 27 thousand episodes split into:
 
-**Öneri (5d'de uygulandı ve ölçüldü):** v4.1 = v4, ama önceki haftadaki birliktelik de kalabalığa göre ağırlıklandırılır (o haftanın doluluğuyla, v0'daki 1/(n−1) mantığı) ve hafta ancak bu ağırlıklı kanıt eşiği geçerse sayılır. Cohort içi arkadaşlardaki düşüş ayrıca incelenecek.
+| Direct signals | Episodes |
+|---|---|
+| shared move + synchrony | 8,758 |
+| same place + synchrony | 5,038 |
+| synchrony only | 4,781 |
+| move only | 3,151 |
 
-## 5d. v4 ailesi (aynı enjekte veri, gürültüsüz, seed 7)
+**Proposal (applied and measured in 5d).** v4.1 = v4, but co-presence in an
+earlier week is crowd-weighted too (with that week's occupancy, the 1/(n−1)
+logic of v0), and the week counts only if this weighted evidence passes a
+threshold. The drop for friends inside a cohort is to be examined
+separately.
+
+## 5d. The v4 family (same injected data, noise-free, seed 7)
 
 | | v0 | v4 | v4-direct | v4.1 | v4.2 |
 |---|---|---|---|---|---|
-| Yapay gruplar: pair / window / tam roster | 0,980 / 0,619 / 0,314 | 0,860 / 0,424 / 0,247 | 0,739 / 0,584 / **0,497** | 0,849 / 0,565 / 0,403 | 0,800 / 0,513 / 0,396 |
-| Esnek arkadaşlar: pair / tam | 0,026 / 0,012 | **0,654 / 0,271** | 0 / 0 | 0 / 0 | 0,321 / 0,241 |
-| Cohort içi arkadaşlar: pair / tam | **0,95 / 0,90** | 0,40 / 0,39 | 0,40 / 0,44 | 0,40 / 0,44 | 0,40 / 0,44 |
-| Ders yabancıları: kabul / grup | 0,004 / 0,002 | 0,020 / 0,005 | **0 / 0** | 0,002 / 0,002 | 0,001 / 0,001 |
-| Kafe müdavimi (≥15 dk): kabul / grup | 0,028 / 0 | 0,028 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
-| Kabul edilen episode | 324.302 | 413.755 | **27.324** | 221.291 | 188.500 |
-| Yalnız tekrar sayesinde kabul | – | 386.431 | – | 193.967 | 161.176 |
-| …bunların yurtta olanı | – | 143.160 | – | 131.023 | 131.041 |
-| …cohort etkinliği içinde olanı | – | 55.858 | – | 11.717 | 7.147 |
+| Planted groups: pair / window / exact roster | 0.980 / 0.619 / 0.314 | 0.860 / 0.424 / 0.247 | 0.739 / 0.584 / **0.497** | 0.849 / 0.565 / 0.403 | 0.800 / 0.513 / 0.396 |
+| Flexible friends: pair / exact | 0.026 / 0.012 | **0.654 / 0.271** | 0 / 0 | 0 / 0 | 0.321 / 0.241 |
+| Friends inside a cohort: pair / exact | **0.95 / 0.90** | 0.40 / 0.39 | 0.40 / 0.44 | 0.40 / 0.44 | 0.40 / 0.44 |
+| Lecture strangers: accepted / grouped | 0.004 / 0.002 | 0.020 / 0.005 | **0 / 0** | 0.002 / 0.002 | 0.001 / 0.001 |
+| Cafe regulars (≥15 min): accepted / grouped | 0.028 / 0 | 0.028 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Accepted episodes | 324,302 | 413,755 | **27,324** | 221,291 | 188,500 |
+| Accepted only thanks to recurrence | – | 386,431 | – | 193,967 | 161,176 |
+| …of which in residences | – | 143,160 | – | 131,023 | 131,041 |
+| …of which inside a cohort event | – | 55,858 | – | 11,717 | 7,147 |
 
-Okuma:
-- **v4-direct** en temiz: en yüksek tam roster, sıfır ders yabancısı, hacim v0'ın %8'i. Ama esnek (kalabalık kafede buluşan) arkadaşları hiç bulamıyor.
-- **v4.1** beklendiği gibi gerçek kalabalık kafelerde esnek arkadaşları kaçırıyor: gerçek kafelerde ~50 cihaz var, 90 dk birlikte kalış 1/(n−1) ile ~1,8 ediyor, eşik 5.
-- **v4.2** esnek arkadaşların bir kısmını buluyor (0,32) ve ders yabancılarını büyük ölçüde eliyor, ama yine 161 bin episode'u yalnız tekrar sayesinde kabul ediyor; bunların 131 bini **yurtta**. Kaynağı büyük ihtimalle yer tablosu: yurtta her AP ayrı mekân sayıldığından oda arkadaşlarının yan AP'lerdeki ortak bulunuşları "başka yerde buluşma" olarak sayılıyor.
-- **Cohort içi arkadaşlar** bütün v4 varyantlarında 0,40'ta kalıyor (v0'da 0,95). Ders içinde doğrudan sinyaller kalabalık ağırlığıyla zayıflıyor; v0 bunları uzun ortak kalışla yakalıyordu. Ayrıca incelenmeli.
-- Sonuç: hiçbir v4 varyantı her senaryoda iyi değil. Detector seçimini şimdilik bırakıp sonraki aşamaları detector'dan bağımsız geliştirdik; geçici kütüphane v4-direct (en muhafazakâr) ile üretildi.
+Descriptive detector names (`groups.DETECTOR_NAMES`):
 
-## 5e. Geçici motif kütüphanesi (24 Ekim – 7 Kasım, v4-direct) — nihai deneylerde kullanılmayacak
-
-Dosyalar (`output/group-trial/provisional/`, yerel): `group-motifs.json`, `group-statistics.json`, `validation.json`, olay ve maruziyet dosyaları; okunabilir önizlemeler `group-motifs-preview.csv` ve `instances-preview.csv`.
-
-| | Sonuç |
+| Id | Name |
 |---|---|
-| Koordineli episode | Her hafta ~%1 (scheduled %8–14, passive %85–91) |
-| Grup olayı | 43.867 (haftada 13–15,5 bin) |
-| Oluşumdaki boyut | 2: %84, 3: %14, 4+: %2 |
-| Ömür (KM) | ortanca 50 dk, p90 205 dk; %14 sansürlü |
-| Motif | 16.051 aday, 582 destek eşiğini geçti (1 segment 137, 2 segment 353, 3 segment 92); 231'inde 3+ kişi, 94'ünde ayrılma/katılma |
-| Held-out (birini dışarıda bırak) | dizi JSD 0,012; boyut W1 0,004; ömür W1 1–5 dk; "sonra nereye" JSD 0,001 — haftalar çok benzer |
+| `v0` | `crowd_weighted_presence` |
+| `v0-A` | `no_cohort_discount` |
+| `v1` | `synchronisation_enhanced` |
+| `v2` | `historical_recurrence` |
+| `v3` | `relaxed_crowd_penalty` |
+| `v4` | `contextual_classification` |
+| `v4-direct` | `direct_coordination` |
+| `v4.1` | `crowd_adjusted_recurrence` |
+| `v4.2` | `visit_normalised_recurrence` |
 
-Örnek motifler: yurtta gece buluşan çiftler; yurt → kafe (2 kişi, 373 roster-gün); sınıf → sınıf birlikte geçiş; koridor → bilinmeyen mekân; yurtta 3 kişi → biri ayrılıyor → 2 kişi devam (360 roster-gün).
+Reading:
+- **v4-direct is the cleanest.**
+  - Highest exact roster, zero lecture strangers, and 8% of v0's volume.
+  - But it finds none of the flexible friends (meeting in a crowded cafe).
+- **v4.1 misses flexible friends in real crowded cafes, as expected.** Real
+  cafes hold ~50 devices; 90 minutes together becomes ~1.8 with 1/(n−1),
+  against a threshold of 5.
+- **v4.2 finds part of the flexible friends (0.32) and largely removes
+  lecture strangers.**
+  - But it still accepts 161 thousand episodes only thanks to recurrence,
+    131 thousand of them **in residences**.
+  - The likely source is the place table. In residences every AP was its own
+    place, so room mates' co-presence on adjacent APs counted as "meeting
+    elsewhere".
+- **Friends inside a cohort stay at 0.40 in every v4 variant (0.95 in
+  v0).**
+  - Inside a lecture the direct signals are weakened by the crowd weight;
+    v0 caught them through long shared stays.
+  - To be examined separately.
+- **Conclusion: no v4 variant is good in every scenario.**
+  - We set detector choice aside for now and developed the later stages
+    independently of the detector.
+  - The provisional library was built with v4-direct, the most conservative
+    variant.
+  - The controlled population benchmark (Task B) compares all variants under
+    the same controlled conditions.
 
-Sorunlar:
-1. **AP düzeyinde mekân.** En sık çok-mekânlı motifler `yurt > yurt` ve `bilinmeyen > bilinmeyen`, 10'ar dakikalık segmentlerle: aynı binada yan AP'ye geçiş "başka mekâna birlikte gitti" gibi görünüyor. Çözüm yer tablosunda bina/bölge düzeyinde mekân tanımı (ör. `router_names_detaylı.csv`'deki bölge sütunu); kod değişmez.
-2. **`unknown` mekânlar.** Motiflerin 168'i `unknown` ile başlıyor (164 AP tipsiz). WI-4 elle tipleme gerekiyor.
-3. **Motif kapsaması (%99) yanıltıcı.** Tek segmentli çift motifleri neredeyse her şeyi kapsıyor; ölçüt çok segmentli motifler için ayrıca raporlanmalı ve generative model ekleme eşiği (%70) yeniden tanımlanmalı.
+## 5e. Provisional motif library (24 October – 7 November, v4-direct): not for the final experiments
 
-### Bölge düzeyinde yeniden üretim (`output/group-trial/provisional-zone/`)
+**Files** (`output/group-trial/provisional/`, local):
+- `group-motifs.json`, `group-statistics.json`, `validation.json`;
+- the instance and exposure files;
+- readable previews `group-motifs-preview.csv` and `instances-preview.csv`.
 
-Aynı 3 hafta, aynı v4-direct, yeni mekân tablosu, `--segment-level zone`:
-
-| | Oda düzeyi | Bölge düzeyi |
-|---|---|---|
-| Motif (1 / 2 / 3 segment) | 582 (137 / 353 / 92) | 520 (155 / 325 / 40) |
-| Çok-mekânlı motif / bunların aynı tipte kalanı | 445 / 201 | 365 / 121 |
-| İlk mekânı `unknown` olan motif | 168 | 111 |
-| `yurt > yurt` (en sık, 2 kişi, buluşup birlikte gidip dağılan) | 1.878 roster-gün | 679 |
-| `bilinmeyen > bilinmeyen` | 1.259 | 332 |
-| Held-out dizi JSD / boyut W1 / ömür W1 | 0,012 / 0,004 / 3,5 dk | 0,012 / 0,004 / 3,5 dk |
-
-Bölge düzeyinde en sık çok-mekânlı motifler artık anlamlı geçişler: sınıf → sınıf (604), yurt → kafe (394 + 284), koridor → kafe (283), koridor ↔ bilinmeyen. Kalan `yurt > yurt` geçişleri farklı kat ya da blok arası. `cafe > cafe` (328) büyük ihtimalle aynı kafe kompleksinin iki AP'si (ör. UC Starbucks ve kubbe Starbucks); bunlar tabloda aynı bölgeye alınabilir. Boyut ve ömür dağılımları değişmiyor (gruplar aynı, yalnız segmentleme değişiyor). Bölge düzeyinde birkaç segmentte "var" sayılan rol sayısı 1'e düşebiliyor (birleşen kısımlarda üyelerin yarıdan azı aynı anda bulunuyor); payı ~%0.
-
-### Kütüphaneyi kullanılabilir hale getiren dört düzeltme
-
-1. **Oluşma oranı ile görülme oranı ayrıldı** (`rates.formation`, `rates.occurrence`). Eskiden tek oran, grubun başladığı pencerelerle uzun grupların içindeki pencereleri karıştırıyordu.
-2. **Roller ve üyelik olayları tutarlı.** Roller bulunma desenine göre kanonik; ayrılma/katılma/birlikte hareket segmentlerdeki bulunma listelerinden türetiliyor. Gerçek veride tutarsız pencere: **0**. Segment ortasında olup bulunmayı değiştirmeyen ham ayrılma/katılma olayları sayılıyor (pencere başına sayıldığı için çakışan pencerelerde tekrar ediyor): 23.408.
-3. **Yapısal anahtar eklendi** (`motifs.py --key structural`), ayrıntılı anahtarla karşılaştırıldı.
-4. **Kapsama dörde ayrıldı:** herhangi pencere, tek segment, çok segment, tam dizi.
-
-Bölge düzeyindeki olaylarda (3 eğitim haftası, v4-direct):
-
-| | Ayrıntılı anahtar | Yapısal anahtar |
-|---|---|---|
-| Aday / dışa aktarılan motif | 14.124 / 543 | 7.537 / 316 |
-| Uzunluğa göre (1 / 2 / 3 / 4 segment) | 155 / 348 / 40 / 0 | 28 / 169 / 114 / 5 |
-| Kapsama: herhangi / tek / çok / tam dizi | 0,989 / 0,989 / 0,776 / 0,780 | 0,999 / 0,999 / 0,947 / 0,891 |
-| Held-out kapsama: çok segment / tam dizi | 0,701 / 0,748 | **0,925 / 0,873** |
-| Ayrılma/katılma içeren motif | 87 | 103 |
-| Oluşma oranı olan motif | 257 | 315 |
-
-Okuma: ayrıntılı anahtar aynı yapıyı başlangıç/bitiş işaretlerine göre 4–6 parçaya bölüyor (ör. `yurt > yurt, 2 kişi`: 679 + 420 + 365 + … roster-gün), bu yüzden uzun motifler destek eşiğine takılıyor ve held-out çok segment kapsaması %70 sınırında. Yapısal anahtar aynı yapıyı birleştiriyor (2.059 roster-gün; başlangıçların 1.207'si `form:meet`, 250'si `form:arrive_together`, 420'si gözlenmemiş, 689'u daha uzun bir grubun içinde), 3–4 segmentli motif sayısı 40'tan 119'a çıkıyor ve held-out kapsama %87–93. **Öneri: kütüphane yapısal anahtarla üretilsin; başlangıç/bitiş bilgisi motif içinde histogram olarak kalsın.**
-
-**Uygulandı:** `motifs.py` ve `validate.py` artık varsayılan olarak yapısal anahtarla çalışıyor (`--key detailed` ile eski hâl); `group_statistics.py` dizi sıklıklarını da yapısal anahtarla sayıyor. `output/group-trial/provisional-zone/group-motifs.json` yapısal anahtarla yeniden üretildi: 316 motif; held-out kapsama çok segment 0,925, tam dizi 0,873; dizi JSD 0,010. Önizleme `group-motifs-preview.csv`: her motif için bulunma deseni (`{r0,r1,r2} > {r0,r1}`), üyelik olayları (`leave r2 (0>1)`), başlangıç türlerinin payları (buluşma / birlikte gelme / gözlenmedi / daha uzun grubun içinde), bitiş türlerinin payları, ortanca segment süreleri, oluşma ve görülme oranları.
-
-Örnek ayrılma/katılma motifleri: yurtta 3 kişi → biri ayrılıyor → 2 kişi başka kata/bloğa birlikte (399 roster-gün); yurtta 2 kişiye üçüncü katılıyor (371); dersten 3 kişi çıkıp biri ayrılıyor, 2 kişi başka dersliğe (251); bilinmeyen mekândan koridora 3 → 2 (213).
-
-Dosyalar: `output/group-trial/provisional-zone/group-motifs-detailed.json`, `group-motifs-structural.json`, `validation-detailed.json`, `validation-structural.json`.
-
-## 5f. Doruk ile paylaşılacaklar
-
-| Ne | Dosya | Not |
-|---|---|---|
-| Format önerisi | `GROUP_OUTPUT_FORMAT.md` | Bölüm 10'daki 6 soru toplantının gündemi |
-| Örnek kütüphane | `output/group-trial/provisional-zone/group-motifs.json` (+ `group-motifs-preview.csv`; yerelde üretilir) | Kimlik içermiyor; geçici, nihai değil |
-| Örnek istatistikler | `group-statistics.json` (özellikle `group_od`, `formation_rate`, `size_at_formation`, `lifetime_minutes`) | Binder'ın "kaç grup, kaç kişi, ne kadar" sorusunun cevabı |
-| Kod | bu klasör, bu belge, [GROUP_BEHAVIOR_README.md](GROUP_BEHAVIOR_README.md) | `group-behavior-motifs` branch'i |
-| Paylaşılmayacak | `instances-*.jsonl.gz`, `instances-preview.csv`, `.member-salt`, episode dosyaları | Gerçek kişilere ait olay kayıtları; yerel kalır |
-
-Simülatörde deneme: Doruk'un `crowd_simulation/retarget/group_binding.py` modülü (G2) grup olaylarını eski iki dedektörden (`motif_events.py`: hareket ve birliktelik, eşik 0,5) alıyor; kaynak günün kadrosunu olduğu gibi kopyalayıp üyeleri tamsayılı programla ortak bir bölgeye bağlıyor. Bu, gözlenen kadroların yeniden oynatılması; grup motifi (mekân tipi, anonim roller, oranlar) okumuyor. Bölüm 5'teki benchmark'a göre bu dedektörlerden birliktelik tarafı yerel grupları hiç bulmuyor, hareket tarafı gürültüde çöküyor. Grup motiflerini denemek için G2'nin girdisi motiflerden üretilmeli (rolleri ajanlara, slotları bölgelere bağlayarak) ya da motiflerden basit `stays` üreten küçük bir örnekleyici yazılmalı.
-
-## 6. Commit'ler (`group-behavior-motifs` branch'i)
-
-| Commit | İçerik |
+| | Result |
 |---|---|
-| `517e8a7` | Saat düzeltmesi (Pasifik → İstanbul) |
-| `dfca8f9` | Tek hafta çalıştırıcı (`week_trial.py`) |
-| `91d00eb`, `aa50cf1` | Planted benchmark ve senaryolar, tekrarlanabilirlik |
-| `a3efa0c` | `episodes.py` (1. aşama) |
-| `45dbe36` | `place_map.py`, `cohorts.py`, `groups.py`, testler, benchmark'a yeni yöntem |
-| son commit | Varyantlar v0-A…v4.2, `segments.py`, `motifs.py`, `group_statistics.py`, `validate.py`, yeni testler, benchmark `--variants`/`volume`/`classification`, `GROUP_OUTPUT_FORMAT.md`, `GROUP_BEHAVIOR_README.md` ve görseller, bu belge |
+| Coordinated episodes | ~1% every week (scheduled 8–14%, passive 85–91%) |
+| Group events | 43,867 (13–15.5 thousand per week) |
+| First-segment size | 2: 84%, 3: 14%, 4+: 2% |
+| Lifetime (KM) | median 50 min, p90 205 min; 14% censored |
+| Motifs | 16,051 candidates, 582 passed the support floor (1 segment 137, 2 segments 353, 3 segments 92); 231 with 3+ people, 94 with a leave / join |
+| Held-out (leave one week out) | sequence JSD 0.012; size W1 0.004; lifetime W1 1–5 min; "where next" JSD 0.001: the weeks are very similar |
 
-## 7. Doruk ile konuşulacaklar
+**Example motifs:**
+- couples meeting in residences at night;
+- residence → cafe (2 people, 373 roster-days);
+- classroom → classroom moves together;
+- circulation → unknown place;
+- 3 people in a residence → one leaves → 2 continue (360 roster-days).
 
-Önerilen çıktı formatı ve açık sorular: [GROUP_OUTPUT_FORMAT.md](GROUP_OUTPUT_FORMAT.md).
+**Problems:**
+1. **Place at AP level.**
+   - The most frequent multi-place motifs are `residence > residence` and
+     `unknown > unknown`, with 10-minute segments: moving to the next AP in
+     the same building looks like "went somewhere else together".
+   - The fix is a building / zone-level place definition in the place table
+     (for example the area column of `router_names_detaylı.csv`); the code
+     does not change.
+2. **`unknown` places.** 168 motifs start with `unknown` (164 APs have no
+   type). WI-4 hand typing is needed.
+3. **Motif coverage (99%) is misleading.**
+   - Single-segment pair motifs cover almost everything.
+   - The criterion must be reported separately for multi-segment motifs, and
+     the generative-model threshold (70%) redefined.
 
-1. Saat düzeltmesi `crowd_simulation/retarget` tarafında henüz yok (`zoneinfo` ya da Pasifik dönüşümü bulunmuyor). E1 pilotundan önce eklenmeli.
-2. Grup olaylarının binder'a hangi biçimde gireceği. G2 şu an `events-<hafta>.jsonl` (roster, 30 dk pencere, `anchor_place`) bekliyor ve bunu eski dedektörlerden üretiyor. Grup motifleri bu girdinin yerine ya da yanına nasıl konacak?
-3. Mekân tablosu: binder'ın bölgeleri (R) ile `place_id`'ler aynı düzeyde mi? Plan 42 mekân diyor, bizim tablo oda düzeyinde 603 mekân.
-4. 10 dakikalık loglama: dwell W1 ve zamanlama metriklerine etkisi.
-5. Mevcut kodda sosyal grup çıktısının tek tüketicisi `social-behavior-library` (`evidence.fit_graph`): 2 saatlik dilim × boyut bandı başına snapshot/geçiş sayımları, 8 elle yazılmış davranış kartına destek ağırlığı olarak. Ömür, mekân sırası, üyelik değişimi ve cihaz başına companion sayısı hiçbir yerde kullanılmıyor. `crowd_simulation/retarget` sosyal grup girdisi almıyor (oradaki "group" kimlik birleştirme). Yol haritasında binder için "ortak grup olayının üyelerini birlikte ata" maddesi var (`behaviour-retargeting-todo.md`, WI-5) ama yazılmamış: kimde, hangi girdi formatını bekliyor?
-6. Group-size ve lifetime dağılımlarının E1'de gerçek ve simülasyon tarafında aynı detector'la ölçülmesi.
+### Rebuilt at zone level (`output/group-trial/provisional-zone/`)
+
+Same 3 weeks, same v4-direct, new place table, `--segment-level zone`:
+
+| | Place level | Zone level |
+|---|---|---|
+| Motifs (1 / 2 / 3 segments) | 582 (137 / 353 / 92) | 520 (155 / 325 / 40) |
+| Multi-place motifs / those staying in one type | 445 / 201 | 365 / 121 |
+| Motifs whose first place is `unknown` | 168 | 111 |
+| `residence > residence` (most frequent, 2 people meeting, moving together, dissolving) | 1,878 roster-days | 679 |
+| `unknown > unknown` | 1,259 | 332 |
+| Held-out sequence JSD / size W1 / lifetime W1 | 0.012 / 0.004 / 3.5 min | 0.012 / 0.004 / 3.5 min |
+
+**What changed at zone level:**
+- **The most frequent multi-place motifs are now meaningful moves:**
+  - classroom → classroom (604);
+  - residence → cafe (394 + 284);
+  - circulation → cafe (283);
+  - circulation ↔ unknown.
+- **Remaining `residence > residence` moves** are between floors or blocks.
+- **`cafe > cafe` (328)** is probably two APs of one cafe complex (for
+  example the UC Starbucks and the dome Starbucks); they can be put in one
+  zone in the table.
+- **Size and lifetime distributions do not change.** The groups are the same;
+  only segmentation changes.
+- **A small side effect.** At zone level, the number of roles "present" in a
+  few segments can drop to 1, where fewer than half of the members are there
+  at the same time in the merged part. Its share is ~0%.
+
+### Four fixes that made the library usable
+
+1. **Formation rate and occurrence rate are separate** (`rates.formation`,
+   `rates.occurrence`). Before, one rate mixed windows where a group starts
+   with windows inside long groups.
+2. **Roles and membership events are consistent.**
+   - Roles are canonical by presence pattern.
+   - Leave / join / moving together are derived from the presence lists of
+     the segments. Inconsistent windows on real data: **0**.
+   - Raw leave / join events in the middle of a segment that do not change
+     presence are counted: 23,408. They are counted per window, so they
+     repeat in overlapping windows. The behavior profile (stage I) now keeps
+     them as spells.
+3. **A structural key was added** (`motifs.py --key structural`) and compared
+   with the detailed key.
+4. **Coverage is split four ways:** any window, single segment, multi segment,
+   full sequence.
+
+On the zone-level events (3 training weeks, v4-direct):
+
+| | Detailed key | Structural key |
+|---|---|---|
+| Candidate / exported motifs | 14,124 / 543 | 7,537 / 316 |
+| By length (1 / 2 / 3 / 4 segments) | 155 / 348 / 40 / 0 | 28 / 169 / 114 / 5 |
+| Coverage: any / single / multi / full sequence | 0.989 / 0.989 / 0.776 / 0.780 | 0.999 / 0.999 / 0.947 / 0.891 |
+| Held-out coverage: multi segment / full sequence | 0.701 / 0.748 | **0.925 / 0.873** |
+| Motifs with a leave / join | 87 | 103 |
+| Motifs with a formation rate | 257 | 315 |
+
+Reading:
+- **The detailed key splits one structure by start / end markers into 4–6
+  pieces.** For example `residence > residence, 2 people` becomes 679 + 420 +
+  365 + … roster-days. So long motifs fail the support floor, and held-out
+  multi-segment coverage sits at the 70% limit.
+- **The structural key merges them.**
+  - `residence > residence, 2 people` becomes 2,059 roster-days. Of its
+    starts, 1,207 are `form:meet`, 250 `form:arrive_together`, 420
+    unobserved and 689 inside a longer group.
+  - The number of 3–4 segment motifs rises from 40 to 119, and held-out
+    coverage is 87–93%.
+- **Proposal:** build the library with the structural key and keep start /
+  end information as histograms inside the motif.
+
+**Applied.**
+- `motifs.py` and `validate.py` now use the structural key by default
+  (`--key detailed` restores the old behavior), and `group_statistics.py`
+  counts sequence frequencies with it too.
+- `output/group-trial/provisional-zone/group-motifs.json` was rebuilt with
+  the structural key: 316 motifs; held-out coverage multi segment 0.925, full
+  sequence 0.873; sequence JSD 0.010.
+- The preview `group-motifs-preview.csv` (English columns) shows for every
+  motif:
+  - the presence pattern (`{r0,r1,r2} > {r0,r1}`);
+  - membership events (`leave r2 (0>1)`);
+  - shares of start kinds (meet / arrive together / unobserved / inside a
+    longer group);
+  - shares of end kinds;
+  - median segment durations;
+  - formation and occurrence rates.
+
+**Example leave / join motifs:**
+- 3 people in a residence → one leaves → 2 go to another floor or block
+  together (399 roster-days);
+- a third joins 2 people in a residence (371);
+- 3 people leave a lecture, one leaves the group and 2 go to another
+  classroom (251);
+- unknown place to circulation, 3 → 2 (213).
+
+Files: `output/group-trial/provisional-zone/group-motifs-detailed.json`, `group-motifs-structural.json`, `validation-detailed.json`, `validation-structural.json`.
+
+## 5f. What to share with Doruk
+
+| What | File | Note |
+|---|---|---|
+| Format proposal | `GROUP_OUTPUT_FORMAT.md` | The 6 questions of section 10 are the meeting agenda |
+| Example library | `output/group-trial/provisional-zone/group-motifs.json` (+ `group-motifs-preview.csv`; built locally) | No identities; provisional, not final |
+| Behavior profile | `group-behavior-profile.json` (+ preview CSV), [BEHAVIOR_PROFILE.md](BEHAVIOR_PROFILE.md) | Next event, dwell and size transitions by group size; split / merge flagged as unvalidated |
+| Example statistics | `group-statistics.json` (especially `group_od`, `formation_rate`, `size_at_formation`, `lifetime_minutes`) | The answer to the binder's "how many groups, how many people, how long" |
+| Code | this folder, this document, [GROUP_BEHAVIOR_README.md](GROUP_BEHAVIOR_README.md) | `group-behavior-motifs` branch |
+| Not shared | `instances-*.jsonl.gz`, `instances-preview.csv`, `.member-salt`, episode files | Event records of real people; they stay local |
+
+**Trying it in the simulator.**
+- **What G2 does now.** Doruk's `crowd_simulation/retarget/group_binding.py`
+  module (G2) takes group events from the two old detectors (`motif_events.py`:
+  movement and co-presence, threshold 0.5). It copies the source day's roster
+  as is and binds the members to a shared region with an integer program.
+- **The problem.** This replays observed rosters; it does not read group
+  motifs (place types, anonymous roles, rates). In the section 5 benchmark,
+  the co-presence detector finds no local groups at all and the movement
+  detector collapses under noise.
+- **To try group motifs**, either:
+  - produce G2's input from the motifs (binding roles to agents and slots to
+    regions); or
+  - write a small sampler that produces simple `stays` from motifs or from
+    the behavior profile.
+
+## 5g. Size-conditioned behavior profile (stage I)
+
+`behavior_profile.py`, results in [BEHAVIOR_PROFILE.md](BEHAVIOR_PROFILE.md).
+
+**Spells instead of segment transitions.** 69% of join / leave events happen
+inside a segment (same place), so the profile cuts instances into spells.
+Spell boundaries are the union of place changes and roster changes.
+
+**Founding size.**
+- 90.0% of new groups start with 2 members and 9.0% with 3.
+- `group-statistics.json` reports 82.9% for size 2. That figure counts
+  members present in most of the first segment and includes split-off
+  instances. The reconciliation is in the profile document.
+
+**Next event over observed endings:**
+
+| Size | Dissolve | Move together | Most frequent membership event |
+|---|---|---|---|
+| 2 | 51.0% | 36.1% | join 9.0% |
+| 3 | 17.8% | 20.0% | leave 33.6% |
+| 4 | 10.8% | 25.2% | leave 32.4% |
+
+**Split / merge are unvalidated.** Of 426 split-off instances, 66 link to a
+same-place leave; 217 start where another instance merges away. The events
+`split`, `absorbs_group` and `merges_into_group` are flagged as unvalidated
+in every output until the controlled benchmark checks them.
+
+## 6. Commits (`group-behavior-motifs` branch)
+
+| Content | |
+|---|---|
+| Clock fix (Pacific → Istanbul) | `profile_sessions.py` |
+| Single-week runner | `week_trial.py` |
+| Planted benchmark and scenarios, reproducibility | `planted_groups.py`, `planted_scenarios.py` |
+| Stage 1 | `episodes.py` |
+| Place table, cohorts, groups | `place_map.py`, `cohorts.py`, `groups.py`, tests |
+| Variants, stages D–H, docs | v0-A…v4.2, `segments.py`, `motifs.py`, `group_statistics.py`, `validate.py`, `GROUP_OUTPUT_FORMAT.md`, `GROUP_BEHAVIOR_README.md`, figures, this document |
+| Stage I, English documentation | `behavior_profile.py`, `BEHAVIOR_PROFILE.md`, detector names, translated documents and figures |
+
+Run `git log` on the branch for the exact hashes.
+
+## 7. To discuss with Doruk
+
+The proposed output format and open questions:
+[GROUP_OUTPUT_FORMAT.md](GROUP_OUTPUT_FORMAT.md).
+
+1. **Clock fix.** It is not yet in `crowd_simulation/retarget`: there is no
+   `zoneinfo` or Pacific conversion. It must be added before the E1 pilot.
+2. **How group events enter the binder.**
+   - G2 currently expects `events-<week>.jsonl` (roster, 30-min window,
+     `anchor_place`) and produces it from the old detectors.
+   - How do group motifs or the behavior profile replace that input, or sit
+     next to it?
+3. **Place table.** Are the binder's regions (R) at the same level as our
+   `place_id`s? The plan says 42 places; our table has 603 room-level
+   places.
+4. **10-minute logging.** Its effect on dwell W1 and the timing metrics.
+5. **The only current consumer of social group output** is
+   `social-behavior-library` (`evidence.fit_graph`).
+   - It uses snapshot / transition counts per 2-hour slice × size band, as
+     support weights for 8 hand-written behavior cards.
+   - Lifetime, place order, membership change and companions per device are
+     used nowhere.
+   - `crowd_simulation/retarget` takes no social group input; its "group" is
+     identity merging.
+   - The roadmap has a binder item "assign the members of a shared group
+     event together" (`behaviour-retargeting-todo.md`, WI-5), but it is not
+     written. Who owns it, and which input format does it expect?
+6. **Same detector on both sides.** Group-size and lifetime distributions
+   must be measured with the same detector on the real and simulated sides of
+   E1.

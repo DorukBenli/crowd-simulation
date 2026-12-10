@@ -1,63 +1,101 @@
-# Grup davranışı çıktı formatı (v4: son tasarım, motif öncelikli)
+# Group behavior output format (v4: final design, motif first)
 
-Bu belge, grup çıkarımının (`groups.py` ve sonraki sürümleri) simülasyon tarafına hangi biçimde veri vereceğini ve bu çıktıyı üretecek algoritmanın aşamalarını tanımlar. Hat bu belgeye göre uygulandı (`segments.py`, `motifs.py`, `group_statistics.py`, `validate.py`); uygulanan kesin şema bölüm 5.1'de. Bölüm 10'daki sorular netleşince ilgili alanlar kesinleşecek. Genel bakış ve görseller: [GROUP_BEHAVIOR_README.md](GROUP_BEHAVIOR_README.md).
+This document defines:
+- the form in which group extraction (`groups.py` and later versions) hands
+  data to the simulation;
+- the stages of the algorithm that produces that output.
 
-## 1. Amaç ve kapsam
+The pipeline has been implemented from this document: `segments.py`,
+`motifs.py`, `group_statistics.py`, `validate.py` and `behavior_profile.py`.
+The exact implemented motif schema is in section 5.1. The behavior profile
+schema is in [BEHAVIOR_PROFILE.md](BEHAVIOR_PROFILE.md). The affected fields
+will be fixed once the questions in section 10 are settled.
 
-- Amacımız gözlenen olayları **yeniden oynatmak değil**. Bu olayların arkasında tekrar eden **grup davranış yapılarını** çıkarmak istiyoruz. Bu yapılar yeni bir ortamda Doruk'un binder'ı tarafından bağlanacak.
-- Çıkardığımız şey bir sosyal arkadaşlık ağı değil. **Zaman içinde gerçekleşen grup davranışlarını** çıkarıyoruz.
-- İddiamız yalnızca **eş-bulunma (co-presence) istatistiklerini** kapsıyor. AP düzeyinde birlikte görünmek; sohbeti, arkadaşlığı ya da niyeti doğrulamaz.
-- **Kapsam kararı:**
-  - Makalenin teknik katkısı behavior retargeting ve constrained binding. Yeni bir crowd behavior generation modeli geliştirmek bu katkının dışında kalıyor.
-  - Bu yüzden ilk aşamada en sade, veriden öğrenilen ve taşınabilir temsili, yani **grup motiflerini** üretiyoruz.
-  - Ayrıştırılmış generative model (`group-model.json`) **ertelendi**. Yalnızca bölüm 8'deki ölçüt sağlanırsa eklenecek.
+Overview and figures: [GROUP_BEHAVIOR_README.md](GROUP_BEHAVIOR_README.md).
 
-## 2. Neden motif öncelikli?
+## 1. Goal and scope
 
-Araştırma planı bireysel tarafta motif kullanıyor. Binder da şablonlarla çalışıyor:
+- **We do not replay observed events.** We extract the recurring **group
+  behavior structures** behind them. Doruk's binder will bind these structures
+  in a new environment.
+- **We do not extract a social friendship network.** We extract **group
+  behavior that happens over time**.
+- **Our claim covers co-presence statistics only.** Being seen together at AP
+  level does not verify conversation, friendship or intent.
+- **Scope decision:**
+  - The technical contribution of the paper is behavior retargeting and
+    constrained binding. Developing a new crowd behavior generation model is
+    outside that contribution.
+  - So the first stage produces the simplest data-driven, transferable
+    representation: **group motifs**.
+  - A factored generative model (`group-model.json`) is **deferred**. It will
+    be added only if the criterion in section 8 is met.
+  - The size-conditioned behavior profile (`group-behavior-profile.json`) is
+    a set of empirical distributions over the same instances, not a fitted
+    model. It supports characterisation and step-by-step use; see section 3.
 
-- **WI-3:** Bireysel motifler, "slot deseni + mekân tipi" ile anahtarlanan 2–4 duraklı diziler. Her motif için 128'e kadar birlikte örnek saklanıyor ve örnekler bütün vektör olarak yeniden örnekleniyor.
-- **WI-5:** Binder şablonlar üzerinde beam search yapıyor. Ardından HiGHS ile bir tamsayılı program çözüyor; bu program "kaynak şablon karışımı" terimini içeriyor. Planda ayrıca "ortak grup olayının üyelerini birlikte ata" maddesi var.
+## 2. Why motif first?
 
-Binder bir dağılımdan sıralı örnekleme yapmıyor. Ampirik şablonlar arasından seçim yapıp onları yeni mekânlara bağlıyor. Grup motifi bu yapıya doğrudan uyuyor: **k rolü olan bir şablon** gibi davranıyor.
+The research plan uses motifs on the individual side, and the binder works
+with templates:
 
-| | Motif tabanlı (seçilen) | Generative | Hybrid |
+- **WI-3: individual motifs.**
+  - Sequences of 2–4 stops, keyed by "slot pattern + place type".
+  - Up to 128 joint samples are stored per motif.
+  - Samples are resampled as whole vectors.
+- **WI-5: the binder.**
+  - Runs beam search over templates, then solves an integer program with
+    HiGHS that includes a "source template mixture" term.
+  - The plan also has an item "assign the members of a shared group event
+    together".
+
+The binder does not sample sequentially from a distribution. It chooses among
+empirical templates and binds them to new places. A group motif fits this
+structure directly: it acts as **a template with k roles**.
+
+| | Motif-based (chosen) | Generative | Hybrid |
 |---|---|---|---|
-| Plana uyum | WI-3'ün grup karşılığı: aynı anahtar, aynı ortak örnek mantığı, aynı WI-1 destek eşiği | Planda yok; yeni bir model ve doğrulama yükü getiriyor | Motif kısmı plana uyuyor, model kısmı ek iş |
-| Binder'a uyum | Doğrudan: çok rollü şablon | Binder'ın önüne bir örnekleme aşaması gerekiyor; şablon karışımı terimi anlamını kaybediyor | Motif kısmı doğrudan uyuyor |
-| Neyi korur? | Mekân sırası, üyelik yapısı ve sürelerin birbiriyle ilişkisi | Tek tek koşullu dağılımlar; diziler arası bağımlılık kayboluyor | İkisini de |
-| Neyi yapamaz? | Gözlenmemiş kombinasyon üretemez. Seyrek uzun diziler destek eşiğini geçemez. | – | – |
-| Ek iş | Motif madenciliği, oran hesabı, binder'da çok rollü bağlama | Altı bileşen, backoff, örnekleyici, binder'da yeni aşama | İkisinin toplamı |
+| Fit to the plan | The group counterpart of WI-3: same key, same joint-sample logic, same WI-1 support floor | Not in the plan; brings a new model and validation burden | The motif part fits; the model part is extra work |
+| Fit to the binder | Direct: a multi-role template | Needs a sampling stage in front of the binder; the template mixture term loses its meaning | The motif part fits directly |
+| What it keeps | The relations between place order, membership structure and durations | Separate conditional distributions; dependence across a sequence is lost | Both |
+| What it cannot do | Cannot produce unseen combinations. Sparse long sequences cannot pass the support floor. | – | – |
+| Extra work | Motif mining, rates, multi-role binding in the binder | Six components, backoff, a sampler, a new binder stage | The sum of both |
 
-## 3. Çıktılar
+## 3. Outputs
 
-| Dosya | Rolü | Kimlik içerir mi? | Commit | Aşama |
+| File | Role | Holds identities? | Committed | Stage |
 |---|---|---|---|---|
-| `group-motifs.json` | **Simülasyon girdisi.** Tekrar eden soyut grup dizileri, üyelik yapısı, oran ve birlikte zamanlama örnekleri | Hayır | Evet | 1 |
-| `group-statistics.json` | **Değerlendirme referansı ve birinci derece ablation girdisi.** Group size, lifetime, katılım payı, dizi sıklıkları, motif kapsamı, grup-OD tablosu (`group_od`) | Hayır | Evet | 1 |
-| `group-instances.jsonl.gz` | **Yalnızca yerel analiz ve değerlendirme.** Gerçek veriden çıkarılan ayrıntılı olaylar. Simülasyon girdisi değil. | Anonim numara, ama gerçek kişilere ait | Hayır | 1 |
-| `group-model.json` | Formation, size, dwell, transition, membership ve after-group dağılımları | Hayır | Evet | **Ertelendi** (bölüm 8) |
+| `group-motifs.json` | **Simulation input.** Recurring abstract group sequences, membership structure, rates and joint timing samples. | No | Not yet (provisional) | 1 |
+| `group-behavior-profile.json` | **Characterisation and step-by-step input.** Next-event, dwell, size-transition and rate distributions by group size, place type and context. | No | Not yet (provisional) | 1 |
+| `group-statistics.json` | **Evaluation reference and first-order ablation input.** Group size, lifetime, participation share, sequence frequencies, motif coverage, group-level OD table (`group_od`). | No | Not yet (provisional) | 1 |
+| `group-instances.jsonl.gz` | **Local analysis and evaluation only.** Detailed events extracted from real data. Not a simulation input. | Anonymous numbers, but of real people | Never | 1 |
+| `group-model.json` | Formation, size, dwell, transition, membership and after-group distributions | No | – | **Deferred** (section 8) |
 
-## 4. Mevcut arayüzler
+## 4. Existing interfaces
 
-| Arayüz | Nerede | Birim | İlişki |
+| Interface | Where | Unit | Relation |
 |---|---|---|---|
-| Bireysel motif `empirical_movement_pattern` | `social-behavior-library/social_behaviors/pattern_assets.py` | dakika | Grup motifi aynı sözleşmeyi izler: slotlar, ortak örnekler, saat ve gün histogramları, destek bilgisi, kaynak bilgisi, sınırlamalar. |
-| Sahne programı `stays` (`agent_id, region_id, planned_start_s, stay_s`) | `crowd_simulation/retarget/README.md` | saniye, Pazartesi 00:00 = 0 | Binder'ın bağladığı grup motifleri bu satırlara açılır. |
-| Eski sosyal kütüphane `fit_graph` | `social_behaviors/evidence.py` | 2 saatlik dilim | Grup motifi bunun yerine geçer. `groups.as_found` geriye uyumluluk için eski şemayı üretmeye devam eder. |
-| Grup binder'ı (G2) | `crowd_simulation/retarget/group_binding.py` | dakika, 30 dk pencere | Eski dedektörlerin olaylarını (`events-<hafta>.jsonl`: roster, pencere, `anchor_place`) alıp kaynak günün kadrosunu kopyalıyor; üyeleri ortak bölgeye bağlıyor. Grup motifi okumuyor. WI-5'in çok rollü bağlaması için girdi biçimi netleştirilmeli. |
+| Individual motif `empirical_movement_pattern` | `social-behavior-library/social_behaviors/pattern_assets.py` | minutes | The group motif follows the same contract: slots, joint samples, hour and day histograms, support, provenance, limitations. |
+| Scene programme `stays` (`agent_id, region_id, planned_start_s, stay_s`) | `crowd_simulation/retarget/README.md` | seconds, Monday 00:00 = 0 | Group motifs bound by the binder expand into these rows. |
+| Old social library `fit_graph` | `social_behaviors/evidence.py` | 2-hour slices | Replaced by group motifs. `groups.as_found` still produces the old schema for backward compatibility. |
+| Group binder (G2) | `crowd_simulation/retarget/group_binding.py` | minutes, 30-min window | Takes events of the old detectors (`events-<week>.jsonl`: roster, window, `anchor_place`), copies the source day's roster and binds the members to a shared region. Does not read group motifs. The input form for WI-5 multi-role binding has to be settled. |
 
 ## 5. `group-motifs.json`
 
-Mekânlar yer tablosundaki **işlev tipiyle** verilir: `classroom`, `library`, `cafe`, `office`, `residence`, `circulation`, `unknown`. Motiflerde AP adı, oda kodu, cihaz kimliği ya da bireysel motif kimliği yer almaz.
+Places are given by their **function type** from the place table:
+`classroom`, `library`, `cafe`, `office`, `residence`, `circulation`,
+`unknown`. A motif never holds an AP name, room code, device id or individual
+motif id.
 
-**Motif anahtarı** dört bileşenden oluşur:
-- slot deseni (`L0 → L1 → L0` gibi tekrar eden mekânlar korunur);
-- her slotun mekân tipi;
-- segment başına **tam** grup boyutu dizisi;
-- üyelik olayları dizisi.
+The original design keyed a motif on four components (the implemented key is
+in section 5.1):
+- slot pattern (repeated places such as `L0 → L1 → L0` are kept);
+- the place type of every slot;
+- the **exact** group size of every segment;
+- the sequence of membership events.
 
-Uzunluk 1–4 segment arasındadır. Tek segmentli motifler de vardır, çünkü birlikte gelip kafede oturup birlikte gitmek de bir grup davranışıdır.
+Length is 1–4 segments. Single-segment motifs exist too: arriving together,
+sitting in a cafe and leaving together is also group behavior.
 
 ```json
 {
@@ -114,53 +152,85 @@ Uzunluk 1–4 segment arasındadır. Tek segmentli motifler de vardır, çünkü
 }
 ```
 
-| Alan | Anlamı |
+| Field | Meaning |
 |---|---|
-| `roles` | Olay içi anonim üye rolleri. Kişi kimliği değildir. |
-| `segments[].present` | O segmentte hangi rollerin bulunduğu. Grup boyutu buradan okunur. |
-| `segments[].label` | `scheduled` ya da `coordinated` (bölüm 7.5). |
-| `membership` | `join`, `leave`, `split`, `merge`. Zamanlamaları örneklerde (`leave_minute`) tutulur. |
-| `member_context` | Üyelerin gruptan önce nereden geldiği ve gruptan ayrılınca hangi mekân tipine gittiği. Bireysel motif kimliği değil, yalnızca mekân tipi bağlamıdır (bölüm 9). |
-| `rate` | Hedef ortamda kaç örnek bağlanacağının dayanağı (bölüm 7.1). |
-| `samples` | Bütün vektör olarak saklanan birlikte zamanlama örnekleri: başlangıç zamanı, segment süreleri, ayrılma anı, segmentler arası boşluk ve sansür bayrakları. Binder bir örneği bir bütün olarak seçer. Böylece süreler, boyut ve başlangıç zamanı arasındaki ilişki korunur. |
-| `support` | Destek eşiği WI-1 ile aynıdır: en az 20 roster-gün, 5 farklı cihaz ve 3 farklı gün. Bu eşiği geçmeyen motifler dışa aktarılmaz. |
+| `roles` | Anonymous member roles within an event. Not a person's identity. |
+| `segments[].present` | The roles present in that segment. Group size is read from here. |
+| `segments[].label` | `scheduled` or `coordinated` (section 7.5). |
+| `membership` | `join`, `leave`, `split`, `merge`. Their timing is in the samples (`leave_minute`). |
+| `member_context` | Where members came from before the group, and which place type they went to after leaving. Only place-type context, not an individual motif id (section 9). |
+| `rate` | Basis for how many instances to bind in the target environment (section 7.1). |
+| `samples` | Joint timing samples stored as whole vectors: start time, segment durations, leave time, gaps between segments and censor flags. The binder chooses one sample as a whole, so the relations between durations, size and start time are kept. |
+| `support` | Same floor as WI-1: at least 20 roster-days, 5 distinct devices and 3 distinct days. Motifs below the floor are not exported. |
 
-### 5.1 Uygulanan şema (motif şeması 2)
+### 5.1 Implemented schema (motif schema 2)
 
-`motifs.py`'nin ürettiği motif, yukarıdaki örnekten şu noktalarda ayrılıyor (kesin hâli budur):
+The motif written by `motifs.py` differs from the example above as follows;
+this is the authoritative form.
 
-- **Roller ve bulunma (`segments[].present`).** Her pencerede roller bulunma desenine göre kanonik sıralanır (önce erken bulunanlar). Aynı desene sahip roller birbirinin yerine geçebilir; böylece bir motifin bütün örneklerinde "ayrılan" hep aynı rol olur (ör. `r2`).
-- **Üyelik olayları (`membership`).** `{"type": "leave" | "join" | "move_together", "between_segments": [k-1, k], "roles": [...]}`. Bulunma listelerinden türetilir; boyut, roller ve olaylar tanım gereği tutarlıdır. Segment ortasında olup bulunmayı değiştirmeyen ham ayrılma/katılma olayları kullanılmaz, yalnız sayılır.
-- **İki anahtar modu.** `detailed`: slotlar, mekân tipleri, bulunma, boyutlar ve olay dizisi (başlangıç ve bitiş işaretleri dahil). `structural`: yalnız slotlar, mekân tipleri ve bulunma; başlangıç (`form:meet`, `form:arrive_together`, `form:unobserved`, `continuing`) ve bitiş işaretleri motifte histogram olarak (`start_markers`, `end_markers`) tutulur.
-- **İki oran (`rates`).** Aynı payda (ilk mekân tipinde, aynı saat bandı ve gün tipinde tüm cihazların cihaz-saati), iki pay:
-  - `formation`: bu motifle **başlayan** ve oluşumu gözlenmiş grup sayısı. Motif hiç bir grubun başlangıcı değilse `null`.
-  - `occurrence`: başlangıcı gözlenmiş bütün görülmeler, uzun grupların içindekiler dahil.
-  Binder "kaç grup oluşturayım" için `formation`, "bu yapı ne sıklıkla görülüyor" için `occurrence` kullanır.
-- **Varsayılan anahtar `structural`.** Ayrıntılı anahtar aynı yapıyı başlangıç/bitiş türlerine bölüp uzun motifleri destek eşiğinin altına itiyor (held-out çok segment kapsaması 0,70'e karşı 0,93).
-- **Destek** `observed_formations` alanını da içerir.
+- **Roles and presence (`segments[].present`).**
+  - In every window, roles are put in canonical order by presence pattern,
+    those present early first.
+  - Roles with the same pattern are interchangeable. So in every sample of a
+    motif the "leaver" is the same role (for example `r2`).
+- **Membership events (`membership`).**
+  - Form: `{"type": "leave" | "join" | "move_together", "between_segments":
+    [k-1, k], "roles": [...]}`.
+  - They are derived from the presence lists, so size, roles and events agree
+    by definition.
+  - Raw join / leave events in the middle of a segment that do not change
+    presence are not used, only counted. The behavior profile keeps them:
+    see [BEHAVIOR_PROFILE.md](BEHAVIOR_PROFILE.md).
+- **Two key modes.**
+  - `detailed`: slots, place types, presence, sizes and the event sequence,
+    including start and end markers.
+  - `structural`: slots, place types and presence only. The start markers
+    (`form:meet`, `form:arrive_together`, `form:unobserved`, `continuing`)
+    and end markers are kept in the motif as histograms (`start_markers`,
+    `end_markers`).
+- **Two rates (`rates`).** Both have the same denominator: device-hours of
+  all devices at the first place type, in the same hour band and day type.
+  - `formation`: the number of groups that **start** with this motif and
+    whose formation was observed. `null` if the motif never starts a group.
+    The binder uses it for "how many groups should I create?".
+  - `occurrence`: every occurrence with an observed start, including those
+    inside longer groups. The binder uses it for "how often is this
+    structure seen?".
+- **The default key is `structural`.** The detailed key splits one structure
+  by start / end kind and pushes long motifs below the support floor:
+  held-out multi-segment coverage is 0.70 with the detailed key against 0.93
+  with the structural key.
+- **Support** also includes `observed_formations`.
 
 ## 6. `group-statistics.json`
 
-Değerlendirme referansıdır. Gerçek ve simüle edilen tarafta **aynı detector** ile aynı biçimde hesaplanır. Simüle edilen tarafın zinciri: `stays` → sentetik Wi-Fi oturumları (10 dk loglama dahil) → `groups.py`.
+This is the evaluation reference. It is computed the same way, with **the same
+detector**, on the real and the simulated side. The simulated side's chain
+is: `stays` → synthetic Wi-Fi sessions (including 10-minute logging) →
+`groups.py`.
 
-| İstatistik | Tanım |
+| Statistic | Definition |
 |---|---|
-| `size_at_formation` | Oluşumu gözlenmiş grupların ilk boyut dağılımı (tam sayı, 6+ ayrı) |
-| `lifetime` | Kaplan–Meier ile sansürlü ömür çeyreklikleri |
-| `formation_rate` | Mekân tipi × saat bandı × gün tipi başına, 100 cihaz-saat başına oluşum |
-| `participation` | Mekân tipi × saat bandı başına, bulunan cihaz-saatin grup içinde geçen payı |
-| `transitions` | Gruplar ayrılınca birlikte gidilen mekân tipi, dağılma ve gözlenmemiş son dağılımı |
-| `membership_change` | Riskteki üye-saat başına ayrılma ve katılma (bölüm 7.2) |
-| `sequence_frequencies` | Motif anahtarlarının sıklık dağılımı. Gerçek ve simüle edilen taraf arasında JSD ile karşılaştırılır. |
-| `motif_coverage` | Kapsama, ayrı ayrı: herhangi bir pencere, tek segmentli, çok segmentli (≥ 2 segmentli olaylarda) ve olayın tamamı (`full_sequence`). Tek segmentli motifler neredeyse her şeyi kapsadığı için karar ölçütü çok segmentli ve tam dizi kapsamasıdır. |
-| `class_shares` | Episode'ların pasif / programlı / koordineli payları (denetim için) |
-| `group_od` | Grup düzeyinde köken-hedef tablosu (6.1) |
+| `size_at_formation` | Size of groups whose start was observed, counted as the roles present in at least half of the first segment (exact integer, 6+ apart). This is not the founding roster; `behavior_profile.py` reports that as `initial_size` (reconciliation in [BEHAVIOR_PROFILE.md](BEHAVIOR_PROFILE.md)). |
+| `lifetime` | Censored lifetime quartiles, Kaplan–Meier |
+| `formation_rate` | Formations per 100 device-hours, per place type × hour band × day type |
+| `participation` | Share of present device-hours spent inside a group, per place type × hour band |
+| `transitions` | Place type groups move to together, dissolution and unobserved end |
+| `membership_change` | Leaves and joins per member-hour at risk (section 7.2) |
+| `sequence_frequencies` | Frequency distribution of motif keys, compared between real and simulated sides with JSD |
+| `motif_coverage` | Coverage, separately: any window, single-segment, multi-segment (in events with ≥ 2 segments) and the whole event (`full_sequence`). Single-segment motifs cover nearly everything, so the decision criterion is multi-segment and full-sequence coverage. |
+| `class_shares` | Passive / scheduled / coordinated shares of episodes (for auditing) |
+| `group_od` | Group-level origin–destination table (6.1) |
 
-Her metrik hafta-hafta değişkenliğine bölünerek okunur (E1'deki normalleştirme).
+Every metric is read divided by its week-to-week variability (the
+normalisation of E1).
 
-### 6.1 `group_od`: grup düzeyinde köken-hedef tablosu
+### 6.1 `group_od`: group-level origin–destination table
 
-CrowdMirage tipi akış matrisleri "sınıftan kafeye 40 kişi gitti" der, ama bu kişilerin kaç grup hâlinde gittiğini söylemez. `group_od` bu boşluğu doldurur. Kaynağı grup olaylarının **ardışık iki segmentidir**, yani motiflerin birinci dereceden özetidir. Ayrı bir model değildir.
+CrowdMirage-style flow matrices say "40 people went from the classroom to the
+cafe" but not in how many groups. `group_od` fills that gap. Its source is
+**two consecutive segments** of group events, so it is a first-order summary
+of the motifs, not a separate model.
 
 ```json
 {
@@ -175,131 +245,209 @@ CrowdMirage tipi akış matrisleri "sınıftan kafeye 40 kişi gitti" der, ama b
 }
 ```
 
-İki kullanımı vardır:
-1. **Değerlendirme:** Gerçek ve simüle edilen taraf arasında grup boyutuna ayrılmış akışlar karşılaştırılır.
-2. **Birinci derece ablation:** Bu tablodan zincir örneklenerek, motifsiz ve grup-farkındalıklı bir sahne üretilir (bölüm 12).
+It has two uses:
+1. **Evaluation:** flows split by group size are compared between real and
+   simulated sides.
+2. **First-order ablation:** a chain sampled from this table produces a
+   motif-free, group-aware scene (section 13).
 
-Alanlar:
-- `group_size` köken segmentinden çıkan grubun **tam** boyutudur.
-- `continuation` hedef segmentten sonra ne olduğunu verir. Gözlenmeyen son, dağılma sayılmaz.
-- Destek eşiği motiflerle aynıdır.
+Fields:
+- `group_size` is the **exact** size of the group leaving the origin segment.
+- `continuation` gives what happens after the destination segment. An
+  unobserved end is not counted as a dissolution.
+- The support floor is the same as for motifs.
 
-## 7. Tanımlar
+## 7. Definitions
 
-### 7.1 Oluşma maruziyeti (formation exposure)
+### 7.1 Formation exposure
 
-- **Pay:** Motifin, belirli bir bağlamda (mekân tipi × saat bandı × gün tipi, ilk segmentin mekânı ve başlangıç zamanı) **oluşumu gözlenmiş** örneklerinin sayısı.
-- **Payda:** Aynı bağlamda **tüm** cihazların bulunma süresi (cihaz-saat). Gruplanmamış cihazlar da dahildir. Kaynak, `episodes.py`'nin yazdığı doluluk tablosudur.
-- **Paydadan düşülenler:** Oluşumun gözlenemeyeceği zamanlar; yani hafta kenarı ve cihazın görünmediği aralıklar.
-- **Hedef ortama aktarım:** Beklenen örnek sayısı = oran × hedef sahnedeki aynı bağlamın ajan-saati.
-- **Uygulama:** `groups.py --exposure` haftalık maruziyeti mekân tipi × gün tipi × saat olarak yazar; `motifs.py --exposure` bunları saat bantlarına (a-priori 00–06, 06–09, 09–12, 12–15, 15–18, 18–24) toplayıp her motifin `rate` alanını üretir.
-- **Cihaz ile kişi farkı:** Cihaz-saat kişi-saat değildir. Tutarlılık, simüle edilen tarafın da sentetik log üzerinden ölçülmesiyle sağlanır.
+- **Numerator:** the motif's instances whose **formation was observed** in a
+  context (place type × hour band × day type of the first segment's place and
+  start time).
+- **Denominator:** the presence time of **all** devices in the same context
+  (device-hours), non-grouped devices included. Its source is the occupancy
+  table written by `episodes.py`.
+- **Removed from the denominator:** times at which a formation cannot be
+  observed, that is the week edge and intervals where the device is not
+  seen.
+- **Transfer to the target environment:** expected instances = rate × the
+  agent-hours of the same context in the target scene.
+- **Implementation:**
+  - `groups.py --exposure` writes weekly exposure as place type × day type ×
+    hour.
+  - `motifs.py --exposure` sums it into hour bands (a priori 00–06, 06–09,
+    09–12, 12–15, 15–18, 18–24) and fills each motif's `rate`.
+- **Device versus person:** device-hours are not person-hours. Consistency
+  comes from measuring the simulated side through synthetic logs too.
+- **Behavior profile:** `behavior_profile.py` uses *non-grouped*
+  device-hours (all device-hours minus those inside group spells) for its
+  formation and join rates, because a device already in a group cannot form
+  or join one.
 
-### 7.2 Üyelik riski (hazard) paydası
+### 7.2 Membership hazard denominator
 
-- **Payda:** Riskteki üye-saat. Grubun var ve gözlenebilir olduğu sürede her üyenin grupta geçirdiği zaman. Sansürden sonraki süre ve üyenin görünmediği aralıklar çıkarılır.
-- **Motiflerde:** Ayrı bir risk parametresi **yoktur**. Kimin ayrıldığı motifin yapısında, ne zaman ayrıldığı örneklerde durur.
-- **Nerede kullanılır:** Risk yalnızca `group-statistics.json`'da (`membership_change`) değerlendirme için ve ileride model eklenirse kullanılır.
+- **Denominator:** member-hours at risk. The time every member spends in the
+  group while the group exists and is observable. Time after censoring and
+  intervals in which the member is not seen are removed.
+- **In motifs:** there is **no** separate hazard parameter. Who leaves is in
+  the motif's structure, and when they leave is in the samples.
+- **Where it is used:** only in `group-statistics.json`
+  (`membership_change`) for evaluation, and later if a model is added.
 
-### 7.3 Sansür
+### 7.3 Censoring
 
-| Tür | Ne zaman | Nasıl ele alınır |
+| Kind | When | How it is handled |
 |---|---|---|
-| Sol | Oluşum gözlenmemiş: grup hafta başında ya da bir görünmezlik aralığından sonra ilk kez görülüyor | Oluşma oranına sayılmaz. Örnek, `censor.start = true` ile motif örneklerinde kalabilir. |
-| Sağ | Son gözlenmemiş: hafta kenarı ya da üyelerin görünmez olması | "Dağılma" sayılmaz. Segment süresi alt sınırdır. İstatistiklerde Kaplan–Meier ile ele alınır. |
-| Aralık | 10 dakikalık loglama | 10 dakikanın altındaki zamanlama sinyal sayılmaz. Örnekler 10 dakika çözünürlüğünde tutulur. |
+| Left | Formation not observed: the group is first seen at the start of the week or after an interval of invisibility | Not counted in the formation rate. The sample can stay in a motif with `censor.start = true`. |
+| Right | End not observed: week edge or members becoming invisible | Not counted as dissolution. The segment duration is a lower bound. Statistics use Kaplan–Meier. |
+| Interval | 10-minute logging | Timing below 10 minutes is not signal. Samples are kept at 10-minute resolution. |
 
-Her örnek, her segment için kendi sansür bayrağını taşır (WI-3 ile aynı).
+Every sample carries its own censor flag for every segment (as in WI-3).
 
-### 7.4 Tam grup boyutu
+### 7.4 Exact group size
 
-- **Anahtarda:** Boyut, motif anahtarında **tam sayı dizisi** olarak yer alır (örneğin 3, 3, 2). Bant kullanılmaz. 6 ve üstü tek anahtarda toplanır; tam boyut örneklerde saklanır.
-- **Örneklemede:** Boyut ayrıca örneklenmez. Motif ve örnek birlikte seçilir. Böylece boyut ile süre ve zaman ilişkisi korunur.
+- **In the key:** size is an **integer sequence** in the motif key (for
+  example 3, 3, 2). No bands are used. Sizes 6 and above share one key value;
+  the exact size is kept in the samples.
+- **In sampling:** size is not sampled separately. Motif and sample are
+  chosen together, so the relation of size to duration and time is kept.
 
-### 7.5 Programlı ve koordineli ayrımı
+### 7.5 Scheduled versus coordinated
 
-Etiket episode düzeyinde değil, **grup segmenti** düzeyinde verilir:
+The label is given at the level of a **group segment**, not an episode:
 
-| Etiket | Kural |
+| Label | Rule |
 |---|---|
-| `scheduled` | Segment bir cohort etkinliğinin yeri ve zamanı içinde; bütün üyeler o etkinliğin katılımcısı; etkinlik dışında koordinasyon kanıtı yok. |
-| `coordinated` | Etkinlik dışında koordinasyon kanıtı var. Kanıt olarak sayılanlar: aynı yerden birlikte gelme, aynı yere birlikte gitme, kalabalığa göre anlamlı birlikte hareket ya da farklı yer veya zamanlarda tekrar eden birliktelik. |
-| Karışık | Aynı dersteki arkadaşlar birlikte kafeye gidiyor: ders segmenti `scheduled`, kafe segmenti `coordinated`. Motifin bağlamı `starts_after: scheduled_event_end` olur. |
-| Grup olarak sayılmayanlar | Kalabalık akışı içindeki tek bir ortak geçiş tek başına koordinasyon sayılmaz. Koordinasyon kanıtı olmayan uzun birlikte kalış (`passive`) grup motifi üretmez; yalnızca `class_shares`'te sayılır. |
+| `scheduled` | The segment lies inside the place and time of a cohort event; all members attend that event; there is no coordination evidence outside the event. |
+| `coordinated` | There is coordination evidence outside the event: arriving together from the same place, leaving together to the same place, moving together beyond what crowding explains, or co-presence repeated at different places or times. |
+| Mixed | Friends from the same lecture go to a cafe together: the lecture segment is `scheduled`, the cafe segment `coordinated`. The motif's context is `starts_after: scheduled_event_end`. |
+| Not counted as a group | A single shared move inside a crowd flow is not coordination on its own. A long stay together without coordination evidence (`passive`) produces no group motif; it is only counted in `class_shares`. |
 
-**Kapsam kuralı:** En az bir `coordinated` segmenti olmayan motif dışa aktarılmaz. Yalnızca programlı toplu hareket, timetable (B4) ile zaten üretilebiliyor.
+**Scope rule:** a motif without at least one `coordinated` segment is not
+exported. Purely scheduled collective movement can already be produced by the
+timetable (B4).
 
-Bu kuralın açıkça yazılması şart. v0-A sonucu, mevcut cohort indiriminin ölçülebilir bir iş yapmadığını gösterdi.
+This rule must be written down explicitly. The v0-A result showed that the
+current cohort discount does no measurable work.
 
-## 8. Generative modeli ekleme ölçütü
+## 8. Criterion for adding a generative model
 
-Model, aşağıdaki durumlardan biri **ölçülürse** eklenir:
+The model is added if one of these is **measured**:
 
-1. **Kapsama düşük:** Held-out haftada **çok segmentli** ya da **tam dizi** kapsaması %70'in altında kalıyor. (Herhangi-pencere kapsaması ölçüt değildir: tek segmentli motifler onu ~%99'a taşıyor.)
-2. **Dağılım farkı büyük:** Yalnızca motiflerle yapılan simülasyonda group-size ya da lifetime W1, hafta-hafta gürültü tabanının üstünde kalıyor.
+1. **Low coverage.** On a held-out week, **multi-segment** or
+   **full-sequence** coverage is below 70%. Any-window coverage is not a
+   criterion, because single-segment motifs push it to about 99%.
+2. **Large distribution gap.** In a simulation with motifs only, group-size
+   or lifetime W1 stays above the week-to-week noise floor.
 
-Model eklenirse bile motiflerin yerine geçmez. Motiflerle temsil edilemeyen kısmı tamamlar (hybrid). O zamana kadar birinci dereceden temsilin karşılaştırması, `group_od` zinciriyle yapılır (bölüm 12). Bu yüzden tam model yazmadan da "motif mi, transition mı?" sorusu deneysel olarak cevaplanabilir. Eşik değerleri (%70, gürültü tabanı) a-priori önerilerdir ve deneyden önce sabitlenmelidir.
+Even then the model does not replace the motifs. It completes the part
+motifs cannot represent (hybrid). Until then the comparison with a
+first-order representation is made with the `group_od` chain (section 13).
 
-## 9. Araştırma planıyla açık bir çelişki
+So "motif or transition?" can be answered experimentally without writing a
+full model. The threshold values (70%, the noise floor) are a priori
+proposals and must be fixed before the experiment.
 
-Planın WI-3 bölümü (`behaviour-retargeting-todo.md`, satır 73) her grup olayına "roster, zaman penceresi, anchor mekânı ve **üyelerin motif referansları**" eklenmesini istiyor. Bizim tercihimiz belirli bireysel motif kimliklerine bağlanmamak.
+## 9. An open conflict with the research plan
 
-Önerilen ara çözüm:
-- Grup motifi yalnızca üyelerin gruptan önceki ve sonraki **mekân tipi bağlamını** tutar (`member_context`).
-- Hangi bireysel motifin seçileceğine binder karar verir. Binder, grup segmentiyle örtüşen bir slotu olan motiflerden seçer.
+The WI-3 section of the plan (`behaviour-retargeting-todo.md`, line 73) asks
+that every group event carry "roster, time window, anchor place and **the
+members' motif references**". We prefer not to bind to specific individual
+motif ids.
 
-Bu ayrım netleştirilmeli.
+Proposed compromise:
+- The group motif keeps only the members' **place-type context** before and
+  after the group (`member_context`).
+- The binder decides which individual motif to use. It chooses among motifs
+  that have a slot overlapping the group segment.
 
-## 10. Doruk ile netleştirilecekler
+This split must be settled.
 
-1. **Çok rollü bağlama:** G2 bir kadroyu ortak bölgeye bağlayabiliyor. Bir grup motifinin k rolünü (kaynak kadro yerine) seçilen ajanlara ve slotlarını bölgelere bağlayacak biçimde genişletilebilir mi?
-2. **Mekân düzeyi:** Binder tip mi, bölge mi alıyor? Plan 42 bölge diyor; bizim tablo oda düzeyinde 603 mekân.
-3. **Bireysel motif bağı:** Bölüm 9'daki ara çözüm binder'a uyuyor mu? Grup motifi, üyelerin o zaman dilimindeki bireysel programını devralıyor mu?
-4. **Oran ve şablon karışımı:** Tamsayılı programdaki "kaynak şablon karışımı" terimi grup motiflerinin oranlarını da kapsayabilir mi?
-5. **Birimler ve saat bantları:** Motiflerde dakika, `stays`'te saniye kullanılıyor. Saat bantları bireysel motiflerle aynı olmalı.
-6. **Sentetik log:** `stays` → Wi-Fi oturum dönüşümü (10 dk loglama dahil) kimde? İki tarafta aynı detector'ın çalışması buna bağlı.
+## 10. To settle with Doruk
 
-## 11. Bilinen riskler
+1. **Multi-role binding.** G2 can bind one roster to a shared region. Can it
+   be extended to bind the k roles of a group motif to chosen agents (instead
+   of the source roster), and its slots to regions?
+2. **Place level.** Does the binder take types or regions? The plan says 42
+   regions; our table has 603 room-level places.
+3. **Link to individual motifs.** Does the compromise in section 9 fit the
+   binder? Does a group motif take over its members' individual programme for
+   that time slice?
+4. **Rates and template mixture.** Can the "source template mixture" term of
+   the integer program also cover the rates of group motifs?
+5. **Units and hour bands.** Motifs use minutes, `stays` uses seconds. Hour
+   bands must match the individual motifs.
+6. **Synthetic logs.** Who owns the `stays` → Wi-Fi session conversion
+   (including 10-minute logging)? Running the same detector on both sides
+   depends on it.
 
-- **Model, detector kadar iyi.** v0 gerçek veride fazla cömert (cihaz başına yaklaşık 37 companion). Gerçek haftada güçlü koordinasyon kanıtı olan episode'lar yalnızca yaklaşık %12. Sınıflandırma (v4) yapılmadan çıkarılan motifler şişkin olur.
-- **Seyreklik.** Uzun motifler destek eşiğini geçemeyebilir. Bu durum çok segmentli ve tam dizi kapsamasıyla izlenir; ayrıntılı anahtar seyrekse yapısal anahtar kullanılır.
-- **10 dakikalık loglama.** Oluşma biçimi ve eşzamanlılık kaba ölçülüyor.
-- **Mekân tipi tablosu.** Taşınabilirlik tiplerin doğruluğuna bağlı. Sabancı'da 164 AP `unknown`.
+## 11. Known risks
 
-## 12. Algoritma aşamaları
+- **The model is only as good as the detector.** v0 is too generous on real
+  data (about 37 companions per device). On a real week only about 12% of
+  episodes have strong coordination evidence. Motifs extracted without
+  classification (v4) would be inflated.
+- **Sparsity.** Long motifs may not pass the support floor. This is tracked
+  with multi-segment and full-sequence coverage; if the detailed key is
+  sparse, the structural key is used.
+- **10-minute logging.** Formation kind and synchrony are measured coarsely.
+- **Place type table.** Transferability depends on the correctness of the
+  types. At Sabancı, 164 APs are `unknown`.
+- **Split / merge events.** They come from tracking flags. The behavior
+  profile flags them as unvalidated until the controlled benchmark checks
+  them.
 
-Var olan aşamalar korunur. v0 değişmez; yeni sınıflandırma ayrı bir varyanttır (v4).
+## 12. Algorithm stages
 
-| Aşama | Ne yapar | Çıktı | Durum |
+Existing stages are kept. v0 does not change; the new classification is a
+separate variant (v4).
+
+| Stage | What it does | Output | Status |
 |---|---|---|---|
-| **A. Episode'lar** | `episodes.py`: çift birliktelikleri, geliş ve gidiş bağlamı, doluluk tablosu | episode'lar, doluluk | Var |
-| **B. Sınıflandırma (v4)** | Her episode'u `passive`, `scheduled` ya da `coordinated` olarak etiketler. Koordinasyon kanıtı kalabalığa göre ölçülür: kalabalık bir akıştaki tek ortak geçiş yetmez. Tekrar bonusu yalnızca farklı yer veya zamanlardaki birlikteliklere verilir. | etiketli episode'lar | **Yeni, ilk iş** |
-| **C. Grup kurma ve izleme** | `groups.py`'deki yoğunluk kuralı ve Jaccard izleme. Girdi, yalnızca koordinasyon kanıtı olan çiftler. | grup izleri | Var, girdisi değişiyor |
-| **D. Segmentleme** | Her izi mekân segmentlerine böler: roller, tam boyut, üyelik olayları, sansür bayrakları. Segment etiketi bölüm 7.5'e göre verilir. | segmentli olaylar → `group-instances` | Yeni |
-| **E. Motif madenciliği** | 1–4 segmentlik pencereler alınır ve motif anahtarı çıkarılır. Kurallar: en az bir `coordinated` segment, WI-1 destek eşiği, roster-gün başına bir örnek, motif başına en fazla 128 örnek. | `group-motifs.json` | Yeni |
-| **F. Oran** | Oluşumu gözlenmiş örnekler / aynı bağlamdaki tüm cihaz-saat (bölüm 7.1) | motiflerde `rate` | Yeni |
-| **G. İstatistikler** | Bölüm 6'daki istatistikler, `group_od` ve motif kapsaması | `group-statistics.json` | Yeni |
-| **H. Doğrulama** | Aşağıdaki üç kontrol | rapor | Kısmen var |
+| **A. Episodes** | `episodes.py`: pair co-presence, arrival and departure context, occupancy table | episodes, occupancy | Done |
+| **B. Classification (v4)** | Labels every episode `passive`, `scheduled` or `coordinated`. Coordination evidence is weighted by crowding: one shared move in a crowd flow is not enough. A recurrence bonus is given only for co-presence at different places or times (v4; v4-direct drops it). | labelled episodes | Done |
+| **C. Group assembly and tracking** | Density rule and Jaccard tracking in `groups.py`. Input: only pairs with coordination evidence. | group tracks | Done |
+| **D. Segmentation** | Cuts every track into place segments: roles, exact size, membership events, censor flags. Segment labels follow section 7.5. | segmented events → `group-instances` | Done |
+| **E. Motif mining** | Takes windows of 1–4 segments and their motif key. Rules: at least one `coordinated` segment, the WI-1 support floor, one sample per roster-day, at most 128 samples per motif. | `group-motifs.json` | Done |
+| **F. Rates** | Observed formations / all device-hours in the same context (section 7.1) | `rate` in motifs | Done |
+| **G. Statistics** | Statistics of section 6, `group_od` and motif coverage | `group-statistics.json` | Done |
+| **H. Validation** | The three checks below | report | Done |
+| **I. Behavior profile** | Spells, next event, dwell, size transitions and rates by size, place type and context | `group-behavior-profile.json` | Done |
 
-H aşamasındaki kontroller:
-1. **Planted benchmark:** v4, v0 ile karşılaştırılır. Esnek arkadaşlar bulunmalı; kafe yabancıları ve ders yabancıları gruplanmamalı. Kabul hacmi raporlanır.
-2. **Gerçek hafta sağlık kontrolü:** Sınıf payları, kabul hacmi ve cihaz başına companion sayısı (yalnızca tanı amaçlı, çıktı değil).
-3. **Held-out hafta:** Motif kapsaması ve dizi sıklıklarının kararlılığı. Bu, E2'deki motif kararlılık eğrisinin grup karşılığıdır.
+Checks of stage H:
+1. **Planted benchmark.** v4 is compared with v0. Flexible friends must be
+   found; cafe strangers and lecture strangers must not be grouped. The
+   acceptance volume is reported. The controlled population benchmark (Task
+   B) extends this.
+2. **Real-week sanity check.** Class shares, acceptance volume and
+   companions per device (diagnostic only, not an output).
+3. **Held-out week.** Stability of motif coverage and sequence frequencies.
+   This is the group counterpart of the motif stability curve in E2.
 
-**Sıra:** B → H.1 ve H.2 → C–G → H.3. B tutmazsa sonraki her aşama şişkin veri üzerinde çalışır.
+**Order:** B → H.1 and H.2 → C–G → H.3 → I. If B does not hold, every later
+stage works on inflated data.
 
-## 13. Sonraki deney: grup ablation'ı (E1 kapsamında, şimdi değil)
+## 13. Next experiment: group ablation (part of E1, not now)
 
-Aynı sahne, aynı bireysel motifler ve aynı binder ile üç koşul üretilir:
+Three conditions are produced with the same scene, the same individual
+motifs and the same binder:
 
-| Koşul | Grup bilgisi |
+| Condition | Group information |
 |---|---|
-| Grupsuz | Yok. Yalnızca bireysel motifler. |
-| Grup-OD zinciri | Birinci dereceden temsil: `group_od`'den köken → hedef → devam zinciri örneklenir. |
-| Grup motifleri | Önerilen temsil: `group-motifs.json`. |
+| No groups | None; individual motifs only. |
+| Group-OD chain | First-order representation: an origin → destination → continuation chain sampled from `group_od`. |
+| Group motifs | The proposed representation: `group-motifs.json`. |
 
-Karşılaştırma metrikleri: sequence JSD, group-size W1, lifetime W1, grup boyutuna ayrılmış OD farkı ve bireysel metrikler (motif-shape, dwell, occupancy). Hepsi hafta-hafta gürültü tabanına bölünerek okunur.
+**Comparison metrics** (all read divided by the week-to-week noise floor):
+- sequence JSD;
+- group-size W1;
+- lifetime W1;
+- OD difference split by group size;
+- individual metrics (motif shape, dwell, occupancy).
 
-Beklenen okuma:
-- Grupsuz ile grup koşulları arasındaki fark, grup bilgisinin simülasyona katkısını gösterir.
-- Grup-OD zinciri ile motifler arasındaki fark, uzun grup dizilerini korumanın değerini gösterir. Fark gürültü tabanının altındaysa birinci dereceden temsil yeterlidir.
+**Expected reading:**
+- The gap between no groups and the group conditions shows what group
+  information adds to the simulation.
+- The gap between the group-OD chain and the motifs shows the value of
+  keeping long group sequences. If it is below the noise floor, the
+  first-order representation is enough.

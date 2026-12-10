@@ -1,41 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Helvetica, Arial, sans-serif">
 <rect width="960" height="560" fill="#ffffff"/>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6475"/></marker></defs>
-<text x="30" y="36" font-size="20" font-weight="bold" fill="#1f2430">Grup davranışı hattı (A–H)</text>
-<text x="30" y="58" font-size="13" fill="#5b6475">Wi-Fi logları → tekrar eden grup motifleri ve oranlar. Bütün eşikler önceden elle konmuş; öğrenen model yok.</text>
+<text x="30" y="36" font-size="20" font-weight="bold" fill="#1f2430">Group behavior pipeline (A–I)</text>
+<text x="30" y="58" font-size="13" fill="#5b6475">Wi-Fi logs → recurring group motifs, rates and behavior distributions. All thresholds set by hand in advance; no learned model.</text>
 <g font-size="13">
 <rect x="30" y="80" width="200" height="64" rx="8" fill="#eef1f6" stroke="#9aa3b2"/>
 <text x="130" y="106" text-anchor="middle" font-weight="bold" fill="#1f2430">Wi-Fi CSV</text>
-<text x="130" y="126" text-anchor="middle" fill="#5b6475">cihaz · AP · zaman</text>
+<text x="130" y="126" text-anchor="middle" fill="#5b6475">device · AP · time</text>
 <rect x="30" y="156" width="200" height="64" rx="8" fill="#eef1f6" stroke="#9aa3b2"/>
-<text x="130" y="182" text-anchor="middle" font-weight="bold" fill="#1f2430">Mekân tablosu</text>
-<text x="130" y="202" text-anchor="middle" fill="#5b6475">place_map.py: tip · bölge · bina</text>
+<text x="130" y="182" text-anchor="middle" font-weight="bold" fill="#1f2430">Place table</text>
+<text x="130" y="202" text-anchor="middle" font-size="12" fill="#5b6475">place_map.py · type, zone, building</text>
 </g>
 <path d="M230,150 L272,150" stroke="#5b6475" stroke-width="2" marker-end="url(#a)"/>
 <g font-size="13">
 <!-- stages -->
 <g>
 <rect x="276" y="80" width="300" height="52" rx="8" fill="#e3ecfb" stroke="#4a7bd0"/>
-<text x="290" y="102" font-weight="bold" fill="#1f2430">A  Birliktelik bölümleri</text>
-<text x="290" y="121" fill="#5b6475">episodes.py, cohorts.py · çiftler, dersler</text>
+<text x="290" y="102" font-weight="bold" fill="#1f2430">A  Co-presence episodes</text>
+<text x="290" y="121" fill="#5b6475">episodes.py, cohorts.py · pairs, lectures</text>
 <rect x="276" y="140" width="300" height="52" rx="8" fill="#e3ecfb" stroke="#4a7bd0"/>
-<text x="290" y="162" font-weight="bold" fill="#1f2430">B  Sınıflandırma (v4-direct)</text>
+<text x="290" y="162" font-weight="bold" fill="#1f2430">B  Classification (v4-direct)</text>
 <text x="290" y="181" fill="#5b6475">passive · scheduled · coordinated</text>
 <rect x="276" y="200" width="300" height="52" rx="8" fill="#e3ecfb" stroke="#4a7bd0"/>
-<text x="290" y="222" font-weight="bold" fill="#1f2430">C  Grup kurma ve izleme</text>
-<text x="290" y="241" fill="#5b6475">yalnız coordinated bölümlerden</text>
+<text x="290" y="222" font-weight="bold" fill="#1f2430">C  Group assembly and tracking</text>
+<text x="290" y="241" fill="#5b6475">from coordinated episodes only</text>
 <rect x="276" y="260" width="300" height="52" rx="8" fill="#e8f5ec" stroke="#3c9a5f"/>
-<text x="290" y="282" font-weight="bold" fill="#1f2430">D  Segmentleme</text>
-<text x="290" y="301" fill="#5b6475">segments.py · bölge segmentleri, anonim roller</text>
+<text x="290" y="282" font-weight="bold" fill="#1f2430">D  Segmentation</text>
+<text x="290" y="301" fill="#5b6475">segments.py · zone segments, anonymous roles</text>
 <rect x="276" y="320" width="300" height="52" rx="8" fill="#e8f5ec" stroke="#3c9a5f"/>
-<text x="290" y="342" font-weight="bold" fill="#1f2430">E  Motif çıkarma</text>
-<text x="290" y="361" fill="#5b6475">motifs.py · yapısal anahtar, destek eşiği</text>
+<text x="290" y="342" font-weight="bold" fill="#1f2430">E  Motif mining</text>
+<text x="290" y="361" fill="#5b6475">motifs.py · structural key, support floor</text>
 <rect x="276" y="380" width="300" height="52" rx="8" fill="#e8f5ec" stroke="#3c9a5f"/>
-<text x="290" y="402" font-weight="bold" fill="#1f2430">F  Oranlar</text>
-<text x="290" y="421" fill="#5b6475">oluşma ve görülme / 100 cihaz-saat</text>
+<text x="290" y="402" font-weight="bold" fill="#1f2430">F  Rates</text>
+<text x="290" y="421" fill="#5b6475">formation and occurrence / 100 device-hours</text>
 <rect x="276" y="440" width="300" height="52" rx="8" fill="#fbf0e0" stroke="#c98a2b"/>
-<text x="290" y="462" font-weight="bold" fill="#1f2430">G  İstatistikler · H  Doğrulama</text>
-<text x="290" y="481" fill="#5b6475">group_statistics.py, validate.py</text>
+<text x="290" y="462" font-weight="bold" fill="#1f2430">G  Statistics · H  Validation · I  Profile</text>
+<text x="290" y="481" font-size="12" fill="#5b6475">group_statistics · validate · behavior_profile</text>
 </g>
 <g stroke="#5b6475" stroke-width="2">
 <path d="M556,132 L556,138" marker-end="url(#a)"/><path d="M556,192 L556,198" marker-end="url(#a)"/>
@@ -46,21 +46,21 @@
 <path d="M576,286 L628,286" stroke="#5b6475" stroke-width="2" marker-end="url(#a)"/>
 <rect x="632" y="262" width="300" height="48" rx="8" fill="#fdecec" stroke="#c0504d" stroke-dasharray="5 3"/>
 <text x="646" y="282" font-weight="bold" fill="#1f2430">instances-*.jsonl.gz</text>
-<text x="646" y="300" fill="#a33a37">gerçek olaylar · yalnız yerel, paylaşılmaz</text>
+<text x="646" y="300" fill="#a33a37">real events · local only, never shared</text>
 <path d="M576,376 L628,376" stroke="#5b6475" stroke-width="2" marker-end="url(#a)"/>
 <rect x="632" y="344" width="300" height="64" rx="8" fill="#e8f5ec" stroke="#3c9a5f" stroke-width="2"/>
 <text x="646" y="366" font-weight="bold" fill="#1f2430">group-motifs.json</text>
-<text x="646" y="385" fill="#2f7a4b">simülasyon girdisi → binder</text>
-<text x="646" y="401" fill="#5b6475">316 motif · roller · oranlar · örnekler</text>
+<text x="646" y="385" fill="#2f7a4b">simulation input → binder</text>
+<text x="646" y="401" fill="#5b6475">316 motifs · roles · rates · samples</text>
 <path d="M576,466 L628,466" stroke="#5b6475" stroke-width="2" marker-end="url(#a)"/>
 <rect x="632" y="430" width="300" height="72" rx="8" fill="#fbf0e0" stroke="#c98a2b"/>
-<text x="646" y="452" font-weight="bold" fill="#1f2430">group-statistics.json · validation.json</text>
-<text x="646" y="471" fill="#8a5d17">gerçek ↔ simülasyon karşılaştırması</text>
-<text x="646" y="489" fill="#5b6475">boyut · ömür · group_od · gürültü tabanı</text>
+<text x="646" y="452" font-weight="bold" fill="#1f2430">statistics · validation · behavior profile</text>
+<text x="646" y="471" fill="#8a5d17">real ↔ simulation comparison, size-conditioned</text>
+<text x="646" y="489" fill="#5b6475">size · lifetime · group_od · noise floor · next event</text>
 </g>
 <g font-size="12" fill="#5b6475">
-<rect x="30" y="520" width="14" height="14" fill="#e3ecfb" stroke="#4a7bd0"/><text x="50" y="532">grup bulma</text>
-<rect x="150" y="520" width="14" height="14" fill="#e8f5ec" stroke="#3c9a5f"/><text x="170" y="532">davranış yapısı (detector'dan bağımsız)</text>
-<rect x="420" y="520" width="14" height="14" fill="#fbf0e0" stroke="#c98a2b"/><text x="440" y="532">değerlendirme</text>
+<rect x="30" y="520" width="14" height="14" fill="#e3ecfb" stroke="#4a7bd0"/><text x="50" y="532">group detection</text>
+<rect x="150" y="520" width="14" height="14" fill="#e8f5ec" stroke="#3c9a5f"/><text x="170" y="532">behavior structure (detector-independent)</text>
+<rect x="420" y="520" width="14" height="14" fill="#fbf0e0" stroke="#c98a2b"/><text x="440" y="532">evaluation and profiling</text>
 </g>
 </svg>
