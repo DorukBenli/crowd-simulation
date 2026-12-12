@@ -1,0 +1,12 @@
+- blocker_id: B-001
+  task_id: T-002
+  category: infrastructure
+  question: Can Windows create worker pipes for two local detector processes?
+  impact: The sandbox denied the first pool creation before any arm was processed.
+  attempted_resolutions: ["Verified the staged CSV hashes", "Retried the same command with local execution permission"]
+  evidence: ["experiments/registry.jsonl, T-002 WinError 5"]
+  research_necessary: false
+  research_query: null
+  research_output: null
+  resolution: The approved local retry created both workers with the original staged data.
+  status: resolved

@@ -192,7 +192,7 @@ The 7 December FENS rehearsal produced 56 synthetic validation identity-days per
 
 **E2 and E1 · How stable are routines, and do they transfer within Sabancı?**
 
-- [ ] Run E2 with rolling training windows of three, four and five weeks, evaluating the following week on disjoint identities. Produce the motif-stability curve and the real-week variation for each metric.
+- [x] Run E2 with rolling training windows of three, four and five weeks, evaluating the following week on disjoint device IDs. Both A/B directions and 20 historical controls are complete. [Stability curve, uncertainty and device-level limits](research/e2-rolling-stability/implementation-report.md)
 - [ ] Run E1 for each eligible held-out building, wing or floor. Mine A outside the region, evaluate on B inside it, and swap A/B. Use the same region, evaluation population and observations for all applicable comparisons.
 - [ ] Execute the full solver, chained-motif variant, term-removal ablations, B1–B6 where applicable, and the oracle. Use the frozen fitting budget and seed list (the spec proposes five seeds per method and fold).
 - [ ] Report G and confidence intervals pooled, per fold and per place type. Include coverage, metric-level results, bootstrap intervals, seed spread and the effect of identity-resolution thresholds. Record whether removing capacity or travel time weakens the result.

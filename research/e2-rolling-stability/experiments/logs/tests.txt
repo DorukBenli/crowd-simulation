@@ -1,0 +1,6 @@
+python -B -m unittest discover -s implementation/crowd-simulation-group-graph -p "test_*.py"
+105 tests, 105 passed, 0 skipped
+python -B -m unittest discover -s crowd_simulation/retarget/tests -p "test_*.py"
+174 tests, 172 passed, 2 skipped
+  test_transfer_and_study.TransferTests.test_raster_holes_and_disconnected_cells - UPC geometry requires Shapely
+  test_walkway_paint.WalkwayPaintTest.test_paving_and_obstacles_on_official_map - Set SABANCI_MAP_PDF and PDFTOPPM to test the original artwork
