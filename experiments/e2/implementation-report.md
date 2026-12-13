@@ -4,7 +4,7 @@
 
 The group library matched **87.31–90.39% of eligible complete episodes** and **90.41–94.59% of coordinated stays in multi-stay episodes**. The campus-wide daily occupancy profile stayed within the median historical distance in all six comparisons. Individual motif shapes and restricted dwell times exceeded that reference in both directions for the week of 7 November. Stability therefore depends on the metric and the evaluation week.
 
-![Group motif coverage and individual distance relative to earlier weeks](experiments/results/stability.svg)
+![Group motif coverage and individual distance relative to earlier weeks](results/stability.svg)
 
 The upper panels show coverage with conditional 95% device bootstrap ranges. The lower panels show each individual distance divided by its historical reference. The dashed line marks equality with the median historical distance. The horizontal axis changes both the amount of training history and the calendar week.
 
@@ -35,7 +35,7 @@ The occupancy references were 22.18, 14.20 and 5.28 minutes. We pooled device co
 
 Individual motifs are contiguous two- to four-stop windows with place types and repeated-place slots. Unobserved gaps and midnight break sequences. We used a 30-minute restricted Kaplan–Meier integral for dwell times, excluding each span's unknown first arrival and treating its final departure as censored. Of 2,061,141 stays with known starts, 1,710,306 had observed departures. Small W1 values describe distances between distributions. The underlying Wi-Fi data do not resolve individual movements to fractions of a minute.
 
-Daily distinct-place JSD ranged from 0.00061 to 0.00147. The rank-frequency JSD of visit counts ranged from 0.00056 to 0.00096, while Kendall tau-b for matched places ranged from 0.596 to 0.622. Similar popularity curves can coexist with changes in which places are popular. See the [full 156-row table](experiments/results/e2.csv) for point estimates, intervals, reference distances and ratios, including all seven place types. For correlations and coverage the ratio uses one minus the reported value.
+Daily distinct-place JSD ranged from 0.00061 to 0.00147. The rank-frequency JSD of visit counts ranged from 0.00056 to 0.00096, while Kendall tau-b for matched places ranged from 0.596 to 0.622. Similar popularity curves can coexist with changes in which places are popular. See the [full 156-row table](results/e2.csv) for point estimates, intervals, reference distances and ratios, including all seven place types. For correlations and coverage the ratio uses one minus the reported value.
 
 ## Group recurrence
 
@@ -60,13 +60,13 @@ Formation size W1 ranged from 0.0019 to 0.0142 devices with sizes capped at six.
 
 The primary group sequence JSD ranged from 0.01140 to 0.01562. The original reference ratios were **1.28–1.83**. This measure retains sequences observed at least five times in training and pools rarer sequences. Each one-week reference fit usually retains fewer categories than a multi-week fit. That difference can change the comparison even when coverage is high.
 
-A [post-run diagnostic](experiments/results/support-diagnostic.json) held each fold's training vocabulary fixed for all earlier week pairs. The measured evaluation JSD stayed identical, while the reference ratios fell to **0.60–0.69**. The conclusion reverses solely through the definition of the reference. The structural recurrence result is clear. The evidence for stability of relative frequencies is sensitive to vocabulary selection. Future comparisons should fix the vocabulary before comparing methods.
+A [post-run diagnostic](results/support-diagnostic.json) held each fold's training vocabulary fixed for all earlier week pairs. The measured evaluation JSD stayed identical, while the reference ratios fell to **0.60–0.69**. The conclusion reverses solely through the definition of the reference. The structural recurrence result is clear. The evidence for stability of relative frequencies is sensitive to vocabulary selection. Future comparisons should fix the vocabulary before comparing methods.
 
 ## Uncertainty and verification
 
 Each comparison used 500 whole-device bootstrap draws. The group bootstrap apportions each episode equally among its members, conditional on the detected episodes and fitted library. It cannot express detector uncertainty or uncertainty from additional weeks. All 156 reported metrics had valid intervals. In **22 of 156** cases the observed statistic lay outside its bootstrap percentile range, including every individual motif JSD, group sequence JSD and Kendall tau-b estimate. The empirical ranges for those statistics exhibit resampling bias and should not support significance or equivalence claims. The protocol did not estimate confidence intervals on the reference ratios.
 
-An [independent audit](experiments/results/audit.json) reconstructed four individual metrics from the day records, checked arm membership and all 156 references, and ran the repository's original motif miner on all six folds. Library sizes matched exactly and both coverage metrics matched the original validator's three-decimal precision. A full scoring replay reproduced the numerical outputs, support counts and intervals exactly. The [test log](experiments/logs/tests.txt) records 277 passes and two unrelated skips. The [registry](experiments/registry.jsonl) includes the failed Windows worker-pipe attempt and successful retry. No research skill invocation was necessary.
+An [independent audit](results/audit.json) reconstructed four individual metrics from the day records, checked arm membership and all 156 references, and ran the repository's original motif miner on all six folds. Library sizes matched exactly and both coverage metrics matched the original validator's three-decimal precision. A full scoring replay reproduced the numerical outputs, support counts and intervals exactly. The [test log](logs/tests.txt) records 277 passes and two unrelated skips. The [registry](registry.jsonl) includes the failed Windows worker-pipe attempt and successful retry. No research skill invocation was necessary.
 
 ## Reproduction
 
@@ -74,17 +74,17 @@ Run from the repository root with the original CSV under data/. The tested envir
 
 ~~~powershell
 python -B -m unittest discover -s implementation/crowd-simulation-group-graph -p "test_*.py"
-python -B -m unittest discover -s crowd_simulation/retarget/tests -p "test_*.py"
-python -B -m crowd_simulation.retarget.e2_data
-python -B -m crowd_simulation.retarget.e2 --pilot
-python -B -m crowd_simulation.retarget.e2
-python -B -m crowd_simulation.retarget.e2_audit
-python -B -m crowd_simulation.retarget.e2_diagnostic
-python -B -m crowd_simulation.retarget.e2_plot
+python -B -m unittest discover -s experiments/e2/tests
+python -B -m experiments.e2.extract
+python -B -m experiments.e2 --pilot
+python -B -m experiments.e2
+python -B -m experiments.e2.audit
+python -B -m experiments.e2.diagnostic
+python -B -m experiments.e2.plot
 ~~~
 
 The two data preparation stages took about 217 seconds combined. The pilot took 19 seconds, scoring 58 seconds and the audit 43 seconds on this machine. With intact verified local observations, resume at the scoring command. A clean run regenerates private data under output/e2. Keep that directory, its salt and all per-device artifacts local. Only aggregate results are included here.
 
-Implementation files live under [crowd_simulation/retarget](../../crowd_simulation/retarget/). The e2_data module handles extraction, e2_individual and e2_groups calculate metrics, e2 orchestrates the comparisons, e2_run records provenance, verify_e2 and e2_audit verify results, e2_diagnostic checks sequence pooling, and e2_plot renders the curve. Four test modules cover these interfaces. The original extraction code and v3 document were left intact. The WI-9 checklist links to this report.
+The [runner](runner.py) uses [extraction](extract.py), [individual metrics](individual.py), [group metrics](groups.py) and [run tracking](tracking.py). The [verifier](verify.py) and [audit](audit.py) check results, the [diagnostic](diagnostic.py) checks sequence pooling and the [plotter](plot.py) renders the curve. Four [test modules](tests/) cover these interfaces. Shared simulation code remains in [crowd_simulation/retarget](../../crowd_simulation/retarget/).
 
-[Execution plan](plan.md) · [Decisions](decisions.md) · [Claim ledger](evidence-ledger.md) · [Full results](experiments/results/e2.json) · [Machine-readable task list](tasks.yaml)
+[Execution plan](plan.md) · [Decisions](decisions.md) · [Claim ledger](evidence-ledger.md) · [Full results](results/e2.json) · [Machine-readable task list](tasks.yaml)

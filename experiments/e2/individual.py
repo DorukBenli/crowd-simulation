@@ -5,7 +5,7 @@ import json
 import numpy as np
 from scipy.sparse import csr_matrix
 from scipy.stats import kendalltau
-from . import motif_library
+from crowd_simulation.retarget import motif_library
 
 
 def prepare(root, weeks):

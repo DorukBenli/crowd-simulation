@@ -6,8 +6,8 @@ from pathlib import Path
 from statistics import median
 import sys
 
-from . import verify_e2
-from .e2_run import CONFIG, EXP, GRAPH, ROOT, digest, log, run, save
+from . import verify
+from .tracking import CONFIG, EXP, GRAPH, ROOT, digest, log, run, save
 
 sys.path.insert(0, str(GRAPH))
 try:
@@ -58,7 +58,7 @@ def check_references(result):
                 if ref['defined_pairs'] != len(values):
                     raise ValueError('Wrong number of reference distances')
                 for key, val in [('d_real', floor), ('distance', dist), ('ratio', ratio)]:
-                    verify_e2.compare(name + '/' + key, ref[key], val)
+                    verify.compare(name + '/' + key, ref[key], val)
                 if ratio is None:
                     undefined += 1
                 interval = family['intervals'][name]
@@ -72,7 +72,7 @@ def check_references(result):
 
 
 def main():
-    files = [Path(__file__).resolve(), Path(verify_e2.__file__).resolve(),
+    files = [Path(__file__).resolve(), Path(verify.__file__).resolve(),
              GRAPH / 'motifs.py', GRAPH / 'validate.py']
     results = EXP / 'results/e2.json'
     with run('T-006', 'Independent recomputation', 'stream day records and original miner', files) as entry:
@@ -80,7 +80,7 @@ def main():
         entry['dataset_sha256'] = result['source_sha256']
         log('Checking calendar, membership and numerical references')
         audit = check_references(result)
-        audit.update(verify_e2.audit(), results_sha256=digest(results))
+        audit.update(verify.audit(), results_sha256=digest(results))
         audit['original_group_miner'] = []
         for fold in result['folds']:
             log(f"Original miner k={fold['k']}, training arm {fold['train_arm']}")
@@ -88,7 +88,7 @@ def main():
         save(EXP/'results/audit.json', audit)
         entry['metrics'] = dict(folds=audit['folds'], overlap=audit['cross_arm_device_overlap'],
                                 references=audit['checked_references'], group_folds=len(audit['original_group_miner']))
-        entry['artifacts'] = ['research/e2-rolling-stability/experiments/results/audit.json']
+        entry['artifacts'] = ['experiments/e2/results/audit.json']
         log('All E2 checks passed')
 
 

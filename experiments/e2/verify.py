@@ -174,7 +174,7 @@ def metric_value(metrics, prefix, pooled=False):
 
 
 def audit(project_root=PROJECT_ROOT):
-    result_path = project_root / "research/e2-rolling-stability/experiments/results/e2.json"
+    result_path = project_root / "experiments/e2/results/e2.json"
     result = json.loads(result_path.read_text(encoding="utf-8"))
     weeks = result.get("weeks")
     if not isinstance(weeks, list) or len(weeks) != 6:

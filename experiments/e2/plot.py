@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import os
 
-from .e2_run import EXP
+from .tracking import EXP, ROOT
 
 
 def main():
@@ -64,7 +64,6 @@ def main():
         fig.savefig(Path(cache)/'preview.png', dpi=105)
         from shutil import copyfile
         # Keep a local preview beside the ignored extraction for checking the published SVG.
-        from .e2_run import ROOT
         ROOT.mkdir(exist_ok=True, parents=True)
         copyfile(Path(cache)/'preview.png', ROOT/'stability.png')
         plt.close(fig)

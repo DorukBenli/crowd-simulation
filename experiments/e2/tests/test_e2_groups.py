@@ -3,7 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from crowd_simulation.retarget import e2_groups as eg
+from experiments.e2 import groups as eg
 
 
 def record(week, day, members, place='class', two=True, censored=False):

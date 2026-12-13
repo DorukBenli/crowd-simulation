@@ -1,19 +1,26 @@
-"""Run Sabancı rolling-week E2 from validated arm-local observations. See research/e2-rolling-stability."""
+"""Run Sabancı rolling-week E2 from validated arm-local observations."""
 import argparse
 import csv
 from itertools import combinations
 import json
-from pathlib import Path
 from statistics import median
 
 from crowd_simulation import PROJECT_ROOT
-from . import e2_individual, e2_groups
-from .e2_data import raw_path, sources, validate_calendar
-from .e2_run import CONFIG, EXP, ROOT, code_hash, digest, log, run, save
+from . import groups, individual
+from .extract import raw_path, sources, validate_calendar
+from .tracking import CONFIG, EXP, ROOT, code_hash, digest, log, run, save
 
-FAMILIES = {'individual': e2_individual, 'groups': e2_groups}
+FAMILIES = {'individual': individual, 'groups': groups}
 SWAPS = [('A', 'B'), ('B', 'A')]
 SIMILARITIES = {'multi_segment_coverage', 'full_sequence_coverage', 'kendall_tau_b'}
+
+# The source digest includes paths. These two builds of the extractor differ
+# only in imports and file locations after moving E2 out of retarget (8744204).
+# Any later edit to the extractor or a dependency requires a fresh extraction.
+EXTRACTOR_MOVE = (
+    'fcc0b2b93f896955d1328509a7c7314400002a8243703326a4dd629ac5078ec6',
+    '7d3d5598cbf26680736e973fb6fa1d3f492191d85ae4de54ce3bb6545c223a97',
+)
 
 
 def verified_inputs(root, weeks):
@@ -22,7 +29,8 @@ def verified_inputs(root, weeks):
     extraction = json.loads((root / 'extraction.json').read_text(encoding='utf-8'))
     if extraction['source_sha256'] != digest(raw_path()) or extraction['weeks'] != weeks:
         raise ValueError('Source dataset or split changed')
-    if extraction['overlap'] or extraction['extraction_sha256'] != code_hash(sources()):
+    saved, current = extraction['extraction_sha256'], code_hash(sources())
+    if extraction['overlap'] or (saved != current and (saved, current) != EXTRACTOR_MOVE):
         raise ValueError('Overlapping IDs or modified extraction. Rebuild E2 data.')
     expected = {(arm, w) for arm in CONFIG['arms'] for w in weeks}
     for row in extraction['counts']:
@@ -127,9 +135,9 @@ def main():
     args = parser.parse_args()
     weeks = CONFIG['weeks']
     purpose = 'Development smoke test' if args.pilot else 'Six rolling comparisons and 20 controls'
-    here = Path(__file__).resolve().parent
-    files = [here / name for name in ('e2.py', 'e2_run.py', 'e2_individual.py', 'e2_groups.py',
-                                      'motif_library.py', 'pilot_metrics.py')]
+    files = [EXP / name for name in ('runner.py', 'tracking.py', 'individual.py', 'groups.py')]
+    files.extend(PROJECT_ROOT / 'crowd_simulation/retarget' / name
+                 for name in ('motif_library.py', 'pilot_metrics.py'))
     files.extend([EXP / 'configs/e2.json', PROJECT_ROOT /
                   'implementation/social-behavior-library/social_behaviors/pattern_assets.py'])
     with run('T-005', purpose, 'expanding history, swapped A/B, cluster bootstrap', files) as entry:

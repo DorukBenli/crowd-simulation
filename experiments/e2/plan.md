@@ -50,7 +50,7 @@ identity accuracy, transfer to unseen buildings, simulation fidelity or causalit
 
 ## Milestones and stop rule
 
-Build local extraction and independent metric modules under crowd_simulation/retarget.
+Build local extraction and independent metric modules under experiments/e2.
 Run deterministic fixture checks, extraction, a two-arm pilot and the six comparisons.
 Recompute distances independently, check the registry, and document any deviations.
 CPU only, up to two concurrent detector jobs, target under 3 GB working memory per job

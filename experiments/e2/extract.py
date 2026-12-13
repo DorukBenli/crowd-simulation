@@ -12,8 +12,8 @@ from pathlib import Path
 import sys
 
 from crowd_simulation import PROJECT_ROOT
-from .e2_run import CONFIG, EXP, GRAPH, ROOT, code_hash, digest, log, run, save
-from .identity import partition
+from crowd_simulation.retarget.identity import partition
+from .tracking import CONFIG, GRAPH, ROOT, code_hash, digest, log, run, save
 
 sys.path.insert(0, str(GRAPH))
 try:
@@ -29,7 +29,7 @@ finally:
 
 
 def sources():
-    return [Path(__file__).resolve(), Path(__file__).with_name('identity.py').resolve(),
+    return [Path(__file__).resolve(), PROJECT_ROOT / 'crowd_simulation/retarget/identity.py',
             PROJECT_ROOT / 'implementation/social-behavior-library/social_behaviors/campus_places.py',
             *(GRAPH / (name + '.py') for name in ('build_graph', 'profile_sessions', 'groups',
                'episodes', 'cohorts', 'segments', 'place_map', 'week_trial'))]

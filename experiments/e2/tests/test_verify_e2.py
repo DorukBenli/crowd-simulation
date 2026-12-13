@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from crowd_simulation.retarget.verify_e2 import audit, load_days, smoothed_jsd
+from experiments.e2.verify import audit, load_days, smoothed_jsd
 
 
 WEEKS = [f"2016-10-{d:02d}" for d in (3, 10, 17, 24, 31)] + ["2016-11-07"]
@@ -47,7 +47,7 @@ class VerifyE2Tests(unittest.TestCase):
                     folds.append({"k": k, "train_arm": train, "test_arm": test,
                                   "train_weeks": WEEKS[:k], "test_week": WEEKS[k],
                                   "individual": {"metrics": dict(metrics)}})
-            results = root / "research/e2-rolling-stability/experiments/results"
+            results = root / "experiments/e2/results"
             results.mkdir(parents=True)
             (results / "e2.json").write_text(json.dumps({"weeks": WEEKS, "folds": folds}), encoding="utf-8")
             self.assertEqual(audit(root)["folds"], 6)
@@ -58,7 +58,7 @@ class VerifyE2Tests(unittest.TestCase):
             self.fixture(root)
             out = root / "output/e2"
             write_gzip(out / f"B-{WEEKS[0]}-days.jsonl.gz", [dayrow("device-A")])
-            results = root / "research/e2-rolling-stability/experiments/results"
+            results = root / "experiments/e2/results"
             results.mkdir(parents=True)
             (results / "e2.json").write_text(json.dumps({"weeks": WEEKS, "folds": []}), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "cross-arm"):

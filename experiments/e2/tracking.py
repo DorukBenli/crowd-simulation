@@ -12,10 +12,9 @@ from pathlib import Path
 
 from crowd_simulation import PROJECT_ROOT
 
-STUDY = PROJECT_ROOT / 'research/e2-rolling-stability'
+EXP = Path(__file__).resolve().parent
 GRAPH = PROJECT_ROOT / 'implementation/crowd-simulation-group-graph'
 ROOT = PROJECT_ROOT / 'output/e2'
-EXP = STUDY / 'experiments'
 CONFIG = json.loads((EXP / 'configs/e2.json').read_text(encoding='utf-8'))
 
 

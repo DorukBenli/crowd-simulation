@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from crowd_simulation.retarget.e2_individual import prepare, compare, _km, _js
+from experiments.e2.individual import prepare, compare, _km, _js
 from crowd_simulation.retarget.pilot_metrics import restricted_dwell_w1, motif_shape_jsd
 
 

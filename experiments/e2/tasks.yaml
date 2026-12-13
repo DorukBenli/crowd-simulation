@@ -6,7 +6,7 @@
   inputs: ["v3","pipeline/behavior-library/config.json"]
   deliverables: ["plan.md","tasks.yaml"]
   acceptance_criteria: ["Six temporal and arm splits fixed before outcomes"]
-  verification_commands: ["Get-Content research/e2-rolling-stability/plan.md"]
+  verification_commands: ["Get-Content experiments/e2/plan.md"]
   resource_limits: {"compute":"local CPU"}
   status: "completed"
 - task_id: "T-002"
@@ -15,9 +15,9 @@
   owner: "coordinator"
   dependencies: ["T-001"]
   inputs: ["data/*SabanciWifiLogs.csv"]
-  deliverables: ["e2_data.py","output/e2"]
+  deliverables: ["extract.py","output/e2"]
   acceptance_criteria: ["Six weeks, two arms, no shared device IDs or future context"]
-  verification_commands: ["python -B -m crowd_simulation.retarget.e2_data"]
+  verification_commands: ["python -B -m experiments.e2.extract"]
   resource_limits: {"compute":"local CPU"}
   status: "completed"
 - task_id: "T-003"
@@ -26,9 +26,9 @@
   owner: "individual"
   dependencies: ["T-001"]
   inputs: ["daily stays"]
-  deliverables: ["e2_individual.py"]
+  deliverables: ["individual.py"]
   acceptance_criteria: ["Fixture distances and censored dwell verified"]
-  verification_commands: ["python -B -m unittest crowd_simulation.retarget.tests.test_e2_individual"]
+  verification_commands: ["python -B -m unittest experiments.e2.tests.test_e2_individual"]
   resource_limits: {"compute":"local CPU"}
   status: "completed"
 - task_id: "T-004"
@@ -37,9 +37,9 @@
   owner: "groups"
   dependencies: ["T-001"]
   inputs: ["arm-specific group instances"]
-  deliverables: ["e2_groups.py"]
+  deliverables: ["groups.py"]
   acceptance_criteria: ["Training-only support, episode-aware coverage and uncertainty verified"]
-  verification_commands: ["python -B -m unittest crowd_simulation.retarget.tests.test_e2_groups"]
+  verification_commands: ["python -B -m unittest experiments.e2.tests.test_e2_groups"]
   resource_limits: {"compute":"local CPU"}
   status: "completed"
 - task_id: "T-005"
@@ -48,9 +48,9 @@
   owner: "coordinator"
   dependencies: ["T-002","T-003","T-004"]
   inputs: ["output/e2"]
-  deliverables: ["experiments/results","experiments/registry.jsonl"]
+  deliverables: ["results","registry.jsonl"]
   acceptance_criteria: ["6 folds with intervals, 20 directed historical controls"]
-  verification_commands: ["python -B -m crowd_simulation.retarget.e2"]
+  verification_commands: ["python -B -m experiments.e2"]
   resource_limits: {"compute":"local CPU"}
   status: "completed"
 - task_id: "T-006"
@@ -58,10 +58,10 @@
   objective: "Independently verify observations and fold estimates"
   owner: "checks"
   dependencies: ["T-005"]
-  inputs: ["experiments/results","output/e2"]
-  deliverables: ["verify_e2.py"]
+  inputs: ["results","output/e2"]
+  deliverables: ["verify.py"]
   acceptance_criteria: ["Reconstructed cross-arm distances agree and no shared devices"]
-  verification_commands: ["python -B -m crowd_simulation.retarget.verify_e2"]
+  verification_commands: ["python -B -m experiments.e2.verify"]
   resource_limits: {"compute":"local CPU"}
   status: "completed"
 - task_id: "T-007"
@@ -69,7 +69,7 @@
   objective: "Audit evidence and report results"
   owner: "coordinator"
   dependencies: ["T-006"]
-  inputs: ["experiments/results"]
+  inputs: ["results"]
   deliverables: ["implementation-report.md","evidence-ledger.md","status.md"]
   acceptance_criteria: ["All fold results and limitations described"]
   verification_commands: ["git diff --check"]

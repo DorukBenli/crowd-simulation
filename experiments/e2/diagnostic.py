@@ -6,8 +6,8 @@ import math
 from pathlib import Path
 from statistics import median
 
-from .e2_audit import motifs, validate
-from .e2_run import EXP, GRAPH, ROOT, digest, run, save
+from .audit import motifs, validate
+from .tracking import EXP, GRAPH, ROOT, digest, run, save
 
 
 def js(left, right, keep):
@@ -64,7 +64,7 @@ def main():
         result['results_sha256'] = digest(EXP/'results/e2.json')
         save(EXP/'results/support-diagnostic.json', result)
         entry['metrics'] = dict(fixed_ratios=[f['fixed_support_ratio'] for f in result['sequence_support']])
-        entry['artifacts'] = ['research/e2-rolling-stability/experiments/results/support-diagnostic.json']
+        entry['artifacts'] = ['experiments/e2/results/support-diagnostic.json']
         print(entry['metrics'])
 
 

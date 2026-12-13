@@ -6,6 +6,7 @@ Record new findings in the [behaviour retargeting report](reports/behaviour-reta
 
 | Folder | Contents |
 | --- | --- |
+| [experiments/e2/](experiments/e2/) | Sabancı rolling-week stability experiment, [results and reproduction commands](experiments/e2/implementation-report.md) |
 | [crowd_simulation/retarget/](crowd_simulation/retarget/README.md) | Fit the Sabancı device split, check route timing, and score schedules using the three campus observation rules |
 | [pipeline/behavior-library/](pipeline/behavior-library/README.md) | Converts wireless association logs into movement assets, named routes and schedules for simulated roles |
 | [Crowd Simulation group graph](implementation/crowd-simulation-group-graph/README.md) | Graph extraction, CSV profiler, offline viewer, tests, and implementation guides |

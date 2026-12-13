@@ -5,8 +5,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from crowd_simulation.retarget import e2, e2_data as ed
-from crowd_simulation.retarget.e2_run import CONFIG
+from experiments.e2 import runner as e2, extract as ed
+from experiments.e2.tracking import CONFIG
 
 
 class ExtractionTests(unittest.TestCase):
