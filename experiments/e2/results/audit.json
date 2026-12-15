@@ -1,0 +1,135 @@
+{
+  "controls": 20,
+  "checked_references": 156,
+  "undefined_ratios": 0,
+  "reported_intervals": 156,
+  "folds": 6,
+  "weeks": [
+    "2016-10-17",
+    "2016-10-24",
+    "2016-10-31",
+    "2016-11-07",
+    "2016-11-14",
+    "2016-11-21"
+  ],
+  "cross_arm_device_overlap": 0,
+  "observed_devices": {
+    "A": 12168,
+    "B": 12059
+  },
+  "device_days": 206030,
+  "motif_windows": 5202097,
+  "known_starts": 2061141,
+  "observed_departures": 1710306,
+  "independent_metrics": [
+    "occupancy_w1_min",
+    "dwell_w1_min",
+    "distinct_places_jsd",
+    "motif_shape_jsd"
+  ],
+  "results_sha256": "0b400a167313926b718abd31a015ee694766309860e92d4e17011dd9e5317a78",
+  "original_group_miner": [
+    {
+      "k": 3,
+      "train_arm": "A",
+      "library_motifs": 167,
+      "lengths": {
+        "1": 24,
+        "2": 111,
+        "3": 31,
+        "4": 1
+      },
+      "coverage": {
+        "any_window": 0.997,
+        "single_segment": 0.997,
+        "multi_segment": 0.904,
+        "full_sequence": 0.873
+      }
+    },
+    {
+      "k": 3,
+      "train_arm": "B",
+      "library_motifs": 175,
+      "lengths": {
+        "1": 25,
+        "2": 114,
+        "3": 35,
+        "4": 1
+      },
+      "coverage": {
+        "any_window": 0.998,
+        "single_segment": 0.998,
+        "multi_segment": 0.912,
+        "full_sequence": 0.882
+      }
+    },
+    {
+      "k": 4,
+      "train_arm": "A",
+      "library_motifs": 208,
+      "lengths": {
+        "1": 26,
+        "2": 128,
+        "3": 52,
+        "4": 2
+      },
+      "coverage": {
+        "any_window": 0.999,
+        "single_segment": 0.999,
+        "multi_segment": 0.921,
+        "full_sequence": 0.882
+      }
+    },
+    {
+      "k": 4,
+      "train_arm": "B",
+      "library_motifs": 217,
+      "lengths": {
+        "1": 26,
+        "2": 133,
+        "3": 57,
+        "4": 1
+      },
+      "coverage": {
+        "any_window": 0.999,
+        "single_segment": 0.999,
+        "multi_segment": 0.928,
+        "full_sequence": 0.901
+      }
+    },
+    {
+      "k": 5,
+      "train_arm": "A",
+      "library_motifs": 254,
+      "lengths": {
+        "1": 27,
+        "2": 147,
+        "3": 78,
+        "4": 2
+      },
+      "coverage": {
+        "any_window": 0.999,
+        "single_segment": 0.999,
+        "multi_segment": 0.934,
+        "full_sequence": 0.889
+      }
+    },
+    {
+      "k": 5,
+      "train_arm": "B",
+      "library_motifs": 258,
+      "lengths": {
+        "1": 27,
+        "2": 146,
+        "3": 83,
+        "4": 2
+      },
+      "coverage": {
+        "any_window": 0.999,
+        "single_segment": 0.999,
+        "multi_segment": 0.946,
+        "full_sequence": 0.904
+      }
+    }
+  ]
+}

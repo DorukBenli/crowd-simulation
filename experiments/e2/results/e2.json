@@ -1,0 +1,3145 @@
+{
+  "weeks": [
+    "2016-10-17",
+    "2016-10-24",
+    "2016-10-31",
+    "2016-11-07",
+    "2016-11-14",
+    "2016-11-21"
+  ],
+  "draws": 500,
+  "folds": [
+    {
+      "k": 3,
+      "train_arm": "A",
+      "test_arm": "B",
+      "train_weeks": [
+        "2016-10-17",
+        "2016-10-24",
+        "2016-10-31"
+      ],
+      "test_week": "2016-11-07",
+      "individual": {
+        "metrics": {
+          "motif_shape_jsd": 0.009102565464609757,
+          "distinct_places_jsd": 0.0009160733904000176,
+          "rank_frequency_jsd": 0.0009603171549698395,
+          "kendall_tau_b": 0.603879677600387,
+          "occupancy_w1_min:cafe": 22.99820325806064,
+          "dwell_w1_min:cafe": 0.17075099011712697,
+          "occupancy_w1_min:circulation": 25.658952046533212,
+          "dwell_w1_min:circulation": 0.11364969725352086,
+          "occupancy_w1_min:classroom": 28.204425142045203,
+          "dwell_w1_min:classroom": 0.13381349535560833,
+          "occupancy_w1_min:library": 28.378618548458313,
+          "dwell_w1_min:library": 0.09379607486617147,
+          "occupancy_w1_min:office": 13.111677489542135,
+          "dwell_w1_min:office": 1.0893278021025696,
+          "occupancy_w1_min": 11.572827099291382,
+          "dwell_w1_min": 0.18525575537962607,
+          "occupancy_w1_min:residence": 10.878457571012198,
+          "dwell_w1_min:residence": 0.05342058101231284,
+          "occupancy_w1_min:unknown": 31.557636883224475,
+          "dwell_w1_min:unknown": 0.21471085609826746
+        },
+        "intervals": {
+          "motif_shape_jsd": [
+            0.009624316630427949,
+            0.012904605200179598
+          ],
+          "distinct_places_jsd": [
+            0.0008728324261494096,
+            0.0023795609264437296
+          ],
+          "rank_frequency_jsd": [
+            0.000724303188381611,
+            0.0016891396373471944
+          ],
+          "kendall_tau_b": [
+            0.5059271100964945,
+            0.5660354012292084
+          ],
+          "occupancy_w1_min:cafe": [
+            13.920971346568773,
+            32.97797751165401
+          ],
+          "dwell_w1_min:cafe": [
+            0.06452970232536939,
+            0.3459832042999293
+          ],
+          "occupancy_w1_min:circulation": [
+            19.344181325780976,
+            33.27811345370822
+          ],
+          "dwell_w1_min:circulation": [
+            0.1001300752924598,
+            0.21159783806336602
+          ],
+          "occupancy_w1_min:classroom": [
+            18.73325730683739,
+            36.77476612722222
+          ],
+          "dwell_w1_min:classroom": [
+            0.07582512191287025,
+            0.25319683417791716
+          ],
+          "occupancy_w1_min:library": [
+            17.387244537243248,
+            44.41228572653457
+          ],
+          "dwell_w1_min:library": [
+            0.04484147596558555,
+            0.38686373261965945
+          ],
+          "occupancy_w1_min:office": [
+            8.187604496028174,
+            44.115109950393645
+          ],
+          "dwell_w1_min:office": [
+            0.5720614459699709,
+            1.6455070990449063
+          ],
+          "occupancy_w1_min": [
+            8.794832578319246,
+            15.667219052512857
+          ],
+          "dwell_w1_min": [
+            0.1151127037904901,
+            0.2644346020937977
+          ],
+          "occupancy_w1_min:residence": [
+            8.435292917239115,
+            15.584043002431747
+          ],
+          "dwell_w1_min:residence": [
+            0.030529461598226088,
+            0.203961115134293
+          ],
+          "occupancy_w1_min:unknown": [
+            24.149169797277562,
+            38.560851927060526
+          ],
+          "dwell_w1_min:unknown": [
+            0.0715956864424109,
+            0.3570314757925652
+          ]
+        },
+        "support": {
+          "left_devices": 8196,
+          "right_devices": 4906,
+          "left_device_days": 50487,
+          "right_device_days": 18293,
+          "bootstrap_valid": {
+            "motif_shape_jsd": 500,
+            "distinct_places_jsd": 500,
+            "rank_frequency_jsd": 500,
+            "kendall_tau_b": 500,
+            "occupancy_w1_min:cafe": 500,
+            "dwell_w1_min:cafe": 500,
+            "occupancy_w1_min:circulation": 500,
+            "dwell_w1_min:circulation": 500,
+            "occupancy_w1_min:classroom": 500,
+            "dwell_w1_min:classroom": 500,
+            "occupancy_w1_min:library": 500,
+            "dwell_w1_min:library": 500,
+            "occupancy_w1_min:office": 500,
+            "dwell_w1_min:office": 500,
+            "occupancy_w1_min": 500,
+            "dwell_w1_min": 500,
+            "occupancy_w1_min:residence": 500,
+            "dwell_w1_min:residence": 500,
+            "occupancy_w1_min:unknown": 500,
+            "dwell_w1_min:unknown": 500
+          },
+          "bootstrap_draws": 500
+        },
+        "seed": 7,
+        "reference": {
+          "motif_shape_jsd": {
+            "d_real": 0.006985705964328551,
+            "defined_pairs": 6,
+            "distance": 0.009102565464609757,
+            "ratio": 1.3030272832968677
+          },
+          "distinct_places_jsd": {
+            "d_real": 0.0018593270522406402,
+            "defined_pairs": 6,
+            "distance": 0.0009160733904000176,
+            "ratio": 0.4926908309627802
+          },
+          "rank_frequency_jsd": {
+            "d_real": 0.0009689964732492552,
+            "defined_pairs": 6,
+            "distance": 0.0009603171549698395,
+            "ratio": 0.9910429825917612
+          },
+          "kendall_tau_b": {
+            "d_real": 0.43017386951381253,
+            "defined_pairs": 6,
+            "distance": 0.39612032239961303,
+            "ratio": 0.9208377134745837
+          },
+          "occupancy_w1_min:cafe": {
+            "d_real": 22.793562379288872,
+            "defined_pairs": 6,
+            "distance": 22.99820325806064,
+            "ratio": 1.0089780120968592
+          },
+          "dwell_w1_min:cafe": {
+            "d_real": 0.23557690717302446,
+            "defined_pairs": 6,
+            "distance": 0.17075099011712697,
+            "ratio": 0.7248205784097305
+          },
+          "occupancy_w1_min:circulation": {
+            "d_real": 39.57885940688027,
+            "defined_pairs": 6,
+            "distance": 25.658952046533212,
+            "ratio": 0.6482994313391643
+          },
+          "dwell_w1_min:circulation": {
+            "d_real": 0.2700833001845804,
+            "defined_pairs": 6,
+            "distance": 0.11364969725352086,
+            "ratio": 0.4207949813107673
+          },
+          "occupancy_w1_min:classroom": {
+            "d_real": 31.02931360749836,
+            "defined_pairs": 6,
+            "distance": 28.204425142045203,
+            "ratio": 0.9089606524595983
+          },
+          "dwell_w1_min:classroom": {
+            "d_real": 0.1837609153414635,
+            "defined_pairs": 6,
+            "distance": 0.13381349535560833,
+            "ratio": 0.7281934523832603
+          },
+          "occupancy_w1_min:library": {
+            "d_real": 43.658716458952725,
+            "defined_pairs": 6,
+            "distance": 28.378618548458313,
+            "ratio": 0.6500103725023494
+          },
+          "dwell_w1_min:library": {
+            "d_real": 0.12934475217676655,
+            "defined_pairs": 6,
+            "distance": 0.09379607486617147,
+            "ratio": 0.7251633582937084
+          },
+          "occupancy_w1_min:office": {
+            "d_real": 29.906994643617374,
+            "defined_pairs": 6,
+            "distance": 13.111677489542135,
+            "ratio": 0.43841508134754603
+          },
+          "dwell_w1_min:office": {
+            "d_real": 1.0536614236812547,
+            "defined_pairs": 6,
+            "distance": 1.0893278021025696,
+            "ratio": 1.033849942324646
+          },
+          "occupancy_w1_min": {
+            "d_real": 22.178270249223814,
+            "defined_pairs": 6,
+            "distance": 11.572827099291382,
+            "ratio": 0.5218092740887402
+          },
+          "dwell_w1_min": {
+            "d_real": 0.14159700748712423,
+            "defined_pairs": 6,
+            "distance": 0.18525575537962607,
+            "ratio": 1.3083310068997882
+          },
+          "occupancy_w1_min:residence": {
+            "d_real": 19.330321789327606,
+            "defined_pairs": 6,
+            "distance": 10.878457571012198,
+            "ratio": 0.5627665017464046
+          },
+          "dwell_w1_min:residence": {
+            "d_real": 0.08110269525484826,
+            "defined_pairs": 6,
+            "distance": 0.05342058101231284,
+            "ratio": 0.6586782454571928
+          },
+          "occupancy_w1_min:unknown": {
+            "d_real": 22.945974505106797,
+            "defined_pairs": 6,
+            "distance": 31.557636883224475,
+            "ratio": 1.3753016624419716
+          },
+          "dwell_w1_min:unknown": {
+            "d_real": 0.2462631778557517,
+            "defined_pairs": 6,
+            "distance": 0.21471085609826746,
+            "ratio": 0.8718756005984543
+          }
+        }
+      },
+      "groups": {
+        "metrics": {
+          "multi_segment_coverage": 0.9040762720108986,
+          "full_sequence_coverage": 0.8731103985341132,
+          "sequence_jsd": 0.012136442340456277,
+          "size_w1": 0.006621236112816187,
+          "lifetime_w1_minutes": 1.451342953377758,
+          "od_jsd": 0.002598453580648567
+        },
+        "intervals": {
+          "multi_segment_coverage": [
+            0.8995761694394949,
+            0.9088183760326223
+          ],
+          "full_sequence_coverage": [
+            0.8678799374015961,
+            0.8780007906164184
+          ],
+          "sequence_jsd": [
+            0.013755399273880722,
+            0.01710644880842463
+          ],
+          "size_w1": [
+            0.0025535356910395195,
+            0.013117145069729151
+          ],
+          "lifetime_w1_minutes": [
+            1.314325436103215,
+            3.557912136515117
+          ],
+          "od_jsd": [
+            0.002448842990252164,
+            0.003922393201915006
+          ]
+        },
+        "support": {
+          "left_instances": 23697,
+          "right_instances": 8931,
+          "left_devices": 4136,
+          "right_devices": 3065,
+          "library_motifs": 167,
+          "multi_segment_denominator": 10278.999999999953,
+          "full_sequence_denominator": 8732.00000000004,
+          "left_sequence_pooled_share": 0.1063425750094949,
+          "right_sequence_pooled_share": 0.1261896764080176,
+          "lifetime_horizon_minutes": 1520.0,
+          "missing_left_od_origins": [],
+          "unmatched_right_od_share": 0.0,
+          "valid_bootstrap_draws": {
+            "multi_segment_coverage": 500,
+            "full_sequence_coverage": 500,
+            "sequence_jsd": 500,
+            "size_w1": 500,
+            "lifetime_w1_minutes": 500,
+            "od_jsd": 500
+          },
+          "bootstrap": "conditional on detected groups and fixed library; fractional member attribution"
+        },
+        "seed": 107,
+        "reference": {
+          "multi_segment_coverage": {
+            "d_real": 0.2107679038300816,
+            "defined_pairs": 6,
+            "distance": 0.09592372798910143,
+            "ratio": 0.45511544331927273
+          },
+          "full_sequence_coverage": {
+            "d_real": 0.17660234321159135,
+            "defined_pairs": 6,
+            "distance": 0.1268896014658868,
+            "ratio": 0.7185046311297094
+          },
+          "sequence_jsd": {
+            "d_real": 0.008873784742384675,
+            "defined_pairs": 6,
+            "distance": 0.012136442340456277,
+            "ratio": 1.3676737370569594
+          },
+          "size_w1": {
+            "d_real": 0.017539255556010352,
+            "defined_pairs": 6,
+            "distance": 0.006621236112816187,
+            "ratio": 0.3775095295049294
+          },
+          "lifetime_w1_minutes": {
+            "d_real": 3.7923805907679053,
+            "defined_pairs": 6,
+            "distance": 1.451342953377758,
+            "ratio": 0.3826997102851117
+          },
+          "od_jsd": {
+            "d_real": 0.003538358605399872,
+            "defined_pairs": 6,
+            "distance": 0.002598453580648567,
+            "ratio": 0.7343669397112773
+          }
+        }
+      }
+    },
+    {
+      "k": 3,
+      "train_arm": "B",
+      "test_arm": "A",
+      "train_weeks": [
+        "2016-10-17",
+        "2016-10-24",
+        "2016-10-31"
+      ],
+      "test_week": "2016-11-07",
+      "individual": {
+        "metrics": {
+          "motif_shape_jsd": 0.009228115612253694,
+          "distinct_places_jsd": 0.0014255301394384095,
+          "rank_frequency_jsd": 0.0009465599082584003,
+          "kendall_tau_b": 0.6177529031090768,
+          "occupancy_w1_min:cafe": 9.91421533500043,
+          "dwell_w1_min:cafe": 0.15746519166605466,
+          "occupancy_w1_min:circulation": 24.86670666725088,
+          "dwell_w1_min:circulation": 0.17060718351106285,
+          "occupancy_w1_min:classroom": 33.15868465146054,
+          "dwell_w1_min:classroom": 0.09105452358852434,
+          "occupancy_w1_min:library": 24.198689973187612,
+          "dwell_w1_min:library": 0.11286136550355375,
+          "occupancy_w1_min:office": 8.593959899558834,
+          "dwell_w1_min:office": 0.8323153388211636,
+          "occupancy_w1_min": 11.894757559657778,
+          "dwell_w1_min": 0.1960119209224251,
+          "occupancy_w1_min:residence": 8.710227773840082,
+          "dwell_w1_min:residence": 0.18488616739630453,
+          "occupancy_w1_min:unknown": 29.262363952814212,
+          "dwell_w1_min:unknown": 0.14365500988331226
+        },
+        "intervals": {
+          "motif_shape_jsd": [
+            0.00995032288151489,
+            0.012897460705916082
+          ],
+          "distinct_places_jsd": [
+            0.0011404342507123088,
+            0.0029420125615781845
+          ],
+          "rank_frequency_jsd": [
+            0.0007110593610542179,
+            0.001594413810871624
+          ],
+          "kendall_tau_b": [
+            0.518344220768203,
+            0.572906314704203
+          ],
+          "occupancy_w1_min:cafe": [
+            5.629139080005645,
+            20.31692514184692
+          ],
+          "dwell_w1_min:cafe": [
+            0.068419776850549,
+            0.31182024012545384
+          ],
+          "occupancy_w1_min:circulation": [
+            17.865815030254808,
+            32.676001382703795
+          ],
+          "dwell_w1_min:circulation": [
+            0.1131828019249828,
+            0.2906844562778996
+          ],
+          "occupancy_w1_min:classroom": [
+            26.039276183787496,
+            41.311116985215165
+          ],
+          "dwell_w1_min:classroom": [
+            0.057739952803063384,
+            0.2815620094786935
+          ],
+          "occupancy_w1_min:library": [
+            11.89468422313431,
+            36.86432945791719
+          ],
+          "dwell_w1_min:library": [
+            0.054432541453118606,
+            0.407071634863006
+          ],
+          "occupancy_w1_min:office": [
+            7.252685291935625,
+            37.73649640180927
+          ],
+          "dwell_w1_min:office": [
+            0.35633734917870263,
+            1.3406194616615057
+          ],
+          "occupancy_w1_min": [
+            8.076250996556114,
+            15.857040888572453
+          ],
+          "dwell_w1_min": [
+            0.11997438210774232,
+            0.2795342305073458
+          ],
+          "occupancy_w1_min:residence": [
+            6.577906493766299,
+            11.401142661209295
+          ],
+          "dwell_w1_min:residence": [
+            0.031253229040807906,
+            0.35032607301487423
+          ],
+          "occupancy_w1_min:unknown": [
+            22.029076086075865,
+            35.74720282490127
+          ],
+          "dwell_w1_min:unknown": [
+            0.05005759341316681,
+            0.2984915639131192
+          ]
+        },
+        "support": {
+          "left_devices": 8137,
+          "right_devices": 4945,
+          "left_device_days": 51229,
+          "right_device_days": 18037,
+          "bootstrap_valid": {
+            "motif_shape_jsd": 500,
+            "distinct_places_jsd": 500,
+            "rank_frequency_jsd": 500,
+            "kendall_tau_b": 500,
+            "occupancy_w1_min:cafe": 500,
+            "dwell_w1_min:cafe": 500,
+            "occupancy_w1_min:circulation": 500,
+            "dwell_w1_min:circulation": 500,
+            "occupancy_w1_min:classroom": 500,
+            "dwell_w1_min:classroom": 500,
+            "occupancy_w1_min:library": 500,
+            "dwell_w1_min:library": 500,
+            "occupancy_w1_min:office": 500,
+            "dwell_w1_min:office": 500,
+            "occupancy_w1_min": 500,
+            "dwell_w1_min": 500,
+            "occupancy_w1_min:residence": 500,
+            "dwell_w1_min:residence": 500,
+            "occupancy_w1_min:unknown": 500,
+            "dwell_w1_min:unknown": 500
+          },
+          "bootstrap_draws": 500
+        },
+        "seed": 8,
+        "reference": {
+          "motif_shape_jsd": {
+            "d_real": 0.006985705964328551,
+            "defined_pairs": 6,
+            "distance": 0.009228115612253694,
+            "ratio": 1.3209997184788005
+          },
+          "distinct_places_jsd": {
+            "d_real": 0.0018593270522406402,
+            "defined_pairs": 6,
+            "distance": 0.0014255301394384095,
+            "ratio": 0.7666914423261523
+          },
+          "rank_frequency_jsd": {
+            "d_real": 0.0009689964732492552,
+            "defined_pairs": 6,
+            "distance": 0.0009465599082584003,
+            "ratio": 0.9768455658918755
+          },
+          "kendall_tau_b": {
+            "d_real": 0.43017386951381253,
+            "defined_pairs": 6,
+            "distance": 0.3822470968909232,
+            "ratio": 0.888587438662751
+          },
+          "occupancy_w1_min:cafe": {
+            "d_real": 22.793562379288872,
+            "defined_pairs": 6,
+            "distance": 9.91421533500043,
+            "ratio": 0.4349568167549306
+          },
+          "dwell_w1_min:cafe": {
+            "d_real": 0.23557690717302446,
+            "defined_pairs": 6,
+            "distance": 0.15746519166605466,
+            "ratio": 0.6684237158712717
+          },
+          "occupancy_w1_min:circulation": {
+            "d_real": 39.57885940688027,
+            "defined_pairs": 6,
+            "distance": 24.86670666725088,
+            "ratio": 0.628282548812615
+          },
+          "dwell_w1_min:circulation": {
+            "d_real": 0.2700833001845804,
+            "defined_pairs": 6,
+            "distance": 0.17060718351106285,
+            "ratio": 0.6316835709370645
+          },
+          "occupancy_w1_min:classroom": {
+            "d_real": 31.02931360749836,
+            "defined_pairs": 6,
+            "distance": 33.15868465146054,
+            "ratio": 1.0686244971737824
+          },
+          "dwell_w1_min:classroom": {
+            "d_real": 0.1837609153414635,
+            "defined_pairs": 6,
+            "distance": 0.09105452358852434,
+            "ratio": 0.49550538763549007
+          },
+          "occupancy_w1_min:library": {
+            "d_real": 43.658716458952725,
+            "defined_pairs": 6,
+            "distance": 24.198689973187612,
+            "ratio": 0.5542693861817688
+          },
+          "dwell_w1_min:library": {
+            "d_real": 0.12934475217676655,
+            "defined_pairs": 6,
+            "distance": 0.11286136550355375,
+            "ratio": 0.8725623854403765
+          },
+          "occupancy_w1_min:office": {
+            "d_real": 29.906994643617374,
+            "defined_pairs": 6,
+            "distance": 8.593959899558834,
+            "ratio": 0.2873561854665635
+          },
+          "dwell_w1_min:office": {
+            "d_real": 1.0536614236812547,
+            "defined_pairs": 6,
+            "distance": 0.8323153388211636,
+            "ratio": 0.7899267450764611
+          },
+          "occupancy_w1_min": {
+            "d_real": 22.178270249223814,
+            "defined_pairs": 6,
+            "distance": 11.894757559657778,
+            "ratio": 0.5363248542827215
+          },
+          "dwell_w1_min": {
+            "d_real": 0.14159700748712423,
+            "defined_pairs": 6,
+            "distance": 0.1960119209224251,
+            "ratio": 1.384294233338575
+          },
+          "occupancy_w1_min:residence": {
+            "d_real": 19.330321789327606,
+            "defined_pairs": 6,
+            "distance": 8.710227773840082,
+            "ratio": 0.45059921240675127
+          },
+          "dwell_w1_min:residence": {
+            "d_real": 0.08110269525484826,
+            "defined_pairs": 6,
+            "distance": 0.18488616739630453,
+            "ratio": 2.2796550326143716
+          },
+          "occupancy_w1_min:unknown": {
+            "d_real": 22.945974505106797,
+            "defined_pairs": 6,
+            "distance": 29.262363952814212,
+            "ratio": 1.2752722246031283
+          },
+          "dwell_w1_min:unknown": {
+            "d_real": 0.2462631778557517,
+            "defined_pairs": 6,
+            "distance": 0.14365500988331226,
+            "ratio": 0.5833393816084756
+          }
+        }
+      },
+      "groups": {
+        "metrics": {
+          "multi_segment_coverage": 0.9124987056021591,
+          "full_sequence_coverage": 0.8820055581287499,
+          "sequence_jsd": 0.011399673020047692,
+          "size_w1": 0.014227060013931522,
+          "lifetime_w1_minutes": 4.506473329864695,
+          "od_jsd": 0.0032145145196179024
+        },
+        "intervals": {
+          "multi_segment_coverage": [
+            0.9080965259825102,
+            0.9164823101859723
+          ],
+          "full_sequence_coverage": [
+            0.8778283114394907,
+            0.886339204451215
+          ],
+          "sequence_jsd": [
+            0.013237417722311089,
+            0.016196481506117952
+          ],
+          "size_w1": [
+            0.006818084452587131,
+            0.021524332624846407
+          ],
+          "lifetime_w1_minutes": [
+            2.7064816742662274,
+            6.882694302457127
+          ],
+          "od_jsd": [
+            0.0029968520726924262,
+            0.004563461932548272
+          ]
+        },
+        "support": {
+          "left_instances": 23808,
+          "right_instances": 8790,
+          "left_devices": 4157,
+          "right_devices": 3024,
+          "library_motifs": 175,
+          "multi_segment_denominator": 9656.999999999955,
+          "full_sequence_denominator": 8636.000000000033,
+          "left_sequence_pooled_share": 0.11218918010752713,
+          "right_sequence_pooled_share": 0.11353811149033094,
+          "lifetime_horizon_minutes": 1040.0,
+          "missing_left_od_origins": [],
+          "unmatched_right_od_share": 0.0,
+          "valid_bootstrap_draws": {
+            "multi_segment_coverage": 500,
+            "full_sequence_coverage": 500,
+            "sequence_jsd": 500,
+            "size_w1": 500,
+            "lifetime_w1_minutes": 500,
+            "od_jsd": 500
+          },
+          "bootstrap": "conditional on detected groups and fixed library; fractional member attribution"
+        },
+        "seed": 108,
+        "reference": {
+          "multi_segment_coverage": {
+            "d_real": 0.2107679038300816,
+            "defined_pairs": 6,
+            "distance": 0.08750129439784093,
+            "ratio": 0.415154740393411
+          },
+          "full_sequence_coverage": {
+            "d_real": 0.17660234321159135,
+            "defined_pairs": 6,
+            "distance": 0.11799444187125008,
+            "ratio": 0.668136332312863
+          },
+          "sequence_jsd": {
+            "d_real": 0.008873784742384675,
+            "defined_pairs": 6,
+            "distance": 0.011399673020047692,
+            "ratio": 1.2846461065928705
+          },
+          "size_w1": {
+            "d_real": 0.017539255556010352,
+            "defined_pairs": 6,
+            "distance": 0.014227060013931522,
+            "ratio": 0.8111552949609765
+          },
+          "lifetime_w1_minutes": {
+            "d_real": 3.7923805907679053,
+            "defined_pairs": 6,
+            "distance": 4.506473329864695,
+            "ratio": 1.1882966970232796
+          },
+          "od_jsd": {
+            "d_real": 0.003538358605399872,
+            "defined_pairs": 6,
+            "distance": 0.0032145145196179024,
+            "ratio": 0.908476182914939
+          }
+        }
+      }
+    },
+    {
+      "k": 4,
+      "train_arm": "A",
+      "test_arm": "B",
+      "train_weeks": [
+        "2016-10-17",
+        "2016-10-24",
+        "2016-10-31",
+        "2016-11-07"
+      ],
+      "test_week": "2016-11-14",
+      "individual": {
+        "metrics": {
+          "motif_shape_jsd": 0.0033483577297826485,
+          "distinct_places_jsd": 0.000607971888268498,
+          "rank_frequency_jsd": 0.000831417814480682,
+          "kendall_tau_b": 0.6079175471792088,
+          "occupancy_w1_min:cafe": 4.458879202283787,
+          "dwell_w1_min:cafe": 0.16944238382476384,
+          "occupancy_w1_min:circulation": 9.355986544297002,
+          "dwell_w1_min:circulation": 0.042900593502391005,
+          "occupancy_w1_min:classroom": 12.21910331824125,
+          "dwell_w1_min:classroom": 0.2384685847600168,
+          "occupancy_w1_min:library": 22.501030133420834,
+          "dwell_w1_min:library": 0.037229856582989274,
+          "occupancy_w1_min:office": 9.406811869342429,
+          "dwell_w1_min:office": 0.13046934399146976,
+          "occupancy_w1_min": 6.276460627174694,
+          "dwell_w1_min": 0.09225854975765724,
+          "occupancy_w1_min:residence": 12.199621026524397,
+          "dwell_w1_min:residence": 0.04607658786151714,
+          "occupancy_w1_min:unknown": 6.0857864827659025,
+          "dwell_w1_min:unknown": 0.29058617618247323
+        },
+        "intervals": {
+          "motif_shape_jsd": [
+            0.004538463406618832,
+            0.006170892889707616
+          ],
+          "distinct_places_jsd": [
+            0.000686618941255517,
+            0.00166051828350719
+          ],
+          "rank_frequency_jsd": [
+            0.0006471022093601632,
+            0.0013705666902467518
+          ],
+          "kendall_tau_b": [
+            0.5166325125076823,
+            0.5726589253984876
+          ],
+          "occupancy_w1_min:cafe": [
+            3.663308995746841,
+            15.092494544165989
+          ],
+          "dwell_w1_min:cafe": [
+            0.06070505865540269,
+            0.3299469498126719
+          ],
+          "occupancy_w1_min:circulation": [
+            4.0832066495175585,
+            18.8126574484244
+          ],
+          "dwell_w1_min:circulation": [
+            0.022866739581676464,
+            0.19894483543810307
+          ],
+          "occupancy_w1_min:classroom": [
+            6.177432063318308,
+            20.399271506759845
+          ],
+          "dwell_w1_min:classroom": [
+            0.07094969190166134,
+            0.4375342429474722
+          ],
+          "occupancy_w1_min:library": [
+            12.613002490303572,
+            37.05358538876792
+          ],
+          "dwell_w1_min:library": [
+            0.037562778126033584,
+            0.3634975336499131
+          ],
+          "occupancy_w1_min:office": [
+            7.994970182082463,
+            36.36408462001807
+          ],
+          "dwell_w1_min:office": [
+            0.07326102160524106,
+            0.6225900072282291
+          ],
+          "occupancy_w1_min": [
+            4.034787431989178,
+            10.33065570733346
+          ],
+          "dwell_w1_min": [
+            0.025229015423785743,
+            0.17258219149381435
+          ],
+          "occupancy_w1_min:residence": [
+            7.347919703533056,
+            17.902372546197903
+          ],
+          "dwell_w1_min:residence": [
+            0.024261488814744644,
+            0.18893944859428885
+          ],
+          "occupancy_w1_min:unknown": [
+            3.1175874576220672,
+            12.545440572220144
+          ],
+          "dwell_w1_min:unknown": [
+            0.1192729939846833,
+            0.47009194831664397
+          ]
+        },
+        "support": {
+          "left_devices": 9666,
+          "right_devices": 4785,
+          "left_device_days": 68524,
+          "right_device_days": 17503,
+          "bootstrap_valid": {
+            "motif_shape_jsd": 500,
+            "distinct_places_jsd": 500,
+            "rank_frequency_jsd": 500,
+            "kendall_tau_b": 500,
+            "occupancy_w1_min:cafe": 500,
+            "dwell_w1_min:cafe": 500,
+            "occupancy_w1_min:circulation": 500,
+            "dwell_w1_min:circulation": 500,
+            "occupancy_w1_min:classroom": 500,
+            "dwell_w1_min:classroom": 500,
+            "occupancy_w1_min:library": 500,
+            "dwell_w1_min:library": 500,
+            "occupancy_w1_min:office": 500,
+            "dwell_w1_min:office": 500,
+            "occupancy_w1_min": 500,
+            "dwell_w1_min": 500,
+            "occupancy_w1_min:residence": 500,
+            "dwell_w1_min:residence": 500,
+            "occupancy_w1_min:unknown": 500,
+            "dwell_w1_min:unknown": 500
+          },
+          "bootstrap_draws": 500
+        },
+        "seed": 9,
+        "reference": {
+          "motif_shape_jsd": {
+            "d_real": 0.009020343370926682,
+            "defined_pairs": 12,
+            "distance": 0.0033483577297826485,
+            "ratio": 0.3712006951503293
+          },
+          "distinct_places_jsd": {
+            "d_real": 0.0018292401606137838,
+            "defined_pairs": 12,
+            "distance": 0.000607971888268498,
+            "ratio": 0.33236307695349254
+          },
+          "rank_frequency_jsd": {
+            "d_real": 0.0008901537718950758,
+            "defined_pairs": 12,
+            "distance": 0.000831417814480682,
+            "ratio": 0.934015942785538
+          },
+          "kendall_tau_b": {
+            "d_real": 0.40946914086967134,
+            "defined_pairs": 12,
+            "distance": 0.39208245282079124,
+            "ratio": 0.9575384655069427
+          },
+          "occupancy_w1_min:cafe": {
+            "d_real": 18.901845164916562,
+            "defined_pairs": 12,
+            "distance": 4.458879202283787,
+            "ratio": 0.23589650446189492
+          },
+          "dwell_w1_min:cafe": {
+            "d_real": 0.20558373852381115,
+            "defined_pairs": 12,
+            "distance": 0.16944238382476384,
+            "ratio": 0.8242012964714067
+          },
+          "occupancy_w1_min:circulation": {
+            "d_real": 27.15645129629771,
+            "defined_pairs": 12,
+            "distance": 9.355986544297002,
+            "ratio": 0.34452169181517917
+          },
+          "dwell_w1_min:circulation": {
+            "d_real": 0.23640446313492847,
+            "defined_pairs": 12,
+            "distance": 0.042900593502391005,
+            "ratio": 0.18147116570259242
+          },
+          "occupancy_w1_min:classroom": {
+            "d_real": 27.28612720515533,
+            "defined_pairs": 12,
+            "distance": 12.21910331824125,
+            "ratio": 0.44781376361584296
+          },
+          "dwell_w1_min:classroom": {
+            "d_real": 0.12820127028429024,
+            "defined_pairs": 12,
+            "distance": 0.2384685847600168,
+            "ratio": 1.8601109351818856
+          },
+          "occupancy_w1_min:library": {
+            "d_real": 37.36350774694883,
+            "defined_pairs": 12,
+            "distance": 22.501030133420834,
+            "ratio": 0.6022194245201271
+          },
+          "dwell_w1_min:library": {
+            "d_real": 0.12934475217676655,
+            "defined_pairs": 12,
+            "distance": 0.037229856582989274,
+            "ratio": 0.2878343029496071
+          },
+          "occupancy_w1_min:office": {
+            "d_real": 28.34838977629169,
+            "defined_pairs": 12,
+            "distance": 9.406811869342429,
+            "ratio": 0.33182878969759083
+          },
+          "dwell_w1_min:office": {
+            "d_real": 1.1070937110533485,
+            "defined_pairs": 12,
+            "distance": 0.13046934399146976,
+            "ratio": 0.11784850974118008
+          },
+          "occupancy_w1_min": {
+            "d_real": 14.199865934261705,
+            "defined_pairs": 12,
+            "distance": 6.276460627174694,
+            "ratio": 0.44200844263118927
+          },
+          "dwell_w1_min": {
+            "d_real": 0.15222489553755728,
+            "defined_pairs": 12,
+            "distance": 0.09225854975765724,
+            "ratio": 0.6060674203904775
+          },
+          "occupancy_w1_min:residence": {
+            "d_real": 14.642572058745397,
+            "defined_pairs": 12,
+            "distance": 12.199621026524397,
+            "ratio": 0.8331610715371602
+          },
+          "dwell_w1_min:residence": {
+            "d_real": 0.08712045756058329,
+            "defined_pairs": 12,
+            "distance": 0.04607658786151714,
+            "ratio": 0.5288836761385881
+          },
+          "occupancy_w1_min:unknown": {
+            "d_real": 22.945974505106797,
+            "defined_pairs": 12,
+            "distance": 6.0857864827659025,
+            "ratio": 0.26522240236131467
+          },
+          "dwell_w1_min:unknown": {
+            "d_real": 0.18443441708758196,
+            "defined_pairs": 12,
+            "distance": 0.29058617618247323,
+            "ratio": 1.5755528754944
+          }
+        }
+      },
+      "groups": {
+        "metrics": {
+          "multi_segment_coverage": 0.9205291005291057,
+          "full_sequence_coverage": 0.8818560235063645,
+          "sequence_jsd": 0.012867773110018218,
+          "size_w1": 0.0028743683208197943,
+          "lifetime_w1_minutes": 3.4804697780653484,
+          "od_jsd": 0.0016370187995851041
+        },
+        "intervals": {
+          "multi_segment_coverage": [
+            0.915857462568896,
+            0.9245742539894354
+          ],
+          "full_sequence_coverage": [
+            0.8769163844773585,
+            0.8864167471020289
+          ],
+          "sequence_jsd": [
+            0.015250395610838418,
+            0.018435826475586146
+          ],
+          "size_w1": [
+            0.0019953830632424303,
+            0.010705969098168497
+          ],
+          "lifetime_w1_minutes": [
+            1.6965025418371638,
+            6.27308809025466
+          ],
+          "od_jsd": [
+            0.0016880571699898297,
+            0.0027413514758268067
+          ]
+        },
+        "support": {
+          "left_instances": 32487,
+          "right_instances": 8317,
+          "left_devices": 4512,
+          "right_devices": 3031,
+          "library_motifs": 208,
+          "multi_segment_denominator": 9449.999999999976,
+          "full_sequence_denominator": 8167.999999999917,
+          "left_sequence_pooled_share": 0.09542278449841471,
+          "right_sequence_pooled_share": 0.10520620416015487,
+          "lifetime_horizon_minutes": 1155.0,
+          "missing_left_od_origins": [],
+          "unmatched_right_od_share": 0.0,
+          "valid_bootstrap_draws": {
+            "multi_segment_coverage": 500,
+            "full_sequence_coverage": 500,
+            "sequence_jsd": 500,
+            "size_w1": 500,
+            "lifetime_w1_minutes": 500,
+            "od_jsd": 500
+          },
+          "bootstrap": "conditional on detected groups and fixed library; fractional member attribution"
+        },
+        "seed": 109,
+        "reference": {
+          "multi_segment_coverage": {
+            "d_real": 0.21003529815542366,
+            "defined_pairs": 12,
+            "distance": 0.07947089947089425,
+            "ratio": 0.37836925587663234
+          },
+          "full_sequence_coverage": {
+            "d_real": 0.17172469079250058,
+            "defined_pairs": 12,
+            "distance": 0.1181439764936355,
+            "ratio": 0.6879847967604842
+          },
+          "sequence_jsd": {
+            "d_real": 0.008813501866658462,
+            "defined_pairs": 12,
+            "distance": 0.012867773110018218,
+            "ratio": 1.4600068513852698
+          },
+          "size_w1": {
+            "d_real": 0.01241394010154761,
+            "defined_pairs": 12,
+            "distance": 0.0028743683208197943,
+            "ratio": 0.231543595128307
+          },
+          "lifetime_w1_minutes": {
+            "d_real": 3.550393521084464,
+            "defined_pairs": 12,
+            "distance": 3.4804697780653484,
+            "ratio": 0.9803053541519089
+          },
+          "od_jsd": {
+            "d_real": 0.00389890777755545,
+            "defined_pairs": 12,
+            "distance": 0.0016370187995851041,
+            "ratio": 0.419865996576992
+          }
+        }
+      }
+    },
+    {
+      "k": 4,
+      "train_arm": "B",
+      "test_arm": "A",
+      "train_weeks": [
+        "2016-10-17",
+        "2016-10-24",
+        "2016-10-31",
+        "2016-11-07"
+      ],
+      "test_week": "2016-11-14",
+      "individual": {
+        "metrics": {
+          "motif_shape_jsd": 0.003620533858827886,
+          "distinct_places_jsd": 0.0006636677127084896,
+          "rank_frequency_jsd": 0.0006506047293664471,
+          "kendall_tau_b": 0.6224364491291334,
+          "occupancy_w1_min:cafe": 4.2434476811382815,
+          "dwell_w1_min:cafe": 0.2996474003272806,
+          "occupancy_w1_min:circulation": 7.404451938541743,
+          "dwell_w1_min:circulation": 0.15630244494564793,
+          "occupancy_w1_min:classroom": 11.119842378665492,
+          "dwell_w1_min:classroom": 0.4174273778121454,
+          "occupancy_w1_min:library": 18.52554006268027,
+          "dwell_w1_min:library": 0.18829875574049915,
+          "occupancy_w1_min:office": 19.780662065218205,
+          "dwell_w1_min:office": 0.11194780673466603,
+          "occupancy_w1_min": 5.994172802435225,
+          "dwell_w1_min": 0.1518230486581268,
+          "occupancy_w1_min:residence": 6.282694247510456,
+          "dwell_w1_min:residence": 0.2343301251383198,
+          "occupancy_w1_min:unknown": 4.447253991441965,
+          "dwell_w1_min:unknown": 0.2395424675743893
+        },
+        "intervals": {
+          "motif_shape_jsd": [
+            0.004720766965893641,
+            0.006563467328635111
+          ],
+          "distinct_places_jsd": [
+            0.0006816262072670227,
+            0.001862857732828189
+          ],
+          "rank_frequency_jsd": [
+            0.0005683301994256792,
+            0.001117805411642744
+          ],
+          "kendall_tau_b": [
+            0.5253962511047153,
+            0.5831201600114175
+          ],
+          "occupancy_w1_min:cafe": [
+            3.6839312734660727,
+            15.69232476091531
+          ],
+          "dwell_w1_min:cafe": [
+            0.1324816883557,
+            0.45370345151674274
+          ],
+          "occupancy_w1_min:circulation": [
+            5.305231752614335,
+            15.706601933778323
+          ],
+          "dwell_w1_min:circulation": [
+            0.03097028065224502,
+            0.3004289363166517
+          ],
+          "occupancy_w1_min:classroom": [
+            6.16697425922365,
+            19.365283352154623
+          ],
+          "dwell_w1_min:classroom": [
+            0.21132081947414544,
+            0.6719218625365606
+          ],
+          "occupancy_w1_min:library": [
+            7.844249941258552,
+            31.874461787464547
+          ],
+          "dwell_w1_min:library": [
+            0.049523304091346323,
+            0.4961859965311712
+          ],
+          "occupancy_w1_min:office": [
+            7.758109378076331,
+            45.603918843639725
+          ],
+          "dwell_w1_min:office": [
+            0.09738770517305607,
+            0.5609328480438651
+          ],
+          "occupancy_w1_min": [
+            2.905633519866581,
+            9.722135719650275
+          ],
+          "dwell_w1_min": [
+            0.07200804028723101,
+            0.22383577685856104
+          ],
+          "occupancy_w1_min:residence": [
+            2.274732155646908,
+            11.753195998352828
+          ],
+          "dwell_w1_min:residence": [
+            0.06605967492569839,
+            0.3857246319375316
+          ],
+          "occupancy_w1_min:unknown": [
+            2.7888928643623467,
+            10.552636628739725
+          ],
+          "dwell_w1_min:unknown": [
+            0.06580884420469252,
+            0.41275063137371865
+          ]
+        },
+        "support": {
+          "left_devices": 9561,
+          "right_devices": 4775,
+          "left_device_days": 69522,
+          "right_device_days": 17163,
+          "bootstrap_valid": {
+            "motif_shape_jsd": 500,
+            "distinct_places_jsd": 500,
+            "rank_frequency_jsd": 500,
+            "kendall_tau_b": 500,
+            "occupancy_w1_min:cafe": 500,
+            "dwell_w1_min:cafe": 500,
+            "occupancy_w1_min:circulation": 500,
+            "dwell_w1_min:circulation": 500,
+            "occupancy_w1_min:classroom": 500,
+            "dwell_w1_min:classroom": 500,
+            "occupancy_w1_min:library": 500,
+            "dwell_w1_min:library": 500,
+            "occupancy_w1_min:office": 500,
+            "dwell_w1_min:office": 500,
+            "occupancy_w1_min": 500,
+            "dwell_w1_min": 500,
+            "occupancy_w1_min:residence": 500,
+            "dwell_w1_min:residence": 500,
+            "occupancy_w1_min:unknown": 500,
+            "dwell_w1_min:unknown": 500
+          },
+          "bootstrap_draws": 500
+        },
+        "seed": 10,
+        "reference": {
+          "motif_shape_jsd": {
+            "d_real": 0.009020343370926682,
+            "defined_pairs": 12,
+            "distance": 0.003620533858827886,
+            "ratio": 0.40137428365500677
+          },
+          "distinct_places_jsd": {
+            "d_real": 0.0018292401606137838,
+            "defined_pairs": 12,
+            "distance": 0.0006636677127084896,
+            "ratio": 0.3628105958956217
+          },
+          "rank_frequency_jsd": {
+            "d_real": 0.0008901537718950758,
+            "defined_pairs": 12,
+            "distance": 0.0006506047293664471,
+            "ratio": 0.7308902685222066
+          },
+          "kendall_tau_b": {
+            "d_real": 0.40946914086967134,
+            "defined_pairs": 12,
+            "distance": 0.37756355087086657,
+            "ratio": 0.9220805994536231
+          },
+          "occupancy_w1_min:cafe": {
+            "d_real": 18.901845164916562,
+            "defined_pairs": 12,
+            "distance": 4.2434476811382815,
+            "ratio": 0.22449912398047164
+          },
+          "dwell_w1_min:cafe": {
+            "d_real": 0.20558373852381115,
+            "defined_pairs": 12,
+            "distance": 0.2996474003272806,
+            "ratio": 1.4575442711514597
+          },
+          "occupancy_w1_min:circulation": {
+            "d_real": 27.15645129629771,
+            "defined_pairs": 12,
+            "distance": 7.404451938541743,
+            "ratio": 0.27265903993690094
+          },
+          "dwell_w1_min:circulation": {
+            "d_real": 0.23640446313492847,
+            "defined_pairs": 12,
+            "distance": 0.15630244494564793,
+            "ratio": 0.6611653725692899
+          },
+          "occupancy_w1_min:classroom": {
+            "d_real": 27.28612720515533,
+            "defined_pairs": 12,
+            "distance": 11.119842378665492,
+            "ratio": 0.40752732313600565
+          },
+          "dwell_w1_min:classroom": {
+            "d_real": 0.12820127028429024,
+            "defined_pairs": 12,
+            "distance": 0.4174273778121454,
+            "ratio": 3.256031526727367
+          },
+          "occupancy_w1_min:library": {
+            "d_real": 37.36350774694883,
+            "defined_pairs": 12,
+            "distance": 18.52554006268027,
+            "ratio": 0.4958190806962738
+          },
+          "dwell_w1_min:library": {
+            "d_real": 0.12934475217676655,
+            "defined_pairs": 12,
+            "distance": 0.18829875574049915,
+            "ratio": 1.4557896827786583
+          },
+          "occupancy_w1_min:office": {
+            "d_real": 28.34838977629169,
+            "defined_pairs": 12,
+            "distance": 19.780662065218205,
+            "ratio": 0.6977702162738414
+          },
+          "dwell_w1_min:office": {
+            "d_real": 1.1070937110533485,
+            "defined_pairs": 12,
+            "distance": 0.11194780673466603,
+            "ratio": 0.1011186366763414
+          },
+          "occupancy_w1_min": {
+            "d_real": 14.199865934261705,
+            "defined_pairs": 12,
+            "distance": 5.994172802435225,
+            "ratio": 0.4221288306653918
+          },
+          "dwell_w1_min": {
+            "d_real": 0.15222489553755728,
+            "defined_pairs": 12,
+            "distance": 0.1518230486581268,
+            "ratio": 0.9973601763495292
+          },
+          "occupancy_w1_min:residence": {
+            "d_real": 14.642572058745397,
+            "defined_pairs": 12,
+            "distance": 6.282694247510456,
+            "ratio": 0.4290703998112179
+          },
+          "dwell_w1_min:residence": {
+            "d_real": 0.08712045756058329,
+            "defined_pairs": 12,
+            "distance": 0.2343301251383198,
+            "ratio": 2.6897256017665816
+          },
+          "occupancy_w1_min:unknown": {
+            "d_real": 22.945974505106797,
+            "defined_pairs": 12,
+            "distance": 4.447253991441965,
+            "ratio": 0.19381412589176353
+          },
+          "dwell_w1_min:unknown": {
+            "d_real": 0.18443441708758196,
+            "defined_pairs": 12,
+            "distance": 0.2395424675743893,
+            "ratio": 1.2987948310137707
+          }
+        }
+      },
+      "groups": {
+        "metrics": {
+          "multi_segment_coverage": 0.9281891168599525,
+          "full_sequence_coverage": 0.9007913074288316,
+          "sequence_jsd": 0.012883190667253722,
+          "size_w1": 0.008523292117593492,
+          "lifetime_w1_minutes": 6.7184917751403015,
+          "od_jsd": 0.0023327580707444224
+        },
+        "intervals": {
+          "multi_segment_coverage": [
+            0.9238058173751668,
+            0.9322606536102315
+          ],
+          "full_sequence_coverage": [
+            0.8966572070125869,
+            0.9050273247996562
+          ],
+          "sequence_jsd": [
+            0.01509618985988122,
+            0.018484493439452347
+          ],
+          "size_w1": [
+            0.006205894045692323,
+            0.015813014124097823
+          ],
+          "lifetime_w1_minutes": [
+            4.330814555989054,
+            8.980113893418725
+          ],
+          "od_jsd": [
+            0.0022458232295227303,
+            0.00361923869293722
+          ]
+        },
+        "support": {
+          "left_instances": 32739,
+          "right_instances": 8609,
+          "left_devices": 4540,
+          "right_devices": 2987,
+          "library_motifs": 217,
+          "multi_segment_denominator": 8967.999999999996,
+          "full_sequence_denominator": 8466.999999999987,
+          "left_sequence_pooled_share": 0.10284370322856569,
+          "right_sequence_pooled_share": 0.09234522011848138,
+          "lifetime_horizon_minutes": 1175.0,
+          "missing_left_od_origins": [],
+          "unmatched_right_od_share": 0.0,
+          "valid_bootstrap_draws": {
+            "multi_segment_coverage": 500,
+            "full_sequence_coverage": 500,
+            "sequence_jsd": 500,
+            "size_w1": 500,
+            "lifetime_w1_minutes": 500,
+            "od_jsd": 500
+          },
+          "bootstrap": "conditional on detected groups and fixed library; fractional member attribution"
+        },
+        "seed": 110,
+        "reference": {
+          "multi_segment_coverage": {
+            "d_real": 0.21003529815542366,
+            "defined_pairs": 12,
+            "distance": 0.07181088314004747,
+            "ratio": 0.3418991177707104
+          },
+          "full_sequence_coverage": {
+            "d_real": 0.17172469079250058,
+            "defined_pairs": 12,
+            "distance": 0.09920869257116838,
+            "ratio": 0.5777194421683066
+          },
+          "sequence_jsd": {
+            "d_real": 0.008813501866658462,
+            "defined_pairs": 12,
+            "distance": 0.012883190667253722,
+            "ratio": 1.461756162552245
+          },
+          "size_w1": {
+            "d_real": 0.01241394010154761,
+            "defined_pairs": 12,
+            "distance": 0.008523292117593492,
+            "ratio": 0.6865904014254843
+          },
+          "lifetime_w1_minutes": {
+            "d_real": 3.550393521084464,
+            "defined_pairs": 12,
+            "distance": 6.7184917751403015,
+            "ratio": 1.892323128476233
+          },
+          "od_jsd": {
+            "d_real": 0.00389890777755545,
+            "defined_pairs": 12,
+            "distance": 0.0023327580707444224,
+            "ratio": 0.5983106561722839
+          }
+        }
+      }
+    },
+    {
+      "k": 5,
+      "train_arm": "A",
+      "test_arm": "B",
+      "train_weeks": [
+        "2016-10-17",
+        "2016-10-24",
+        "2016-10-31",
+        "2016-11-07",
+        "2016-11-14"
+      ],
+      "test_week": "2016-11-21",
+      "individual": {
+        "metrics": {
+          "motif_shape_jsd": 0.0031476590074472123,
+          "distinct_places_jsd": 0.0014721125803137608,
+          "rank_frequency_jsd": 0.0005766055078131319,
+          "kendall_tau_b": 0.5958369939142528,
+          "occupancy_w1_min:cafe": 5.343389490593989,
+          "dwell_w1_min:cafe": 0.08069609014902834,
+          "occupancy_w1_min:circulation": 9.217375585372306,
+          "dwell_w1_min:circulation": 0.21209134528816398,
+          "occupancy_w1_min:classroom": 14.39569881929776,
+          "dwell_w1_min:classroom": 0.1192944012391095,
+          "occupancy_w1_min:library": 12.669371414278853,
+          "dwell_w1_min:library": 0.4958291883413382,
+          "occupancy_w1_min:office": 8.757721893242525,
+          "dwell_w1_min:office": 0.7464859481441624,
+          "occupancy_w1_min": 1.1336410392299525,
+          "dwell_w1_min": 0.03555616461063421,
+          "occupancy_w1_min:residence": 3.97144205373312,
+          "dwell_w1_min:residence": 0.0933032567769343,
+          "occupancy_w1_min:unknown": 13.545418622328803,
+          "dwell_w1_min:unknown": 0.04986098480455503
+        },
+        "intervals": {
+          "motif_shape_jsd": [
+            0.004464463129538392,
+            0.006027303918238052
+          ],
+          "distinct_places_jsd": [
+            0.0013062498608791108,
+            0.002902345444827226
+          ],
+          "rank_frequency_jsd": [
+            0.0004928026537122497,
+            0.0012469633093843433
+          ],
+          "kendall_tau_b": [
+            0.5066779557367497,
+            0.5658837427008645
+          ],
+          "occupancy_w1_min:cafe": [
+            4.709372087434631,
+            14.299893341081344
+          ],
+          "dwell_w1_min:cafe": [
+            0.023994274650691753,
+            0.2670394049090957
+          ],
+          "occupancy_w1_min:circulation": [
+            4.335167919163302,
+            18.463122613327066
+          ],
+          "dwell_w1_min:circulation": [
+            0.08355956852226998,
+            0.3572206072310703
+          ],
+          "occupancy_w1_min:classroom": [
+            7.430413616108063,
+            22.738312205802014
+          ],
+          "dwell_w1_min:classroom": [
+            0.04966768503204562,
+            0.29002028486603026
+          ],
+          "occupancy_w1_min:library": [
+            4.213233991042321,
+            29.782363523878836
+          ],
+          "dwell_w1_min:library": [
+            0.14282728643420387,
+            0.866730859910554
+          ],
+          "occupancy_w1_min:office": [
+            5.9830215887957845,
+            34.92606711748022
+          ],
+          "dwell_w1_min:office": [
+            0.3485653999506907,
+            1.115215740619234
+          ],
+          "occupancy_w1_min": [
+            0.847393477838662,
+            5.150552018799596
+          ],
+          "dwell_w1_min": [
+            0.026495185927986782,
+            0.11243719409315132
+          ],
+          "occupancy_w1_min:residence": [
+            2.9336803221854995,
+            8.408858549801993
+          ],
+          "dwell_w1_min:residence": [
+            0.025201550372849844,
+            0.25669559656235236
+          ],
+          "occupancy_w1_min:unknown": [
+            8.004787610826323,
+            21.091768929853167
+          ],
+          "dwell_w1_min:unknown": [
+            0.030214262587493115,
+            0.20770426502882663
+          ]
+        },
+        "support": {
+          "left_devices": 10991,
+          "right_devices": 4766,
+          "left_device_days": 85687,
+          "right_device_days": 16834,
+          "bootstrap_valid": {
+            "motif_shape_jsd": 500,
+            "distinct_places_jsd": 500,
+            "rank_frequency_jsd": 500,
+            "kendall_tau_b": 500,
+            "occupancy_w1_min:cafe": 500,
+            "dwell_w1_min:cafe": 500,
+            "occupancy_w1_min:circulation": 500,
+            "dwell_w1_min:circulation": 500,
+            "occupancy_w1_min:classroom": 500,
+            "dwell_w1_min:classroom": 500,
+            "occupancy_w1_min:library": 500,
+            "dwell_w1_min:library": 500,
+            "occupancy_w1_min:office": 500,
+            "dwell_w1_min:office": 500,
+            "occupancy_w1_min": 500,
+            "dwell_w1_min": 500,
+            "occupancy_w1_min:residence": 500,
+            "dwell_w1_min:residence": 500,
+            "occupancy_w1_min:unknown": 500,
+            "dwell_w1_min:unknown": 500
+          },
+          "bootstrap_draws": 500
+        },
+        "seed": 11,
+        "reference": {
+          "motif_shape_jsd": {
+            "d_real": 0.007055652844716134,
+            "defined_pairs": 20,
+            "distance": 0.0031476590074472123,
+            "ratio": 0.4461187471552606
+          },
+          "distinct_places_jsd": {
+            "d_real": 0.0014851717313741403,
+            "defined_pairs": 20,
+            "distance": 0.0014721125803137608,
+            "ratio": 0.9912069757425988
+          },
+          "rank_frequency_jsd": {
+            "d_real": 0.0008785328134554234,
+            "defined_pairs": 20,
+            "distance": 0.0005766055078131319,
+            "ratio": 0.6563277990098532
+          },
+          "kendall_tau_b": {
+            "d_real": 0.40946914086967134,
+            "defined_pairs": 20,
+            "distance": 0.4041630060857472,
+            "ratio": 0.9870414293671692
+          },
+          "occupancy_w1_min:cafe": {
+            "d_real": 15.713269686674101,
+            "defined_pairs": 20,
+            "distance": 5.343389490593989,
+            "ratio": 0.3400558634289551
+          },
+          "dwell_w1_min:cafe": {
+            "d_real": 0.20558373852381115,
+            "defined_pairs": 20,
+            "distance": 0.08069609014902834,
+            "ratio": 0.3925217564796933
+          },
+          "occupancy_w1_min:circulation": {
+            "d_real": 16.96843751140853,
+            "defined_pairs": 20,
+            "distance": 9.217375585372306,
+            "ratio": 0.5432070913527017
+          },
+          "dwell_w1_min:circulation": {
+            "d_real": 0.2034851878838278,
+            "defined_pairs": 20,
+            "distance": 0.21209134528816398,
+            "ratio": 1.0422937782048762
+          },
+          "occupancy_w1_min:classroom": {
+            "d_real": 19.697728848787094,
+            "defined_pairs": 20,
+            "distance": 14.39569881929776,
+            "ratio": 0.7308303881025445
+          },
+          "dwell_w1_min:classroom": {
+            "d_real": 0.21499039591588429,
+            "defined_pairs": 20,
+            "distance": 0.1192944012391095,
+            "ratio": 0.5548824668697473
+          },
+          "occupancy_w1_min:library": {
+            "d_real": 33.11214854207534,
+            "defined_pairs": 20,
+            "distance": 12.669371414278853,
+            "ratio": 0.3826200344015728
+          },
+          "dwell_w1_min:library": {
+            "d_real": 0.14171210539453402,
+            "defined_pairs": 20,
+            "distance": 0.4958291883413382,
+            "ratio": 3.498848506702539
+          },
+          "occupancy_w1_min:office": {
+            "d_real": 22.937514610044417,
+            "defined_pairs": 20,
+            "distance": 8.757721893242525,
+            "ratio": 0.3818077957499148
+          },
+          "dwell_w1_min:office": {
+            "d_real": 0.7323613988285151,
+            "defined_pairs": 20,
+            "distance": 0.7464859481441624,
+            "ratio": 1.0192863104721805
+          },
+          "occupancy_w1_min": {
+            "d_real": 5.278833712759775,
+            "defined_pairs": 20,
+            "distance": 1.1336410392299525,
+            "ratio": 0.21475217840064995
+          },
+          "dwell_w1_min": {
+            "d_real": 0.14593657123713133,
+            "defined_pairs": 20,
+            "distance": 0.03555616461063421,
+            "ratio": 0.2436412224106543
+          },
+          "occupancy_w1_min:residence": {
+            "d_real": 11.478216049576911,
+            "defined_pairs": 20,
+            "distance": 3.97144205373312,
+            "ratio": 0.3459981966343548
+          },
+          "dwell_w1_min:residence": {
+            "d_real": 0.09065599224959697,
+            "defined_pairs": 20,
+            "distance": 0.0933032567769343,
+            "ratio": 1.0292012084545805
+          },
+          "occupancy_w1_min:unknown": {
+            "d_real": 21.65465343985359,
+            "defined_pairs": 20,
+            "distance": 13.545418622328803,
+            "ratio": 0.625519990885635
+          },
+          "dwell_w1_min:unknown": {
+            "d_real": 0.18942728420501181,
+            "defined_pairs": 20,
+            "distance": 0.04986098480455503,
+            "ratio": 0.26321965715663165
+          }
+        }
+      },
+      "groups": {
+        "metrics": {
+          "multi_segment_coverage": 0.9340961601936437,
+          "full_sequence_coverage": 0.8891955835962148,
+          "sequence_jsd": 0.013831522600181539,
+          "size_w1": 0.0019050166929953495,
+          "lifetime_w1_minutes": 4.9494862608693975,
+          "od_jsd": 0.0024418905224976814
+        },
+        "intervals": {
+          "multi_segment_coverage": [
+            0.9298253316540703,
+            0.9383345205667889
+          ],
+          "full_sequence_coverage": [
+            0.8835557873826316,
+            0.8946172639406478
+          ],
+          "sequence_jsd": [
+            0.01618362718287192,
+            0.02011853334052861
+          ],
+          "size_w1": [
+            0.001519576382192735,
+            0.009898155924434531
+          ],
+          "lifetime_w1_minutes": [
+            2.667744676780429,
+            7.889037119226656
+          ],
+          "od_jsd": [
+            0.002333861071681591,
+            0.0037739087796624755
+          ]
+        },
+        "support": {
+          "left_instances": 41096,
+          "right_instances": 7738,
+          "left_devices": 4830,
+          "right_devices": 3045,
+          "library_motifs": 254,
+          "multi_segment_denominator": 9089.00000000001,
+          "full_sequence_denominator": 7607.999999999899,
+          "left_sequence_pooled_share": 0.08823243138018275,
+          "right_sequence_pooled_share": 0.10441974670457572,
+          "lifetime_horizon_minutes": 1160.0,
+          "missing_left_od_origins": [],
+          "unmatched_right_od_share": 0.0,
+          "valid_bootstrap_draws": {
+            "multi_segment_coverage": 500,
+            "full_sequence_coverage": 500,
+            "sequence_jsd": 500,
+            "size_w1": 500,
+            "lifetime_w1_minutes": 500,
+            "od_jsd": 500
+          },
+          "bootstrap": "conditional on detected groups and fixed library; fractional member attribution"
+        },
+        "seed": 111,
+        "reference": {
+          "multi_segment_coverage": {
+            "d_real": 0.20349206349205728,
+            "defined_pairs": 20,
+            "distance": 0.06590383980635628,
+            "ratio": 0.3238644233853801
+          },
+          "full_sequence_coverage": {
+            "d_real": 0.17172469079250058,
+            "defined_pairs": 20,
+            "distance": 0.11080441640378524,
+            "ratio": 0.645244524199919
+          },
+          "sequence_jsd": {
+            "d_real": 0.008526965201295152,
+            "defined_pairs": 20,
+            "distance": 0.013831522600181539,
+            "ratio": 1.6220920660120302
+          },
+          "size_w1": {
+            "d_real": 0.01003357924109321,
+            "defined_pairs": 20,
+            "distance": 0.0019050166929953495,
+            "ratio": 0.1898641199935137
+          },
+          "lifetime_w1_minutes": {
+            "d_real": 4.343057256898739,
+            "defined_pairs": 20,
+            "distance": 4.9494862608693975,
+            "ratio": 1.1396318234136507
+          },
+          "od_jsd": {
+            "d_real": 0.003538358605399872,
+            "defined_pairs": 20,
+            "distance": 0.0024418905224976814,
+            "ratio": 0.6901195709137915
+          }
+        }
+      }
+    },
+    {
+      "k": 5,
+      "train_arm": "B",
+      "test_arm": "A",
+      "train_weeks": [
+        "2016-10-17",
+        "2016-10-24",
+        "2016-10-31",
+        "2016-11-07",
+        "2016-11-14"
+      ],
+      "test_week": "2016-11-21",
+      "individual": {
+        "metrics": {
+          "motif_shape_jsd": 0.004404489005618223,
+          "distinct_places_jsd": 0.0007704870497770716,
+          "rank_frequency_jsd": 0.0005598024182947776,
+          "kendall_tau_b": 0.5967024757950511,
+          "occupancy_w1_min:cafe": 14.944197908026734,
+          "dwell_w1_min:cafe": 0.23234663464696853,
+          "occupancy_w1_min:circulation": 4.320631396419189,
+          "dwell_w1_min:circulation": 0.06208181295742937,
+          "occupancy_w1_min:classroom": 5.083994289907744,
+          "dwell_w1_min:classroom": 0.25558200210625354,
+          "occupancy_w1_min:library": 12.24711644925904,
+          "dwell_w1_min:library": 0.0690767941175846,
+          "occupancy_w1_min:office": 16.24081594975507,
+          "dwell_w1_min:office": 0.9285712429335593,
+          "occupancy_w1_min": 3.3857555904326704,
+          "dwell_w1_min": 0.08465965192499453,
+          "occupancy_w1_min:residence": 3.187226314940148,
+          "dwell_w1_min:residence": 0.08301275731911972,
+          "occupancy_w1_min:unknown": 12.668373769256348,
+          "dwell_w1_min:unknown": 0.03152459360947657
+        },
+        "intervals": {
+          "motif_shape_jsd": [
+            0.005534923360553563,
+            0.007501389376391832
+          ],
+          "distinct_places_jsd": [
+            0.0007528748724866654,
+            0.0019207768189085349
+          ],
+          "rank_frequency_jsd": [
+            0.0004533950891891097,
+            0.0008555677133987285
+          ],
+          "kendall_tau_b": [
+            0.5036765835599774,
+            0.5623840947545303
+          ],
+          "occupancy_w1_min:cafe": [
+            7.332333179051151,
+            26.23237734340278
+          ],
+          "dwell_w1_min:cafe": [
+            0.08733862539498233,
+            0.3961916023798594
+          ],
+          "occupancy_w1_min:circulation": [
+            2.674352628777256,
+            15.945026389780935
+          ],
+          "dwell_w1_min:circulation": [
+            0.05448295886798931,
+            0.17707488924040413
+          ],
+          "occupancy_w1_min:classroom": [
+            3.8755423431118583,
+            13.450221787842986
+          ],
+          "dwell_w1_min:classroom": [
+            0.06929481124657413,
+            0.42892159934308555
+          ],
+          "occupancy_w1_min:library": [
+            5.272269861990477,
+            30.910148060055043
+          ],
+          "dwell_w1_min:library": [
+            0.03416851657690647,
+            0.40190664041554214
+          ],
+          "occupancy_w1_min:office": [
+            10.291492883248205,
+            36.717729001824885
+          ],
+          "dwell_w1_min:office": [
+            0.5148273607335471,
+            1.341416103801618
+          ],
+          "occupancy_w1_min": [
+            1.0970153139636887,
+            7.637523423206435
+          ],
+          "dwell_w1_min": [
+            0.028120594688552103,
+            0.16608059557439864
+          ],
+          "occupancy_w1_min:residence": [
+            2.622423070603209,
+            7.047653866932311
+          ],
+          "dwell_w1_min:residence": [
+            0.02280935060587,
+            0.238713083327316
+          ],
+          "occupancy_w1_min:unknown": [
+            6.873766752367985,
+            19.350112115760002
+          ],
+          "dwell_w1_min:unknown": [
+            0.018942262476743542,
+            0.19556694753707737
+          ]
+        },
+        "support": {
+          "left_devices": 10887,
+          "right_devices": 4713,
+          "left_device_days": 87025,
+          "right_device_days": 16484,
+          "bootstrap_valid": {
+            "motif_shape_jsd": 500,
+            "distinct_places_jsd": 500,
+            "rank_frequency_jsd": 500,
+            "kendall_tau_b": 500,
+            "occupancy_w1_min:cafe": 500,
+            "dwell_w1_min:cafe": 500,
+            "occupancy_w1_min:circulation": 500,
+            "dwell_w1_min:circulation": 500,
+            "occupancy_w1_min:classroom": 500,
+            "dwell_w1_min:classroom": 500,
+            "occupancy_w1_min:library": 500,
+            "dwell_w1_min:library": 500,
+            "occupancy_w1_min:office": 500,
+            "dwell_w1_min:office": 500,
+            "occupancy_w1_min": 500,
+            "dwell_w1_min": 500,
+            "occupancy_w1_min:residence": 500,
+            "dwell_w1_min:residence": 500,
+            "occupancy_w1_min:unknown": 500,
+            "dwell_w1_min:unknown": 500
+          },
+          "bootstrap_draws": 500
+        },
+        "seed": 12,
+        "reference": {
+          "motif_shape_jsd": {
+            "d_real": 0.007055652844716134,
+            "defined_pairs": 20,
+            "distance": 0.004404489005618223,
+            "ratio": 0.6242496764727696
+          },
+          "distinct_places_jsd": {
+            "d_real": 0.0014851717313741403,
+            "defined_pairs": 20,
+            "distance": 0.0007704870497770716,
+            "ratio": 0.518786503608028
+          },
+          "rank_frequency_jsd": {
+            "d_real": 0.0008785328134554234,
+            "defined_pairs": 20,
+            "distance": 0.0005598024182947776,
+            "ratio": 0.6372014906227311
+          },
+          "kendall_tau_b": {
+            "d_real": 0.40946914086967134,
+            "defined_pairs": 20,
+            "distance": 0.4032975242049489,
+            "ratio": 0.9849277612187953
+          },
+          "occupancy_w1_min:cafe": {
+            "d_real": 15.713269686674101,
+            "defined_pairs": 20,
+            "distance": 14.944197908026734,
+            "ratio": 0.9510559040872575
+          },
+          "dwell_w1_min:cafe": {
+            "d_real": 0.20558373852381115,
+            "defined_pairs": 20,
+            "distance": 0.23234663464696853,
+            "ratio": 1.130180024525907
+          },
+          "occupancy_w1_min:circulation": {
+            "d_real": 16.96843751140853,
+            "defined_pairs": 20,
+            "distance": 4.320631396419189,
+            "ratio": 0.2546275338265095
+          },
+          "dwell_w1_min:circulation": {
+            "d_real": 0.2034851878838278,
+            "defined_pairs": 20,
+            "distance": 0.06208181295742937,
+            "ratio": 0.3050925406564366
+          },
+          "occupancy_w1_min:classroom": {
+            "d_real": 19.697728848787094,
+            "defined_pairs": 20,
+            "distance": 5.083994289907744,
+            "ratio": 0.2581005317382463
+          },
+          "dwell_w1_min:classroom": {
+            "d_real": 0.21499039591588429,
+            "defined_pairs": 20,
+            "distance": 0.25558200210625354,
+            "ratio": 1.1888066023481851
+          },
+          "occupancy_w1_min:library": {
+            "d_real": 33.11214854207534,
+            "defined_pairs": 20,
+            "distance": 12.24711644925904,
+            "ratio": 0.3698677672243687
+          },
+          "dwell_w1_min:library": {
+            "d_real": 0.14171210539453402,
+            "defined_pairs": 20,
+            "distance": 0.0690767941175846,
+            "ratio": 0.48744455475607495
+          },
+          "occupancy_w1_min:office": {
+            "d_real": 22.937514610044417,
+            "defined_pairs": 20,
+            "distance": 16.24081594975507,
+            "ratio": 0.7080460209338967
+          },
+          "dwell_w1_min:office": {
+            "d_real": 0.7323613988285151,
+            "defined_pairs": 20,
+            "distance": 0.9285712429335593,
+            "ratio": 1.2679139621761897
+          },
+          "occupancy_w1_min": {
+            "d_real": 5.278833712759775,
+            "defined_pairs": 20,
+            "distance": 3.3857555904326704,
+            "ratio": 0.6413832627932121
+          },
+          "dwell_w1_min": {
+            "d_real": 0.14593657123713133,
+            "defined_pairs": 20,
+            "distance": 0.08465965192499453,
+            "ratio": 0.5801126558430076
+          },
+          "occupancy_w1_min:residence": {
+            "d_real": 11.478216049576911,
+            "defined_pairs": 20,
+            "distance": 3.187226314940148,
+            "ratio": 0.2776761041240054
+          },
+          "dwell_w1_min:residence": {
+            "d_real": 0.09065599224959697,
+            "defined_pairs": 20,
+            "distance": 0.08301275731911972,
+            "ratio": 0.9156896886701802
+          },
+          "occupancy_w1_min:unknown": {
+            "d_real": 21.65465343985359,
+            "defined_pairs": 20,
+            "distance": 12.668373769256348,
+            "ratio": 0.5850185413700161
+          },
+          "dwell_w1_min:unknown": {
+            "d_real": 0.18942728420501181,
+            "defined_pairs": 20,
+            "distance": 0.03152459360947657,
+            "ratio": 0.16642055415500964
+          }
+        }
+      },
+      "groups": {
+        "metrics": {
+          "multi_segment_coverage": 0.945921173235566,
+          "full_sequence_coverage": 0.9038559107052244,
+          "sequence_jsd": 0.015619390126065015,
+          "size_w1": 0.01148753894080758,
+          "lifetime_w1_minutes": 8.409796952551163,
+          "od_jsd": 0.00355446107124406
+        },
+        "intervals": {
+          "multi_segment_coverage": [
+            0.9426479490599438,
+            0.9496089427415967
+          ],
+          "full_sequence_coverage": [
+            0.8996802853726406,
+            0.9083213270052715
+          ],
+          "sequence_jsd": [
+            0.017859491407271468,
+            0.021614604450692732
+          ],
+          "size_w1": [
+            0.004854503258104712,
+            0.01814074824415276
+          ],
+          "lifetime_w1_minutes": [
+            6.134222835099655,
+            10.52069167675198
+          ],
+          "od_jsd": [
+            0.0033502645389154786,
+            0.005004136961195783
+          ]
+        },
+        "support": {
+          "left_instances": 41056,
+          "right_instances": 8012,
+          "left_devices": 4903,
+          "right_devices": 2962,
+          "library_motifs": 258,
+          "multi_segment_denominator": 8728.000000000036,
+          "full_sequence_denominator": 7883.999999999927,
+          "left_sequence_pooled_share": 0.09418842556508183,
+          "right_sequence_pooled_share": 0.0918622066899656,
+          "lifetime_horizon_minutes": 1070.0,
+          "missing_left_od_origins": [],
+          "unmatched_right_od_share": 0.0,
+          "valid_bootstrap_draws": {
+            "multi_segment_coverage": 500,
+            "full_sequence_coverage": 500,
+            "sequence_jsd": 500,
+            "size_w1": 500,
+            "lifetime_w1_minutes": 500,
+            "od_jsd": 500
+          },
+          "bootstrap": "conditional on detected groups and fixed library; fractional member attribution"
+        },
+        "seed": 112,
+        "reference": {
+          "multi_segment_coverage": {
+            "d_real": 0.20349206349205728,
+            "defined_pairs": 20,
+            "distance": 0.054078826764433985,
+            "ratio": 0.26575398487983193
+          },
+          "full_sequence_coverage": {
+            "d_real": 0.17172469079250058,
+            "defined_pairs": 20,
+            "distance": 0.09614408929477558,
+            "ratio": 0.5598734162867062
+          },
+          "sequence_jsd": {
+            "d_real": 0.008526965201295152,
+            "defined_pairs": 20,
+            "distance": 0.015619390126065015,
+            "ratio": 1.831764262822675
+          },
+          "size_w1": {
+            "d_real": 0.01003357924109321,
+            "defined_pairs": 20,
+            "distance": 0.01148753894080758,
+            "ratio": 1.1449093752864958
+          },
+          "lifetime_w1_minutes": {
+            "d_real": 4.343057256898739,
+            "defined_pairs": 20,
+            "distance": 8.409796952551163,
+            "ratio": 1.9363771774347676
+          },
+          "od_jsd": {
+            "d_real": 0.003538358605399872,
+            "defined_pairs": 20,
+            "distance": 0.00355446107124406,
+            "ratio": 1.0045508292516236
+          }
+        }
+      }
+    }
+  ],
+  "controls": [
+    {
+      "left_week": "2016-10-17",
+      "right_week": "2016-10-24",
+      "left_arm": "A",
+      "right_arm": "B",
+      "individual": {
+        "motif_shape_jsd": 0.0056345833914100505,
+        "distinct_places_jsd": 0.0021175034526158274,
+        "rank_frequency_jsd": 0.0010429957496491716,
+        "kendall_tau_b": 0.5651773660925519,
+        "occupancy_w1_min:cafe": 35.511939378588956,
+        "dwell_w1_min:cafe": 0.19905239647008882,
+        "occupancy_w1_min:circulation": 36.448075274895345,
+        "dwell_w1_min:circulation": 0.3084837226051147,
+        "occupancy_w1_min:classroom": 35.975072953570255,
+        "dwell_w1_min:classroom": 0.15202479312145217,
+        "occupancy_w1_min:library": 34.96472842871092,
+        "dwell_w1_min:library": 0.12972955104331135,
+        "occupancy_w1_min:office": 29.608317859452846,
+        "dwell_w1_min:office": 0.23571938776343448,
+        "occupancy_w1_min": 22.765501489600712,
+        "dwell_w1_min": 0.12313319432010417,
+        "occupancy_w1_min:residence": 25.446899032394697,
+        "dwell_w1_min:residence": 0.0911197147254117,
+        "occupancy_w1_min:unknown": 25.706185593413853,
+        "dwell_w1_min:unknown": 0.34484212455881125
+      },
+      "groups": {
+        "multi_segment_coverage": 0.7897091722595074,
+        "full_sequence_coverage": 0.8342824601366713,
+        "sequence_jsd": 0.008301258413796437,
+        "size_w1": 0.013498637503835051,
+        "lifetime_w1_minutes": 5.192625101200772,
+        "od_jsd": 0.0019990333644529508
+      }
+    },
+    {
+      "left_week": "2016-10-17",
+      "right_week": "2016-10-24",
+      "left_arm": "B",
+      "right_arm": "A",
+      "individual": {
+        "motif_shape_jsd": 0.006119839282847198,
+        "distinct_places_jsd": 0.0030287112353276813,
+        "rank_frequency_jsd": 0.0007246367044771955,
+        "kendall_tau_b": 0.5742813728099172,
+        "occupancy_w1_min:cafe": 25.260579474977277,
+        "dwell_w1_min:cafe": 0.26356310311584447,
+        "occupancy_w1_min:circulation": 42.709643538865194,
+        "dwell_w1_min:circulation": 0.23168287776404603,
+        "occupancy_w1_min:classroom": 30.329942739904862,
+        "dwell_w1_min:classroom": 0.35965689080211805,
+        "occupancy_w1_min:library": 52.35270448919452,
+        "dwell_w1_min:library": 0.1666691724115582,
+        "occupancy_w1_min:office": 43.06913517051589,
+        "dwell_w1_min:office": 0.2638507205571766,
+        "occupancy_w1_min": 25.363957653324146,
+        "dwell_w1_min": 0.1729851078145403,
+        "occupancy_w1_min:residence": 25.0319096114023,
+        "dwell_w1_min:residence": 0.07253590859288728,
+        "occupancy_w1_min:unknown": 26.41102696475589,
+        "dwell_w1_min:unknown": 0.3086983202437499
+      },
+      "groups": {
+        "multi_segment_coverage": 0.7922262396694209,
+        "full_sequence_coverage": 0.8322089852160199,
+        "sequence_jsd": 0.009446311070972914,
+        "size_w1": 0.021579873608185658,
+        "lifetime_w1_minutes": 4.266743397622001,
+        "od_jsd": 0.0036096146601273396
+      }
+    },
+    {
+      "left_week": "2016-10-17",
+      "right_week": "2016-10-31",
+      "left_arm": "A",
+      "right_arm": "B",
+      "individual": {
+        "motif_shape_jsd": 0.010783046437810206,
+        "distinct_places_jsd": 0.0016011506518654529,
+        "rank_frequency_jsd": 0.0008949971968493387,
+        "kendall_tau_b": 0.5651540786239428,
+        "occupancy_w1_min:cafe": 35.924173473758145,
+        "dwell_w1_min:cafe": 0.25903873376851544,
+        "occupancy_w1_min:circulation": 49.111302396747675,
+        "dwell_w1_min:circulation": 0.3165528560942903,
+        "occupancy_w1_min:classroom": 32.540219899521894,
+        "dwell_w1_min:classroom": 0.2154970375614748,
+        "occupancy_w1_min:library": 63.19872594089141,
+        "dwell_w1_min:library": 0.12895995331022175,
+        "occupancy_w1_min:office": 30.205671427781905,
+        "dwell_w1_min:office": 1.4374367926703244,
+        "occupancy_w1_min": 22.24834242690905,
+        "dwell_w1_min": 0.1600608206541443,
+        "occupancy_w1_min:residence": 20.460832974008834,
+        "dwell_w1_min:residence": 0.08966948191680923,
+        "occupancy_w1_min:unknown": 23.283241178973604,
+        "dwell_w1_min:unknown": 0.301086226317846
+      },
+      "groups": {
+        "multi_segment_coverage": 0.7902202314296453,
+        "full_sequence_coverage": 0.8118688301372818,
+        "sequence_jsd": 0.010508807103308593,
+        "size_w1": 0.00836813464945698,
+        "lifetime_w1_minutes": 8.305923658348467,
+        "od_jsd": 0.003467102550672404
+      }
+    },
+    {
+      "left_week": "2016-10-17",
+      "right_week": "2016-10-31",
+      "left_arm": "B",
+      "right_arm": "A",
+      "individual": {
+        "motif_shape_jsd": 0.010583997808669013,
+        "distinct_places_jsd": 0.002664979751504173,
+        "rank_frequency_jsd": 0.0006233061811901953,
+        "kendall_tau_b": 0.5653708881624577,
+        "occupancy_w1_min:cafe": 20.326545283600463,
+        "dwell_w1_min:cafe": 0.40917250402718097,
+        "occupancy_w1_min:circulation": 53.11023298068976,
+        "dwell_w1_min:circulation": 0.3407032488357865,
+        "occupancy_w1_min:classroom": 31.72868447509186,
+        "dwell_w1_min:classroom": 0.396968987507105,
+        "occupancy_w1_min:library": 55.02849904835027,
+        "dwell_w1_min:library": 0.2778110223521449,
+        "occupancy_w1_min:office": 43.49826807123223,
+        "dwell_w1_min:office": 1.137888177400941,
+        "occupancy_w1_min": 22.108198071538574,
+        "dwell_w1_min": 0.18998439119194327,
+        "occupancy_w1_min:residence": 18.199810604646377,
+        "dwell_w1_min:residence": 0.09019226977378225,
+        "occupancy_w1_min:unknown": 22.608707831239986,
+        "dwell_w1_min:unknown": 0.1914401293936574
+      },
+      "groups": {
+        "multi_segment_coverage": 0.7887550200803294,
+        "full_sequence_coverage": 0.8255226280725806,
+        "sequence_jsd": 0.009472867510705241,
+        "size_w1": 0.027942510914550057,
+        "lifetime_w1_minutes": 3.3180177839138096,
+        "od_jsd": 0.005812255553660616
+      }
+    },
+    {
+      "left_week": "2016-10-17",
+      "right_week": "2016-11-07",
+      "left_arm": "A",
+      "right_arm": "B",
+      "individual": {
+        "motif_shape_jsd": 0.016543539107236938,
+        "distinct_places_jsd": 0.002457229519903871,
+        "rank_frequency_jsd": 0.0007841853536061802,
+        "kendall_tau_b": 0.5700490639987916,
+        "occupancy_w1_min:cafe": 39.531538056150325,
+        "dwell_w1_min:cafe": 0.3555939199384328,
+        "occupancy_w1_min:circulation": 55.75003397800604,
+        "dwell_w1_min:circulation": 0.26091134007669814,
+        "occupancy_w1_min:classroom": 49.15945142023615,
+        "dwell_w1_min:classroom": 0.21448375427029376,
+        "occupancy_w1_min:library": 63.187998974030776,
+        "dwell_w1_min:library": 0.16287123396813652,
+        "occupancy_w1_min:office": 16.095986957730002,
+        "dwell_w1_min:office": 1.5905617880601686,
+        "occupancy_w1_min": 26.716611322597256,
+        "dwell_w1_min": 0.2827348207902672,
+        "occupancy_w1_min:residence": 25.362507197926547,
+        "dwell_w1_min:residence": 0.08457143320435734,
+        "occupancy_w1_min:unknown": 47.474441855186996,
+        "dwell_w1_min:unknown": 0.3855726601710349
+      },
+      "groups": {
+        "multi_segment_coverage": 0.7854849693550033,
+        "full_sequence_coverage": 0.8258131012368166,
+        "sequence_jsd": 0.010482982022622284,
+        "size_w1": 0.008605998636675882,
+        "lifetime_w1_minutes": 4.419371116175476,
+        "od_jsd": 0.004688499690997091
+      }
+    },
+    {
+      "left_week": "2016-10-17",
+      "right_week": "2016-11-07",
+      "left_arm": "B",
+      "right_arm": "A",
+      "individual": {
+        "motif_shape_jsd": 0.016899940296048636,
+        "distinct_places_jsd": 0.003255327799452311,
+        "rank_frequency_jsd": 0.0007012029984702005,
+        "kendall_tau_b": 0.5933806034623017,
+        "occupancy_w1_min:cafe": 27.882320377670155,
+        "dwell_w1_min:cafe": 0.33336902063629603,
+        "occupancy_w1_min:circulation": 56.595878609381685,
+        "dwell_w1_min:circulation": 0.37899932612905207,
+        "occupancy_w1_min:classroom": 54.799175607347536,
+        "dwell_w1_min:classroom": 0.37986408358249707,
+        "occupancy_w1_min:library": 60.14587090816577,
+        "dwell_w1_min:library": 0.19729996323361754,
+        "occupancy_w1_min:office": 34.26400014401699,
+        "dwell_w1_min:office": 1.2065432602970012,
+        "occupancy_w1_min": 26.053689172848593,
+        "dwell_w1_min": 0.3063107546678942,
+        "occupancy_w1_min:residence": 16.738949710088814,
+        "dwell_w1_min:residence": 0.19216848686766125,
+        "occupancy_w1_min:unknown": 45.27560630793496,
+        "dwell_w1_min:unknown": 0.34442273822568314
+      },
+      "groups": {
+        "multi_segment_coverage": 0.8085326706016459,
+        "full_sequence_coverage": 0.8367299675775689,
+        "sequence_jsd": 0.01109847658319956,
+        "size_w1": 0.021898436789713857,
+        "lifetime_w1_minutes": 3.393665049717674,
+        "od_jsd": 0.005694774597291591
+      }
+    },
+    {
+      "left_week": "2016-10-17",
+      "right_week": "2016-11-14",
+      "left_arm": "A",
+      "right_arm": "B",
+      "individual": {
+        "motif_shape_jsd": 0.011200392504492842,
+        "distinct_places_jsd": 0.0014996113218436625,
+        "rank_frequency_jsd": 0.0007407870661188896,
+        "kendall_tau_b": 0.5612660593402875,
+        "occupancy_w1_min:cafe": 23.972764923608775,
+        "dwell_w1_min:cafe": 0.37592050660567117,
+        "occupancy_w1_min:circulation": 45.10624496788851,
+        "dwell_w1_min:circulation": 0.2337120559774529,
+        "occupancy_w1_min:classroom": 40.61796315174665,
+        "dwell_w1_min:classroom": 0.3357945447846297,
+        "occupancy_w1_min:library": 59.36535613906217,
+        "dwell_w1_min:library": 0.1461729113424612,
+        "occupancy_w1_min:office": 19.779239663552058,
+        "dwell_w1_min:office": 0.8016330053566034,
+        "occupancy_w1_min": 24.203247697443352,
+        "dwell_w1_min": 0.236581768231231,
+        "occupancy_w1_min:residence": 29.04984855886572,
+        "dwell_w1_min:residence": 0.09974194271219483,
+        "occupancy_w1_min:unknown": 28.889403098232744,
+        "dwell_w1_min:unknown": 0.5128165852559872
+      },
+      "groups": {
+        "multi_segment_coverage": 0.7975661375661437,
+        "full_sequence_coverage": 0.8213761018609165,
+        "sequence_jsd": 0.010230951376476227,
+        "size_w1": 0.008942002570257967,
+        "lifetime_w1_minutes": 6.932794077765718,
+        "od_jsd": 0.0034092034940731526
+      }
+    },
+    {
+      "left_week": "2016-10-17",
+      "right_week": "2016-11-14",
+      "left_arm": "B",
+      "right_arm": "A",
+      "individual": {
+        "motif_shape_jsd": 0.011289286120535001,
+        "distinct_places_jsd": 0.0028193791545612816,
+        "rank_frequency_jsd": 0.0005379427675144322,
+        "kendall_tau_b": 0.5783361399224419,
+        "occupancy_w1_min:cafe": 21.22484165187469,
+        "dwell_w1_min:cafe": 0.5442720897602069,
+        "occupancy_w1_min:circulation": 44.899061754151965,
+        "dwell_w1_min:circulation": 0.29966423060745584,
+        "occupancy_w1_min:classroom": 37.7854045905614,
+        "dwell_w1_min:classroom": 0.7082700072093897,
+        "occupancy_w1_min:library": 63.26183342503139,
+        "dwell_w1_min:library": 0.3111489891526778,
+        "occupancy_w1_min:office": 35.052040535988105,
+        "dwell_w1_min:office": 0.6002165453016478,
+        "occupancy_w1_min": 23.806535270318374,
+        "dwell_w1_min": 0.319651010523212,
+        "occupancy_w1_min:residence": 22.394017989805562,
+        "dwell_w1_min:residence": 0.2517596579004308,
+        "occupancy_w1_min:unknown": 27.190281594734245,
+        "dwell_w1_min:unknown": 0.4851657135349832
+      },
+      "groups": {
+        "multi_segment_coverage": 0.8036351471900142,
+        "full_sequence_coverage": 0.8431557812684458,
+        "sequence_jsd": 0.009312776224169443,
+        "size_w1": 0.01865908152253026,
+        "lifetime_w1_minutes": 5.685214989672297,
+        "od_jsd": 0.004935250899036244
+      }
+    },
+    {
+      "left_week": "2016-10-24",
+      "right_week": "2016-10-31",
+      "left_arm": "A",
+      "right_arm": "B",
+      "individual": {
+        "motif_shape_jsd": 0.007456688933184351,
+        "distinct_places_jsd": 0.001327793231373592,
+        "rank_frequency_jsd": 0.0014835488426413173,
+        "kendall_tau_b": 0.5978314913750312,
+        "occupancy_w1_min:cafe": 9.457818241227612,
+        "dwell_w1_min:cafe": 0.07787716126209293,
+        "occupancy_w1_min:circulation": 9.479797095052099,
+        "dwell_w1_min:circulation": 0.1251257260880395,
+        "occupancy_w1_min:classroom": 10.300500118235906,
+        "dwell_w1_min:classroom": 0.1043777474471283,
+        "occupancy_w1_min:library": 27.872304729747597,
+        "dwell_w1_min:library": 0.03756258091773823,
+        "occupancy_w1_min:office": 28.130835313550318,
+        "dwell_w1_min:office": 1.0310236026567532,
+        "occupancy_w1_min": 4.653607081326131,
+        "dwell_w1_min": 0.035358950980610426,
+        "occupancy_w1_min:residence": 7.021312825563832,
+        "dwell_w1_min:residence": 0.04884916395044736,
+        "occupancy_w1_min:unknown": 6.470729770273971,
+        "dwell_w1_min:unknown": 0.0329364248368505
+      },
+      "groups": {
+        "multi_segment_coverage": 0.7761291526689148,
+        "full_sequence_coverage": 0.8025643935095732,
+        "sequence_jsd": 0.007811035428797005,
+        "size_w1": 0.006414619083774888,
+        "lifetime_w1_minutes": 2.4758618495114417,
+        "od_jsd": 0.004751183401954871
+      }
+    },
+    {
+      "left_week": "2016-10-24",
+      "right_week": "2016-10-31",
+      "left_arm": "B",
+      "right_arm": "A",
+      "individual": {
+        "motif_shape_jsd": 0.006514722995472751,
+        "distinct_places_jsd": 0.0011227890828415308,
+        "rank_frequency_jsd": 0.0011476745180048786,
+        "kendall_tau_b": 0.5923384387826969,
+        "occupancy_w1_min:cafe": 11.831952552334545,
+        "dwell_w1_min:cafe": 0.21211508057753348,
+        "occupancy_w1_min:circulation": 17.75074268842795,
+        "dwell_w1_min:circulation": 0.13921290716310597,
+        "occupancy_w1_min:classroom": 5.032847295280153,
+        "dwell_w1_min:classroom": 0.038139620870733526,
+        "occupancy_w1_min:library": 21.64801249329745,
+        "dwell_w1_min:library": 0.10194788992266585,
+        "occupancy_w1_min:office": 24.92131390048838,
+        "dwell_w1_min:office": 1.0762992447057562,
+        "occupancy_w1_min": 1.1640995352553964,
+        "dwell_w1_min": 0.0409213631369329,
+        "occupancy_w1_min:residence": 4.978334690461367,
+        "dwell_w1_min:residence": 0.01687069004753905,
+        "occupancy_w1_min:unknown": 6.383304697110602,
+        "dwell_w1_min:unknown": 0.13669816916928285
+      },
+      "groups": {
+        "multi_segment_coverage": 0.7858433734939841,
+        "full_sequence_coverage": 0.8212726855042367,
+        "sequence_jsd": 0.006603778426736469,
+        "size_w1": 0.023755054609163353,
+        "lifetime_w1_minutes": 3.3079665153042495,
+        "od_jsd": 0.0034398949451262795
+      }
+    },
+    {
+      "left_week": "2016-10-24",
+      "right_week": "2016-11-07",
+      "left_arm": "A",
+      "right_arm": "B",
+      "individual": {
+        "motif_shape_jsd": 0.011604235889855158,
+        "distinct_places_jsd": 0.001470732140904618,
+        "rank_frequency_jsd": 0.0012750231254768781,
+        "kendall_tau_b": 0.589726009514239,
+        "occupancy_w1_min:cafe": 13.810454997004772,
+        "dwell_w1_min:cafe": 0.1615888800520099,
+        "occupancy_w1_min:circulation": 16.186132334389114,
+        "dwell_w1_min:circulation": 0.07881283152178176,
+        "occupancy_w1_min:classroom": 18.77228852401052,
+        "dwell_w1_min:classroom": 0.09469074850760095,
+        "occupancy_w1_min:library": 39.76228706518674,
+        "dwell_w1_min:library": 0.0932063774580974,
+        "occupancy_w1_min:office": 28.56594423903306,
+        "dwell_w1_min:office": 1.1841485980465973,
+        "occupancy_w1_min": 2.5201666288580613,
+        "dwell_w1_min": 0.14720206446223072,
+        "occupancy_w1_min:residence": 11.160481704536402,
+        "dwell_w1_min:residence": 0.04191821280174146,
+        "occupancy_w1_min:unknown": 21.161976726396304,
+        "dwell_w1_min:unknown": 0.06017051393141404
+      },
+      "groups": {
+        "multi_segment_coverage": 0.7783831111975948,
+        "full_sequence_coverage": 0.8192853870819845,
+        "sequence_jsd": 0.008083082769299123,
+        "size_w1": 0.0051620858895683516,
+        "lifetime_w1_minutes": 2.7461507604062483,
+        "od_jsd": 0.004188200894983561
+      }
+    },
+    {
+      "left_week": "2016-10-24",
+      "right_week": "2016-11-07",
+      "left_arm": "B",
+      "right_arm": "A",
+      "individual": {
+        "motif_shape_jsd": 0.013157304002544466,
+        "distinct_places_jsd": 0.0020573296693621144,
+        "rank_frequency_jsd": 0.0012960223188848061,
+        "kendall_tau_b": 0.6012991569822781,
+        "occupancy_w1_min:cafe": 16.999901747786655,
+        "dwell_w1_min:cafe": 0.13631159718664854,
+        "occupancy_w1_min:circulation": 17.864827317700072,
+        "dwell_w1_min:circulation": 0.24112604850581087,
+        "occupancy_w1_min:classroom": 20.623169173563667,
+        "dwell_w1_min:classroom": 0.05047578214715909,
+        "occupancy_w1_min:library": 31.19184345544644,
+        "dwell_w1_min:library": 0.14086684129855642,
+        "occupancy_w1_min:office": 20.95371531960046,
+        "dwell_w1_min:office": 1.1449543276018164,
+        "occupancy_w1_min": 5.10386191705199,
+        "dwell_w1_min": 0.15724772661288383,
+        "occupancy_w1_min:residence": 12.54619440740198,
+        "dwell_w1_min:residence": 0.14372360364834386,
+        "occupancy_w1_min:unknown": 19.73872985627805,
+        "dwell_w1_min:unknown": 0.03617900190421047
+      },
+      "groups": {
+        "multi_segment_coverage": 0.8065651858755403,
+        "full_sequence_coverage": 0.8341824918943826,
+        "sequence_jsd": 0.008502132182832007,
+        "size_w1": 0.01771098048432715,
+        "lifetime_w1_minutes": 3.707121992451255,
+        "od_jsd": 0.004748366410894356
+      }
+    },
+    {
+      "left_week": "2016-10-24",
+      "right_week": "2016-11-14",
+      "left_arm": "A",
+      "right_arm": "B",
+      "individual": {
+        "motif_shape_jsd": 0.006842267844322122,
+        "distinct_places_jsd": 0.0013603790764038326,
+        "rank_frequency_jsd": 0.0011651409107449246,
+        "kendall_tau_b": 0.5978979900696877,
+        "occupancy_w1_min:cafe": 7.926727376414369,
+        "dwell_w1_min:cafe": 0.18191546671924824,
+        "occupancy_w1_min:circulation": 5.624603623632741,
+        "dwell_w1_min:circulation": 0.10678197815412682,
+        "occupancy_w1_min:classroom": 12.286849652557521,
+        "dwell_w1_min:classroom": 0.2246752546702832,
+        "occupancy_w1_min:library": 44.2954003255619,
+        "dwell_w1_min:library": 0.08018312355836443,
+        "occupancy_w1_min:office": 20.30399970588175,
+        "dwell_w1_min:office": 0.39521981534303224,
+        "occupancy_w1_min": 2.2031091187326295,
+        "dwell_w1_min": 0.10104901190319454,
+        "occupancy_w1_min:residence": 5.887920337538444,
+        "dwell_w1_min:residence": 0.040116741395413436,
+        "occupancy_w1_min:unknown": 8.54089499280445,
+        "dwell_w1_min:unknown": 0.18741443901636623
+      },
+      "groups": {
+        "multi_segment_coverage": 0.7860317460317522,
+        "full_sequence_coverage": 0.8103574926542569,
+        "sequence_jsd": 0.008376297602796337,
+        "size_w1": 0.0037849259462419717,
+        "lifetime_w1_minutes": 2.2111295288252544,
+        "od_jsd": 0.004004315758817025
+      }
+    },
+    {
+      "left_week": "2016-10-24",
+      "right_week": "2016-11-14",
+      "left_arm": "B",
+      "right_arm": "A",
+      "individual": {
+        "motif_shape_jsd": 0.007025861485969953,
+        "distinct_places_jsd": 0.001546695841614168,
+        "rank_frequency_jsd": 0.0010534193558075665,
+        "kendall_tau_b": 0.6156503546516419,
+        "occupancy_w1_min:cafe": 13.386516131308763,
+        "dwell_w1_min:cafe": 0.34721466631055936,
+        "occupancy_w1_min:circulation": 8.966526692901683,
+        "dwell_w1_min:circulation": 0.2545440711516392,
+        "occupancy_w1_min:classroom": 5.385320205110026,
+        "dwell_w1_min:classroom": 0.30770761340016606,
+        "occupancy_w1_min:library": 31.25956865543976,
+        "dwell_w1_min:library": 0.14255736949051162,
+        "occupancy_w1_min:office": 34.048985967655454,
+        "dwell_w1_min:office": 0.5386276126064629,
+        "occupancy_w1_min": 2.981115928447515,
+        "dwell_w1_min": 0.17058798246820162,
+        "occupancy_w1_min:residence": 5.003876790149809,
+        "dwell_w1_min:residence": 0.20331477468111342,
+        "occupancy_w1_min:unknown": 3.9660827405399814,
+        "dwell_w1_min:unknown": 0.15702741497204298
+      },
+      "groups": {
+        "multi_segment_coverage": 0.802408563782341,
+        "full_sequence_coverage": 0.8400850360221956,
+        "sequence_jsd": 0.006517537565621436,
+        "size_w1": 0.014222092122565498,
+        "lifetime_w1_minutes": 6.251309301748533,
+        "od_jsd": 0.0028683023598239385
+      }
+    },
+    {
+      "left_week": "2016-10-31",
+      "right_week": "2016-11-07",
+      "left_arm": "A",
+      "right_arm": "B",
+      "individual": {
+        "motif_shape_jsd": 0.006645756066387982,
+        "distinct_places_jsd": 0.0007349470183470449,
+        "rank_frequency_jsd": 0.0008853103469408129,
+        "kendall_tau_b": 0.5913357087464183,
+        "occupancy_w1_min:cafe": 17.47714504623266,
+        "dwell_w1_min:cafe": 0.03082156292707111,
+        "occupancy_w1_min:circulation": 10.63538055477602,
+        "dwell_w1_min:circulation": 0.06759733436327936,
+        "occupancy_w1_min:classroom": 16.576247791064105,
+        "dwell_w1_min:classroom": 0.10040215154636073,
+        "occupancy_w1_min:library": 18.086957329384937,
+        "dwell_w1_min:library": 0.12745126065743073,
+        "occupancy_w1_min:office": 16.175958475413754,
+        "dwell_w1_min:office": 0.27854315559097786,
+        "occupancy_w1_min": 6.291533796984837,
+        "dwell_w1_min": 0.13020278108482775,
+        "occupancy_w1_min:residence": 11.795950394617423,
+        "dwell_w1_min:residence": 0.04838641892394524,
+        "occupancy_w1_min:unknown": 24.86011068337149,
+        "dwell_w1_min:unknown": 0.17742870478150652
+      },
+      "groups": {
+        "multi_segment_coverage": 0.805720400817207,
+        "full_sequence_coverage": 0.8307375171781822,
+        "sequence_jsd": 0.0062670422717093065,
+        "size_w1": 0.01132924269926017,
+        "lifetime_w1_minutes": 2.10572355192442,
+        "od_jsd": 0.0024451050185834307
+      }
+    },
+    {
+      "left_week": "2016-10-31",
+      "right_week": "2016-11-07",
+      "left_arm": "B",
+      "right_arm": "A",
+      "individual": {
+        "motif_shape_jsd": 0.006206023156864398,
+        "distinct_places_jsd": 0.0010325447367570946,
+        "rank_frequency_jsd": 0.000852894435509829,
+        "kendall_tau_b": 0.6021363346756239,
+        "occupancy_w1_min:cafe": 12.13106003171093,
+        "dwell_w1_min:cafe": 0.03153110029075035,
+        "occupancy_w1_min:circulation": 4.863077021920136,
+        "dwell_w1_min:circulation": 0.11646833224255942,
+        "occupancy_w1_min:classroom": 24.242311670405797,
+        "dwell_w1_min:classroom": 0.08417055466674928,
+        "occupancy_w1_min:library": 6.788849392176161,
+        "dwell_w1_min:library": 0.09559777421927595,
+        "occupancy_w1_min:office": 14.8770933982214,
+        "dwell_w1_min:office": 0.07129891229552085,
+        "occupancy_w1_min": 5.45380550846756,
+        "dwell_w1_min": 0.13133082215671416,
+        "occupancy_w1_min:residence": 10.323583747643417,
+        "dwell_w1_min:residence": 0.21429907280606536,
+        "occupancy_w1_min:unknown": 22.14733015331088,
+        "dwell_w1_min:unknown": 0.06004033790370816
+      },
+      "groups": {
+        "multi_segment_coverage": 0.8238583410997301,
+        "full_sequence_coverage": 0.847730430754966,
+        "sequence_jsd": 0.009124871550484918,
+        "size_w1": 0.005921820686995146,
+        "lifetime_w1_minutes": 6.977531374479319,
+        "od_jsd": 0.0027861954684832227
+      }
+    },
+    {
+      "left_week": "2016-10-31",
+      "right_week": "2016-11-14",
+      "left_arm": "A",
+      "right_arm": "B",
+      "individual": {
+        "motif_shape_jsd": 0.003992892691273928,
+        "distinct_places_jsd": 0.0007840706919089672,
+        "rank_frequency_jsd": 0.0004924673615188535,
+        "kendall_tau_b": 0.5939332872874787,
+        "occupancy_w1_min:cafe": 5.060396475152715,
+        "dwell_w1_min:cafe": 0.09910574133287664,
+        "occupancy_w1_min:circulation": 11.028565041438366,
+        "dwell_w1_min:circulation": 0.06569307591631851,
+        "occupancy_w1_min:classroom": 8.576634639457207,
+        "dwell_w1_min:classroom": 0.18736315796529623,
+        "occupancy_w1_min:library": 21.089693096128226,
+        "dwell_w1_min:library": 0.16762004285603177,
+        "occupancy_w1_min:office": 17.987856499471977,
+        "dwell_w1_min:office": 0.5103856271125873,
+        "occupancy_w1_min": 4.461742158483282,
+        "dwell_w1_min": 0.08404972852579157,
+        "occupancy_w1_min:residence": 9.911959096553005,
+        "dwell_w1_min:residence": 0.03764597915510426,
+        "occupancy_w1_min:unknown": 6.641262133163648,
+        "dwell_w1_min:unknown": 0.3046726298664587
+      },
+      "groups": {
+        "multi_segment_coverage": 0.8116402116402188,
+        "full_sequence_coverage": 0.8230901077375087,
+        "sequence_jsd": 0.007246969073318701,
+        "size_w1": 0.010311579384405918,
+        "lifetime_w1_minutes": 1.7692302148473775,
+        "od_jsd": 0.002307590825439862
+      }
+    },
+    {
+      "left_week": "2016-10-31",
+      "right_week": "2016-11-14",
+      "left_arm": "B",
+      "right_arm": "A",
+      "individual": {
+        "motif_shape_jsd": 0.004512903747524562,
+        "distinct_places_jsd": 0.00072668878158756,
+        "rank_frequency_jsd": 0.0006361858164597327,
+        "kendall_tau_b": 0.6147349291922476,
+        "occupancy_w1_min:cafe": 11.29834189425945,
+        "dwell_w1_min:cafe": 0.23216153386502153,
+        "occupancy_w1_min:circulation": 7.363841781482425,
+        "dwell_w1_min:circulation": 0.13110175363101773,
+        "occupancy_w1_min:classroom": 9.743202618260844,
+        "dwell_w1_min:classroom": 0.24423536896014342,
+        "occupancy_w1_min:library": 5.819744019841276,
+        "dwell_w1_min:library": 0.18055492380247923,
+        "occupancy_w1_min:office": 14.417323483745822,
+        "dwell_w1_min:office": 0.663089792300427,
+        "occupancy_w1_min": 3.517691727231697,
+        "dwell_w1_min": 0.14467107801203194,
+        "occupancy_w1_min:residence": 4.6348660072787276,
+        "dwell_w1_min:residence": 0.2738902438388349,
+        "occupancy_w1_min:unknown": 5.258062562752914,
+        "dwell_w1_min:unknown": 0.20078331321300824
+      },
+      "groups": {
+        "multi_segment_coverage": 0.8204727921498705,
+        "full_sequence_coverage": 0.8544939175622915,
+        "sequence_jsd": 0.00974153130790101,
+        "size_w1": 0.009755579097780503,
+        "lifetime_w1_minutes": 9.564535662559841,
+        "od_jsd": 0.003375950776739986
+      }
+    },
+    {
+      "left_week": "2016-11-07",
+      "right_week": "2016-11-14",
+      "left_arm": "A",
+      "right_arm": "B",
+      "individual": {
+        "motif_shape_jsd": 0.005643634680684799,
+        "distinct_places_jsd": 0.0013927624257857386,
+        "rank_frequency_jsd": 0.0008717552799700338,
+        "kendall_tau_b": 0.5769954416684324,
+        "occupancy_w1_min:cafe": 9.161770974212795,
+        "dwell_w1_min:cafe": 0.1286958843447361,
+        "occupancy_w1_min:circulation": 8.979232428009905,
+        "dwell_w1_min:circulation": 0.10398915320958407,
+        "occupancy_w1_min:classroom": 17.501987114389344,
+        "dwell_w1_min:classroom": 0.20446806188990418,
+        "occupancy_w1_min:library": 13.827328858841026,
+        "dwell_w1_min:library": 0.0751946883651905,
+        "occupancy_w1_min:office": 11.251670588532065,
+        "dwell_w1_min:office": 0.5790407100086474,
+        "occupancy_w1_min": 1.4034736752597001,
+        "dwell_w1_min": 0.032276634950159366,
+        "occupancy_w1_min:residence": 10.23581940156864,
+        "dwell_w1_min:residence": 0.12967249794927166,
+        "occupancy_w1_min:unknown": 16.726784987272453,
+        "dwell_w1_min:unknown": 0.15169002103443296
+      },
+      "groups": {
+        "multi_segment_coverage": 0.7954497354497417,
+        "full_sequence_coverage": 0.8186826640548445,
+        "sequence_jsd": 0.006880254342461634,
+        "size_w1": 0.004262775166016345,
+        "lifetime_w1_minutes": 5.5541930827979655,
+        "od_jsd": 0.0027305907167743467
+      }
+    },
+    {
+      "left_week": "2016-11-07",
+      "right_week": "2016-11-14",
+      "left_arm": "B",
+      "right_arm": "A",
+      "individual": {
+        "motif_shape_jsd": 0.0070854442034623145,
+        "distinct_places_jsd": 0.0005604590352066816,
+        "rank_frequency_jsd": 0.0008983770380282787,
+        "kendall_tau_b": 0.5859771350181221,
+        "occupancy_w1_min:cafe": 14.426637625561547,
+        "dwell_w1_min:cafe": 0.1315202428426293,
+        "occupancy_w1_min:circulation": 14.025300953291634,
+        "dwell_w1_min:circulation": 0.17528749800360954,
+        "occupancy_w1_min:classroom": 10.887286629905336,
+        "dwell_w1_min:classroom": 0.41170317124864547,
+        "occupancy_w1_min:library": 15.045430555985057,
+        "dwell_w1_min:library": 0.1767446532299477,
+        "occupancy_w1_min:office": 10.304474726017368,
+        "dwell_w1_min:office": 0.8162147876902712,
+        "occupancy_w1_min": 3.5595715252391935,
+        "dwell_w1_min": 0.0566818633059088,
+        "occupancy_w1_min:residence": 5.193492107553512,
+        "dwell_w1_min:residence": 0.20659896283251405,
+        "occupancy_w1_min:unknown": 20.24502764321561,
+        "dwell_w1_min:unknown": 0.1162968793598193
+      },
+      "groups": {
+        "multi_segment_coverage": 0.8076494201605765,
+        "full_sequence_coverage": 0.8484705326561853,
+        "sequence_jsd": 0.008551798219758296,
+        "size_w1": 0.00629631274756754,
+        "lifetime_w1_minutes": 5.618272693836939,
+        "od_jsd": 0.0037601280568890596
+      }
+    }
+  ],
+  "source_sha256": "2c58d9f2371614131a3c0e9c15e147e47995d0a3adfca982d9e05337c1abcfac",
+  "extraction_sha256": "fcc0b2b93f896955d1328509a7c7314400002a8243703326a4dd629ac5078ec6",
+  "scoring_sha256": "41467063f0916d6365cbe71b6f5be8eba1998e3ffcdf7a65812e5416cb3117f9",
+  "sample": [
+    {
+      "arm": "A",
+      "week": "2016-10-17",
+      "groups": 7725,
+      "ambiguous_device_bins": 23,
+      "short_run_bins_suppressed": 3,
+      "devices_with_known_bins": 4896,
+      "known_device_bins": 1969113,
+      "stable_ap_transitions": 172500,
+      "anchors": 0,
+      "candidate_pairs": 540327,
+      "episodes": 698569,
+      "companion_episodes": 13289,
+      "excluded": 1354
+    },
+    {
+      "arm": "A",
+      "week": "2016-10-24",
+      "groups": 7096,
+      "ambiguous_device_bins": 0,
+      "short_run_bins_suppressed": 4,
+      "devices_with_known_bins": 4706,
+      "known_device_bins": 1849088,
+      "stable_ap_transitions": 159897,
+      "anchors": 274,
+      "candidate_pairs": 418593,
+      "episodes": 532097,
+      "companion_episodes": 12096,
+      "excluded": 1204
+    },
+    {
+      "arm": "A",
+      "week": "2016-10-31",
+      "groups": 8876,
+      "ambiguous_device_bins": 667,
+      "short_run_bins_suppressed": 57,
+      "devices_with_known_bins": 5044,
+      "known_device_bins": 2248321,
+      "stable_ap_transitions": 194762,
+      "anchors": 415,
+      "candidate_pairs": 475733,
+      "episodes": 619819,
+      "companion_episodes": 15326,
+      "excluded": 1299
+    },
+    {
+      "arm": "A",
+      "week": "2016-11-07",
+      "groups": 8790,
+      "ambiguous_device_bins": 0,
+      "short_run_bins_suppressed": 163,
+      "devices_with_known_bins": 4945,
+      "known_device_bins": 2233320,
+      "stable_ap_transitions": 197674,
+      "anchors": 386,
+      "candidate_pairs": 496287,
+      "episodes": 621597,
+      "companion_episodes": 15000,
+      "excluded": 1472
+    },
+    {
+      "arm": "A",
+      "week": "2016-11-14",
+      "groups": 8609,
+      "ambiguous_device_bins": 39,
+      "short_run_bins_suppressed": 339,
+      "devices_with_known_bins": 4775,
+      "known_device_bins": 2155488,
+      "stable_ap_transitions": 188465,
+      "anchors": 373,
+      "candidate_pairs": 462947,
+      "episodes": 587074,
+      "companion_episodes": 14535,
+      "excluded": 1757
+    },
+    {
+      "arm": "A",
+      "week": "2016-11-21",
+      "groups": 8012,
+      "ambiguous_device_bins": 5,
+      "short_run_bins_suppressed": 194,
+      "devices_with_known_bins": 4713,
+      "known_device_bins": 1984815,
+      "stable_ap_transitions": 172553,
+      "anchors": 341,
+      "candidate_pairs": 387440,
+      "episodes": 492199,
+      "companion_episodes": 13481,
+      "excluded": 1427
+    },
+    {
+      "arm": "B",
+      "week": "2016-10-17",
+      "groups": 7643,
+      "ambiguous_device_bins": 0,
+      "short_run_bins_suppressed": 5,
+      "devices_with_known_bins": 4863,
+      "known_device_bins": 2007608,
+      "stable_ap_transitions": 171487,
+      "anchors": 0,
+      "candidate_pairs": 544980,
+      "episodes": 715010,
+      "companion_episodes": 13222,
+      "excluded": 1390
+    },
+    {
+      "arm": "B",
+      "week": "2016-10-24",
+      "groups": 7163,
+      "ambiguous_device_bins": 62,
+      "short_run_bins_suppressed": 8,
+      "devices_with_known_bins": 4749,
+      "known_device_bins": 1883464,
+      "stable_ap_transitions": 159556,
+      "anchors": 285,
+      "candidate_pairs": 428930,
+      "episodes": 555629,
+      "companion_episodes": 12429,
+      "excluded": 1278
+    },
+    {
+      "arm": "B",
+      "week": "2016-10-31",
+      "groups": 9002,
+      "ambiguous_device_bins": 595,
+      "short_run_bins_suppressed": 53,
+      "devices_with_known_bins": 5056,
+      "known_device_bins": 2328911,
+      "stable_ap_transitions": 197549,
+      "anchors": 451,
+      "candidate_pairs": 518611,
+      "episodes": 683983,
+      "companion_episodes": 15386,
+      "excluded": 1366
+    },
+    {
+      "arm": "B",
+      "week": "2016-11-07",
+      "groups": 8931,
+      "ambiguous_device_bins": 19,
+      "short_run_bins_suppressed": 220,
+      "devices_with_known_bins": 4906,
+      "known_device_bins": 2314702,
+      "stable_ap_transitions": 199140,
+      "anchors": 400,
+      "candidate_pairs": 519372,
+      "episodes": 658742,
+      "companion_episodes": 15421,
+      "excluded": 1489
+    },
+    {
+      "arm": "B",
+      "week": "2016-11-14",
+      "groups": 8317,
+      "ambiguous_device_bins": 66,
+      "short_run_bins_suppressed": 443,
+      "devices_with_known_bins": 4785,
+      "known_device_bins": 2207112,
+      "stable_ap_transitions": 186312,
+      "anchors": 387,
+      "candidate_pairs": 464483,
+      "episodes": 597472,
+      "companion_episodes": 14167,
+      "excluded": 1859
+    },
+    {
+      "arm": "B",
+      "week": "2016-11-21",
+      "groups": 7738,
+      "ambiguous_device_bins": 67,
+      "short_run_bins_suppressed": 239,
+      "devices_with_known_bins": 4766,
+      "known_device_bins": 2052731,
+      "stable_ap_transitions": 171750,
+      "anchors": 354,
+      "candidate_pairs": 409211,
+      "episodes": 524792,
+      "companion_episodes": 13280,
+      "excluded": 1350
+    }
+  ],
+  "quality": {
+    "source_rows": 9036763,
+    "fragments_in_selected_weeks": 3368184,
+    "overlong_interval": 3158,
+    "invalid_time": 213592,
+    "nonpositive_interval": 363
+  },
+  "router_types": {
+    "unknown": 127,
+    "circulation": 40,
+    "office": 17,
+    "classroom": 66,
+    "library": 14,
+    "excluded": 13,
+    "cafe": 9,
+    "residence": 323
+  }
+}

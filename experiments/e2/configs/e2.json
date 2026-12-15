@@ -1,0 +1,27 @@
+{
+  "weeks": [
+    "2016-10-17",
+    "2016-10-24",
+    "2016-10-31",
+    "2016-11-07",
+    "2016-11-14",
+    "2016-11-21"
+  ],
+  "training_sizes": [
+    3,
+    4,
+    5
+  ],
+  "arms": [
+    "A",
+    "B"
+  ],
+  "seed": 7,
+  "bootstrap_draws": 500,
+  "cohort_window": 3,
+  "max_session_hours": 24,
+  "detector": "v4-direct",
+  "segment_level": "zone",
+  "dwell_horizon_minutes": 30,
+  "noise": "median of directed cross-arm real-week pairs restricted to earlier weeks"
+}

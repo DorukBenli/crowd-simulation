@@ -1,0 +1,406 @@
+{
+  "base_revision": "84a5252",
+  "binding": {
+    "candidate_passes": 2,
+    "capacity_bin_minutes": 15,
+    "congestion_threshold": 0.85,
+    "initial_solver_seconds_per_attempt": 600,
+    "initial_workers": 1,
+    "observation_sigma_minutes": 2.5,
+    "overflow_penalty": 10,
+    "refresh_penalty": 10,
+    "scale_cases": [
+      24,
+      96,
+      384,
+      750,
+      3000
+    ],
+    "travel_upper_slack_sigma": 3,
+    "width": 50
+  },
+  "calendar": {
+    "development_weeks": [
+      "2016-11-07"
+    ],
+    "evaluation_weeks": [
+      "2016-11-14",
+      "2016-11-21"
+    ],
+    "session_cap_hours": 24,
+    "time_basis": "corrected local Monday",
+    "train_weeks": [
+      "2016-10-17",
+      "2016-10-24",
+      "2016-10-31"
+    ]
+  },
+  "deferred": [
+    "M6",
+    "oracle",
+    "gap_closed",
+    "column_generation",
+    "external_campuses",
+    "extra_baselines",
+    "animation",
+    "human_studies"
+  ],
+  "directions": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "A"
+    ]
+  ],
+  "eligibility": {
+    "exclusions": "counts_only_before_scores",
+    "minimum_observed_device_days_per_region_arm_week": 500,
+    "skip_for_smoke": true
+  },
+  "experiment": "E1",
+  "extraction": {
+    "active_minutes_per_bin": 3,
+    "bin_minutes": 5,
+    "detector": "v4-direct",
+    "gap_bins": 2,
+    "group_level": "zone",
+    "individual_level": "place",
+    "mask_if_any_minute": true,
+    "masked": -2,
+    "min_run_bins": 2,
+    "observation_model": "AP intervals with gaps preserved, no extra dropout, persistent AP within stay, shared weekly codebook",
+    "scoring_cohort_window_weeks": 1,
+    "training_cohort_window_weeks": 3,
+    "unknown": -1
+  },
+  "generation": {
+    "activity_budget": "source weekly device activity masks",
+    "formation_relative_error_warning": 0.03,
+    "group_support": {
+      "max_segments_for_key": 4,
+      "min_dates": 3,
+      "min_devices": 5,
+      "min_roster_days": 20
+    },
+    "hour_band_edges": [
+      0,
+      6,
+      9,
+      12,
+      15,
+      18,
+      24
+    ],
+    "max_repair_passes": 3,
+    "participant_relative_error_warning": 0.03,
+    "warning_rejects_seed": false
+  },
+  "lock_manifest": {
+    "code_files": {
+      "__init__.py": "28f05fa86e8e41400c9414a230d734631dd314434e9537512608f6c0e3a87b77",
+      "__main__.py": "e45e85cea74d498a4691c53fd3a6f3bb083c7d921a2173c658ffc1258a1165f3",
+      "allocation.py": "641772e4db5e7f98395efd46503acc32c1f59aeef784524810d398be8080de4e",
+      "baselines.py": "3064c6381884d8b0805dcd27dee839682cc5dff799dea1b37f5ebcbe052c6309",
+      "calibration.py": "7f46d2bc8da6836f16019b033895092252795fbc6467fc4b2c4d826917693695",
+      "candidates.py": "685ee65e43f64865233b3178559bdca158095a63809a365ca9d435a76ed55238",
+      "contracts.py": "3504c47c8ae37625faac6e1bfc432e1907c32ea64701e95921672bd0b81b17ed",
+      "extraction.py": "22b758c95be69a42a77066bf9fbc2f9f159eabe800a6ce836929d015e74c0efc",
+      "formation.py": "8c5c3ed4d6fe749139ad1671c1085a00c921d4e7a581b93f673c85af7aa81ba8",
+      "freeze.py": "3bcffd6bf786a1e6eec3a52ae9bf6f3726695c4a359367821333a008b8fe3565",
+      "masking.py": "1cc349827575db9910e3b7bc246f2a87b5af6285602640e74d7699862cf53078",
+      "metrics.py": "d50e2c2998258a3f94f589637c01a1f12712389691724213932382a74dc0d78a",
+      "observation.py": "1f973587d7fdd3d716dd37a76bf658af35265d14dbe7e1814a83cc1322087cf8",
+      "population.py": "4f8139bbd41d04cf72b20dae8dd7539e0590e0e0191107147239b7eba33f16e9",
+      "references.py": "97ed717f0ebf548a578c9764bf089affa46fc27be92e9b00aaea0276f6fe450f",
+      "runner.py": "442d09742483bfc4dfeeae4d4b58811a2902667dd1eda9105735331f4d08ae54",
+      "sabanci_scene.py": "777f4c59fbeb51ced632d3022c79bc6ce5c2fd232eca94afc92214c8dfc77aa5",
+      "sources.py": "42aabb621212c51f45be92eb43b54946f83b69a8286e849ad9c97eb63bf44318",
+      "timing_control.py": "a86622557f6fc8595d8da831b9d3b1dc260458f3d7266c2551235910008fde0d",
+      "tracking.py": "6754a7ad320b3e0db195c283d2d364ec0d8b439825e5c677eba1e646fa2dea76",
+      "train.py": "1e45ab3a757e918e27fc9b1d3c92b128ee83f500715478435adc248f16a37867",
+      "uncertainty.py": "c72b62b95607cd9080e266c492767713ee304b7c77309252dec34cf72b7e7636",
+      "verify.py": "9b067154b9da69901802c96e45887844b61eabd9d5ea094463504b6b28d7dad4"
+    },
+    "code_sha256": "778b368ef4a26554a461d7bddda69027e2d7885b46d7a1f8dc1cc70eb76b5277",
+    "decisions_md_sha256": "ddf64f01d578530802ee775e2a010c86e6abcdd34a31fa737688ba57b1693292",
+    "environment": {
+      "cpus": 12,
+      "numpy": "1.26.4",
+      "python": "3.12.1",
+      "scipy": "1.17.0",
+      "system": "Windows"
+    },
+    "fold_bundles": {
+      "CP__A": {
+        "bundle_key": "bcbbab8f9070915902a83e78",
+        "group_complete_support_count": 85,
+        "group_complete_support_sha256": "49a455f3e4ec3331ee26dabf222c7f2e9d07827db47c3a92c208e94b912e4e80",
+        "group_structural_support_count": 158,
+        "group_structural_support_sha256": "974adcd7e9f67d7559df2a641d68176d434800586a5a6ee27e1593127d74e959",
+        "individual_support_count": 3531,
+        "individual_support_sha256": "ab22dac8bbec7a0382b17e797ea080dde23152f2ed2cc0814c99b3cfb5f5fa64",
+        "mean_active_devices_per_week": 4843,
+        "scene_sha256": "7818d3dea0d1f373220e21bfc65130e8a095482a1d9dcf87f15e37f5983e8ce6"
+      },
+      "CP__B": {
+        "bundle_key": "5ffbe17d110d8b361ded62a9",
+        "group_complete_support_count": 84,
+        "group_complete_support_sha256": "e07af5163ab54eeffe852deb0edc9ae9c131ed5cf1fcedb32b60e91768b5e9b5",
+        "group_structural_support_count": 168,
+        "group_structural_support_sha256": "27142d711fe9a6503c2fa241d6d9581603a3b83977338f767921edda893b278a",
+        "individual_support_count": 3503,
+        "individual_support_sha256": "2afcdabba4844b80d145ca135f1c68e541d97a0c83a0030fb100cd66988773af",
+        "mean_active_devices_per_week": 4853,
+        "scene_sha256": "8e5a16f81bef5f1b388c9e4729fcc561b320fefa02d7703b747512f816f8c7b8"
+      },
+      "FASS__A": {
+        "bundle_key": "29001eea0ec130c25b59da42",
+        "group_complete_support_count": 68,
+        "group_complete_support_sha256": "6bc96c12ab86c5aac27708f260453ef4f16f68df2b1a7930d9891d68a6a37099",
+        "group_structural_support_count": 130,
+        "group_structural_support_sha256": "14aebc9bf26ece9adeca21d9a6cf9d4b487b36df89212797e2a6f2217b18f4ee",
+        "individual_support_count": 3404,
+        "individual_support_sha256": "256bc792fa04b72e229851878379b818427a3cc388ba75a750ee261042ab12e4",
+        "mean_active_devices_per_week": 4776,
+        "scene_sha256": "fbbcd7418fac6fa80aacb6ad0a985d6c6818b6572459e3ca65b33a1b815124d5"
+      },
+      "FASS__B": {
+        "bundle_key": "16b87523c47b6ac1606bc7c3",
+        "group_complete_support_count": 70,
+        "group_complete_support_sha256": "1296a192c19c8b0cd3f7d647961f478bf7b2d2a09fd9998bda163f23a872a623",
+        "group_structural_support_count": 127,
+        "group_structural_support_sha256": "96e45a2f201e983639cabff386b871d994aeccdfc86a2c3204236979ce917307",
+        "individual_support_count": 3378,
+        "individual_support_sha256": "e228dcc13793ccb812b843263c4e6aeb18744b79435c9e4d62a1836797d910d3",
+        "mean_active_devices_per_week": 4778,
+        "scene_sha256": "40ae498e8cf25ee6d5420707f5ff28058008d8cb8df7427cced7106bf01d9289"
+      },
+      "FENS__A": {
+        "bundle_key": "75f3b1e447c46cabe5193ce4",
+        "group_complete_support_count": 70,
+        "group_complete_support_sha256": "fb8c7fd8387e7798e3fcb61d31dd6e87a9b68d7d001fb6c7ee9e93e2e7532aaf",
+        "group_structural_support_count": 128,
+        "group_structural_support_sha256": "83713410d8d32bde0b51e1460c27aad3cff18f1549c25bcdd22b8d6fac04e2e2",
+        "individual_support_count": 3471,
+        "individual_support_sha256": "65cdc8d65c8972deced51d93e920aaf7ec181706782d16fb97810de5d160cce7",
+        "mean_active_devices_per_week": 4773,
+        "scene_sha256": "a1a319985b440870e47dd24f15816cddb5d2bccf34a7ca83286dffef9aab4ba2"
+      },
+      "FENS__B": {
+        "bundle_key": "2c3cf1ddcb6000c475f95fad",
+        "group_complete_support_count": 71,
+        "group_complete_support_sha256": "d861a15f733bd458f02c03006c2b4d712c6c47899c862bb7254ffe2733128690",
+        "group_structural_support_count": 129,
+        "group_structural_support_sha256": "16c8a023684e896518f1e9ca7257aebff0b2999c381110c3cc59a4ce705a5b20",
+        "individual_support_count": 3445,
+        "individual_support_sha256": "6c3a8ea25408dbd485e94096ad16cf352e85c888515f5e4bed21a75e2a0bf79b",
+        "mean_active_devices_per_week": 4785,
+        "scene_sha256": "2c424c704192794b75a7d1b1685c93403f824df4abbd555284657d5ad81a4b20"
+      },
+      "UM__A": {
+        "bundle_key": "191eebb738c071bbb7b63de8",
+        "group_complete_support_count": 63,
+        "group_complete_support_sha256": "f87d994b68879f053a2a9bcd887901d0b4982220d4179723737196d20a2c2a19",
+        "group_structural_support_count": 122,
+        "group_structural_support_sha256": "1b19cb9cfb03075ef36ce185a5fef4259ee52c13fb42b6f31c4a6d7c62d760f3",
+        "individual_support_count": 3149,
+        "individual_support_sha256": "e557269f0935ff6f8f443d9bc51fb5d7be223db74369d25b5b416d6ae53cba8d",
+        "mean_active_devices_per_week": 4730,
+        "scene_sha256": "c0b55098fec2cb6c3106ba572658e20ff0a18874e582f9dc6a75c3168ae08a41"
+      },
+      "UM__B": {
+        "bundle_key": "d38268f8cd3f78b8f0e8fc61",
+        "group_complete_support_count": 67,
+        "group_complete_support_sha256": "fcf62a109aff610ca177f1c6e84a98b8e42cf9f0fefa77406096b85b7ae3eed8",
+        "group_structural_support_count": 120,
+        "group_structural_support_sha256": "3b39a85bdf3d6466afb52848c5d537ce43280175e26ff5934dc03cc295bdf6df",
+        "individual_support_count": 3144,
+        "individual_support_sha256": "98d24b45850aa2ae8308b20ff8b7d6712a14bbe5969967c79829e014eed7e32e",
+        "mean_active_devices_per_week": 4734,
+        "scene_sha256": "f861b99f62eb788876efcb2e0b5ab0783adcc290a448717206429bc39e9dbfd6"
+      }
+    },
+    "git_revision": "84a5252b0bdb7a90b5b20e4d2d32ca7481aa94c7",
+    "place_sha256": "1d588b65989547844762da3ae94f55f12087e1ad9c870372340fca8e4464bd0b",
+    "planned_m5_cell_count": 480,
+    "planned_m5_cells_sha256": "46cfd091c3449f0b740ab0a973b0bd2f617d7b08dc301230b4317d0cbc603da4",
+    "random_stream_recipe": "SHA-256([base_seed, stage, fold_id, component]) -> 64-bit integer",
+    "reference_recipe": "median over 6 cross-arm unequal training-week pairs (W1-W3), cohort_window=1, frozen outside-R support",
+    "source_sha256": "2c58d9f2371614131a3c0e9c15e147e47995d0a3adfca982d9e05337c1abcfac",
+    "staged_digests_sha256": "484cfd840d07a816b52ba3429c28145bf5126f1254205275c2afc36af4d0cfb8",
+    "static_scene_sha256": "dc503813e564912b57a3821054d64a798fc4b61f2f08bf9a82a8cb314d7ba1e2"
+  },
+  "lock_name": "prereg-e1-v1",
+  "lock_sha256": "16d423200c64d9692d4ab38776fa24b91ed3107f0963c11b1a0b89135929eda1",
+  "locked": true,
+  "locked_utc": "2026-12-14T18:08:21.128831+00:00",
+  "methods": [
+    "B1",
+    "B2",
+    "B4",
+    "Ours-Individual",
+    "Ours-Group",
+    "Ours-Shuffled"
+  ],
+  "proposed_shape_rule": {
+    "lower_interval_strictly_above": 0,
+    "minimum_buildings_positive": 3,
+    "require_all_eligible_pairs": true,
+    "require_all_four_buildings": true,
+    "requires_passing_audits": true,
+    "volume_level": "per eligible region, week and direction, mean across simulation seeds",
+    "volume_metrics": [
+      "device_minutes",
+      "primary_window_count"
+    ],
+    "volume_ratio_inclusive": [
+      0.5,
+      2
+    ]
+  },
+  "scene": {
+    "authored_timetable_minutes": [
+      0,
+      540,
+      720,
+      780,
+      1020,
+      1440
+    ],
+    "proxy_capacity": {
+      "estimator": "masked source nonzero devices per AP by type, scaled once to zone AP count",
+      "min_per_zone": 1,
+      "quantile": 0.95,
+      "unit": "unique devices per zone per quarter-hour"
+    },
+    "proxy_travel_minutes": {
+      "different_building": 8,
+      "same_building_different_zone": 2,
+      "same_zone": 0
+    },
+    "type_match": "exact",
+    "types": [
+      "classroom",
+      "office",
+      "cafe",
+      "library",
+      "residence",
+      "circulation",
+      "unknown"
+    ]
+  },
+  "schema_version": 1,
+  "scope": "Sabanci 2016, leave one building out, device-disjoint, exploratory",
+  "scoring": {
+    "aggregation_order": [
+      "paired_seeds",
+      "weeks_and_directions",
+      "buildings"
+    ],
+    "contrasts": {
+      "group": [
+        "Ours-Individual",
+        "Ours-Group"
+      ],
+      "shape": [
+        "B4",
+        "Ours-Group"
+      ],
+      "timing": [
+        "Ours-Shuffled",
+        "Ours-Group"
+      ]
+    },
+    "dwell_horizon_min": 30,
+    "group_lifetime_horizon_min": 60,
+    "group_smoothing": 0,
+    "individual_smoothing": 1e-06,
+    "log_base": 2,
+    "min_complete_vectors_per_key_per_method": 5,
+    "oov_key": "__OOV__",
+    "primary": "individual_motif_shape_jsd",
+    "reference": "median valid unequal training week pairs both cross-arm directions, frozen support in R",
+    "timing_direction_seed": 271,
+    "timing_directions": 128,
+    "undefined": "null_with_reason",
+    "window_lengths": [
+      2,
+      3,
+      4
+    ]
+  },
+  "snapshot_checks": {
+    "eligible_aps": 596,
+    "eligible_zones": 194,
+    "excluded_aps": 13,
+    "multi_ap_zones": 105,
+    "region_zone_counts": {
+      "CP": 4,
+      "FASS": 24,
+      "FENS": 39,
+      "UM": 8
+    },
+    "total_aps": 609,
+    "unknown_aps": 127
+  },
+  "stages": {
+    "m4": {
+      "calendar": "development_weeks",
+      "density": 1,
+      "expected_rows": 60,
+      "regions": [
+        "FENS"
+      ],
+      "seeds": [
+        17,
+        43,
+        73,
+        101,
+        137
+      ]
+    },
+    "m5": {
+      "calendar": "evaluation_weeks",
+      "density": 1,
+      "expected_rows": 480,
+      "regions": [
+        "FENS",
+        "FASS",
+        "UM",
+        "CP"
+      ],
+      "required_lock": "prereg-e1-v1",
+      "seeds": [
+        17,
+        43,
+        73,
+        101,
+        137
+      ]
+    },
+    "smoke": {
+      "calendar": "development_weeks",
+      "density": 0.25,
+      "expected_rows": 12,
+      "regions": [
+        "FENS"
+      ],
+      "seeds": [
+        17
+      ]
+    }
+  },
+  "state": "locked_preregistration",
+  "uncertainty": {
+    "conditional_on_fit_and_detection": true,
+    "confidence": 0.95,
+    "draws": 1000,
+    "method": "paired_basic_cluster",
+    "real_cluster": "whole_device",
+    "seed": 701,
+    "simulation_cluster": "paired_population_seed"
+  }
+}

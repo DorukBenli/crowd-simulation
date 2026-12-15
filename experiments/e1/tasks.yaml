@@ -1,0 +1,463 @@
+# E1 execution queue. Commands target interfaces that Neon will implement.
+# M6 is out of scope. Do not convert a negative result into an implementation failure.
+- task_id: "T-001"
+  plan_reference: "M0 | plan.md 3.1"
+  objective: "Create the E1 package, fold types, CLI and read-only source validator."
+  owner: "Neon"
+  dependencies: []
+  inputs:
+    - "experiments/e2/configs/e2.json"
+    - "output/e2/source.json"
+    - "configs/protocol-draft.json"
+  deliverables:
+    - "contracts.py"
+    - "sources.py"
+    - "tracking.py"
+    - "__main__.py"
+  acceptance_criteria:
+    - "Calendar and units validated, A/B overlap audited separately"
+    - "Corrupted digest or access to a future fold from fit raises a diagnostic before extraction"
+    - "No staged records or trajectories leave ignored storage"
+  verification_commands:
+    - "python -B -m unittest experiments.e1.tests.test_contracts"
+    - "python -B -m experiments.e1 check --stage fit"
+  resource_limits: {"compute":"local CPU","initial_workers":1}
+  status: "done"
+
+- task_id: "T-002"
+  plan_reference: "M0 | plan.md 3.2"
+  objective: "Construct the seven-type scene and validate independent metadata and proxy provenance."
+  owner: "Neon"
+  dependencies: ["T-001"]
+  inputs:
+    - "output/e2/places.csv"
+    - "static metadata"
+  deliverables:
+    - "sabanci_scene.py"
+    - "scene audit"
+  acceptance_criteria:
+    - "609 APs, 596 eligible, 194 zones and 105 multi-AP zones for this snapshot"
+    - "No hidden occupancy used to infer type, capacity or travel"
+    - "All eligible zones reachable in the static matrix, only self travel takes zero minutes"
+  verification_commands:
+    - "python -B -m unittest experiments.e1.tests.test_scene"
+  resource_limits: {"compute":"local CPU","initial_workers":1}
+  status: "done"
+
+- task_id: "T-003"
+  plan_reference: "M0 | plan.md 3.3"
+  objective: "Write failing spatial barrier fixtures then implement pre-binning barrier construction and censor-aware days."
+  owner: "Neon"
+  dependencies: ["T-001","T-002"]
+  inputs:
+    - "source sessions"
+    - "scene"
+  deliverables:
+    - "tests/test_spatial_masking.py"
+    - "masking.py"
+  acceptance_criteria:
+    - "One-bin, two-bin and mixed-minute target interruptions split spans before short-run filtering"
+    - "Observed and masked edges differ and no hidden exposure remains"
+    - "An ordinary unknown retains its existing semantics"
+  verification_commands:
+    - "python -B -m unittest experiments.e1.tests.test_spatial_masking"
+  resource_limits: {"compute":"local CPU","initial_workers":1}
+  status: "done"
+
+- task_id: "T-004"
+  plan_reference: "M0 | plan.md 3.3"
+  objective: "Thread barriers through cohort, pair, group, segment and exposure extraction."
+  owner: "Neon"
+  dependencies: ["T-003"]
+  inputs:
+    - "mask bitsets"
+    - "original graph implementation"
+  deliverables:
+    - "extraction.py"
+    - "tests/test_detection.py"
+    - "parity and leakage audit"
+  acceptance_criteria:
+    - "No scan, event bridge, context bonus or membership link through a mask"
+    - "A bystander mask leaves unrelated tracks intact"
+    - "One unmasked real training week and the fixture match E2 under its original context settings"
+  verification_commands:
+    - "python -B -m unittest experiments.e1.tests.test_detection"
+    - "python -B -m unittest discover -s implementation/crowd-simulation-group-graph -p \"test_*.py\""
+    - "python -B -m unittest discover -s experiments/e2/tests"
+  resource_limits: {"compute":"local CPU","initial_workers":1}
+  status: "done"
+
+- task_id: "T-005"
+  plan_reference: "M1 | plan.md 4.1"
+  objective: "Build the masked training bundle, day pools, fixed support and distinct initiation table."
+  owner: "Neon"
+  dependencies: ["T-004"]
+  inputs:
+    - "A and B masked source histories"
+    - "scene"
+  deliverables:
+    - "train.py"
+    - "formation.py"
+    - "private fold bundle"
+  acceptance_criteria:
+    - "Three supported prefixes yield one observed start"
+    - "Censor reasons partition the inventory and continuation across midnight adds no starts"
+    - "Tail and complete distributions normalize and exposure is matched"
+    - "Record fold-specific support and checksum"
+  verification_commands:
+    - "python -B -m unittest experiments.e1.tests.test_formation"
+    - "python -B -m experiments.e1 fit --region FENS --train-arm A --density 1"
+  resource_limits: {"compute":"local CPU","initial_workers":1}
+  status: "done"
+
+- task_id: "T-006"
+  plan_reference: "M1 | plan.md 4.2"
+  objective: "Sample weekly activity masks, joint event timings and multi-group participant schedules."
+  owner: "Neon"
+  dependencies: ["T-005"]
+  inputs:
+    - "fold bundle"
+    - "seeded activity budget"
+  deliverables:
+    - "population.py"
+    - "private offers"
+    - "participant audit"
+  acceptance_criteria:
+    - "One assignment per requested role or explicit unserved record"
+    - "Overnight carry-over, re-entry and simultaneous peak fixtures pass"
+    - "Unique active budget exact and no impossible overlapping roles"
+  verification_commands:
+    - "python -B -m unittest experiments.e1.tests.test_population"
+  resource_limits: {"compute":"local CPU","initial_workers":1}
+  status: "done"
+
+- task_id: "T-007"
+  plan_reference: "M1 | plan.md 4.2"
+  objective: "Complete open windows and calibrate residual solo demand with bounded repairs."
+  owner: "Neon"
+  dependencies: ["T-006"]
+  inputs:
+    - "weekly offers"
+    - "solo and fragment pools"
+  deliverables:
+    - "calibration.py"
+    - "population ledger"
+  acceptance_criteria:
+    - "Prefix, inter-group and suffix fragments respect anchors and gaps"
+    - "Known fixed-group excess appears in residual diagnostics"
+    - "Report requested, scheduled and unserved counts plus grid error before and after"
+  verification_commands:
+    - "python -B -m unittest experiments.e1.tests.test_calibration"
+  resource_limits: {"compute":"local CPU","initial_workers":1}
+  status: "done"
+
+- task_id: "T-008"
+  plan_reference: "M2 | plan.md 5.1"
+  objective: "Build seeded stratified candidate banks with repeated slots, subplace constraints and congestion refresh."
+  owner: "Neon"
+  dependencies: ["T-002","T-005"]
+  inputs:
+    - "scene"
+    - "typed templates"
+  deliverables:
+    - "candidates.py"
+    - "bank diagnostics"
+  acceptance_criteria:
+    - "Width 50 and at most two passes"
+    - "All eligible classroom buildings survive the simple scene test"
+    - "Physical results independent of display labels, repeated slots and pinned endpoints retained"
+  verification_commands:
+    - "python -B -m unittest experiments.e1.tests.test_candidates"
+  resource_limits: {"compute":"local CPU","initial_workers":1}
+  status: "done"
+
+- task_id: "T-009"
+  plan_reference: "M2 | plan.md 5.2"
+  objective: "Allocate atomic group schedules and anchored individual legs with independent resource reconstruction."
+  owner: "Neon"
+  dependencies: ["T-007","T-008"]
+  inputs:
+    - "weekly offers"
+    - "candidate banks"
+  deliverables:
+    - "allocation.py"
+    - "resource verifier"
+  acceptance_criteria:
+    - "Exact planted optimum on tiny fixture"
+    - "No lost represented agent on feasible assignments and no hidden whole-group drops"
+    - "Member occupancy counts once across phases and hard travel failures are visible"
+  verification_commands:
+    - "python -B -m unittest experiments.e1.tests.test_allocation"
+  resource_limits: {"compute":"local CPU","initial_workers":1,"initial_daily_solve_limit_seconds":600}
+  status: "done"
+
+- task_id: "T-010"
+  plan_reference: "M2 | plan.md 5.2"
+  objective: "Measure accuracy, capacity, runtime and memory of the actual two-phase binder."
+  owner: "Neon"
+  dependencies: ["T-009"]
+  inputs:
+    - "planted and congested fixtures"
+    - "one masked source day"
+  deliverables:
+    - "benchmark.py"
+    - "results/binding-benchmark.json"
+  acceptance_criteria:
+    - "All planned fixture sizes attempted with explicit status, including 384 and 3000"
+    - "Representative 25% and full-arm source load profiled with repeated memberships"
+    - "Record peak memory, solver gap, overflow and reachable-bank recovery separately"
+  verification_commands:
+    - "python -B -m unittest experiments.e1.tests.test_benchmark"
+    - "python -B -m experiments.e1 benchmark --suite binding"
+  resource_limits: {"compute":"local CPU","initial_workers":1,"initial_daily_solve_limit_seconds":600}
+  status: "done"
+
+- task_id: "T-011"
+  plan_reference: "M3 | plan.md 6.1"
+  objective: "Adapt B1, B2, B4 and Ours-Individual to the same masked population and scene."
+  owner: "Neon"
+  dependencies: ["T-005","T-007","T-009"]
+  inputs:
+    - "masked bundle"
+    - "common weekly demand"
+  deliverables:
+    - "baselines.py"
+    - "baseline fit diagnostics"
+  acceptance_criteria:
+    - "B2 exact second-order, backoff and gap reset pass"
+    - "B4 can represent all seven types, mixture sums to one and training residual is reported"
+    - "Individual draws from all day types without enforced coordination"
+  verification_commands:
+    - "python -B -m unittest experiments.e1.tests.test_baselines"
+  resource_limits: {"compute":"local CPU","initial_workers":1,"initial_daily_solve_limit_seconds":600}
+  status: "done"
+
+- task_id: "T-012"
+  plan_reference: "M3 | plan.md 6.2"
+  objective: "Produce paired shuffled durations from the immutable group placement."
+  owner: "Neon"
+  dependencies: ["T-009"]
+  inputs:
+    - "joint schedule"
+    - "masked timing marginals"
+  deliverables:
+    - "timing_control.py"
+    - "binding hash comparison"
+  acceptance_criteria:
+    - "Same first starts, roles, event order and spatial bindings"
+    - "Record eligibility, marginal drift, redraws and failures without rebinding"
+    - "Linked and independent timing fixtures pass"
+  verification_commands:
+    - "python -B -m unittest experiments.e1.tests.test_timing_control"
+  resource_limits: {"compute":"local CPU","initial_workers":1,"initial_daily_solve_limit_seconds":600}
+  status: "done"
+
+- task_id: "T-013"
+  plan_reference: "M3 | plan.md 6.3"
+  objective: "Implement method-blind AP observation and common detection with identity-free evaluation features."
+  owner: "Neon"
+  dependencies: ["T-004","T-009"]
+  inputs:
+    - "AP map"
+    - "bound weekly schedules"
+    - "real session adapter"
+  deliverables:
+    - "observation.py"
+    - "sensor diagnostics"
+  acceptance_criteria:
+    - "Common AP codes, mixed-AP zone, censoring and short-run fixtures pass"
+    - "No group label passed to detection and no zone-only co-presence shortcut"
+    - "Real and simulated scoring use identical cohort context and weekly observation rules"
+  verification_commands:
+    - "python -B -m unittest experiments.e1.tests.test_observation"
+  resource_limits: {"compute":"local CPU","initial_workers":1,"initial_daily_solve_limit_seconds":600}
+  status: "done"
+
+- task_id: "T-014"
+  plan_reference: "M3 | plan.md 7.1–7.2"
+  objective: "Implement fixed-support region scores, slice attribution, volume and recovered memberships."
+  owner: "Neon"
+  dependencies: ["T-005","T-013"]
+  inputs:
+    - "training support"
+    - "observed histories"
+  deliverables:
+    - "metrics.py"
+    - "metric fixtures"
+  acceptance_criteria:
+    - "Boundary and interior windows sum to all touching windows"
+    - "OOV and null semantics match across methods"
+    - "Analytic JSD, KM, W1, doubling-volume and timing controls pass"
+  verification_commands:
+    - "python -B -m unittest experiments.e1.tests.test_metrics"
+    - "python -B -m unittest discover -s crowd_simulation/retarget/tests -p \"test_pilot*.py\""
+  resource_limits: {"compute":"local CPU","initial_workers":1,"initial_daily_solve_limit_seconds":600}
+  status: "done"
+
+- task_id: "T-015"
+  plan_reference: "M3 | plan.md 7.3"
+  objective: "Build evaluation-only real reference pairs, paired deltas and whole-cluster uncertainty."
+  owner: "Neon"
+  dependencies: ["T-014"]
+  inputs:
+    - "score-only real features"
+    - "paired fixtures"
+  deliverables:
+    - "references.py"
+    - "uncertainty.py"
+    - "calibration audit"
+  acceptance_criteria:
+    - "Six raw control pairs per complete reference, zero floor returns null"
+    - "Common weights reused by identity and paired seed"
+    - "Toy sign, equality, weighting and centering checks reported"
+  verification_commands:
+    - "python -B -m unittest experiments.e1.tests.test_references"
+    - "python -B -m unittest experiments.e1.tests.test_uncertainty"
+  resource_limits: {"compute":"local CPU","initial_workers":1,"initial_daily_solve_limit_seconds":600}
+  status: "done"
+
+- task_id: "T-016"
+  plan_reference: "M3 | plan.md 8.1"
+  objective: "Connect full pipeline and resumable per-cell registry, then run the leakage audit."
+  owner: "Neon"
+  dependencies: ["T-010","T-011","T-012","T-013","T-014","T-015"]
+  inputs:
+    - "six methods"
+    - "fixture scenes and schedules"
+  deliverables:
+    - "runner.py"
+    - "verify.py"
+    - "registry.jsonl"
+    - "leakage report"
+  acceptance_criteria:
+    - "Six methods complete on one tiny fixture"
+    - "Perturbing target values under the same mask or changing evaluation histories cannot change fit or predictions"
+    - "Interruption, mismatched digest, incomplete pair and retry checks pass"
+    - "No uncontrolled access to W5 or W6"
+  verification_commands:
+    - "python -B -m unittest experiments.e1.tests.test_runner"
+    - "python -B -m experiments.e1 audit --suite leakage"
+    - "python -B -m unittest discover -s experiments/e1/tests"
+  resource_limits: {"compute":"local CPU","initial_workers":1,"initial_daily_solve_limit_seconds":600}
+  status: "done"
+
+- task_id: "T-017"
+  plan_reference: "M4 | plan.md 7.4, 8"
+  objective: "Write the initial decision rule before scoring, then run the matched 25% smoke stage."
+  owner: "Neon"
+  dependencies: ["T-016"]
+  inputs:
+    - "draft config"
+    - "verified method paths"
+  deliverables:
+    - "decisions.md"
+    - "pilot manifest"
+    - "smoke registry rows"
+  acceptance_criteria:
+    - "Decision timestamp precedes scoring"
+    - "12 smoke rows covering both swaps and all six methods"
+    - "Quarter sample selected before extraction on both sides"
+    - "All smoke failures diagnosed separately from the primary comparison"
+  verification_commands:
+    - "python -B -m experiments.e1 prepare --stage m4"
+    - "python -B -m experiments.e1 run --stage smoke --resume"
+    - "python -B -m experiments.e1 verify --stage smoke"
+  resource_limits: {"compute":"local CPU","initial_workers":1,"initial_daily_solve_limit_seconds":600}
+  status: "done"
+
+- task_id: "T-018"
+  plan_reference: "M4 | plan.md 8"
+  objective: "Run the full-density FENS development pilot and document all adjustments."
+  owner: "Neon"
+  dependencies: ["T-017"]
+  inputs:
+    - "W1–3 fold bundles"
+    - "W4 scoring view"
+    - "pilot rule"
+  deliverables:
+    - "M4 tables"
+    - "status.md"
+    - "development decision record"
+  acceptance_criteria:
+    - "60 method-weeks accounted for and audit checks pass"
+    - "Log actual full-density resources and extrapolation before M5"
+    - "Any development change recorded with its effect and affected reruns"
+  verification_commands:
+    - "python -B -m experiments.e1 run --stage m4 --resume"
+    - "python -B -m experiments.e1 verify --stage m4"
+  resource_limits: {"compute":"local CPU","initial_workers":1,"initial_daily_solve_limit_seconds":600}
+  status: "done"
+
+- task_id: "T-019"
+  plan_reference: "M5 | plan.md 8.1"
+  objective: "Seal the protocol before later comparisons and verify dry-run enumeration."
+  owner: "Neon"
+  dependencies: ["T-018"]
+  inputs:
+    - "pilot audits"
+    - "eligibility counts"
+    - "final decision rule"
+  deliverables:
+    - "freeze.py"
+    - "configs/prereg-e1-v1.json"
+    - "manifest hashes"
+  acceptance_criteria:
+    - "Lock covers methods, code, vocabulary, scenes, split, metrics, seeds, failure handling and written rule"
+    - "480 unique planned rows or explicit eligibility entries"
+    - "Stale lock rejected and dry run never opens outcomes"
+  verification_commands:
+    - "python -B -m unittest experiments.e1.tests.test_freeze"
+    - "python -B -m experiments.e1 freeze --name prereg-e1-v1"
+    - "python -B -m experiments.e1 run --stage m5 --lock prereg-e1-v1 --dry-run"
+  resource_limits: {"compute":"local CPU","initial_workers":1,"initial_daily_solve_limit_seconds":600}
+  status: "done"
+
+- task_id: "T-020"
+  plan_reference: "M5 | plan.md 8.1"
+  objective: "Execute locked full-arm evaluation and independent numerical replay."
+  owner: "Neon"
+  dependencies: ["T-019"]
+  inputs:
+    - "frozen local protocol digest"
+    - "W5–6 scoring views"
+  deliverables:
+    - "results/cells.csv"
+    - "results/metrics.csv"
+    - "results/contrasts.csv"
+    - "results/audit.json"
+  acceptance_criteria:
+    - "16 folds, 80 seed comparisons per contrast and 480 method-week statuses reconciled"
+    - "Independently recompute one complete fold and the pooled contrast"
+    - "No smoke or M4 cells in primary estimates and all undefined metrics explained"
+  verification_commands:
+    - "python -B -m experiments.e1 run --stage m5 --lock prereg-e1-v1 --resume"
+    - "python -B -m experiments.e1 verify --stage m5 --independent"
+  resource_limits: {"compute":"local CPU","initial_workers":1,"initial_daily_solve_limit_seconds":600}
+  status: "pending"
+
+- task_id: "T-021"
+  plan_reference: "M5 | plan.md 9"
+  objective: "Deliver reproducibility report, limitations and exact evidence links."
+  owner: "Neon"
+  dependencies: ["T-020"]
+  inputs:
+    - "audit"
+    - "registry"
+    - "all aggregate tables"
+  deliverables:
+    - "implementation-report.md"
+    - "evidence-ledger.md"
+    - "status.md"
+    - "updated tasks.yaml"
+  acceptance_criteria:
+    - "Separate engineering completion from primary, coordination and timing findings"
+    - "Every claim traceable to aggregate artifacts and no private data exposed"
+    - "If interrupted, record unfinished work immediately without waiting for report task"
+  verification_commands:
+    - "python -B -m experiments.e1 report --stage m5"
+    - "python -B -m unittest discover -s experiments/e1/tests"
+    - "python -B -m unittest discover -s experiments/e2/tests"
+    - "python -B -m unittest discover -s implementation/crowd-simulation-group-graph -p \"test_*.py\""
+    - "python -B -m unittest discover -s crowd_simulation/retarget/tests -p \"test_pilot*.py\""
+  resource_limits: {"compute":"local CPU","initial_workers":1,"initial_daily_solve_limit_seconds":600}
+  status: "pending"

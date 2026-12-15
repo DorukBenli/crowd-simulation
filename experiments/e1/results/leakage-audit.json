@@ -1,0 +1,39 @@
+{
+  "all_passed": true,
+  "checks": {
+    "ab_disjointness": {
+      "overlap": 0,
+      "passed": true,
+      "unique_A": 12504,
+      "unique_B": 12372
+    },
+    "fit_reader_future_and_cross_arm_blocked": {
+      "passed": true
+    },
+    "fixed_barrier_target_poisoning_invariance": {
+      "passed": true,
+      "scene_sha_match": true
+    },
+    "predict_interface_no_eval_inputs": {
+      "params": [
+        "b4_model",
+        "bundle",
+        "cell",
+        "cfg",
+        "code_sha",
+        "config_sha",
+        "lock_sha256",
+        "markov_model",
+        "paired_group_artifact",
+        "registry_path",
+        "release_all_day_templates",
+        "resume",
+        "runs_root"
+      ],
+      "passed": true
+    }
+  },
+  "preflight_staged_sha256": "484cfd840d07a816b52ba3429c28145bf5126f1254205275c2afc36af4d0cfb8",
+  "schema_version": 1,
+  "suite": "leakage"
+}

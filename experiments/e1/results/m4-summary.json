@@ -1,0 +1,1120 @@
+{
+  "code_sha256": "778b368ef4a26554a461d7bddda69027e2d7885b46d7a1f8dc1cc70eb76b5277",
+  "completed_cells": 60,
+  "completed_utc": "2026-12-14T17:54:11.351024+00:00",
+  "config_sha256": "ca9d83983d7a71394af9859025401938b833702eb2c7e75b7e3c7d4a0a5bb178",
+  "contrasts": {
+    "buildings": {
+      "FENS": {
+        "group": {
+          "ci_95": [
+            0.0019564783608771764,
+            0.02490821987242448
+          ],
+          "mean_delta": 0.012662925192819346,
+          "median_fold_delta": 0.012662925192819346,
+          "positive_folds": 2,
+          "total_defined_folds": 2,
+          "total_folds": 2
+        },
+        "shape": {
+          "ci_95": [
+            0.5917169981574432,
+            0.6047811709606161
+          ],
+          "mean_delta": 0.5964075932397795,
+          "median_fold_delta": 0.5964075932397795,
+          "positive_folds": 2,
+          "total_defined_folds": 2,
+          "total_folds": 2
+        },
+        "timing": {
+          "ci_95": [
+            0.9371668491928897,
+            8.048369330921096
+          ],
+          "mean_delta": 4.661176664440937,
+          "median_fold_delta": 4.661176664440937,
+          "positive_folds": 2,
+          "total_defined_folds": 2,
+          "total_folds": 2
+        }
+      }
+    },
+    "conditional_on": "fitted models, fixed support, static scene, and realized detector",
+    "confidence": 0.95,
+    "draws": 1000,
+    "folds": [
+      {
+        "contrasts": {
+          "group": {
+            "ci_95": [
+              0.009193572199656469,
+              0.03709646303136939
+            ],
+            "complete_pairs": true,
+            "left_method": "Ours-Individual",
+            "planned_seed_pairs": 5,
+            "point_delta": 0.021478220462306567,
+            "right_method": "Ours-Group",
+            "seed_deltas": [
+              0.020496944546393628,
+              0.02259210237875693,
+              0.013524733509351322,
+              0.02317281805243103,
+              0.02760450382459992
+            ],
+            "seed_std": 0.0051445261901691,
+            "valid_seed_pairs": 5
+          },
+          "shape": {
+            "ci_95": [
+              0.595441168741997,
+              0.6134790182749705
+            ],
+            "complete_pairs": true,
+            "left_method": "B4",
+            "planned_seed_pairs": 5,
+            "point_delta": 0.6029776852529313,
+            "right_method": "Ours-Group",
+            "seed_deltas": [
+              0.6018207846030931,
+              0.6013705971449439,
+              0.6149993817655836,
+              0.5929423773993499,
+              0.603755285351686
+            ],
+            "seed_std": 0.007901809982094018,
+            "valid_seed_pairs": 5
+          },
+          "timing": {
+            "ci_95": [
+              -2.8631893808599855,
+              8.325601817545214
+            ],
+            "complete_pairs": false,
+            "left_method": "Ours-Shuffled",
+            "planned_seed_pairs": 5,
+            "point_delta": 3.9823172019702096,
+            "right_method": "Ours-Group",
+            "seed_deltas": [
+              null,
+              1.7239266771839006,
+              -1.3597011023639514,
+              13.87312595307037,
+              1.6919172799905189
+            ],
+            "seed_std": 6.750592983329437,
+            "valid_seed_pairs": 4
+          }
+        },
+        "eval_arm": "B",
+        "eval_week": "2016-11-07",
+        "n_seeds": 5,
+        "region": "FENS",
+        "train_arm": "A"
+      },
+      {
+        "contrasts": {
+          "group": {
+            "ci_95": [
+              -0.013013471012288738,
+              0.021554233661489695
+            ],
+            "complete_pairs": true,
+            "left_method": "Ours-Individual",
+            "planned_seed_pairs": 5,
+            "point_delta": 0.0038476299233321243,
+            "right_method": "Ours-Group",
+            "seed_deltas": [
+              -0.008201509727185627,
+              -0.009431789083523934,
+              0.023205116218987645,
+              -0.003789621086640521,
+              0.017455953295023058
+            ],
+            "seed_std": 0.015327679856567156,
+            "valid_seed_pairs": 5
+          },
+          "shape": {
+            "ci_95": [
+              0.5826609447211166,
+              0.6013461687463828
+            ],
+            "complete_pairs": true,
+            "left_method": "B4",
+            "planned_seed_pairs": 5,
+            "point_delta": 0.5898375012266278,
+            "right_method": "Ours-Group",
+            "seed_deltas": [
+              0.580110833717818,
+              0.5881939309632993,
+              0.593243718690683,
+              0.5997491103729476,
+              0.5878899123883913
+            ],
+            "seed_std": 0.0072619694229957895,
+            "valid_seed_pairs": 5
+          },
+          "timing": {
+            "ci_95": [
+              0.9293163153871884,
+              9.463727715974786
+            ],
+            "complete_pairs": true,
+            "left_method": "Ours-Shuffled",
+            "planned_seed_pairs": 5,
+            "point_delta": 5.340036126911666,
+            "right_method": "Ours-Group",
+            "seed_deltas": [
+              0.8081473506114514,
+              -0.3833369712875099,
+              5.232101930594844,
+              14.046924169414343,
+              6.996344155225202
+            ],
+            "seed_std": 5.741513758626996,
+            "valid_seed_pairs": 5
+          }
+        },
+        "eval_arm": "A",
+        "eval_week": "2016-11-07",
+        "n_seeds": 5,
+        "region": "FENS",
+        "train_arm": "B"
+      }
+    ],
+    "method": "paired_basic_cluster",
+    "pooled": {
+      "group": {
+        "buildings_positive": 1,
+        "buildings_represented": 1,
+        "ci_95": [
+          0.0019564783608771764,
+          0.02490821987242448
+        ],
+        "folds_defined": 2,
+        "folds_positive": 2,
+        "folds_total": 2,
+        "leave_one_building_out": {
+          "without_FENS": null
+        },
+        "pooled_mean_delta": 0.012662925192819346,
+        "pooled_median_building_delta": 0.012662925192819346,
+        "pooled_median_fold_delta": 0.012662925192819346,
+        "valid_bootstrap_draws": 1000
+      },
+      "shape": {
+        "buildings_positive": 1,
+        "buildings_represented": 1,
+        "ci_95": [
+          0.5917169981574432,
+          0.6047811709606161
+        ],
+        "folds_defined": 2,
+        "folds_positive": 2,
+        "folds_total": 2,
+        "leave_one_building_out": {
+          "without_FENS": null
+        },
+        "pooled_mean_delta": 0.5964075932397795,
+        "pooled_median_building_delta": 0.5964075932397795,
+        "pooled_median_fold_delta": 0.5964075932397795,
+        "valid_bootstrap_draws": 1000
+      },
+      "timing": {
+        "buildings_positive": 1,
+        "buildings_represented": 1,
+        "ci_95": [
+          0.9371668491928897,
+          8.048369330921096
+        ],
+        "folds_defined": 2,
+        "folds_positive": 2,
+        "folds_total": 2,
+        "leave_one_building_out": {
+          "without_FENS": null
+        },
+        "pooled_mean_delta": 4.661176664440937,
+        "pooled_median_building_delta": 4.661176664440937,
+        "pooled_median_fold_delta": 4.661176664440937,
+        "valid_bootstrap_draws": 1000
+      }
+    },
+    "seed": 701
+  },
+  "decision": {
+    "all_eligible_pairs_complete": true,
+    "audits_passed": true,
+    "buildings_positive": 1,
+    "buildings_represented": 1,
+    "pooled_shape_ci_95": [
+      0.5917169981574432,
+      0.6047811709606161
+    ],
+    "pooled_shape_delta": 0.5964075932397795,
+    "reasons": [
+      "stage=m4 is not the locked M5 primary evaluation"
+    ],
+    "stage": "m4",
+    "verdict": "development_or_smoke_only",
+    "volume_safeguard_by_fold": [
+      {
+        "eval_arm": "B",
+        "eval_week": "2016-11-07",
+        "mean_ratio_device_minutes": 0.5405,
+        "mean_ratio_primary_window_count": 0.23,
+        "ok_device_minutes": true,
+        "ok_primary_window_count": false,
+        "passed": false,
+        "region": "FENS",
+        "train_arm": "A"
+      },
+      {
+        "eval_arm": "A",
+        "eval_week": "2016-11-07",
+        "mean_ratio_device_minutes": 0.5614,
+        "mean_ratio_primary_window_count": 0.232,
+        "ok_device_minutes": true,
+        "ok_primary_window_count": false,
+        "passed": false,
+        "region": "FENS",
+        "train_arm": "B"
+      }
+    ],
+    "volume_safeguard_passed": false
+  },
+  "eligibility": [
+    {
+      "density": 1.0,
+      "eligible": true,
+      "eval_arm": "B",
+      "eval_week": "2016-11-07",
+      "floor": 500,
+      "gate_skipped": false,
+      "observed_active_in_r_device_days": 8943,
+      "region": "FENS",
+      "sampling_seed": null,
+      "stage": "m4"
+    },
+    {
+      "density": 1.0,
+      "eligible": true,
+      "eval_arm": "A",
+      "eval_week": "2016-11-07",
+      "floor": 500,
+      "gate_skipped": false,
+      "observed_active_in_r_device_days": 8992,
+      "region": "FENS",
+      "sampling_seed": null,
+      "stage": "m4"
+    }
+  ],
+  "lock_name": null,
+  "lock_sha256": null,
+  "peak_rss_mb": 2814.16,
+  "planned_cells": 60,
+  "references": {
+    "FENS__A": {
+      "n_control_pairs": 6,
+      "summary": {
+        "dwell_w1:cafe": {
+          "d_real": null,
+          "expected_pairs": 6,
+          "incomplete_controls": true,
+          "pair_values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "valid_pairs": 0
+        },
+        "dwell_w1:circulation": {
+          "d_real": 0.42121074866971825,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.3611615045789597,
+            0.34591033808835475,
+            0.4626623279941287,
+            0.4662748488842657,
+            0.4208959763045921,
+            0.4215255210348444
+          ],
+          "valid_pairs": 6
+        },
+        "dwell_w1:classroom": {
+          "d_real": 0.17668507733165223,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.17094669757161784,
+            0.2893518173621043,
+            0.1824234570916866,
+            0.39609095885534157,
+            0.12543625304526795,
+            0.05653362219282865
+          ],
+          "valid_pairs": 6
+        },
+        "dwell_w1:library": {
+          "d_real": null,
+          "expected_pairs": 6,
+          "incomplete_controls": true,
+          "pair_values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "valid_pairs": 0
+        },
+        "dwell_w1:office": {
+          "d_real": null,
+          "expected_pairs": 6,
+          "incomplete_controls": true,
+          "pair_values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "valid_pairs": 0
+        },
+        "dwell_w1:residence": {
+          "d_real": null,
+          "expected_pairs": 6,
+          "incomplete_controls": true,
+          "pair_values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "valid_pairs": 0
+        },
+        "dwell_w1:unknown": {
+          "d_real": 0.23308874068063312,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.4627810290972967,
+            0.18944821117585386,
+            0.49417608991548956,
+            0.2767292701854124,
+            0.16546489539615794,
+            0.08653281085391484
+          ],
+          "valid_pairs": 6
+        },
+        "dwell_w1_overall": {
+          "d_real": 0.3346337845109659,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.4006413982953466,
+            0.29259352024926105,
+            0.4330650504532166,
+            0.3766740487726708,
+            0.15308525751375313,
+            0.07206983396698535
+          ],
+          "valid_pairs": 6
+        },
+        "group_lifetime_w1": {
+          "d_real": 1.431893466116763,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            1.787771788086713,
+            0.8581300183572919,
+            2.234422598556824,
+            1.9495282843091846,
+            1.0760151441468133,
+            0.4713935381865206
+          ],
+          "valid_pairs": 6
+        },
+        "group_shape_jsd": {
+          "d_real": 0.021610155823820476,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.021693881462553292,
+            0.026303251368982487,
+            0.01790584739999143,
+            0.020788225323625207,
+            0.02152643018508766,
+            0.027147188911270697
+          ],
+          "valid_pairs": 6
+        },
+        "group_shape_jsd_all_in_r": {
+          "d_real": 0.018411987295907477,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.015998773717928752,
+            0.020647290829231748,
+            0.01786478592881949,
+            0.010049895574696245,
+            0.01895918866299546,
+            0.027081371048957116
+          ],
+          "valid_pairs": 6
+        },
+        "group_shape_jsd_crossing": {
+          "d_real": 0.047271651778230145,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.04498163456300947,
+            0.05604790219456947,
+            0.04051024982334486,
+            0.054241379842468795,
+            0.049561668993450825,
+            0.0437769492936682
+          ],
+          "valid_pairs": 6
+        },
+        "group_size_w1": {
+          "d_real": 0.028542680229986794,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.020149253731343242,
+            0.041004906617786885,
+            0.019603264862471274,
+            0.032799646174259234,
+            0.0367054049382774,
+            0.024285714285714355
+          ],
+          "valid_pairs": 6
+        },
+        "occupancy_w1_overall": {
+          "d_real": 27.14061787113625,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            45.352477372942076,
+            30.19339341585702,
+            39.77336915415526,
+            24.08784232641548,
+            14.38012817794896,
+            15.684307172995037
+          ],
+          "valid_pairs": 6
+        },
+        "occupancy_w1_weekday": {
+          "d_real": 25.793458835271355,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            42.85080023142059,
+            26.727924034579225,
+            39.73658999104996,
+            24.858993635963486,
+            12.437236387375702,
+            11.579920278591375
+          ],
+          "valid_pairs": 6
+        },
+        "occupancy_w1_weekend": {
+          "d_real": 79.12908408677023,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            52.86185167025619,
+            126.87499679009488,
+            58.60662974054382,
+            40.529112993974415,
+            99.65153843299666,
+            136.5608172714015
+          ],
+          "valid_pairs": 6
+        },
+        "od_type_distance": {
+          "d_real": 0.07610933449428772,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.0816868269433803,
+            0.0677206120279203,
+            0.07053184204519516,
+            0.06779941523693937,
+            0.12805947222745517,
+            0.11947516839321459
+          ],
+          "valid_pairs": 6
+        },
+        "primary_shape_jsd": {
+          "d_real": 0.012848447491852277,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.010050131814865675,
+            0.011065449676434405,
+            0.014328506041692913,
+            0.014679703667956399,
+            0.01254369905781705,
+            0.013153195925887505
+          ],
+          "valid_pairs": 6
+        },
+        "primary_shape_jsd:cafe": {
+          "d_real": null,
+          "expected_pairs": 6,
+          "incomplete_controls": true,
+          "pair_values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "valid_pairs": 0
+        },
+        "primary_shape_jsd:circulation": {
+          "d_real": 0.018987830760733026,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.015027626198910111,
+            0.01735892134057698,
+            0.019263683427683018,
+            0.022183390704171205,
+            0.018711978093783034,
+            0.019744200439348224
+          ],
+          "valid_pairs": 6
+        },
+        "primary_shape_jsd:classroom": {
+          "d_real": 0.019548901358188424,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.017810160112250683,
+            0.01873351396197658,
+            0.02036428875440027,
+            0.0211697384241521,
+            0.01857611600632434,
+            0.02046964381660551
+          ],
+          "valid_pairs": 6
+        },
+        "primary_shape_jsd:library": {
+          "d_real": null,
+          "expected_pairs": 6,
+          "incomplete_controls": true,
+          "pair_values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "valid_pairs": 0
+        },
+        "primary_shape_jsd:office": {
+          "d_real": null,
+          "expected_pairs": 6,
+          "incomplete_controls": true,
+          "pair_values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "valid_pairs": 0
+        },
+        "primary_shape_jsd:residence": {
+          "d_real": null,
+          "expected_pairs": 6,
+          "incomplete_controls": true,
+          "pair_values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "valid_pairs": 0
+        },
+        "primary_shape_jsd:unknown": {
+          "d_real": 0.01580099791429178,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.013679834057070624,
+            0.015303701774736583,
+            0.0165662645644768,
+            0.016869864070789557,
+            0.016263826220224598,
+            0.01533816960835896
+          ],
+          "valid_pairs": 6
+        },
+        "primary_shape_jsd_all_in_r": {
+          "d_real": 0.004597892442676105,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.004344014253480726,
+            0.003342068973490749,
+            0.0058407527064102596,
+            0.0038783065851973105,
+            0.004851770631871484,
+            0.004936065259557957
+          ],
+          "valid_pairs": 6
+        },
+        "primary_shape_jsd_crossing": {
+          "d_real": 0.016581207343396798,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.013238299938341901,
+            0.014807290556400484,
+            0.018155378281800173,
+            0.019185999371588127,
+            0.016528258371626952,
+            0.016634156315166647
+          ],
+          "valid_pairs": 6
+        },
+        "timing_sliced_w1": {
+          "d_real": 7.757766692707874,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            7.702535477820379,
+            6.504854338884369,
+            7.366598337496936,
+            7.81299790759537,
+            9.065617670922816,
+            11.156313205820322
+          ],
+          "valid_pairs": 6
+        }
+      }
+    },
+    "FENS__B": {
+      "n_control_pairs": 6,
+      "summary": {
+        "dwell_w1:cafe": {
+          "d_real": null,
+          "expected_pairs": 6,
+          "incomplete_controls": true,
+          "pair_values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "valid_pairs": 0
+        },
+        "dwell_w1:circulation": {
+          "d_real": 0.42121074866971825,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.3611615045789597,
+            0.34591033808835475,
+            0.4626623279941287,
+            0.4662748488842657,
+            0.4208959763045921,
+            0.4215255210348444
+          ],
+          "valid_pairs": 6
+        },
+        "dwell_w1:classroom": {
+          "d_real": 0.17668507733165223,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.17094669757161784,
+            0.2893518173621043,
+            0.1824234570916866,
+            0.39609095885534157,
+            0.12543625304526795,
+            0.05653362219282865
+          ],
+          "valid_pairs": 6
+        },
+        "dwell_w1:library": {
+          "d_real": null,
+          "expected_pairs": 6,
+          "incomplete_controls": true,
+          "pair_values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "valid_pairs": 0
+        },
+        "dwell_w1:office": {
+          "d_real": null,
+          "expected_pairs": 6,
+          "incomplete_controls": true,
+          "pair_values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "valid_pairs": 0
+        },
+        "dwell_w1:residence": {
+          "d_real": null,
+          "expected_pairs": 6,
+          "incomplete_controls": true,
+          "pair_values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "valid_pairs": 0
+        },
+        "dwell_w1:unknown": {
+          "d_real": 0.23308874068063312,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.4627810290972967,
+            0.18944821117585386,
+            0.49417608991548956,
+            0.2767292701854124,
+            0.16546489539615794,
+            0.08653281085391484
+          ],
+          "valid_pairs": 6
+        },
+        "dwell_w1_overall": {
+          "d_real": 0.3346337845109659,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.4006413982953466,
+            0.29259352024926105,
+            0.4330650504532166,
+            0.3766740487726708,
+            0.15308525751375313,
+            0.07206983396698535
+          ],
+          "valid_pairs": 6
+        },
+        "group_lifetime_w1": {
+          "d_real": 1.431893466116763,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            1.787771788086713,
+            0.8581300183572919,
+            2.234422598556824,
+            1.9495282843091846,
+            1.0760151441468133,
+            0.4713935381865206
+          ],
+          "valid_pairs": 6
+        },
+        "group_shape_jsd": {
+          "d_real": 0.023526568819283,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.022926984862926564,
+            0.026298389117845246,
+            0.019021135769594803,
+            0.022410906463297485,
+            0.02412615277563944,
+            0.02592137949999382
+          ],
+          "valid_pairs": 6
+        },
+        "group_shape_jsd_all_in_r": {
+          "d_real": 0.018827938833742043,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.016712397065613668,
+            0.018176936221952242,
+            0.01988221049456864,
+            0.012830392254152547,
+            0.019478941445531844,
+            0.024563603404126444
+          ],
+          "valid_pairs": 6
+        },
+        "group_shape_jsd_crossing": {
+          "d_real": 0.0489856522299021,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.046918543074736335,
+            0.055573620921349945,
+            0.039376341976102625,
+            0.05327356848521741,
+            0.05105276138506787,
+            0.04587166180261525
+          ],
+          "valid_pairs": 6
+        },
+        "group_size_w1": {
+          "d_real": 0.028542680229986794,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.020149253731343242,
+            0.041004906617786885,
+            0.019603264862471274,
+            0.032799646174259234,
+            0.0367054049382774,
+            0.024285714285714355
+          ],
+          "valid_pairs": 6
+        },
+        "occupancy_w1_overall": {
+          "d_real": 27.14061787113625,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            45.352477372942076,
+            30.19339341585702,
+            39.77336915415526,
+            24.08784232641548,
+            14.38012817794896,
+            15.684307172995037
+          ],
+          "valid_pairs": 6
+        },
+        "occupancy_w1_weekday": {
+          "d_real": 25.793458835271355,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            42.85080023142059,
+            26.727924034579225,
+            39.73658999104996,
+            24.858993635963486,
+            12.437236387375702,
+            11.579920278591375
+          ],
+          "valid_pairs": 6
+        },
+        "occupancy_w1_weekend": {
+          "d_real": 79.12908408677023,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            52.86185167025619,
+            126.87499679009488,
+            58.60662974054382,
+            40.529112993974415,
+            99.65153843299666,
+            136.5608172714015
+          ],
+          "valid_pairs": 6
+        },
+        "od_type_distance": {
+          "d_real": 0.07610933449428772,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.0816868269433803,
+            0.0677206120279203,
+            0.07053184204519516,
+            0.06779941523693937,
+            0.12805947222745517,
+            0.11947516839321459
+          ],
+          "valid_pairs": 6
+        },
+        "primary_shape_jsd": {
+          "d_real": 0.01280494362895309,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.009980552551788983,
+            0.010973442943273038,
+            0.014281566017531664,
+            0.014622930709882184,
+            0.012519297313635006,
+            0.013090589944271175
+          ],
+          "valid_pairs": 6
+        },
+        "primary_shape_jsd:cafe": {
+          "d_real": null,
+          "expected_pairs": 6,
+          "incomplete_controls": true,
+          "pair_values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "valid_pairs": 0
+        },
+        "primary_shape_jsd:circulation": {
+          "d_real": 0.01903929107556155,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.015101478114444386,
+            0.017364628274863084,
+            0.019299138778686997,
+            0.022122976449525853,
+            0.018779443372436103,
+            0.019682712900891186
+          ],
+          "valid_pairs": 6
+        },
+        "primary_shape_jsd:classroom": {
+          "d_real": 0.019403290774966577,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.01766041323690605,
+            0.01850683540498774,
+            0.020298146888399524,
+            0.021176755199463316,
+            0.01850843466153363,
+            0.020437581785467333
+          ],
+          "valid_pairs": 6
+        },
+        "primary_shape_jsd:library": {
+          "d_real": null,
+          "expected_pairs": 6,
+          "incomplete_controls": true,
+          "pair_values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "valid_pairs": 0
+        },
+        "primary_shape_jsd:office": {
+          "d_real": null,
+          "expected_pairs": 6,
+          "incomplete_controls": true,
+          "pair_values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "valid_pairs": 0
+        },
+        "primary_shape_jsd:residence": {
+          "d_real": null,
+          "expected_pairs": 6,
+          "incomplete_controls": true,
+          "pair_values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "valid_pairs": 0
+        },
+        "primary_shape_jsd:unknown": {
+          "d_real": 0.01571572437435588,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.013538468311717922,
+            0.015181523032049997,
+            0.016445594685725762,
+            0.016682309788589554,
+            0.016153493776100758,
+            0.015277954972610999
+          ],
+          "valid_pairs": 6
+        },
+        "primary_shape_jsd_all_in_r": {
+          "d_real": 0.0045980115773415365,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.004344126809981582,
+            0.0033421555688763517,
+            0.00584090404446973,
+            0.0038784070748810583,
+            0.004851896344701492,
+            0.004936193156521741
+          ],
+          "valid_pairs": 6
+        },
+        "primary_shape_jsd_crossing": {
+          "d_real": 0.01652146206755876,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            0.013141522817566609,
+            0.014681241429865849,
+            0.018091924961364983,
+            0.01911006630063068,
+            0.016494227659276463,
+            0.01654869647584106
+          ],
+          "valid_pairs": 6
+        },
+        "timing_sliced_w1": {
+          "d_real": 7.757766692707874,
+          "expected_pairs": 6,
+          "incomplete_controls": false,
+          "pair_values": [
+            7.702535477820379,
+            6.504854338884369,
+            7.366598337496936,
+            7.81299790759537,
+            9.065617670922816,
+            11.156313205820322
+          ],
+          "valid_pairs": 6
+        }
+      }
+    }
+  },
+  "schema_version": 1,
+  "stage": "m4",
+  "timings": {
+    "mean_cell_s": 61.147,
+    "predict_total_s": 609.688,
+    "score_total_s": 37.298
+  }
+}

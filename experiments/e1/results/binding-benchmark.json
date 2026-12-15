@@ -1,0 +1,303 @@
+{
+  "planted_cases": [
+    {
+      "bank_diagnostics": {
+        "phase_a_banks": 6,
+        "phase_a_mean_size": 1.0,
+        "phase_a_mean_unique_buildings": 1.0,
+        "phase_b_banks": 1,
+        "phase_b_mean_size": 1.0
+      },
+      "case": "planted_24",
+      "copies": 1,
+      "elapsed_s": 0.0472,
+      "envelope_travel_violations": 0,
+      "incorrect_colocation": 0,
+      "memberships": {
+        "bound_events": 6,
+        "bound_roles": 12,
+        "offered_events": 6,
+        "requested_roles": 12,
+        "unserved_events": 0,
+        "unserved_roles": 0
+      },
+      "overflow_person_bins": 0,
+      "peak_rss_mb": 67.2,
+      "phase_a_mip_gap": 0.0,
+      "phase_a_status": "optimal",
+      "phase_b_mip_gap": 0.0,
+      "phase_b_status": "optimal",
+      "planted_visit_recovery": 1.0,
+      "point_clock_travel_violations": 48,
+      "population": 24,
+      "status": "completed",
+      "timings": {
+        "candidate_gen_s": 0.0035,
+        "repair_s": 0.0,
+        "solve_phase_a_s": 0.0029,
+        "solve_phase_b_s": 0.0017,
+        "verify_s": 0.0002
+      },
+      "width": 50
+    },
+    {
+      "bank_diagnostics": {
+        "phase_a_banks": 24,
+        "phase_a_mean_size": 4.0,
+        "phase_a_mean_unique_buildings": 2.0,
+        "phase_b_banks": 1,
+        "phase_b_mean_size": 4.0
+      },
+      "case": "planted_96",
+      "copies": 2,
+      "elapsed_s": 0.0562,
+      "envelope_travel_violations": 0,
+      "incorrect_colocation": 0,
+      "memberships": {
+        "bound_events": 24,
+        "bound_roles": 48,
+        "offered_events": 24,
+        "requested_roles": 48,
+        "unserved_events": 0,
+        "unserved_roles": 0
+      },
+      "overflow_person_bins": 0,
+      "peak_rss_mb": 69.22,
+      "phase_a_mip_gap": 0.0,
+      "phase_a_status": "optimal",
+      "phase_b_mip_gap": 0.0,
+      "phase_b_status": "optimal",
+      "planted_visit_recovery": 1.0,
+      "point_clock_travel_violations": 192,
+      "population": 96,
+      "status": "completed",
+      "timings": {
+        "candidate_gen_s": 0.0103,
+        "repair_s": 0.0,
+        "solve_phase_a_s": 0.0028,
+        "solve_phase_b_s": 0.0016,
+        "verify_s": 0.0006
+      },
+      "width": 50
+    },
+    {
+      "bank_diagnostics": {
+        "phase_a_banks": 96,
+        "phase_a_mean_size": 16.0,
+        "phase_a_mean_unique_buildings": 4.0,
+        "phase_b_banks": 1,
+        "phase_b_mean_size": 16.0
+      },
+      "case": "planted_384",
+      "copies": 4,
+      "elapsed_s": 0.1802,
+      "envelope_travel_violations": 0,
+      "incorrect_colocation": 0,
+      "memberships": {
+        "bound_events": 96,
+        "bound_roles": 192,
+        "offered_events": 96,
+        "requested_roles": 192,
+        "unserved_events": 0,
+        "unserved_roles": 0
+      },
+      "overflow_person_bins": 0,
+      "peak_rss_mb": 78.32,
+      "phase_a_mip_gap": 0.0,
+      "phase_a_status": "optimal",
+      "phase_b_mip_gap": 0.0,
+      "phase_b_status": "optimal",
+      "planted_visit_recovery": 1.0,
+      "point_clock_travel_violations": 768,
+      "population": 384,
+      "status": "completed",
+      "timings": {
+        "candidate_gen_s": 0.0818,
+        "repair_s": 0.0,
+        "solve_phase_a_s": 0.0192,
+        "solve_phase_b_s": 0.0019,
+        "verify_s": 0.003
+      },
+      "width": 50
+    },
+    {
+      "bank_diagnostics": {
+        "phase_a_banks": 187,
+        "phase_a_mean_size": 1.0,
+        "phase_a_mean_unique_buildings": 1.0,
+        "phase_b_banks": 1,
+        "phase_b_mean_size": 1.0
+      },
+      "case": "planted_750",
+      "copies": 5,
+      "elapsed_s": 0.1769,
+      "envelope_travel_violations": 0,
+      "incorrect_colocation": 0,
+      "memberships": {
+        "bound_events": 187,
+        "bound_roles": 374,
+        "offered_events": 187,
+        "requested_roles": 374,
+        "unserved_events": 0,
+        "unserved_roles": 0
+      },
+      "overflow_person_bins": 0,
+      "peak_rss_mb": 78.32,
+      "phase_a_mip_gap": 0.0,
+      "phase_a_status": "optimal",
+      "phase_b_mip_gap": 0.0,
+      "phase_b_status": "optimal",
+      "planted_visit_recovery": 1.0,
+      "point_clock_travel_violations": 1500,
+      "population": 750,
+      "status": "completed",
+      "timings": {
+        "candidate_gen_s": 0.0835,
+        "repair_s": 0.0,
+        "solve_phase_a_s": 0.0034,
+        "solve_phase_b_s": 0.0012,
+        "verify_s": 0.0049
+      },
+      "width": 50
+    },
+    {
+      "bank_diagnostics": {
+        "phase_a_banks": 750,
+        "phase_a_mean_size": 50.0,
+        "phase_a_mean_unique_buildings": 10.0,
+        "phase_b_banks": 1,
+        "phase_b_mean_size": 50.0
+      },
+      "case": "planted_3000",
+      "copies": 10,
+      "elapsed_s": 3.0789,
+      "envelope_travel_violations": 0,
+      "incorrect_colocation": 0,
+      "memberships": {
+        "bound_events": 750,
+        "bound_roles": 1500,
+        "offered_events": 750,
+        "requested_roles": 1500,
+        "unserved_events": 0,
+        "unserved_roles": 0
+      },
+      "overflow_person_bins": 0,
+      "peak_rss_mb": 291.19,
+      "phase_a_mip_gap": 0.0,
+      "phase_a_status": "optimal",
+      "phase_b_mip_gap": 0.0,
+      "phase_b_status": "optimal",
+      "planted_visit_recovery": 1.0,
+      "point_clock_travel_violations": 6000,
+      "population": 3000,
+      "status": "completed",
+      "timings": {
+        "candidate_gen_s": 1.9715,
+        "repair_s": 0.0,
+        "solve_phase_a_s": 0.645,
+        "solve_phase_b_s": 0.0033,
+        "verify_s": 0.0324
+      },
+      "width": 50
+    }
+  ],
+  "real_source_day_cases": [
+    {
+      "bank_diagnostics": {
+        "phase_a_banks": 243,
+        "phase_a_mean_size": 28.85,
+        "phase_a_mean_unique_buildings": 7.36,
+        "phase_b_banks": 779,
+        "phase_b_mean_size": 35.59
+      },
+      "case": "real_masked_FENS_A_d25",
+      "day": 1,
+      "density": 0.25,
+      "elapsed_s": 2.8732,
+      "envelope_travel_violations": 0,
+      "incorrect_colocation": 0,
+      "m1_fixed_group_excess_device_min": 494.0,
+      "m1_pack_unserved_events_week": 0,
+      "memberships": {
+        "bound_events": 243,
+        "bound_roles": 550,
+        "offered_events": 243,
+        "requested_roles": 550,
+        "unserved_events": 0,
+        "unserved_roles": 0
+      },
+      "offered_agents_on_day": 718,
+      "overflow_person_bins": 129,
+      "peak_rss_mb": 429.32,
+      "phase_a_lazy_cuts": 0,
+      "phase_a_mip_gap": 4.66556150821876e-08,
+      "phase_a_status": "optimal",
+      "phase_b_mip_gap": null,
+      "phase_b_status": "cg_lp_integer",
+      "point_clock_travel_violations": 3282,
+      "region": "FENS",
+      "repeated_group_participants": 122,
+      "status": "completed",
+      "stranded_fragments": 0,
+      "timings": {
+        "candidate_gen_s": 1.0973,
+        "repair_s": 0.0,
+        "solve_phase_a_s": 0.102,
+        "solve_phase_b_s": 0.1864,
+        "verify_s": 0.0304
+      },
+      "train_arm": "A",
+      "width": 50
+    },
+    {
+      "bank_diagnostics": {
+        "phase_a_banks": 1087,
+        "phase_a_mean_size": 29.65,
+        "phase_a_mean_unique_buildings": 6.64,
+        "phase_b_banks": 2853,
+        "phase_b_mean_size": 34.24
+      },
+      "case": "real_masked_FENS_A_d100",
+      "day": 1,
+      "density": 1.0,
+      "elapsed_s": 15.569,
+      "envelope_travel_violations": 0,
+      "incorrect_colocation": 0,
+      "m1_fixed_group_excess_device_min": 69.81,
+      "m1_pack_unserved_events_week": 0,
+      "memberships": {
+        "bound_events": 1087,
+        "bound_roles": 2496,
+        "offered_events": 1087,
+        "requested_roles": 2496,
+        "unserved_events": 0,
+        "unserved_roles": 0
+      },
+      "offered_agents_on_day": 3014,
+      "overflow_person_bins": 1144,
+      "peak_rss_mb": 1400.8,
+      "phase_a_lazy_cuts": 0,
+      "phase_a_mip_gap": 0.0,
+      "phase_a_status": "optimal",
+      "phase_b_mip_gap": null,
+      "phase_b_status": "cg_lp_rounded_polished",
+      "point_clock_travel_violations": 14689,
+      "region": "FENS",
+      "repeated_group_participants": 608,
+      "status": "completed",
+      "stranded_fragments": 0,
+      "timings": {
+        "candidate_gen_s": 4.6724,
+        "repair_s": 0.0,
+        "solve_phase_a_s": 0.4909,
+        "solve_phase_b_s": 5.5431,
+        "verify_s": 0.1176
+      },
+      "train_arm": "A",
+      "width": 50
+    }
+  ],
+  "schema_version": 1,
+  "suite": "binding",
+  "width": 50
+}

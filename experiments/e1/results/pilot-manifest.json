@@ -1,0 +1,11 @@
+{
+  "config_sha256": "ca9d83983d7a71394af9859025401938b833702eb2c7e75b7e3c7d4a0a5bb178",
+  "decisions_md": "decisions.md",
+  "decisions_sha256": "85219e7bec283ad009fd52f308b5ef9ac06c1404178c9140639e49eeb69dd046",
+  "m4_planned_cells": 60,
+  "preflight_verified_staged": 12,
+  "prepared_utc": "2026-12-13T21:45:55.215838+00:00",
+  "schema_version": 1,
+  "smoke_planned_cells": 12,
+  "stage": "m4"
+}
