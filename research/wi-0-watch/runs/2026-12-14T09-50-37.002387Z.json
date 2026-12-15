@@ -1,0 +1,525 @@
+{
+  "time_utc": "2026-12-14T09:50:37.002387+00:00",
+  "new_candidate_count": 13,
+  "queries": [
+    {
+      "name": "arXiv campus sensing",
+      "query": "(cat:cs.GR OR cat:cs.LG OR cat:cs.SI OR cat:cs.CY) AND all:crowd AND (all:\"Wi-Fi\" OR all:WiFi OR all:campus)",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 0,
+      "inspected": 0,
+      "candidate_matches": 0,
+      "query_cap_reached": false
+    },
+    {
+      "name": "Crossref campus sensing",
+      "query": "crowd WiFi campus mobility",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 869,
+      "inspected": 100,
+      "candidate_matches": 1,
+      "query_cap_reached": true
+    },
+    {
+      "name": "arXiv mobility transfer",
+      "query": "(cat:cs.GR OR cat:cs.LG OR cat:cs.SI OR cat:cs.CY) AND all:mobility AND (all:indoor OR all:campus) AND (all:\"transfer\" OR all:\"zero-shot\")",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 0,
+      "inspected": 0,
+      "candidate_matches": 0,
+      "query_cap_reached": false
+    },
+    {
+      "name": "Crossref mobility transfer",
+      "query": "indoor campus mobility transfer",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 2654,
+      "inspected": 100,
+      "candidate_matches": 0,
+      "query_cap_reached": true
+    },
+    {
+      "name": "arXiv crowd retargeting",
+      "query": "(cat:cs.GR OR cat:cs.LG OR cat:cs.SI OR cat:cs.CY) AND all:crowd AND (all:\"retargeting\" OR all:\"retarget\" OR all:\"re-targeting\")",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 0,
+      "inspected": 0,
+      "candidate_matches": 0,
+      "query_cap_reached": false
+    },
+    {
+      "name": "Crossref crowd retargeting",
+      "query": "crowd retargeting",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 56,
+      "inspected": 56,
+      "candidate_matches": 1,
+      "query_cap_reached": false
+    },
+    {
+      "name": "arXiv authors Nomad",
+      "query": "au:\"Yidi Wang\" OR au:\"Yunhe Zhang\" OR au:\"Bangchao Deng\" OR au:\"Dingqi Yang\" OR au:\"Pengyang Wang\"",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 0,
+      "inspected": 0,
+      "candidate_matches": 0,
+      "query_cap_reached": false
+    },
+    {
+      "name": "arXiv authors CrowdMirage",
+      "query": "au:\"Chunhua Chen\" OR au:\"Yuxin Yang\" OR au:\"Hao Yuan\" OR au:\"Longbiao Chen\" OR au:\"Leye Wang\" OR au:\"Bingqing Qu\" OR au:\"Dingqi Yang\"",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 1,
+      "inspected": 1,
+      "candidate_matches": 1,
+      "query_cap_reached": false
+    },
+    {
+      "name": "arXiv authors Gen-C",
+      "query": "au:\"Andreas Panayiotou\" OR au:\"Panayiotis Charalambous\" OR au:\"Ioannis Karamouzas\"",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 0,
+      "inspected": 0,
+      "candidate_matches": 0,
+      "query_cap_reached": false
+    },
+    {
+      "name": "Crossref author Andreas Panayiotou",
+      "query": "Andreas Panayiotou",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 1031,
+      "inspected": 100,
+      "candidate_matches": 0,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Bangchao Deng",
+      "query": "Bangchao Deng",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 1419,
+      "inspected": 100,
+      "candidate_matches": 0,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Bingqing Qu",
+      "query": "Bingqing Qu",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 577,
+      "inspected": 100,
+      "candidate_matches": 0,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Chunhua Chen",
+      "query": "Chunhua Chen",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 12744,
+      "inspected": 100,
+      "candidate_matches": 0,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Dingqi Yang",
+      "query": "Dingqi Yang",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 10625,
+      "inspected": 100,
+      "candidate_matches": 0,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Hao Yuan",
+      "query": "Hao Yuan",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 5349,
+      "inspected": 100,
+      "candidate_matches": 5,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Ioannis Karamouzas",
+      "query": "Ioannis Karamouzas",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 298,
+      "inspected": 100,
+      "candidate_matches": 0,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Leye Wang",
+      "query": "Leye Wang",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 19707,
+      "inspected": 100,
+      "candidate_matches": 0,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Longbiao Chen",
+      "query": "Longbiao Chen",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 12693,
+      "inspected": 100,
+      "candidate_matches": 1,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Panayiotis Charalambous",
+      "query": "Panayiotis Charalambous",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 24,
+      "inspected": 24,
+      "candidate_matches": 0,
+      "query_cap_reached": false
+    },
+    {
+      "name": "Crossref author Pengyang Wang",
+      "query": "Pengyang Wang",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 19710,
+      "inspected": 100,
+      "candidate_matches": 6,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Yidi Wang",
+      "query": "Yidi Wang",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 19716,
+      "inspected": 100,
+      "candidate_matches": 8,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Yunhe Zhang",
+      "query": "Yunhe Zhang",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 17491,
+      "inspected": 100,
+      "candidate_matches": 3,
+      "query_cap_reached": true
+    },
+    {
+      "name": "Crossref author Yuxin Yang",
+      "query": "Yuxin Yang",
+      "since": "2026-12-03",
+      "until": "2026-12-14",
+      "status": "ok",
+      "available": 10887,
+      "inspected": 100,
+      "candidate_matches": 10,
+      "query_cap_reached": true
+    }
+  ],
+  "new_candidates": [
+    {
+      "title": "Accurate Small-Signal Modeling of Digitally Controlled Buck Converters with ADC-PWM Synchronization",
+      "authors": [
+        "Hang Zhou",
+        "Yuxin Yang",
+        "Branislav Hredzak",
+        "John Fletcher"
+      ],
+      "published": "2026",
+      "links": [
+        "https://doi.org/10.1109/jestpe.2026.3762218"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yuxin Yang"
+      ]
+    },
+    {
+      "title": "Assessing the Impacts of Climate Change on the Potential Distribution of Diospyros cathayensis Using an Optimized MaxEnt Model",
+      "authors": [
+        "Meng Zou",
+        "Guanpeng Ma",
+        "Runan Zhao",
+        "Xiaojie Liang",
+        "Handi Yang",
+        "Yuxin Yang",
+        "Jiali Zhang",
+        "Yixu Wang",
+        "Daofeng Liu",
+        "Shunzhao Sui"
+      ],
+      "published": "2026-12-10",
+      "links": [
+        "https://doi.org/10.3390/horticulturae12121546"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yuxin Yang"
+      ]
+    },
+    {
+      "title": "Biomass-Derived Porous Carbon via Pyrolysis of Chinese\nHerbal Residues for Near-Infrared-Triggered Photothermal Antibacterial\nTherapy",
+      "authors": [
+        "Siqi Wang",
+        "Hongjun Chen",
+        "Yuxin Yang",
+        "Xiu He",
+        "Chenyu Wang",
+        "Jiaxin Li",
+        "Jingjing Fu",
+        "Jun Liu",
+        "Huang Zhou"
+      ],
+      "published": "2026-12-11",
+      "links": [
+        "https://doi.org/10.1021/acsapm.6c03798"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yuxin Yang"
+      ]
+    },
+    {
+      "title": "Carrier-Mediated Room-Temperature Ferromagnetism and Optical Modulation in Sm-Al Co-Doped ZnO Nanorods",
+      "authors": [
+        "Yanfang Zhao",
+        "Jingchao Huang",
+        "Ping Zhou",
+        "Hao Yuan",
+        "Yuanbin Xiao",
+        "Mingming Ji",
+        "Wei Ding",
+        "Yuhang Liu"
+      ],
+      "published": "2026-12",
+      "links": [
+        "https://doi.org/10.1016/j.ceramint.2026.155961"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Hao Yuan"
+      ]
+    },
+    {
+      "title": "CrowdTwin: A Campus Crowd Digital Twin with Simulation-isolated What-If Testing and AI-guided Actuation",
+      "authors": [
+        "Likhith Kanigolla",
+        "Lokabhiram Chintada"
+      ],
+      "published": "2026",
+      "links": [
+        "https://doi.org/10.2139/ssrn.7774258"
+      ],
+      "matched_topics": [
+        "campus sensing"
+      ],
+      "watched_authors": []
+    },
+    {
+      "title": "Engineering a Fe3O4/PVDF interface for hydrodynamic-stress-induced piezocatalytic degradation of organic contaminants",
+      "authors": [
+        "Rongshen Luo",
+        "Ziwei Yang",
+        "Hao Yuan",
+        "Xiang Pi",
+        "Jinxiang Zhao",
+        "Ming Tang",
+        "Shiyang Li"
+      ],
+      "published": "2027-3",
+      "links": [
+        "https://doi.org/10.1016/j.mseb.2026.120067"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Hao Yuan"
+      ]
+    },
+    {
+      "title": "GaN-based optoelectronic synapses",
+      "authors": [
+        "Jianya Zhang",
+        "Jiamin Li",
+        "Mingmin Zhong",
+        "Qiyu Xu",
+        "Yibin Wang",
+        "Haoran Li",
+        "Yuxin Yang",
+        "Yukun Zhao"
+      ],
+      "published": "2026-11-1",
+      "links": [
+        "https://doi.org/10.1088/1674-4926/26020020"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yuxin Yang"
+      ]
+    },
+    {
+      "title": "Improving Hydrogen\nYields and Simplified Reduction\nBehavior in the Chemical Looping Production of Hydrogen Using MgFe2O4",
+      "authors": [
+        "Yusan Turap",
+        "Zhe Zhang",
+        "Wei Li",
+        "Yidi Wang",
+        "Yalkunjan Tursun",
+        "Mei Zhong",
+        "Zhenghua Dai",
+        "Wei Wang"
+      ],
+      "published": "2026-12-11",
+      "links": [
+        "https://doi.org/10.1021/acs.iecr.6c04500"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yidi Wang"
+      ]
+    },
+    {
+      "title": "lncRNA MSTRG.81401 Knockdown Attenuates P2X4/P2X7 Expression and Pyroptosis-Associated, Apoptotic, and ZBP1 Changes in Primary Hippocampal Astrocytes Under Substance P, Corticosterone, and High Glucose",
+      "authors": [
+        "Shanshan Tang",
+        "Si Peng",
+        "Yeqing Liu",
+        "Yuxin Yang",
+        "Jian Liu",
+        "Rongrong Xu",
+        "Wei Xiong",
+        "Yun Gao"
+      ],
+      "published": "2026-12-9",
+      "links": [
+        "https://doi.org/10.3390/brainsci16121367"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yuxin Yang"
+      ]
+    },
+    {
+      "title": "NLRP3 inflammasome activation",
+      "authors": [
+        "Haiyan He",
+        "Wenxuan Zhang",
+        "Wenwei Gao",
+        "Maiyan Hai",
+        "Yuxin Yang",
+        "Wei Zhang",
+        "Li Wang",
+        "Qiaofeng Wan"
+      ],
+      "published": "2027-2",
+      "links": [
+        "https://doi.org/10.1016/j.cyto.2026.157246"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yuxin Yang"
+      ]
+    },
+    {
+      "title": "Quasi-zero-stiffness-compensated bidirectional galloping piezoelectric energy harvester for low-speed wind energy harvesting",
+      "authors": [
+        "Cong Wang",
+        "Patrick Chi-Kwong Luk",
+        "Hao Yuan",
+        "Wan Sun",
+        "Fayu Guo",
+        "Shangwen He",
+        "Zhaorui Yang"
+      ],
+      "published": "2027-1",
+      "links": [
+        "https://doi.org/10.1016/j.renene.2026.126803"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Hao Yuan"
+      ]
+    },
+    {
+      "title": "Rhizodeposition promotes short-term soil carbon turnover but not accumulation under low root biomass conditions",
+      "authors": [
+        "Yidi Wang",
+        "Qinglin Yin",
+        "Jiaxin Yang",
+        "Wei Wang",
+        "Yuwen Zhao",
+        "Yi Jia",
+        "Yangjianing Li",
+        "Yong Jiang",
+        "Xingguo Han",
+        "Jing Wang"
+      ],
+      "published": "2027-1",
+      "links": [
+        "https://doi.org/10.1016/j.geoderma.2026.118163"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yidi Wang"
+      ]
+    },
+    {
+      "title": "The skin virome in inflammatory skin diseases: microbiome interactions, host immune responses, and therapeutic perspectives",
+      "authors": [
+        "Yuxin Yang",
+        "Zuling Ren",
+        "Huizhu Hu",
+        "Hui Xu",
+        "Yumei Li",
+        "Wen Zhang"
+      ],
+      "published": "2026-12-11",
+      "links": [
+        "https://doi.org/10.3389/fmicb.2026.1975109"
+      ],
+      "matched_topics": [],
+      "watched_authors": [
+        "Yuxin Yang"
+      ]
+    }
+  ]
+}

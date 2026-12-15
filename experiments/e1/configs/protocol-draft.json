@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "experiment": "E1",
+  "state": "planning_draft",
+  "locked": false,
+  "base_revision": "84a5252",
+  "scope": "Sabanci 2016, leave one building out, device-disjoint, exploratory",
+  "calendar": {
+    "train_weeks": [
+      "2016-10-17",
+      "2016-10-24",
+      "2016-10-31"
+    ],
+    "development_weeks": [
+      "2016-11-07"
+    ],
+    "evaluation_weeks": [
+      "2016-11-14",
+      "2016-11-21"
+    ],
+    "time_basis": "corrected local Monday",
+    "session_cap_hours": 24
+  },
+  "directions": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "A"
+    ]
+  ],
+  "methods": [
+    "B1",
+    "B2",
+    "B4",
+    "Ours-Individual",
+    "Ours-Group",
+    "Ours-Shuffled"
+  ],
+  "stages": {
+    "smoke": {
+      "regions": [
+        "FENS"
+      ],
+      "calendar": "development_weeks",
+      "density": 0.25,
+      "seeds": [
+        17
+      ],
+      "expected_rows": 12
+    },
+    "m4": {
+      "regions": [
+        "FENS"
+      ],
+      "calendar": "development_weeks",
+      "density": 1,
+      "seeds": [
+        17,
+        43,
+        73,
+        101,
+        137
+      ],
+      "expected_rows": 60
+    },
+    "m5": {
+      "regions": [
+        "FENS",
+        "FASS",
+        "UM",
+        "CP"
+      ],
+      "calendar": "evaluation_weeks",
+      "density": 1,
+      "seeds": [
+        17,
+        43,
+        73,
+        101,
+        137
+      ],
+      "expected_rows": 480,
+      "required_lock": "prereg-e1-v1"
+    }
+  },
+  "eligibility": {
+    "minimum_observed_device_days_per_region_arm_week": 500,
+    "skip_for_smoke": true,
+    "exclusions": "counts_only_before_scores"
+  },
+  "snapshot_checks": {
+    "total_aps": 609,
+    "excluded_aps": 13,
+    "eligible_aps": 596,
+    "eligible_zones": 194,
+    "multi_ap_zones": 105,
+    "region_zone_counts": {
+      "FENS": 39,
+      "FASS": 24,
+      "UM": 8,
+      "CP": 4
+    },
+    "unknown_aps": 127
+  },
+  "scene": {
+    "types": [
+      "classroom",
+      "office",
+      "cafe",
+      "library",
+      "residence",
+      "circulation",
+      "unknown"
+    ],
+    "type_match": "exact",
+    "proxy_travel_minutes": {
+      "same_zone": 0,
+      "same_building_different_zone": 2,
+      "different_building": 8
+    },
+    "proxy_capacity": {
+      "unit": "unique devices per zone per quarter-hour",
+      "estimator": "masked source nonzero devices per AP by type, scaled once to zone AP count",
+      "quantile": 0.95,
+      "min_per_zone": 1
+    },
+    "authored_timetable_minutes": [
+      0,
+      540,
+      720,
+      780,
+      1020,
+      1440
+    ]
+  },
+  "extraction": {
+    "bin_minutes": 5,
+    "active_minutes_per_bin": 3,
+    "min_run_bins": 2,
+    "unknown": -1,
+    "masked": -2,
+    "mask_if_any_minute": true,
+    "detector": "v4-direct",
+    "training_cohort_window_weeks": 3,
+    "scoring_cohort_window_weeks": 1,
+    "group_level": "zone",
+    "individual_level": "place",
+    "gap_bins": 2,
+    "observation_model": "AP intervals with gaps preserved, no extra dropout, persistent AP within stay, shared weekly codebook"
+  },
+  "generation": {
+    "activity_budget": "source weekly device activity masks",
+    "hour_band_edges": [
+      0,
+      6,
+      9,
+      12,
+      15,
+      18,
+      24
+    ],
+    "group_support": {
+      "min_roster_days": 20,
+      "min_devices": 5,
+      "min_dates": 3,
+      "max_segments_for_key": 4
+    },
+    "max_repair_passes": 3,
+    "formation_relative_error_warning": 0.03,
+    "participant_relative_error_warning": 0.03,
+    "warning_rejects_seed": false
+  },
+  "binding": {
+    "width": 50,
+    "candidate_passes": 2,
+    "capacity_bin_minutes": 15,
+    "congestion_threshold": 0.85,
+    "overflow_penalty": 10,
+    "refresh_penalty": 10,
+    "observation_sigma_minutes": 2.5,
+    "travel_upper_slack_sigma": 3,
+    "scale_cases": [
+      24,
+      96,
+      384,
+      750,
+      3000
+    ],
+    "initial_solver_seconds_per_attempt": 600,
+    "initial_workers": 1
+  },
+  "scoring": {
+    "primary": "individual_motif_shape_jsd",
+    "window_lengths": [
+      2,
+      3,
+      4
+    ],
+    "log_base": 2,
+    "individual_smoothing": 0.000001,
+    "group_smoothing": 0,
+    "oov_key": "__OOV__",
+    "dwell_horizon_min": 30,
+    "group_lifetime_horizon_min": 60,
+    "timing_directions": 128,
+    "timing_direction_seed": 271,
+    "min_complete_vectors_per_key_per_method": 5,
+    "reference": "median valid unequal training week pairs both cross-arm directions, frozen support in R",
+    "undefined": "null_with_reason",
+    "contrasts": {
+      "shape": [
+        "B4",
+        "Ours-Group"
+      ],
+      "group": [
+        "Ours-Individual",
+        "Ours-Group"
+      ],
+      "timing": [
+        "Ours-Shuffled",
+        "Ours-Group"
+      ]
+    },
+    "aggregation_order": [
+      "paired_seeds",
+      "weeks_and_directions",
+      "buildings"
+    ]
+  },
+  "uncertainty": {
+    "method": "paired_basic_cluster",
+    "confidence": 0.95,
+    "draws": 1000,
+    "seed": 701,
+    "real_cluster": "whole_device",
+    "simulation_cluster": "paired_population_seed",
+    "conditional_on_fit_and_detection": true
+  },
+  "proposed_shape_rule": {
+    "require_all_four_buildings": true,
+    "require_all_eligible_pairs": true,
+    "minimum_buildings_positive": 3,
+    "lower_interval_strictly_above": 0,
+    "volume_metrics": [
+      "device_minutes",
+      "primary_window_count"
+    ],
+    "volume_ratio_inclusive": [
+      0.5,
+      2
+    ],
+    "volume_level": "per eligible region, week and direction, mean across simulation seeds",
+    "requires_passing_audits": true
+  },
+  "deferred": [
+    "M6",
+    "oracle",
+    "gap_closed",
+    "column_generation",
+    "external_campuses",
+    "extra_baselines",
+    "animation",
+    "human_studies"
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "all_checks_passed": true,
+  "binding_benchmark_present": true,
+  "cartesian_cells_verified": 60,
+  "colocation_errors": 0,
+  "decision": {
+    "all_eligible_pairs_complete": true,
+    "audits_passed": true,
+    "buildings_positive": 1,
+    "buildings_represented": 1,
+    "pooled_shape_ci_95": [
+      0.5917169981574432,
+      0.6047811709606161
+    ],
+    "pooled_shape_delta": 0.5964075932397795,
+    "reasons": [
+      "stage=m4 is not the locked M5 primary evaluation"
+    ],
+    "stage": "m4",
+    "verdict": "development_or_smoke_only",
+    "volume_safeguard_by_fold": [
+      {
+        "eval_arm": "B",
+        "eval_week": "2016-11-07",
+        "mean_ratio_device_minutes": 0.5405,
+        "mean_ratio_primary_window_count": 0.23,
+        "ok_device_minutes": true,
+        "ok_primary_window_count": false,
+        "passed": false,
+        "region": "FENS",
+        "train_arm": "A"
+      },
+      {
+        "eval_arm": "A",
+        "eval_week": "2016-11-07",
+        "mean_ratio_device_minutes": 0.5614,
+        "mean_ratio_primary_window_count": 0.232,
+        "ok_device_minutes": true,
+        "ok_primary_window_count": false,
+        "passed": false,
+        "region": "FENS",
+        "train_arm": "B"
+      }
+    ],
+    "volume_safeguard_passed": false
+  },
+  "digests_verified": 60,
+  "eligibility": [
+    {
+      "density": 1.0,
+      "eligible": true,
+      "eval_arm": "B",
+      "eval_week": "2016-11-07",
+      "floor": 500,
+      "gate_skipped": false,
+      "observed_active_in_r_device_days": 8943,
+      "region": "FENS",
+      "sampling_seed": null,
+      "stage": "m4"
+    },
+    {
+      "density": 1.0,
+      "eligible": true,
+      "eval_arm": "A",
+      "eval_week": "2016-11-07",
+      "floor": 500,
+      "gate_skipped": false,
+      "observed_active_in_r_device_days": 8992,
+      "region": "FENS",
+      "sampling_seed": null,
+      "stage": "m4"
+    }
+  ],
+  "independent_replay": {
+    "cells_recomputed": 6,
+    "max_abs_diff": 5.684341886080802e-14,
+    "passed": true,
+    "pooled_contrasts_recomputed": [
+      "shape",
+      "group"
+    ],
+    "replayed_fold": "FENS__A2B__2016-11-07__s17",
+    "tolerance": 1e-08
+  },
+  "leakage_audit": {
+    "all_passed": true,
+    "checks": {
+      "ab_disjointness": {
+        "overlap": 0,
+        "passed": true,
+        "unique_A": 12504,
+        "unique_B": 12372
+      },
+      "fit_reader_future_and_cross_arm_blocked": {
+        "passed": true
+      },
+      "fixed_barrier_target_poisoning_invariance": {
+        "passed": true,
+        "scene_sha_match": true
+      },
+      "predict_interface_no_eval_inputs": {
+        "params": [
+          "b4_model",
+          "bundle",
+          "cell",
+          "cfg",
+          "code_sha",
+          "config_sha",
+          "lock_sha256",
+          "markov_model",
+          "paired_group_artifact",
+          "registry_path",
+          "release_all_day_templates",
+          "resume",
+          "runs_root"
+        ],
+        "passed": true
+      }
+    },
+    "preflight_staged_sha256": "484cfd840d07a816b52ba3429c28145bf5126f1254205275c2afc36af4d0cfb8",
+    "schema_version": 1,
+    "suite": "leakage"
+  },
+  "lock_sha256": null,
+  "missing_null_reasons": 0,
+  "overlap_errors": 0,
+  "paired_timing_hashes_verified": 10,
+  "resource_summary": {
+    "mean_cell_s": 61.147,
+    "peak_rss_mb": 2814.16,
+    "predict_total_s": 609.688,
+    "score_total_s": 37.298
+  },
+  "scene_audit": {
+    "aps_by_type": {
+      "cafe": 9,
+      "circulation": 40,
+      "classroom": 66,
+      "library": 14,
+      "office": 17,
+      "residence": 323,
+      "unknown": 127
+    },
+    "capacity_summary": {
+      "max": 1,
+      "median": 1.0,
+      "min": 1,
+      "total_zone_capacity_per_qbin": 194
+    },
+    "provenance": {
+      "capacity": {
+        "kind": "placeholder_before_masked_fit",
+        "unit": "unique devices per zone per quarter-hour"
+      },
+      "places_csv": "places.csv",
+      "places_sha256": "1d588b65989547844762da3ae94f55f12087e1ad9c870372340fca8e4464bd0b",
+      "timetable": {
+        "boundaries_min": [
+          0,
+          540,
+          720,
+          780,
+          1020,
+          1440
+        ],
+        "kind": "authored_assumption"
+      },
+      "travel": {
+        "different_building_min": 8.0,
+        "kind": "proxy_assumption",
+        "same_building_different_zone_min": 2.0,
+        "same_zone_min": 0.0
+      },
+      "types": "name_based_only_no_usage_inference"
+    },
+    "scene_sha256": "dc503813e564912b57a3821054d64a798fc4b61f2f08bf9a82a8cb314d7ba1e2",
+    "snapshot_counts": {
+      "buildings": 18,
+      "eligible_aps": 596,
+      "eligible_places": 587,
+      "eligible_zones": 194,
+      "excluded_aps": 13,
+      "multi_ap_zones": 105,
+      "region_zone_counts": {
+        "CP": 4,
+        "FASS": 24,
+        "FENS": 39,
+        "UM": 8
+      },
+      "total_aps": 609,
+      "unknown_aps": 127
+    },
+    "zones_by_building": {
+      "CP": 4,
+      "FASS": 24,
+      "FENS": 39,
+      "FMAN": 15,
+      "Kütüphane": 5,
+      "Lake": 1,
+      "Main": 1,
+      "President House": 1,
+      "Rektörlük": 3,
+      "SGM": 3,
+      "SM": 3,
+      "SUNUM": 2,
+      "Sport Center": 3,
+      "Tören": 1,
+      "UM": 8,
+      "Yurt": 79,
+      "admin": 1,
+      "simacafe-gol": 1
+    },
+    "zones_by_type": {
+      "cafe": 9,
+      "circulation": 9,
+      "classroom": 65,
+      "library": 3,
+      "office": 6,
+      "residence": 74,
+      "unknown": 28
+    }
+  },
+  "schema_version": 1,
+  "stage": "m4",
+  "total_overflow_person_bins_across_stage": 109364
+}

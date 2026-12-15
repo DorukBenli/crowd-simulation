@@ -1,0 +1,13 @@
+{
+  "all_passed": true,
+  "arm": "A",
+  "days_match": true,
+  "e1_days": 17373,
+  "e1_groups": 7725,
+  "e2_days": 17373,
+  "e2_groups": 7725,
+  "groups_match": true,
+  "schema_version": 1,
+  "suite": "parity",
+  "week": "2016-10-17"
+}
