@@ -1,0 +1,88 @@
+- task_id: T-006
+  plan_reference: project/todo.md 06
+  objective: Reconstruct 60 paired full-volume records
+  owner: coordinator
+  dependencies: []
+  inputs: ["November 7 M4, October training data"]
+  deliverables: [results/volume.csv]
+  acceptance_criteria: ["60 unique rows, two flags and both window partitions verified"]
+  verification_commands: ["python -B -m experiments.v2.volume"]
+  resource_limits: {local_only: true, density: 1}
+  status: completed
+- task_id: T-007
+  plan_reference: project/todo.md 07
+  objective: Locate crossing losses at each stage
+  owner: trace
+  dependencies: []
+  inputs: ["November 7 M4, October training data"]
+  deliverables: [results/transitions.csv]
+  acceptance_criteria: ["Incoming, outgoing and internal counts and stage accounting"]
+  verification_commands: ["python -B -m experiments.v2.trace"]
+  resource_limits: {local_only: true, density: 1}
+  status: completed
+- task_id: T-008
+  plan_reference: project/todo.md 08
+  objective: Run the masked versus unmasked FENS comparison
+  owner: oracle
+  dependencies: []
+  inputs: ["November 7 M4, October training data"]
+  deliverables: [results/oracle.csv]
+  acceptance_criteria: ["Ten matched pairs and verified common support"]
+  verification_commands: ["python -B -m experiments.v2.oracle"]
+  resource_limits: {local_only: true, density: 1}
+  status: completed
+- task_id: T-009
+  plan_reference: project/todo.md 09
+  objective: Choose model from development results
+  owner: coordinator
+  dependencies: ["T-006","T-007","T-008"]
+  inputs: ["November 7 M4, October training data"]
+  deliverables: [decisions.md]
+  acceptance_criteria: ["Dated rationale and paired effects if changed"]
+  verification_commands: ["python -B -m unittest discover -s experiments/v2/tests"]
+  resource_limits: {local_only: true, density: 1}
+  status: completed
+- task_id: T-010
+  plan_reference: project/todo.md 10
+  objective: Implement revised primary rule
+  owner: coordinator
+  dependencies: []
+  inputs: ["project/status.md and M4"]
+  deliverables: [decision.py]
+  acceptance_criteria: ["All gate failures covered separately"]
+  verification_commands: ["python -B -m unittest discover -s experiments/v2/tests"]
+  resource_limits: {local_only: true, density: 1}
+  status: completed
+- task_id: T-011
+  plan_reference: project/todo.md 11
+  objective: Freeze v2 and enumerate
+  owner: coordinator
+  dependencies: ["T-009","T-010"]
+  inputs: ["project/status.md and M4"]
+  deliverables: [configs/prereg-e1-v2.json]
+  acceptance_criteria: ["480 unique cases and matching inputs without evaluation reads"]
+  verification_commands: ["python -B -m experiments.v2.run dry"]
+  resource_limits: {local_only: true, density: 1}
+  status: completed
+- task_id: T-012
+  plan_reference: project/todo.md 12
+  objective: Execute and verify the matrix
+  owner: coordinator + scoring
+  dependencies: ["T-011"]
+  inputs: ["v2 lock and local staged data"]
+  deliverables: [results/audit.json]
+  acceptance_criteria: ["All 480 accounted for and independent fold and pooled differences checked"]
+  verification_commands: ["python -B -m experiments.v2.run execute"]
+  resource_limits: {local_only: true, density: 1}
+  status: completed
+- task_id: T-013
+  plan_reference: project/todo.md 13
+  objective: Report and hand off
+  owner: coordinator
+  dependencies: ["T-012"]
+  inputs: ["verified aggregate results"]
+  deliverables: [implementation-report.md]
+  acceptance_criteria: ["Building and pooled intervals, ratios, verdict and limitations"]
+  verification_commands: ["python -B -m unittest discover -s experiments/v2/tests"]
+  resource_limits: {local_only: true, density: 1}
+  status: completed

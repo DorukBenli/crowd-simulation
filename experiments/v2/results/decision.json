@@ -1,0 +1,157 @@
+{
+  "failed_conditions": [
+    "vol_ratio_primary_window_count:FENS/2016-11-14/A/B",
+    "vol_ratio_primary_window_count:FENS/2016-11-14/B/A",
+    "vol_ratio_primary_window_count:FENS/2016-11-21/A/B",
+    "vol_ratio_primary_window_count:FENS/2016-11-21/B/A",
+    "vol_ratio_device_minutes:FASS/2016-11-14/A/B",
+    "vol_ratio_primary_window_count:FASS/2016-11-14/A/B",
+    "vol_ratio_device_minutes:FASS/2016-11-14/B/A",
+    "vol_ratio_primary_window_count:FASS/2016-11-14/B/A",
+    "vol_ratio_device_minutes:FASS/2016-11-21/A/B",
+    "vol_ratio_primary_window_count:FASS/2016-11-21/A/B",
+    "vol_ratio_device_minutes:FASS/2016-11-21/B/A",
+    "vol_ratio_primary_window_count:FASS/2016-11-21/B/A",
+    "vol_ratio_device_minutes:UM/2016-11-14/A/B",
+    "vol_ratio_primary_window_count:UM/2016-11-14/A/B",
+    "vol_ratio_device_minutes:UM/2016-11-14/B/A",
+    "vol_ratio_primary_window_count:UM/2016-11-14/B/A",
+    "vol_ratio_primary_window_count:UM/2016-11-21/A/B",
+    "vol_ratio_primary_window_count:UM/2016-11-21/B/A",
+    "occupancy:building signs"
+  ],
+  "missing_or_invalid": [
+    "motif:incomplete"
+  ],
+  "verdict": "inconclusive",
+  "volume": [
+    {
+      "eval_arm": "B",
+      "eval_week": "2016-11-14",
+      "region": "FENS",
+      "train_arm": "A",
+      "vol_ratio_device_minutes": 0.5509300923134016,
+      "vol_ratio_primary_window_count": 0.32802130502561055
+    },
+    {
+      "eval_arm": "A",
+      "eval_week": "2016-11-14",
+      "region": "FENS",
+      "train_arm": "B",
+      "vol_ratio_device_minutes": 0.5461326767091541,
+      "vol_ratio_primary_window_count": 0.32729024488157366
+    },
+    {
+      "eval_arm": "B",
+      "eval_week": "2016-11-21",
+      "region": "FENS",
+      "train_arm": "A",
+      "vol_ratio_device_minutes": 0.548638800841307,
+      "vol_ratio_primary_window_count": 0.33880427281475073
+    },
+    {
+      "eval_arm": "A",
+      "eval_week": "2016-11-21",
+      "region": "FENS",
+      "train_arm": "B",
+      "vol_ratio_device_minutes": 0.5407738673925724,
+      "vol_ratio_primary_window_count": 0.3366468489892985
+    },
+    {
+      "eval_arm": "B",
+      "eval_week": "2016-11-14",
+      "region": "FASS",
+      "train_arm": "A",
+      "vol_ratio_device_minutes": 0.26791202245695855,
+      "vol_ratio_primary_window_count": 0.21100919451632438
+    },
+    {
+      "eval_arm": "A",
+      "eval_week": "2016-11-14",
+      "region": "FASS",
+      "train_arm": "B",
+      "vol_ratio_device_minutes": 0.28044622578490314,
+      "vol_ratio_primary_window_count": 0.21584425069612453
+    },
+    {
+      "eval_arm": "B",
+      "eval_week": "2016-11-21",
+      "region": "FASS",
+      "train_arm": "A",
+      "vol_ratio_device_minutes": 0.30772813232098,
+      "vol_ratio_primary_window_count": 0.2514112674279225
+    },
+    {
+      "eval_arm": "A",
+      "eval_week": "2016-11-21",
+      "region": "FASS",
+      "train_arm": "B",
+      "vol_ratio_device_minutes": 0.3059829802643491,
+      "vol_ratio_primary_window_count": 0.24312193395033632
+    },
+    {
+      "eval_arm": "B",
+      "eval_week": "2016-11-14",
+      "region": "UM",
+      "train_arm": "A",
+      "vol_ratio_device_minutes": 0.4686244167642404,
+      "vol_ratio_primary_window_count": 0.1909769564482506
+    },
+    {
+      "eval_arm": "A",
+      "eval_week": "2016-11-14",
+      "region": "UM",
+      "train_arm": "B",
+      "vol_ratio_device_minutes": 0.4736702019939014,
+      "vol_ratio_primary_window_count": 0.18975308471391264
+    },
+    {
+      "eval_arm": "B",
+      "eval_week": "2016-11-21",
+      "region": "UM",
+      "train_arm": "A",
+      "vol_ratio_device_minutes": 0.5484440283386666,
+      "vol_ratio_primary_window_count": 0.21200511256263282
+    },
+    {
+      "eval_arm": "A",
+      "eval_week": "2016-11-21",
+      "region": "UM",
+      "train_arm": "B",
+      "vol_ratio_device_minutes": 0.5583321827971834,
+      "vol_ratio_primary_window_count": 0.21388945930149905
+    },
+    {
+      "eval_arm": "B",
+      "eval_week": "2016-11-14",
+      "region": "CP",
+      "train_arm": "A",
+      "vol_ratio_device_minutes": 1.2799433479532165,
+      "vol_ratio_primary_window_count": 1.9045589240939138
+    },
+    {
+      "eval_arm": "A",
+      "eval_week": "2016-11-14",
+      "region": "CP",
+      "train_arm": "B",
+      "vol_ratio_device_minutes": 1.0761814670292855,
+      "vol_ratio_primary_window_count": 1.5365215766859706
+    },
+    {
+      "eval_arm": "B",
+      "eval_week": "2016-11-21",
+      "region": "CP",
+      "train_arm": "A",
+      "vol_ratio_device_minutes": 1.0191127786360628,
+      "vol_ratio_primary_window_count": 0.9567372164888345
+    },
+    {
+      "eval_arm": "A",
+      "eval_week": "2016-11-21",
+      "region": "CP",
+      "train_arm": "B",
+      "vol_ratio_device_minutes": 0.8176919436886312,
+      "vol_ratio_primary_window_count": 0.8405495122823146
+    }
+  ]
+}

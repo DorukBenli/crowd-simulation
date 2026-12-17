@@ -1,0 +1,529 @@
+{
+  "base_revision": "67de2ca641a69ff3c5df11e427e468a118851733",
+  "binding": {
+    "candidate_passes": 2,
+    "capacity_bin_minutes": 15,
+    "congestion_threshold": 0.85,
+    "initial_solver_seconds_per_attempt": 600,
+    "initial_workers": 1,
+    "observation_sigma_minutes": 2.5,
+    "overflow_penalty": 10,
+    "refresh_penalty": 10,
+    "scale_cases": [
+      24,
+      96,
+      384,
+      750,
+      3000
+    ],
+    "travel_upper_slack_sigma": 3,
+    "width": 50
+  },
+  "calendar": {
+    "development_weeks": [
+      "2016-11-07"
+    ],
+    "evaluation_weeks": [
+      "2016-11-14",
+      "2016-11-21"
+    ],
+    "session_cap_hours": 24,
+    "time_basis": "corrected local Monday",
+    "train_weeks": [
+      "2016-10-17",
+      "2016-10-24",
+      "2016-10-31"
+    ]
+  },
+  "decision_rule": {
+    "lower_interval_strictly_above": 0,
+    "method": "Ours-Individual",
+    "minimum_buildings_positive": 3,
+    "require_all_16_folds": true,
+    "require_all_draws": true,
+    "require_all_eligible_pairs": true,
+    "require_all_four_buildings": true,
+    "require_all_primary_endpoints": true,
+    "requires_passing_audits": true,
+    "volume_level": "per eligible region, week and direction, mean across simulation seeds",
+    "volume_metrics": [
+      "device_minutes",
+      "primary_window_count"
+    ],
+    "volume_ratio_inclusive": [
+      0.5,
+      2
+    ]
+  },
+  "deferred": [
+    "M6",
+    "oracle",
+    "gap_closed",
+    "column_generation",
+    "external_campuses",
+    "extra_baselines",
+    "animation",
+    "human_studies"
+  ],
+  "directions": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "A"
+    ]
+  ],
+  "eligibility": {
+    "exclusions": "counts_only_before_scores",
+    "minimum_observed_device_days_per_region_arm_week": 500,
+    "skip_for_smoke": true
+  },
+  "experiment": "E1",
+  "extraction": {
+    "active_minutes_per_bin": 3,
+    "bin_minutes": 5,
+    "detector": "v4-direct",
+    "gap_bins": 2,
+    "group_level": "zone",
+    "individual_level": "place",
+    "mask_if_any_minute": true,
+    "masked": -2,
+    "min_run_bins": 2,
+    "observation_model": "AP intervals with gaps preserved, no extra dropout, persistent AP within stay, shared weekly codebook",
+    "scoring_cohort_window_weeks": 1,
+    "training_cohort_window_weeks": 3,
+    "unknown": -1
+  },
+  "generation": {
+    "activity_budget": "source weekly device activity masks",
+    "formation_relative_error_warning": 0.03,
+    "group_support": {
+      "max_segments_for_key": 4,
+      "min_dates": 3,
+      "min_devices": 5,
+      "min_roster_days": 20
+    },
+    "hour_band_edges": [
+      0,
+      6,
+      9,
+      12,
+      15,
+      18,
+      24
+    ],
+    "max_repair_passes": 3,
+    "participant_relative_error_warning": 0.03,
+    "warning_rejects_seed": false
+  },
+  "lock_manifest": {
+    "code_files": {
+      "crowd_simulation/retarget/__init__.py": "8d4b987e95b642a004e86a8863f0ec4942a98240eaf6129b270e2f8700502d1b",
+      "crowd_simulation/retarget/bind_days.py": "59b8cd5bec48975c1772cb440282c6c6d0a45f4b9af27e8f42b2e4d4b68f0b9f",
+      "crowd_simulation/retarget/binding.py": "bb57d17c9bb80e2207ff71db1d110f8e3d93a34456d0454212fe694580e9ee7c",
+      "crowd_simulation/retarget/binding_benchmark.py": "4e9eb4c1170a8ea37e6f319b4ba92a28aa78f314c0bfac0a761bd9aa8ccc458d",
+      "crowd_simulation/retarget/blender_flow_replay.py": "4c6c74b1985eb5a46e80bdabe7b71f898dcdb1bdf94b36d6d69f993844db15e4",
+      "crowd_simulation/retarget/blender_noon_replay.py": "8776760749fe3dbc493cb8ed23fda9c5e29527986eaeb1767074bb2dbf43e370",
+      "crowd_simulation/retarget/campus_diffusion.py": "81913ce012ef55df0d06d864c601593e9aac240a6fff1b08d9f1f2c74c736764",
+      "crowd_simulation/retarget/campus_scene.py": "920831188c4008fded8464d9650d586d99617c2dcba995165cf4892bbab3d91e",
+      "crowd_simulation/retarget/campus_trajectories.py": "cdc32779fa2e8dda276b4be5ab341fbe1f07ed55ec52aac4b82be174532c1d01",
+      "crowd_simulation/retarget/campus_walkways.py": "bf38c32de31cd632e6859dae8a530284e99a5c804191ffeaca29aa74b39c48d9",
+      "crowd_simulation/retarget/compare_widths.py": "d054a3bcff81f8a60e8f0f814956934f2fb150c580b239e0cb5e91a430e603ed",
+      "crowd_simulation/retarget/corridor_fixture.py": "314d03e65a534c7d1a438a6e3cf696d4d6bea0ebb2a97cd82eaf754efb8c4539",
+      "crowd_simulation/retarget/destination_viewer.py": "8d558bef04fb3cd1e7eea32c6ed6edacda0e96bce0a8e2adeb255f37c032828f",
+      "crowd_simulation/retarget/detector_check.py": "968491fcf90483c079aa1e1b89517d046935803ec97def4608ac7c15096d5b28",
+      "crowd_simulation/retarget/device_profiles.py": "eff1933b98fdfbba89457557f9a6d8756e444351e3f7d05477747e13a7dc5c7a",
+      "crowd_simulation/retarget/diffusion_trial.py": "69fa0ce837c2c3c7d2943d67d57d3b0d130dfd0dfb69345417179d397de17577",
+      "crowd_simulation/retarget/evaluation.py": "e9a18c18346b3990a57b60165826c78b979d79fd1c53088e343428a62e090648",
+      "crowd_simulation/retarget/export_blender_walkmesh.py": "e778b06153a3e9a1f95bd422959debd777f248e61095a47d5da7c5240bdb2ff2",
+      "crowd_simulation/retarget/freeze_motifs.py": "3be3d0f2c53743aafb510c88e45df9cccabfa8ed5e1af3383f623ecc408eb4e0",
+      "crowd_simulation/retarget/gravity_baseline.py": "4c092d5acc54340b16396a90782380655609e4abd70cbaa369d50d1eedaf07b0",
+      "crowd_simulation/retarget/group_binding.py": "231d68c18714e42dea5a330989409ab06f799743d050f90cf7e5c083d429e4c7",
+      "crowd_simulation/retarget/identity.py": "0f85cfa3409f59656f1c259ca5d2fbda0a5fafa1f90eb3ff704eb1b1cee94a47",
+      "crowd_simulation/retarget/link_evidence.py": "e7898a0d4f47890aafaa80f8a8b82b911ddfb05bd7497bbc02fef13f90431fe1",
+      "crowd_simulation/retarget/link_groups.py": "992ebf3244ea3df081c9d1b5ec4ec79cc00167b52672cbed9a9a4335789f0baf",
+      "crowd_simulation/retarget/motif_events.py": "0160934c94b94b47ea3da8621003e425f2e6efdf912be52ef7a27ef09ec060cb",
+      "crowd_simulation/retarget/motif_fixture.py": "d29230f86cdc4cd3bad0aa161762c28f7a74435f356fc3ccb65247706103ac2a",
+      "crowd_simulation/retarget/motif_library.py": "578a02d0d9d893f3d24d0514e085e7a07408a8519fa81057d7aabf94ba52afa3",
+      "crowd_simulation/retarget/motif_sweep.py": "8c4a05a5832ec71d617050fb887291595d322c998cce602285a4d320225ca24a",
+      "crowd_simulation/retarget/neural_destinations.py": "c9b51f092ad18d21ee63906caa4654897025ac334b62c3bc1a3d898a12be674a",
+      "crowd_simulation/retarget/noon_figure.py": "3c92f0341775e125b9b8d78da6d37a740c8bd9fd59e1992e06f9a88dfdcfade2",
+      "crowd_simulation/retarget/noon_simulation.py": "93bd08c8d459e42c1929db77faeef10001bb7a79b149e4338884433fdd71af5e",
+      "crowd_simulation/retarget/noon_sweep.py": "e9e3afa19e4fa6cf5e7683fa06e99c348bee64a927ca83f7a3a4c9cfc287b8d2",
+      "crowd_simulation/retarget/online_replay.py": "d69b75028a738a3dbcd74af3acf20725579e9a712b298606dade195280f42c60",
+      "crowd_simulation/retarget/path_replay.py": "976ea4d6caca1e6d6b3fb211228ef40532f8b2a3788cd13b531481e542a99c1f",
+      "crowd_simulation/retarget/pedestrian_tracks.py": "d3c92d97ea942d1c00bc9c2763756852d10c4434b5084ba56a873fdd9175e0e8",
+      "crowd_simulation/retarget/perception_trials.py": "2e42076d169ef321a691ee403bf3cb3558477ea73fda40fedd4882e56fc21e7e",
+      "crowd_simulation/retarget/pilot_metrics.py": "a11df341df7fc6846434d379b37852cc0a500eb3d91d9dce07e638d68d4fd675",
+      "crowd_simulation/retarget/pilot_score.py": "e3d3ebcedd0102c5f7602add8a7aff2ce8050423d2c624b3dcb04f4bb2b592bf",
+      "crowd_simulation/retarget/scenario_events.py": "5c9a807176ee1c91536b76ee28bbf9337e41af3d8a02456e22fb3bbcc36f955a",
+      "crowd_simulation/retarget/scene_flow.py": "fa380827ee864564ca8cd9b4b6496c776a5122f58ba403f426247fb3c914a02d",
+      "crowd_simulation/retarget/scene_flow_colab.py": "ff9c9adfd1d77211621ed3b5324fdf39a5876d2b0bede89386e253b5af6a946e",
+      "crowd_simulation/retarget/scene_flow_demo.py": "e3c1f036cc2ba76fbeb24f8b1d08a876dff448bb4c144e9e2ef0dd70545e9e3f",
+      "crowd_simulation/retarget/scene_routes.py": "650d3e4677a32cb04d4bcd94d76ef9443b445ce93699e9f536cb961efe574f75",
+      "crowd_simulation/retarget/scene_surface_audit.py": "8716ed72d9d7006c9af533c71a5c40d57002d121c18f91eb9281ea56087994c8",
+      "crowd_simulation/retarget/scene_training_data.py": "2278aa3087d1b5674909aa39868923370c902d5ed2988fe90cc0062ab763e662",
+      "crowd_simulation/retarget/schedule_baselines.py": "f120e0671a85514c602ae5b3d2097a494336d4981a5a80ef53445f78b6bb0e4f",
+      "crowd_simulation/retarget/synthetic_transfer.py": "1a78804580140041896b39eb2e07afd1fb908e4a3e9abf4dd5b4b5f893dcdf68",
+      "crowd_simulation/retarget/throughput.py": "134efc7bcba87c4ee1b6797816d0539f46d64794fafd04efc63e9127af1fd9d4",
+      "crowd_simulation/retarget/timetable_baseline.py": "a9935abfbc05a55f0d5cf09f5cac7ac2e87b2eaad7667c44e81022c94b55a531",
+      "crowd_simulation/retarget/timing.py": "e5161d532aefe6d868880d19b3fce87516d8e54def4a5ee0957f1d15570779d8",
+      "crowd_simulation/retarget/timing_shuffle.py": "a790c489894cd0f7973bbc691201f2fc8ecf4a99d81430eb4abb6077a4b99e5c",
+      "crowd_simulation/retarget/train_scene_flow.py": "8a95b39e40785d3aebabc4ac6b20b92153f08b5973fecc89343890c8974c6389",
+      "crowd_simulation/retarget/trajectory_diffusion.py": "d14aa66926a47bb226d4357e4a10651ea7ac14c6fb7227dd003aa2f75db107e6",
+      "crowd_simulation/retarget/travel_budgets.py": "bb645044ba73f71deea1017548d6f035825165c4bec99c17b57a6408ac38c50d",
+      "crowd_simulation/retarget/upc_scene.py": "2fbc3e7a86bea70cefd2382574a5c93b986a29b5dcfde07ebc5e2343d113358d",
+      "crowd_simulation/retarget/validate_motif_export.py": "104a4406a12f53aa50d35f07dfbdc4f1bc2fb89cc64d81fd99ecf24bcf1dc3d2",
+      "crowd_simulation/retarget/validation_timing.py": "aabd2c163648d65422ef89f99cfb1c53f8286a683105e8adf7ce54f9a6cf29ab",
+      "crowd_simulation/retarget/verify_noon_replay.py": "fa29e9428b9c7325817f05ff9841899671c2dbca72a55e99767eb5bce502bbf0",
+      "crowd_simulation/retarget/walkway_graph.py": "4883bade04472d06a80ea18bfd0c519ae6af5b43ddef7bc0aa6977546332a380",
+      "crowd_simulation/retarget/walkway_paint.py": "352753dd84e68ff3f8aaa7481964950978050d6f139b158a5129804dc67ae95e",
+      "crowd_simulation/retarget/weekday_oracle.py": "bd14c58b93dac81c8ed9f83e5bef22c417f64913c174bf84f5362e1c1544e130",
+      "experiments/e1/__init__.py": "28f05fa86e8e41400c9414a230d734631dd314434e9537512608f6c0e3a87b77",
+      "experiments/e1/__main__.py": "e45e85cea74d498a4691c53fd3a6f3bb083c7d921a2173c658ffc1258a1165f3",
+      "experiments/e1/allocation.py": "641772e4db5e7f98395efd46503acc32c1f59aeef784524810d398be8080de4e",
+      "experiments/e1/baselines.py": "3064c6381884d8b0805dcd27dee839682cc5dff799dea1b37f5ebcbe052c6309",
+      "experiments/e1/calibration.py": "7f46d2bc8da6836f16019b033895092252795fbc6467fc4b2c4d826917693695",
+      "experiments/e1/candidates.py": "685ee65e43f64865233b3178559bdca158095a63809a365ca9d435a76ed55238",
+      "experiments/e1/contracts.py": "3504c47c8ae37625faac6e1bfc432e1907c32ea64701e95921672bd0b81b17ed",
+      "experiments/e1/extraction.py": "22b758c95be69a42a77066bf9fbc2f9f159eabe800a6ce836929d015e74c0efc",
+      "experiments/e1/formation.py": "8c5c3ed4d6fe749139ad1671c1085a00c921d4e7a581b93f673c85af7aa81ba8",
+      "experiments/e1/freeze.py": "3bcffd6bf786a1e6eec3a52ae9bf6f3726695c4a359367821333a008b8fe3565",
+      "experiments/e1/masking.py": "1cc349827575db9910e3b7bc246f2a87b5af6285602640e74d7699862cf53078",
+      "experiments/e1/metrics.py": "d50e2c2998258a3f94f589637c01a1f12712389691724213932382a74dc0d78a",
+      "experiments/e1/observation.py": "1f973587d7fdd3d716dd37a76bf658af35265d14dbe7e1814a83cc1322087cf8",
+      "experiments/e1/population.py": "4f8139bbd41d04cf72b20dae8dd7539e0590e0e0191107147239b7eba33f16e9",
+      "experiments/e1/references.py": "97ed717f0ebf548a578c9764bf089affa46fc27be92e9b00aaea0276f6fe450f",
+      "experiments/e1/runner.py": "06ec2babdb297129149ba1b7053ffa4c6624e9c6024262bd19dca78670977ef2",
+      "experiments/e1/sabanci_scene.py": "777f4c59fbeb51ced632d3022c79bc6ce5c2fd232eca94afc92214c8dfc77aa5",
+      "experiments/e1/sources.py": "42aabb621212c51f45be92eb43b54946f83b69a8286e849ad9c97eb63bf44318",
+      "experiments/e1/timing_control.py": "a86622557f6fc8595d8da831b9d3b1dc260458f3d7266c2551235910008fde0d",
+      "experiments/e1/tracking.py": "6754a7ad320b3e0db195c283d2d364ec0d8b439825e5c677eba1e646fa2dea76",
+      "experiments/e1/train.py": "1e45ab3a757e918e27fc9b1d3c92b128ee83f500715478435adc248f16a37867",
+      "experiments/e1/uncertainty.py": "26e7af8198e7ad6111703a1e36a765639c3f49fc245154ec57478dbfa23dc804",
+      "experiments/e1/verify.py": "41258955d0b0ba2f9bdeed35943357650555ce07cc420938623d65e454785077",
+      "experiments/measurements/pilot.py": "b3f47799f597cb1b48a84dffdc7e5eb6bebea7375a6e38e7323338335d5c20ab",
+      "experiments/measurements/sampling.py": "5cd65da73a01f5208531b9dfa8aec59db7e78d4b5ac3c77bfd87c411a390726e",
+      "experiments/measurements/tracking.py": "80280ac344fe0c949bc5c6608bce2880ace0a68ef14a31160dd14703f356d9a3",
+      "experiments/v2/__init__.py": "e8fa3dd4ca0a991a600034d20830c50277a8656dc6f22d91f5595f7eb36da42c",
+      "experiments/v2/audit.py": "26a895c46219a19d4ce894191dcb64730ab234e0c4e7ce4b198cc43434573296",
+      "experiments/v2/decision.py": "7dd171533ae640b2d2b751e65abd0bbc25508b59798b67e9daa04a7e4d6cec8b",
+      "experiments/v2/protocol.py": "1c663f7281cc9eeb49dcc1ffde45dd7eeb6c16c76c3b4ce11f7a6c0d7d74df7f",
+      "experiments/v2/run.py": "2ccc09a42572c5a7a7019bcdfafe6b9b08d589fbfb6ad3ee13da550bccd9c4d6",
+      "experiments/v2/scoring.py": "8e685cc69226461940a1cdbc5828e6bdaceab285cd2e8eecef61ba35b6852775",
+      "experiments/v2/tables.py": "fbaa2826a47d1746759c5b2b37f161f104b4f713c6487cfbae64c0a7a4fd7d42",
+      "implementation/crowd-simulation-group-graph/audit_unclassified.py": "06c92639ccad4afae1ded95e69a07372a9e88d30067d6f7176f55f5c7f820c9e",
+      "implementation/crowd-simulation-group-graph/build_behavior_viewer.py": "5842bd6a4f68aa4ce4c793f93d5e8b1baf0cdaad0e0724a2b7c30ff21769dcfa",
+      "implementation/crowd-simulation-group-graph/build_graph.py": "c147b5e3cc0fb48bd0e2819f4029e28fc5c1b8525ed3422dcefd248871c5d699",
+      "implementation/crowd-simulation-group-graph/cohorts.py": "76b742e8e936e994e96e8530ee3f3b69efe8f8e1301efa4c42896c034db3c17d",
+      "implementation/crowd-simulation-group-graph/episodes.py": "238bd735d6dda7c8a8fbb9c140563f11407501fe38f22530ee30e233e907694c",
+      "implementation/crowd-simulation-group-graph/export_behavior_graph.py": "d2037c570eaf171085a7d3ad4f98dc200c3987c37e3833ce854fe8099d5897d6",
+      "implementation/crowd-simulation-group-graph/export_dataset.py": "698f5b1e3dbd97a014f088078a059af0d069a738b28f00870ca72a4b0660963c",
+      "implementation/crowd-simulation-group-graph/graph_files.py": "80dd871b148620b011ea2aac2044c5e011806880241632eaf1227b6762c2a3f3",
+      "implementation/crowd-simulation-group-graph/group_statistics.py": "e394837b9014496e301f2123335ff4a0b54c20754c4c062e2d97c55acbb964cd",
+      "implementation/crowd-simulation-group-graph/groups.py": "9991ba333c2fbf4cd60d1112daff2c2fbbfadb420664089dac127a866d1755d0",
+      "implementation/crowd-simulation-group-graph/motifs.py": "f887291450d197aebb8c473a6f62aaa68de6fecdab3220b29d486aaba7426a53",
+      "implementation/crowd-simulation-group-graph/place_map.py": "669ae231056eb5b9bd99fcbe7dd02e5c003daa6b10132efb0f722e4c0964bce8",
+      "implementation/crowd-simulation-group-graph/planted_groups.py": "ee4a330509b452b7341a50dfd5fe85a4749bb613f5ec42a178141d2eea10d469",
+      "implementation/crowd-simulation-group-graph/planted_scenarios.py": "4c990bb814ff4676ab779f8f35906b6909e615261e8d3140a0d16f57eef6fdf6",
+      "implementation/crowd-simulation-group-graph/profile_sessions.py": "bf5a3fdebcfbcc9052755a96e747bfd35dc16d5a10d7ea03433d75a3fd3dc3a6",
+      "implementation/crowd-simulation-group-graph/read_graph.py": "771c77c0fdd5647e3c3110a17825311e4c40de34c3c43ea403b21fdcfffb5777",
+      "implementation/crowd-simulation-group-graph/recurrence_graph.py": "6aead7d6ea46edd6c8546ae1c14da8e18384772e8871bf68cb0b090f4084386b",
+      "implementation/crowd-simulation-group-graph/segments.py": "ea33cd66929cbd7a232d80794207897cd91276bad5d37a27b37353d41313e818",
+      "implementation/crowd-simulation-group-graph/validate.py": "64eb0cb37c9c45452bcda0f8768836482872b1548303e146241b799310fedcb8",
+      "implementation/crowd-simulation-group-graph/week_trial.py": "d55053da4a57ebc95e4533d244533013de1469f8d257361c5a7c725c0c903cca"
+    },
+    "code_sha256": "fc78c72f5e5d5f7431d86e4484d51bd4ce284b6227076880876b7e77f13de7ea",
+    "decisions_md_sha256": "78140d84caeb31a82986b9322d96b563d0bd3b4b4d008b55bb26a35ac9eac6ce",
+    "environment": {
+      "cpus": 12,
+      "numpy": "1.26.4",
+      "python": "3.12.1",
+      "scipy": "1.17.0",
+      "system": "Windows"
+    },
+    "fold_bundles": {
+      "CP__A": {
+        "bundle_key": "bcbbab8f9070915902a83e78",
+        "file_sha256": "5161bfbdfd84599c2c367306576321ba90b605b60d58890399af697807dca794",
+        "group_complete_support_count": 85,
+        "group_complete_support_sha256": "49a455f3e4ec3331ee26dabf222c7f2e9d07827db47c3a92c208e94b912e4e80",
+        "group_structural_support_count": 158,
+        "group_structural_support_sha256": "974adcd7e9f67d7559df2a641d68176d434800586a5a6ee27e1593127d74e959",
+        "individual_support_count": 3531,
+        "individual_support_sha256": "ab22dac8bbec7a0382b17e797ea080dde23152f2ed2cc0814c99b3cfb5f5fa64",
+        "mean_active_devices_per_week": 4843,
+        "scene_sha256": "7818d3dea0d1f373220e21bfc65130e8a095482a1d9dcf87f15e37f5983e8ce6"
+      },
+      "CP__B": {
+        "bundle_key": "5ffbe17d110d8b361ded62a9",
+        "file_sha256": "e18756451dd086e33ccdf8c86c922c2694f3fcfe25f432700256e88e9eff284c",
+        "group_complete_support_count": 84,
+        "group_complete_support_sha256": "e07af5163ab54eeffe852deb0edc9ae9c131ed5cf1fcedb32b60e91768b5e9b5",
+        "group_structural_support_count": 168,
+        "group_structural_support_sha256": "27142d711fe9a6503c2fa241d6d9581603a3b83977338f767921edda893b278a",
+        "individual_support_count": 3503,
+        "individual_support_sha256": "2afcdabba4844b80d145ca135f1c68e541d97a0c83a0030fb100cd66988773af",
+        "mean_active_devices_per_week": 4853,
+        "scene_sha256": "8e5a16f81bef5f1b388c9e4729fcc561b320fefa02d7703b747512f816f8c7b8"
+      },
+      "FASS__A": {
+        "bundle_key": "29001eea0ec130c25b59da42",
+        "file_sha256": "6dc5ed8deb7cf24c34d712f0ad09409d3088ed65c17847527803d757b5ac26d0",
+        "group_complete_support_count": 68,
+        "group_complete_support_sha256": "6bc96c12ab86c5aac27708f260453ef4f16f68df2b1a7930d9891d68a6a37099",
+        "group_structural_support_count": 130,
+        "group_structural_support_sha256": "14aebc9bf26ece9adeca21d9a6cf9d4b487b36df89212797e2a6f2217b18f4ee",
+        "individual_support_count": 3404,
+        "individual_support_sha256": "256bc792fa04b72e229851878379b818427a3cc388ba75a750ee261042ab12e4",
+        "mean_active_devices_per_week": 4776,
+        "scene_sha256": "fbbcd7418fac6fa80aacb6ad0a985d6c6818b6572459e3ca65b33a1b815124d5"
+      },
+      "FASS__B": {
+        "bundle_key": "16b87523c47b6ac1606bc7c3",
+        "file_sha256": "e40412d11cb84788dcfc763ca114420d48b65c54ce00cb9db164442de95e7a73",
+        "group_complete_support_count": 70,
+        "group_complete_support_sha256": "1296a192c19c8b0cd3f7d647961f478bf7b2d2a09fd9998bda163f23a872a623",
+        "group_structural_support_count": 127,
+        "group_structural_support_sha256": "96e45a2f201e983639cabff386b871d994aeccdfc86a2c3204236979ce917307",
+        "individual_support_count": 3378,
+        "individual_support_sha256": "e228dcc13793ccb812b843263c4e6aeb18744b79435c9e4d62a1836797d910d3",
+        "mean_active_devices_per_week": 4778,
+        "scene_sha256": "40ae498e8cf25ee6d5420707f5ff28058008d8cb8df7427cced7106bf01d9289"
+      },
+      "FENS__A": {
+        "bundle_key": "75f3b1e447c46cabe5193ce4",
+        "file_sha256": "16e004101e718ab9872f8f0e92330c937cbc32460c210bf8ddb644a643d931fc",
+        "group_complete_support_count": 70,
+        "group_complete_support_sha256": "fb8c7fd8387e7798e3fcb61d31dd6e87a9b68d7d001fb6c7ee9e93e2e7532aaf",
+        "group_structural_support_count": 128,
+        "group_structural_support_sha256": "83713410d8d32bde0b51e1460c27aad3cff18f1549c25bcdd22b8d6fac04e2e2",
+        "individual_support_count": 3471,
+        "individual_support_sha256": "65cdc8d65c8972deced51d93e920aaf7ec181706782d16fb97810de5d160cce7",
+        "mean_active_devices_per_week": 4773,
+        "scene_sha256": "a1a319985b440870e47dd24f15816cddb5d2bccf34a7ca83286dffef9aab4ba2"
+      },
+      "FENS__B": {
+        "bundle_key": "2c3cf1ddcb6000c475f95fad",
+        "file_sha256": "7ed7255c2a36062a901dd5854d02a6f85ac3eccefb459a3ebb2c81ad4bc66747",
+        "group_complete_support_count": 71,
+        "group_complete_support_sha256": "d861a15f733bd458f02c03006c2b4d712c6c47899c862bb7254ffe2733128690",
+        "group_structural_support_count": 129,
+        "group_structural_support_sha256": "16c8a023684e896518f1e9ca7257aebff0b2999c381110c3cc59a4ce705a5b20",
+        "individual_support_count": 3445,
+        "individual_support_sha256": "6c3a8ea25408dbd485e94096ad16cf352e85c888515f5e4bed21a75e2a0bf79b",
+        "mean_active_devices_per_week": 4785,
+        "scene_sha256": "2c424c704192794b75a7d1b1685c93403f824df4abbd555284657d5ad81a4b20"
+      },
+      "UM__A": {
+        "bundle_key": "191eebb738c071bbb7b63de8",
+        "file_sha256": "b31228f081425107ca29ef276ba96b88e8900bbf1d8bd9bc5166df5e001e00fe",
+        "group_complete_support_count": 63,
+        "group_complete_support_sha256": "f87d994b68879f053a2a9bcd887901d0b4982220d4179723737196d20a2c2a19",
+        "group_structural_support_count": 122,
+        "group_structural_support_sha256": "1b19cb9cfb03075ef36ce185a5fef4259ee52c13fb42b6f31c4a6d7c62d760f3",
+        "individual_support_count": 3149,
+        "individual_support_sha256": "e557269f0935ff6f8f443d9bc51fb5d7be223db74369d25b5b416d6ae53cba8d",
+        "mean_active_devices_per_week": 4730,
+        "scene_sha256": "c0b55098fec2cb6c3106ba572658e20ff0a18874e582f9dc6a75c3168ae08a41"
+      },
+      "UM__B": {
+        "bundle_key": "d38268f8cd3f78b8f0e8fc61",
+        "file_sha256": "9641d4d137e07579b2aaebdb7ff167c43ec2e3cc578574941362ecb78cda3ee5",
+        "group_complete_support_count": 67,
+        "group_complete_support_sha256": "fcf62a109aff610ca177f1c6e84a98b8e42cf9f0fefa77406096b85b7ae3eed8",
+        "group_structural_support_count": 120,
+        "group_structural_support_sha256": "3b39a85bdf3d6466afb52848c5d537ce43280175e26ff5934dc03cc295bdf6df",
+        "individual_support_count": 3144,
+        "individual_support_sha256": "98d24b45850aa2ae8308b20ff8b7d6712a14bbe5969967c79829e014eed7e32e",
+        "mean_active_devices_per_week": 4734,
+        "scene_sha256": "f861b99f62eb788876efcb2e0b5ab0783adcc290a448717206429bc39e9dbfd6"
+      }
+    },
+    "place_sha256": "1d588b65989547844762da3ae94f55f12087e1ad9c870372340fca8e4464bd0b",
+    "planned_m5_cell_count": 480,
+    "planned_m5_cells_sha256": "46cfd091c3449f0b740ab0a973b0bd2f617d7b08dc301230b4317d0cbc603da4",
+    "random_stream_recipe": "SHA-256([base_seed, stage, fold_id, component]) -> 64-bit integer",
+    "reference_recipe": "median over 6 cross-arm unequal training-week pairs (W1-W3), cohort_window=1, frozen outside-R support",
+    "source_sha256": "2c58d9f2371614131a3c0e9c15e147e47995d0a3adfca982d9e05337c1abcfac",
+    "staged_digests_sha256": "484cfd840d07a816b52ba3429c28145bf5126f1254205275c2afc36af4d0cfb8",
+    "static_scene_sha256": "dc503813e564912b57a3821054d64a798fc4b61f2f08bf9a82a8cb314d7ba1e2",
+    "v1_registry_sha256": "1f6c550d84edce5455f89b454c68d280836e7e7bccc8022656af767ad0bf749a",
+    "v1_sha256": "85836b9a68c8f420d1cd882beb43e5ce84938f8f1b72aa60dba5a3c81c711fd6"
+  },
+  "lock_name": "prereg-e1-v2",
+  "lock_sha256": "8a08285828ec5b67fddc92619989d8cd60cf792704ac2a7b8bd4a1c883c19622",
+  "locked": true,
+  "locked_utc": "2026-12-17T07:19:57.521034+00:00",
+  "methods": [
+    "B1",
+    "B2",
+    "B4",
+    "Ours-Individual",
+    "Ours-Group",
+    "Ours-Shuffled"
+  ],
+  "scene": {
+    "authored_timetable_minutes": [
+      0,
+      540,
+      720,
+      780,
+      1020,
+      1440
+    ],
+    "proxy_capacity": {
+      "estimator": "masked source nonzero devices per AP by type, scaled once to zone AP count",
+      "min_per_zone": 1,
+      "quantile": 0.95,
+      "unit": "unique devices per zone per quarter-hour"
+    },
+    "proxy_travel_minutes": {
+      "different_building": 8,
+      "same_building_different_zone": 2,
+      "same_zone": 0
+    },
+    "type_match": "exact",
+    "types": [
+      "classroom",
+      "office",
+      "cafe",
+      "library",
+      "residence",
+      "circulation",
+      "unknown"
+    ]
+  },
+  "schema_version": 1,
+  "scope": "Sabanci 2016, leave one building out, device-disjoint, exploratory",
+  "scoring": {
+    "aggregation_order": [
+      "paired_seeds",
+      "weeks_and_directions",
+      "buildings"
+    ],
+    "contrasts": {
+      "dwell": [
+        "B2",
+        "Ours-Individual"
+      ],
+      "group": [
+        "Ours-Individual",
+        "Ours-Group"
+      ],
+      "motif": [
+        "B2",
+        "Ours-Individual"
+      ],
+      "occupancy": [
+        "B4",
+        "Ours-Individual"
+      ],
+      "timing": [
+        "Ours-Shuffled",
+        "Ours-Group"
+      ]
+    },
+    "dwell_horizon_min": 30,
+    "group_lifetime_horizon_min": 60,
+    "group_smoothing": 0,
+    "individual_smoothing": 1e-06,
+    "log_base": 2,
+    "matched": {
+      "budget": "global minimum over primary eligible cells, observations and historical controls",
+      "group_budget": "per seed minimum of observed, Individual, Group and Shuffled tracks",
+      "inner_repeats": 8,
+      "repeats": 200,
+      "seed": 701
+    },
+    "min_complete_vectors_per_key_per_method": 5,
+    "oov_key": "__OOV__",
+    "primary": [
+      "motif",
+      "dwell",
+      "occupancy"
+    ],
+    "reference": "median of all six unequal October week pairs, both cross-arm directions, masked support",
+    "timing_direction_seed": 271,
+    "timing_directions": 128,
+    "undefined": "null_with_reason",
+    "window_lengths": [
+      2,
+      3,
+      4
+    ]
+  },
+  "snapshot_checks": {
+    "eligible_aps": 596,
+    "eligible_zones": 194,
+    "excluded_aps": 13,
+    "multi_ap_zones": 105,
+    "region_zone_counts": {
+      "CP": 4,
+      "FASS": 24,
+      "FENS": 39,
+      "UM": 8
+    },
+    "total_aps": 609,
+    "unknown_aps": 127
+  },
+  "stages": {
+    "m4": {
+      "calendar": "development_weeks",
+      "density": 1,
+      "expected_rows": 60,
+      "regions": [
+        "FENS"
+      ],
+      "seeds": [
+        17,
+        43,
+        73,
+        101,
+        137
+      ]
+    },
+    "m5": {
+      "calendar": "evaluation_weeks",
+      "density": 1,
+      "expected_rows": 480,
+      "regions": [
+        "FENS",
+        "FASS",
+        "UM",
+        "CP"
+      ],
+      "required_lock": "prereg-e1-v2",
+      "seeds": [
+        17,
+        43,
+        73,
+        101,
+        137
+      ]
+    },
+    "smoke": {
+      "calendar": "development_weeks",
+      "density": 0.25,
+      "expected_rows": 12,
+      "regions": [
+        "FENS"
+      ],
+      "seeds": [
+        17
+      ]
+    }
+  },
+  "state": "locked_preregistration",
+  "uncertainty": {
+    "conditional_on_fit_and_detection": true,
+    "confidence": 0.95,
+    "draws": 1000,
+    "method": "paired_basic_cluster",
+    "real_cluster": "whole_device",
+    "seed": 701,
+    "simulation_cluster": "paired_population_seed"
+  }
+}

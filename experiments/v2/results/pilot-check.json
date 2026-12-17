@@ -1,0 +1,24 @@
+{
+  "fold": {
+    "checks": 495,
+    "labels": [
+      "FENS",
+      "2016-11-07",
+      "A",
+      "B"
+    ],
+    "max_abs_diff": 5.400124791776761e-13,
+    "rows": 30
+  },
+  "max_abs_diff": 0.0,
+  "pooled": {
+    "max_abs_diff": 3.552713678800501e-14,
+    "paired_seeds": 10,
+    "pooled": {
+      "dwell": 2.166951793925649,
+      "motif": 0.06265893394936664,
+      "occupancy": 31.12965700319953
+    }
+  },
+  "prior_points": 240
+}

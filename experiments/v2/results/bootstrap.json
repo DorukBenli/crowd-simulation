@@ -1,0 +1,1383 @@
+{
+  "buildings": {
+    "CP": {
+      "dwell": {
+        "ci_95": [
+          -0.21371508881444803,
+          -0.07582299234386622
+        ],
+        "mean_delta": -0.14519576481437382,
+        "median_fold_delta": -0.1599510592826351,
+        "positive_folds": 0,
+        "total_defined_folds": 4,
+        "total_folds": 4,
+        "valid_bootstrap_draws": 1000
+      },
+      "motif": {
+        "ci_95": [
+          0.06850037611280517,
+          0.08007149008200326
+        ],
+        "mean_delta": 0.07356620877210206,
+        "median_fold_delta": 0.07679147921265309,
+        "positive_folds": 4,
+        "total_defined_folds": 4,
+        "total_folds": 4,
+        "valid_bootstrap_draws": 996
+      },
+      "occupancy": {
+        "ci_95": [
+          -21.800324200163207,
+          -13.276261044248827
+        ],
+        "mean_delta": -15.491027423430243,
+        "median_fold_delta": -18.18743131492818,
+        "positive_folds": 0,
+        "total_defined_folds": 4,
+        "total_folds": 4,
+        "valid_bootstrap_draws": 1000
+      }
+    },
+    "FASS": {
+      "dwell": {
+        "ci_95": [
+          0.6779062247742659,
+          0.9994053837634702
+        ],
+        "mean_delta": 0.8252658790338439,
+        "median_fold_delta": 0.8709986089678212,
+        "positive_folds": 4,
+        "total_defined_folds": 4,
+        "total_folds": 4,
+        "valid_bootstrap_draws": 1000
+      },
+      "motif": {
+        "ci_95": [
+          0.05837136779294004,
+          0.06469934692890063
+        ],
+        "mean_delta": 0.061215833243463975,
+        "median_fold_delta": 0.0613697721048924,
+        "positive_folds": 4,
+        "total_defined_folds": 4,
+        "total_folds": 4,
+        "valid_bootstrap_draws": 1000
+      },
+      "occupancy": {
+        "ci_95": [
+          36.733817122577584,
+          40.81565738841736
+        ],
+        "mean_delta": 38.444999087802486,
+        "median_fold_delta": 38.06039191707967,
+        "positive_folds": 4,
+        "total_defined_folds": 4,
+        "total_folds": 4,
+        "valid_bootstrap_draws": 1000
+      }
+    },
+    "FENS": {
+      "dwell": {
+        "ci_95": [
+          2.165038341328076,
+          2.2917418142972283
+        ],
+        "mean_delta": 2.2281063195099513,
+        "median_fold_delta": 2.2179733671564463,
+        "positive_folds": 4,
+        "total_defined_folds": 4,
+        "total_folds": 4,
+        "valid_bootstrap_draws": 1000
+      },
+      "motif": {
+        "ci_95": [
+          0.04823933169225697,
+          0.0537330911501193
+        ],
+        "mean_delta": 0.050899536517396385,
+        "median_fold_delta": 0.05110504064623317,
+        "positive_folds": 4,
+        "total_defined_folds": 4,
+        "total_folds": 4,
+        "valid_bootstrap_draws": 1000
+      },
+      "occupancy": {
+        "ci_95": [
+          18.188660767639323,
+          25.45740019604837
+        ],
+        "mean_delta": 21.73199184620581,
+        "median_fold_delta": 22.539605070844495,
+        "positive_folds": 4,
+        "total_defined_folds": 4,
+        "total_folds": 4,
+        "valid_bootstrap_draws": 1000
+      }
+    },
+    "UM": {
+      "dwell": {
+        "ci_95": [
+          1.7794667871598695,
+          1.8710652112324682
+        ],
+        "mean_delta": 1.8238977765638116,
+        "median_fold_delta": 1.8499663197837657,
+        "positive_folds": 4,
+        "total_defined_folds": 4,
+        "total_folds": 4,
+        "valid_bootstrap_draws": 1000
+      },
+      "motif": {
+        "ci_95": [
+          0.05904457506360934,
+          0.06673446455228557
+        ],
+        "mean_delta": 0.06274437912006613,
+        "median_fold_delta": 0.06243664596508888,
+        "positive_folds": 4,
+        "total_defined_folds": 4,
+        "total_folds": 4,
+        "valid_bootstrap_draws": 1000
+      },
+      "occupancy": {
+        "ci_95": [
+          -18.953250681995286,
+          -12.38233500527268
+        ],
+        "mean_delta": -15.141072792536932,
+        "median_fold_delta": -14.957984373413485,
+        "positive_folds": 0,
+        "total_defined_folds": 4,
+        "total_folds": 4,
+        "valid_bootstrap_draws": 1000
+      }
+    }
+  },
+  "conditional_on": "fitted models, fixed support, static scene, and realized detector",
+  "confidence": 0.95,
+  "draws": 1000,
+  "folds": [
+    {
+      "contrasts": {
+        "dwell": {
+          "ci_95": [
+            2.105842730937652,
+            2.2851033243322196
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 2.2119377186883638,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            2.1731490460277727,
+            2.4161097956854274,
+            2.1285956065895224,
+            2.211111112385986,
+            2.130723032753111
+          ],
+          "seed_std": 0.11909367561997368,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "motif": {
+          "ci_95": [
+            0.04915548360505586,
+            0.057870566922680555
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 0.053872747390274464,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            0.052340316223548726,
+            0.05455626559337361,
+            0.05593109618251362,
+            0.05138223856875831,
+            0.05515382038317807
+          ],
+          "seed_std": 0.001929774881199196,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "occupancy": {
+          "ci_95": [
+            17.0697850202402,
+            31.72666089827181
+          ],
+          "complete_pairs": true,
+          "left_method": "B4",
+          "planned_seed_pairs": 5,
+          "point_delta": 24.417183561763064,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            21.58102882952933,
+            32.50056078103604,
+            14.97704296877292,
+            24.806021929031992,
+            28.22126330044504
+          ],
+          "seed_std": 6.654382640105778,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        }
+      },
+      "eval_arm": "B",
+      "eval_week": "2016-11-14",
+      "n_seeds": 5,
+      "region": "FENS",
+      "train_arm": "A"
+    },
+    {
+      "contrasts": {
+        "dwell": {
+          "ci_95": [
+            2.1795173281393994,
+            2.3763154317751227
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 2.2831446641092557,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            2.39627232229297,
+            2.4440251814644744,
+            2.1349389911941024,
+            2.2532649928806734,
+            2.187221832714056
+          ],
+          "seed_std": 0.13298431649112574,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "motif": {
+          "ci_95": [
+            0.04371280176206598,
+            0.054048443850571774
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 0.04846606867787483,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            0.045444295259981116,
+            0.04704500923567506,
+            0.05362787039255478,
+            0.048153617000813415,
+            0.04805955150034974
+          ],
+          "seed_std": 0.003084542256767952,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "occupancy": {
+          "ci_95": [
+            18.416731115062305,
+            27.17569911951377
+          ],
+          "complete_pairs": true,
+          "left_method": "B4",
+          "planned_seed_pairs": 5,
+          "point_delta": 22.749915285434497,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            20.340694391583334,
+            23.170701125778955,
+            26.706349411990743,
+            18.58262065312435,
+            24.949210844695106
+          ],
+          "seed_std": 3.31051440663104,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        }
+      },
+      "eval_arm": "A",
+      "eval_week": "2016-11-14",
+      "n_seeds": 5,
+      "region": "FENS",
+      "train_arm": "B"
+    },
+    {
+      "contrasts": {
+        "dwell": {
+          "ci_95": [
+            2.1163573673619815,
+            2.3623504781427505
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 2.2240090156245294,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            2.376255559275173,
+            2.214420866181269,
+            2.1856801575257423,
+            1.9998320110563348,
+            2.343856484084127
+          ],
+          "seed_std": 0.14946470243824558,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "motif": {
+          "ci_95": [
+            0.048831929365889794,
+            0.05938250982398487
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 0.05374401261459152,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            0.05423227373452553,
+            0.053652420472466475,
+            0.048038364536508754,
+            0.05473720173923498,
+            0.05805980259022185
+          ],
+          "seed_std": 0.0036198644927582964,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "occupancy": {
+          "ci_95": [
+            14.092816815989789,
+            30.68707911797275
+          ],
+          "complete_pairs": true,
+          "left_method": "B4",
+          "planned_seed_pairs": 5,
+          "point_delta": 22.32929485625449,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            21.156606251849137,
+            29.75185627075914,
+            24.271727584672256,
+            17.506090962777012,
+            18.960193211214897
+          ],
+          "seed_std": 4.869722864601453,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        }
+      },
+      "eval_arm": "B",
+      "eval_week": "2016-11-21",
+      "n_seeds": 5,
+      "region": "FENS",
+      "train_arm": "A"
+    },
+    {
+      "contrasts": {
+        "dwell": {
+          "ci_95": [
+            1.9929493885587588,
+            2.3932461691390596
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 2.193333879617657,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            1.8555455845786295,
+            2.5285739501734072,
+            2.1820501672114307,
+            2.200819835651125,
+            2.199679860473694
+          ],
+          "seed_std": 0.23807061470707808,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "motif": {
+          "ci_95": [
+            0.04290816298666867,
+            0.05195746338733078
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 0.04751531738684472,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            0.047875906071366804,
+            0.05106787795347694,
+            0.045705162806914806,
+            0.04776392633141885,
+            0.0451637137710462
+          ],
+          "seed_std": 0.002324823453264559,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "occupancy": {
+          "ci_95": [
+            12.03613892211866,
+            22.13425975025723
+          ],
+          "complete_pairs": true,
+          "left_method": "B4",
+          "planned_seed_pairs": 5,
+          "point_delta": 17.43157368137117,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            16.62463620397469,
+            14.312748951704787,
+            17.440017971430294,
+            21.835454260604557,
+            16.945011019141496
+          ],
+          "seed_std": 2.7390324237431547,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        }
+      },
+      "eval_arm": "A",
+      "eval_week": "2016-11-21",
+      "n_seeds": 5,
+      "region": "FENS",
+      "train_arm": "B"
+    },
+    {
+      "contrasts": {
+        "dwell": {
+          "ci_95": [
+            0.2627983761782081,
+            0.8853527184663316
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 0.5579103885167264,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            0.7205184920663326,
+            0.6661883725397619,
+            0.4065475159423272,
+            0.36820755100181024,
+            0.6280900110334
+          ],
+          "seed_std": 0.15967825645329695,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "motif": {
+          "ci_95": [
+            0.05561975679856211,
+            0.069823851534638
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 0.06262617544578142,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            0.05761510024686777,
+            0.0613824601217805,
+            0.07040079584039549,
+            0.053831550047070166,
+            0.06990097097279317
+          ],
+          "seed_std": 0.0073717452241677224,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "occupancy": {
+          "ci_95": [
+            38.099541745111516,
+            44.87384323256019
+          ],
+          "complete_pairs": true,
+          "left_method": "B4",
+          "planned_seed_pairs": 5,
+          "point_delta": 41.0788478568226,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            37.3773411785956,
+            36.503257718665246,
+            44.66987366938498,
+            44.70203569939011,
+            42.14173101807705
+          ],
+          "seed_std": 3.930326129752417,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        }
+      },
+      "eval_arm": "B",
+      "eval_week": "2016-11-14",
+      "n_seeds": 5,
+      "region": "FASS",
+      "train_arm": "A"
+    },
+    {
+      "contrasts": {
+        "dwell": {
+          "ci_95": [
+            0.47342357530741785,
+            1.093495839546914
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 0.7640467959486881,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            0.45242362739910946,
+            0.9180008161333848,
+            0.9981219299601658,
+            0.7772360743939308,
+            0.6744515318568491
+          ],
+          "seed_std": 0.21436142160145844,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "motif": {
+          "ci_95": [
+            0.052212305975450644,
+            0.062295886912152654
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 0.056758148787118635,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            0.054227325953221425,
+            0.06351187315911716,
+            0.05493641702051386,
+            0.05282648027196399,
+            0.058288647530776734
+          ],
+          "seed_std": 0.004276008870908616,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "occupancy": {
+          "ci_95": [
+            37.41051950057364,
+            40.960837410026464
+          ],
+          "complete_pairs": true,
+          "left_method": "B4",
+          "planned_seed_pairs": 5,
+          "point_delta": 38.87512139354227,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            37.41234240778043,
+            37.28632851037396,
+            40.83921297259307,
+            37.742464115410755,
+            41.095258961553185
+          ],
+          "seed_std": 1.9192162624551115,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        }
+      },
+      "eval_arm": "A",
+      "eval_week": "2016-11-14",
+      "n_seeds": 5,
+      "region": "FASS",
+      "train_arm": "B"
+    },
+    {
+      "contrasts": {
+        "dwell": {
+          "ci_95": [
+            0.6600738149301193,
+            1.3370737540802509
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 0.9779504219869544,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            1.2963280449008292,
+            0.6682522889043598,
+            1.0985772243187342,
+            0.9130060825314219,
+            0.9135884692794264
+          ],
+          "seed_std": 0.2346211297131855,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "motif": {
+          "ci_95": [
+            0.059810014547268184,
+            0.07163592026310744
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 0.06536563997695248,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            0.0701143966335256,
+            0.07005715118802738,
+            0.05863406686904046,
+            0.06049130934696583,
+            0.06753127584720314
+          ],
+          "seed_std": 0.005438844581965357,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "occupancy": {
+          "ci_95": [
+            33.84719058415874,
+            40.85387718094553
+          ],
+          "complete_pairs": true,
+          "left_method": "B4",
+          "planned_seed_pairs": 5,
+          "point_delta": 36.580364660227985,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            30.54493049762426,
+            37.00083487878874,
+            41.60648144571384,
+            36.71705122098474,
+            37.032525258028336
+          ],
+          "seed_std": 3.9398046620123814,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        }
+      },
+      "eval_arm": "B",
+      "eval_week": "2016-11-21",
+      "n_seeds": 5,
+      "region": "FASS",
+      "train_arm": "A"
+    },
+    {
+      "contrasts": {
+        "dwell": {
+          "ci_95": [
+            0.7694016229315859,
+            1.26986941662125
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 1.0011559096830072,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            1.1000137983296623,
+            1.1002151522632009,
+            0.95415660816907,
+            1.0251192620336138,
+            0.8262747276194888
+          ],
+          "seed_std": 0.11505674700647381,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "motif": {
+          "ci_95": [
+            0.05528771577658061,
+            0.06517410768721622
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 0.060113368764003396,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            0.058560470878099145,
+            0.06354441095657304,
+            0.057961758073650345,
+            0.057253008457251224,
+            0.06324719545444324
+          ],
+          "seed_std": 0.0030337889570731945,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "occupancy": {
+          "ci_95": [
+            32.056102164528355,
+            43.96835763752848
+          ],
+          "complete_pairs": true,
+          "left_method": "B4",
+          "planned_seed_pairs": 5,
+          "point_delta": 37.24566244061707,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            39.723475641246154,
+            25.89673890486371,
+            34.240368274814415,
+            40.636760148969245,
+            45.73096923319185
+          ],
+          "seed_std": 7.541044220336842,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        }
+      },
+      "eval_arm": "A",
+      "eval_week": "2016-11-21",
+      "n_seeds": 5,
+      "region": "FASS",
+      "train_arm": "B"
+    },
+    {
+      "contrasts": {
+        "dwell": {
+          "ci_95": [
+            1.8269067630616607,
+            2.039752480413817
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 1.93672493209695,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            1.7865420201077633,
+            2.1405322507770643,
+            1.9476895310227964,
+            1.9454316362699156,
+            1.86342922230721
+          ],
+          "seed_std": 0.13196649233979005,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "motif": {
+          "ci_95": [
+            0.05962863596283688,
+            0.07606565979245923
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 0.06808817922285869,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            0.05889444742597991,
+            0.07464935618622856,
+            0.06317982773431774,
+            0.06796067291156777,
+            0.07575659185619947
+          ],
+          "seed_std": 0.007254075957819458,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "occupancy": {
+          "ci_95": [
+            -26.872438762702558,
+            -14.18662966044215
+          ],
+          "complete_pairs": true,
+          "left_method": "B4",
+          "planned_seed_pairs": 5,
+          "point_delta": -20.038196263542034,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            -15.138475280702439,
+            -30.352457337277524,
+            -23.856718234116286,
+            -16.385462603052925,
+            -14.457867862560981
+          ],
+          "seed_std": 6.882130584053858,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        }
+      },
+      "eval_arm": "B",
+      "eval_week": "2016-11-14",
+      "n_seeds": 5,
+      "region": "UM",
+      "train_arm": "A"
+    },
+    {
+      "contrasts": {
+        "dwell": {
+          "ci_95": [
+            1.5827750973618127,
+            1.7632281572684518
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 1.6589335345907643,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            1.6271387784182325,
+            1.7298121203607506,
+            1.7560610948257978,
+            1.4720812202621332,
+            1.7095744590869066
+          ],
+          "seed_std": 0.11505078661380772,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "motif": {
+          "ci_95": [
+            0.05757235977329163,
+            0.07013148389742871
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 0.06402843874934064,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            0.05822854723871232,
+            0.0656276902274694,
+            0.061583419792404594,
+            0.06560134187475365,
+            0.06910119461336318
+          ],
+          "seed_std": 0.004194679392487621,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "occupancy": {
+          "ci_95": [
+            -27.570356489840986,
+            -17.0558711862367
+          ],
+          "complete_pairs": true,
+          "left_method": "B4",
+          "planned_seed_pairs": 5,
+          "point_delta": -21.87230176158921,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            -26.354770390858125,
+            -21.551042866617625,
+            -28.05952225940748,
+            -20.3177590023678,
+            -13.078414288695026
+          ],
+          "seed_std": 5.878488110364216,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        }
+      },
+      "eval_arm": "A",
+      "eval_week": "2016-11-14",
+      "n_seeds": 5,
+      "region": "UM",
+      "train_arm": "B"
+    },
+    {
+      "contrasts": {
+        "dwell": {
+          "ci_95": [
+            1.8165772578831547,
+            2.0113825135305876
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 1.9053183956322364,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            1.885175585628664,
+            1.7036348091463953,
+            1.8953476941030907,
+            2.000191375601575,
+            2.0422425136814573
+          ],
+          "seed_std": 0.13127310575041115,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "motif": {
+          "ci_95": [
+            0.05507213639611583,
+            0.0684253359848542
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 0.06084485318083712,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            0.06335617200674576,
+            0.053875524450929406,
+            0.05930894542058392,
+            0.06566260961052194,
+            0.062021014415404564
+          ],
+          "seed_std": 0.00452303576440522,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "occupancy": {
+          "ci_95": [
+            -15.615974414142372,
+            -4.929750465666954
+          ],
+          "complete_pairs": true,
+          "left_method": "B4",
+          "planned_seed_pairs": 5,
+          "point_delta": -9.877772483284934,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            -15.060359460049352,
+            -10.844489318222585,
+            -5.9505142563053575,
+            -7.128753288520528,
+            -10.404746093326853
+          ],
+          "seed_std": 3.572531109413973,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        }
+      },
+      "eval_arm": "B",
+      "eval_week": "2016-11-21",
+      "n_seeds": 5,
+      "region": "UM",
+      "train_arm": "A"
+    },
+    {
+      "contrasts": {
+        "dwell": {
+          "ci_95": [
+            1.730371126735256,
+            1.8568826818758015
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 1.794614243935295,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            1.7537694706110614,
+            1.8726163829334328,
+            1.7104261162898258,
+            1.892705586450539,
+            1.7435536633916158
+          ],
+          "seed_std": 0.08226385049726147,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "motif": {
+          "ci_95": [
+            0.051718990245183366,
+            0.06370781506628424
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 0.05801604532722805,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            0.0564515075594897,
+            0.05374753139019626,
+            0.06366654072534644,
+            0.05993360580677285,
+            0.056281041154335014
+          ],
+          "seed_std": 0.003849784590536846,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "occupancy": {
+          "ci_95": [
+            -16.46707950102727,
+            -2.408460656929945
+          ],
+          "complete_pairs": true,
+          "left_method": "B4",
+          "planned_seed_pairs": 5,
+          "point_delta": -8.77602066173154,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            -17.98991986180019,
+            -5.0921013026021775,
+            -2.8257126041227743,
+            -5.296421496250794,
+            -12.675948043881768
+          ],
+          "seed_std": 6.348039268791919,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        }
+      },
+      "eval_arm": "A",
+      "eval_week": "2016-11-21",
+      "n_seeds": 5,
+      "region": "UM",
+      "train_arm": "B"
+    },
+    {
+      "contrasts": {
+        "dwell": {
+          "ci_95": [
+            -0.40229985775541655,
+            -0.07413126200237652
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": -0.2382155598788965,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            -0.5450081435133227,
+            -0.14376113487769437,
+            -0.17044153335401857,
+            0.04365374654876231,
+            -0.3755207341982092
+          ],
+          "seed_std": 0.22690287748707333,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "motif": {
+          "ci_95": [
+            0.07215416103309764,
+            0.0910534755875815
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 0.08104003183493014,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            0.09088775243702983,
+            0.07965643820822578,
+            0.07662332435363196,
+            0.08260358825704102,
+            0.07542905591872215
+          ],
+          "seed_std": 0.006171041175798886,
+          "valid_bootstrap_draws": 996,
+          "valid_seed_pairs": 5
+        },
+        "occupancy": {
+          "ci_95": [
+            -34.507378689989594,
+            -17.108683180930573
+          ],
+          "complete_pairs": true,
+          "left_method": "B4",
+          "planned_seed_pairs": 5,
+          "point_delta": -20.88226958303472,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            -22.596613696482322,
+            -24.723153464204692,
+            -14.404101658714048,
+            -16.62793055068247,
+            -26.059548545090053
+          ],
+          "seed_std": 5.112769367886097,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        }
+      },
+      "eval_arm": "B",
+      "eval_week": "2016-11-14",
+      "n_seeds": 5,
+      "region": "CP",
+      "train_arm": "A"
+    },
+    {
+      "contrasts": {
+        "dwell": {
+          "ci_95": [
+            -0.12423126070736705,
+            0.08243113820811923
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": -8.948040997558415e-05,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            0.25386428104912917,
+            -0.038333994603764854,
+            -0.06572445321695453,
+            -0.10299734910654457,
+            -0.047255886171743144
+          ],
+          "seed_std": 0.14411610315356305,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "motif": {
+          "ci_95": [
+            0.06659585120224126,
+            0.0858796075644792
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 0.07524513419189335,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            0.07221548637257086,
+            0.08087733648535927,
+            0.06879533889324523,
+            0.08318833703721915,
+            0.07114917217107232
+          ],
+          "seed_std": 0.006371257809414714,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "occupancy": {
+          "ci_95": [
+            -35.380328647668605,
+            -10.359018561344332
+          ],
+          "complete_pairs": true,
+          "left_method": "B4",
+          "planned_seed_pairs": 5,
+          "point_delta": -16.33017280429454,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            -17.42468556380389,
+            -6.86269476851767,
+            -24.61326044539289,
+            -14.59733506554764,
+            -18.152888178210603
+          ],
+          "seed_std": 6.437500628580511,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        }
+      },
+      "eval_arm": "A",
+      "eval_week": "2016-11-14",
+      "n_seeds": 5,
+      "region": "CP",
+      "train_arm": "B"
+    },
+    {
+      "contrasts": {
+        "dwell": {
+          "ci_95": [
+            -0.3993536575051648,
+            -0.12958894294370604
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": -0.26079146028224953,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            -0.28846440556658726,
+            0.007712340159722109,
+            -0.2163726134715349,
+            -0.46101369232359724,
+            -0.3458189302092505
+          ],
+          "seed_std": 0.17475105833033755,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "motif": {
+          "ci_95": [
+            0.05176964590299564,
+            0.07101857891738289
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 0.05964184482817192,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            0.060658283876365085,
+            0.048544426899970405,
+            0.07167007745094199,
+            0.05688589465943249,
+            0.06045054125414961
+          ],
+          "seed_std": 0.008323362666033698,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "occupancy": {
+          "ci_95": [
+            -11.43814756170344,
+            3.737393381421777
+          ],
+          "complete_pairs": true,
+          "left_method": "B4",
+          "planned_seed_pairs": 5,
+          "point_delta": -4.70697748082989,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            -2.5237746161953396,
+            -10.909075906276989,
+            2.845498262262879,
+            4.107630194095734,
+            -17.055165338035735
+          ],
+          "seed_std": 9.08910530933587,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        }
+      },
+      "eval_arm": "B",
+      "eval_week": "2016-11-21",
+      "n_seeds": 5,
+      "region": "CP",
+      "train_arm": "A"
+    },
+    {
+      "contrasts": {
+        "dwell": {
+          "ci_95": [
+            -0.19740359712278477,
+            0.03403047975003759
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": -0.08168655868637367,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            -0.29022797492638697,
+            -0.14080484428444784,
+            0.12282065979635504,
+            -0.12495234719225468,
+            0.02473171317486611
+          ],
+          "seed_std": 0.159690695903015,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "motif": {
+          "ci_95": [
+            0.06502192534842295,
+            0.08948659242280395
+          ],
+          "complete_pairs": true,
+          "left_method": "B2",
+          "planned_seed_pairs": 5,
+          "point_delta": 0.0783378242334128,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            0.06960131462644206,
+            0.0753212950036605,
+            0.08104261663947834,
+            0.06507306091838706,
+            0.100650833979096
+          ],
+          "seed_std": 0.01384346687413559,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        },
+        "occupancy": {
+          "ci_95": [
+            -22.466904839288688,
+            -15.628071827844597
+          ],
+          "complete_pairs": true,
+          "left_method": "B4",
+          "planned_seed_pairs": 5,
+          "point_delta": -20.044689825561818,
+          "right_method": "Ours-Individual",
+          "seed_deltas": [
+            -23.28182500695125,
+            -16.518639960926414,
+            -19.757503951972474,
+            -18.037958356897406,
+            -22.627521851061537
+          ],
+          "seed_std": 2.9022637722883164,
+          "valid_bootstrap_draws": 1000,
+          "valid_seed_pairs": 5
+        }
+      },
+      "eval_arm": "A",
+      "eval_week": "2016-11-21",
+      "n_seeds": 5,
+      "region": "CP",
+      "train_arm": "B"
+    }
+  ],
+  "inner_repeats": 8,
+  "method": "paired_basic_cluster",
+  "pooled": {
+    "dwell": {
+      "buildings_positive": 3,
+      "buildings_represented": 4,
+      "ci_95": [
+        1.1389463376160758,
+        1.2359255821692188
+      ],
+      "folds_defined": 16,
+      "folds_positive": 12,
+      "folds_total": 16,
+      "leave_one_building_out": {
+        "without_CP": 1.6257566583692025,
+        "without_FASS": 1.3022694437531297,
+        "without_FENS": 0.8346559635944272,
+        "without_UM": 0.9693921445764738
+      },
+      "pooled_mean_delta": 1.1830185525733081,
+      "pooled_median_building_delta": 1.3245818277988277,
+      "pooled_median_fold_delta": 1.3300447221368858,
+      "valid_bootstrap_draws": 1000
+    },
+    "motif": {
+      "buildings_positive": 4,
+      "buildings_represented": 4,
+      "ci_95": [
+        0.06021195270375006,
+        0.06434727744613362
+      ],
+      "folds_defined": 16,
+      "folds_positive": 16,
+      "folds_total": 16,
+      "leave_one_building_out": {
+        "without_CP": 0.05828658296030883,
+        "without_FASS": 0.062403374803188194,
+        "without_FENS": 0.06584214037854406,
+        "without_UM": 0.06189385951098747
+      },
+      "pooled_mean_delta": 0.06210648941325714,
+      "pooled_median_building_delta": 0.061980106181765054,
+      "pooled_median_fold_delta": 0.06047911097242026,
+      "valid_bootstrap_draws": 996
+    },
+    "occupancy": {
+      "buildings_positive": 2,
+      "buildings_represented": 4,
+      "ci_95": [
+        5.089932693994761,
+        8.624911573514762
+      ],
+      "folds_defined": 16,
+      "folds_positive": 8,
+      "folds_total": 16,
+      "leave_one_building_out": {
+        "without_CP": 15.011972713823788,
+        "without_FASS": -2.9667027899204554,
+        "without_FENS": 2.604299623945104,
+        "without_UM": 14.895321170192682
+      },
+      "pooled_mean_delta": 7.386222679510279,
+      "pooled_median_building_delta": 3.2954595268344384,
+      "pooled_median_fold_delta": 6.36229810027064,
+      "valid_bootstrap_draws": 1000
+    }
+  },
+  "repeats": 200,
+  "seed": 701,
+  "window_count": 7362
+}
