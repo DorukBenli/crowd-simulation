@@ -5,14 +5,76 @@ import csv
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from experiments.e1.contracts import METHODS
-from experiments.e1.tracking import save_json
+from experiments.e1.contracts import METHODS, enumerate_stage_cells, load_config
+from experiments.e1.runner import (
+    _compact_feature_for_storage, _load_or_extract_real_week_features, _real_feature_cache_path,
+    _save_gz_json, _write_csv,
+)
+from experiments.e1.tracking import digest_file, save_json
 from experiments.e1.uncertainty import compute_paired_contrasts_with_bootstrap
-from experiments.e1.verify import generate_final_report
+from experiments.e1.verify import generate_final_report, verify_stage
 
 
 class TestVerifyAndReport(unittest.TestCase):
+    def test_independent_stage_replay_prefers_current_cache_and_accepts_legacy(self):
+        cfg = load_config()
+        cfg["directions"] = [["A", "B"]]
+        cfg["stages"]["m4"].update(seeds=[17], expected_rows=len(METHODS))
+        scene = {"zones": {"z": {"building": "FENS"}}, "place_to_zone": {"a": "z", "b": "z"}}
+        span = [dict(place="a", type="office", start_bin=0, end_bin=3),
+                dict(place="b", type="cafe", start_bin=3, end_bin=9)]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cache = root / "current"
+            detector = cache / "eval_features/real_campus_det_B_2016-11-07_d100_sNone_cw1.json.gz"
+            _save_gz_json(detector, dict(days=[dict(id="d", day=0, spans=[span])], groups=[]))
+            real = _load_or_extract_real_week_features(
+                "B", "2016-11-07", "FENS", 1.0, None, set(), scene, cfg, stage="m4", cache_root=cache)
+            legacy = _compact_feature_for_storage(real, include_device_occupancy=False)
+            bundle = dict(individual_support=list(real["motifs_all"]), group_model=dict(structural_support=[]))
+            for folder in (cache, root / "legacy"):
+                _save_gz_json(folder / "FENS_A_d100_test/bundle.json.gz", bundle)
+            rows = []
+            for cell in enumerate_stage_cells(cfg, "m4"):
+                folder = root / "m4" / cell.cell_id
+                digest = digest_file(_save_gz_json(folder / "region_features.json.gz", legacy))
+                save_json(folder / "done.json", dict(
+                    prediction_sha256=digest, cache_key=dict(bundle_key="test"),
+                    verification=dict(overflow_person_bins=0, incorrect_colocation=0, overlap_violations=0),
+                    extra_meta=dict(timing_control_audit=dict(immutable_bindings_verified=True))))
+                rows.append(dict(**cell.to_dict(), eligible=True, prediction_sha256=digest,
+                                 primary_shape_jsd=0, group_shape_jsd=None, occupancy_w1_min=0, dwell_w1_min=0))
+            _write_csv(root / "m4-cells.csv", rows)
+            _write_csv(root / "m4-metrics.csv", [dict(value=0, null_reason="")])
+            _write_csv(root / "m4-contrasts.csv", [])
+            save_json(root / "m4-summary.json", dict(
+                contrasts=dict(pooled=dict(shape=dict(pooled_mean_delta=0), group=dict(pooled_mean_delta=None))),
+                timings=dict(predict_total_s=0, score_total_s=0, mean_cell_s=0), peak_rss_mb=0))
+
+            def check(folder):
+                with patch("experiments.e1.verify.build_static_scene", return_value=scene), \
+                        patch("experiments.e1.verify.scene_audit", return_value={}):
+                    result = verify_stage("m4", cfg=cfg, independent=True, runs_root=root,
+                                          results_dir=root, cache_root=folder)
+                self.assertEqual(result["independent_replay"]["cells_recomputed"], len(METHODS))
+                self.assertTrue(result["independent_replay"]["passed"])
+
+            check(cache)  # only the cache produced by the current scorer
+            old_name = "eval_features/real_eval_B_2016-11-07_FENS_d100_sNone_cw1_4f53cda18c2b.json.gz"
+            _save_gz_json(cache / old_name, {"stale": True})
+            check(cache)  # a stale legacy file must not shadow v2
+            _save_gz_json(root / "legacy" / old_name, legacy)
+            check(root / "legacy")
+
+    def test_real_feature_cache_paths_cover_v2_and_original_v1_name(self) -> None:
+        support = {"key"}
+        old_path = _real_feature_cache_path(Path("cache"), "A", "2016-11-07", "FENS", 1.0, None, 1, support, version=1)
+        new_path = _real_feature_cache_path(Path("cache"), "A", "2016-11-07", "FENS", 1.0, None, 1, support, version=2)
+        self.assertIn("real_eval_A_2016-11-07_FENS_d100_sNone_cw1_", str(old_path))
+        self.assertIn("real_eval_v2_A_2016-11-07_FENS_d100_sNone_cw1_", str(new_path))
+
     def test_empty_bootstrap_returns_pooled_key(self) -> None:
         res = compute_paired_contrasts_with_bootstrap([], draws=10, seed=701)
         self.assertIn("pooled", res)

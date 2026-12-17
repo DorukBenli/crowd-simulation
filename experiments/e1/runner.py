@@ -12,6 +12,8 @@ from pathlib import Path
 from time import perf_counter
 from typing import Any
 
+import numpy as np
+
 from .allocation import bind_weekly_offers
 from .baselines import (
     fit_b4_timetable,
@@ -24,6 +26,7 @@ from .calibration import complete_and_calibrate_population
 from .contracts import (
     CellSpec,
     ContractError,
+    DAY_BINS,
     LeakageGuardError,
     METHODS,
     SCHEMA_VERSION,
@@ -153,7 +156,9 @@ def _load_gz_json(path: Path) -> Any:
         return json.load(handle)
 
 
-def _compact_feature_for_storage(feat: dict[str, Any]) -> dict[str, Any]:
+def _compact_feature_for_storage(
+    feat: dict[str, Any], *, include_device_occupancy: bool = True
+) -> dict[str, Any]:
     """Serialize extract_region_features output to pure JSON (converting tuple Counter keys to lists)."""
     per_dev_i = {
         dev: [[list(k), v] for k, v in fmap.items()]
@@ -166,10 +171,17 @@ def _compact_feature_for_storage(feat: dict[str, Any]) -> dict[str, Any]:
     dwell_ov = [[list(k), v] for k, v in feat["dwell_overall"].items()]
     dwell_bt = {t: [[list(k), v] for k, v in fmap.items()] for t, fmap in feat["dwell_by_type"].items()}
     grp_life = [[list(k), v] for k, v in feat["group_lifetimes"].items()]
+    # Omit zero bins in each of the three daily occupancy profiles.
+    per_dev_occ = {
+        dev: {name: [[int(i), float(arr[i])] for i in np.flatnonzero(arr)]
+              for name, arr in profiles.items()}
+        for dev, profiles in feat["per_device_occ"].items()
+    } if include_device_occupancy else None
     return {
         "region": feat["region"],
         "devices": feat["devices"],
         "per_device_indiv": per_dev_i,
+        **({"per_device_occ": per_dev_occ} if include_device_occupancy else {}),
         "per_device_group": per_dev_g,
         "volume": feat["volume"],
         "motifs_all": feat["motifs_all"],
@@ -201,11 +213,19 @@ def _restore_feature_from_storage(raw: dict[str, Any]) -> dict[str, Any]:
 
     per_dev_i = {dev: {_tuple_key(k): v for k, v in rows} for dev, rows in raw["per_device_indiv"].items()}
     per_dev_g = {dev: {_tuple_key(k): v for k, v in rows} for dev, rows in raw["per_device_group"].items()}
+    per_dev_occ = {}
+    for dev, profiles in raw.get("per_device_occ", {}).items():
+        per_dev_occ[dev] = {}
+        for name, rows in profiles.items():
+            arr = np.zeros(DAY_BINS, dtype=float)
+            for index, value in rows:
+                arr[int(index)] = float(value)
+            per_dev_occ[dev][name] = arr
     return {
         "region": raw["region"],
         "devices": raw["devices"],
         "per_device_indiv": per_dev_i,
-        "per_device_occ": {},
+        "per_device_occ": per_dev_occ,
         "per_device_group": per_dev_g,
         "volume": raw["volume"],
         "motifs_all": raw["motifs_all"],
@@ -407,7 +427,7 @@ def predict_single_cell(
             )
 
         # Write sealed region features atomically, compute digest, then publish done.json LAST!
-        compact = _compact_feature_for_storage(reg_feat)
+        compact = _compact_feature_for_storage(reg_feat, include_device_occupancy=False)
         _save_gz_json(feat_path, compact)
         pred_sha = digest_file(feat_path)
 
@@ -451,6 +471,16 @@ def predict_single_cell(
         return done_payload
 
 
+def _real_feature_cache_path(
+    cache_root: Path, arm: str, week: str, region: str, density: float,
+    sampling_seed: int | None, cohort_win: int, group_support: set[str] | list[str], *, version: int = 2,
+) -> Path:
+    supp_sha = digest_json(sorted(group_support))[:12]
+    prefix = "real_eval" if version == 1 else f"real_eval_v{version}"
+    fkey = f"{prefix}_{arm}_{week}_{region}_{density_tag(density)}_s{sampling_seed}_cw{cohort_win}_{supp_sha}"
+    return Path(cache_root) / "eval_features" / f"{fkey}.json.gz"
+
+
 def _load_or_extract_real_week_features(
     arm: str,
     week: str,
@@ -464,14 +494,17 @@ def _load_or_extract_real_week_features(
     stage: str,
     e2_root: Path = E2_OUT,
     cache_root: Path = CACHE_DIR,
+    fresh: bool = False,
 ) -> dict[str, Any]:
-    """Score-only helper: run symmetric cohort_window=1 detection on one real arm-week and cache region features."""
+    """Score one real arm-week. A fresh check bypasses regional reads and writes."""
     cohort_win = int(cfg["extraction"]["scoring_cohort_window_weeks"])
-    supp_sha = digest_json(sorted(group_support))[:12]
-    fkey = f"real_eval_{arm}_{week}_{region}_{density_tag(density)}_s{sampling_seed}_cw{cohort_win}_{supp_sha}"
-    cpath = Path(cache_root) / "eval_features" / f"{fkey}.json.gz"
-    if cpath.exists():
-        return _restore_feature_from_storage(_load_gz_json(cpath))
+    # v2 adds per-device occupancy required by the device-cluster bootstrap.
+    # Rebuild from cached detector inputs and leave the v1 artifacts intact.
+    cpath = _real_feature_cache_path(cache_root, arm, week, region, density, sampling_seed, cohort_win, group_support)
+    if not fresh and cpath.exists():
+        raw = _load_gz_json(cpath)
+        if "per_device_occ" in raw:
+            return _restore_feature_from_storage(raw)
 
     # Cache the campus-wide real week detection (independent of region!) so 4 regions share 1 real detection per arm-week!
     det_key = f"real_campus_det_{arm}_{week}_{density_tag(density)}_s{sampling_seed}_cw{cohort_win}"
@@ -487,7 +520,8 @@ def _load_or_extract_real_week_features(
         _save_gz_json(det_path, {"days": days, "groups": groups, "sensor_diagnostics": det["sensor_diagnostics"]})
 
     feat = extract_region_features(days, groups, scene, region, group_structural_support=group_support)
-    _save_gz_json(cpath, _compact_feature_for_storage(feat))
+    if not fresh:
+        _save_gz_json(cpath, _compact_feature_for_storage(feat))
     return feat
 
 

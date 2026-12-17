@@ -1,11 +1,17 @@
 """Run Sabancı rolling-week E2 from validated arm-local observations."""
 import argparse
 import csv
-from itertools import combinations
 import json
+from collections import Counter
+from itertools import combinations
+from pathlib import Path
 from statistics import median
 
+import numpy as np
+
 from crowd_simulation import PROJECT_ROOT
+from experiments.measurements.sampling import count_vector, point_samples, jsd_rows
+from experiments.measurements.tracking import REPEATS, SEED
 from . import groups, individual
 from .extract import raw_path, sources, validate_calendar
 from .tracking import CONFIG, EXP, ROOT, code_hash, digest, log, run, save
@@ -127,6 +133,157 @@ def export_csv(result, dest):
                     writer.writerow([fold['k'], fold['test_week'], fold['train_arm'], fold['test_arm'],
                                      family, name, val, *bounds, ref['distance'], ref['d_real'],
                                      ref['defined_pairs'], ref['ratio']])
+
+
+def matched_design(weeks):
+    """Two preceding weeks and all available earlier same-direction controls."""
+    validate_calendar(weeks)
+    return [dict(k=2, train_arm=a, test_arm=b, train_weeks=weeks[k-2:k],
+                 test_week=weeks[k],
+                 controls=[dict(train_weeks=weeks[j-2:j], test_week=weeks[j])
+                           for j in range(2, k)])
+            for k in CONFIG['training_sizes'] for a, b in SWAPS]
+
+
+def _histogram(data, family, selection):
+    counts = Counter()
+    for pair in selection:
+        if family == 'individual':
+            _, keys, matrix = data[pair]
+            totals = np.asarray(matrix.sum(axis=0)).ravel()
+            counts.update({key[1]: int(totals[i]) for i, key in enumerate(keys)
+                           if key[0] == 'motif' and totals[i]})
+        else:
+            counts.update(r['seq'] for r in data[pair])
+    return counts
+
+
+def _vocabulary(data, family, selection):
+    counts = _histogram(data, family, selection)
+    return sorted((k for k, v in counts.items() if v >= (5 if family == 'groups' else 1)), key=repr)
+
+
+def _counts(data, family, selection, vocabulary):
+    return count_vector(_histogram(data, family, selection), vocabulary)
+
+
+def _matched_jsd(counts, family, labels):
+    """Choose the budget and generate control draws independently of the test."""
+    historical_min = min((int(x.sum()) for pair in counts[1:] for x in pair), default=0)
+    n = max(1, historical_min * 9 // 10) if historical_min else 0
+    smoothing = 0 if family == 'groups' else 1e-6
+    values = []
+    for j, (x, y) in enumerate(counts):
+        if not n or min(x.sum(), y.sum()) < n or (family == 'groups' and not x[:-1].sum()):
+            values.append(None)
+            continue
+        left, right = (point_samples(v, n, REPEATS, SEED, family, *labels, j, side)
+                       for side, v in enumerate((x, y)))
+        if family == 'groups':
+            # As in groups.compare, training must contain a recognized sequence.
+            # Exclude the paired target draw too if only the pooled bucket was sampled.
+            valid = left[:, :-1].sum(axis=1) > 0
+            left, right = left[valid], right[valid]
+        values.append(float(jsd_rows(left, right, smoothing).mean()) if len(left) else None)
+    return n, values
+
+
+def _matched_rows(data, family, fold, prior, index):
+    a, b = fold['train_arm'], fold['test_arm']
+    pairs = [([(a, w) for w in part['train_weeks']], [(b, part['test_week'])])
+             for part in [fold, *fold['controls']]]
+    vocab = _vocabulary(data, family, pairs[0][0])
+    counts = [tuple(_counts(data, family, side, vocab) for side in pair) for pair in pairs]
+    n, estimates = _matched_jsd(counts, family, (a, fold['test_week']))
+    is_individual = family == 'individual'
+    special = 'motif_shape_jsd' if is_individual else 'sequence_jsd'
+    comparisons = []
+    for j, (left, right) in enumerate(pairs):
+        kwargs = (dict(motif_vocabulary=vocab, matched_count=n if j == 0 and estimates[0] is not None else None)
+                  if is_individual else dict(sequence_vocabulary=vocab))
+        comparisons.append(FAMILIES[family].compare(
+            data, left, right, draws=CONFIG['bootstrap_draws'] if j == 0 else 0,
+            seed=CONFIG['seed'] + (0 if is_individual else 100) + index, **kwargs))
+    support = comparisons[0]['support']
+    valid = support['bootstrap_valid' if is_individual else 'valid_bootstrap_draws']
+    for name in comparisons[0]['metrics']:
+        full = [distance(name, c['metrics'].get(name)) for c in comparisons]
+        revised = estimates if name == special else full
+        target = revised[0]
+        controls = sum(v is not None for v in revised[1:])
+        ref = median(revised[1:]) if controls and controls == len(pairs) - 1 else None
+        full_ref = median(full[1:]) if full[1:] and None not in full[1:] else None
+        reason = None
+        if not fold['controls']:
+            reason = 'no_earlier_control'
+        elif ref is None:
+            reason = 'incomplete_reference'
+        elif target is None:
+            short = name == special and min(side.sum() for side in counts[0]) < n
+            reason = 'insufficient_windows' if short else 'undefined_target'
+        elif not ref:
+            reason = 'zero_reference'
+        interval = comparisons[0]['intervals'][name]
+        if name in SIMILARITIES and interval is not None:
+            interval = [distance(name, interval[1]), distance(name, interval[0])]
+        old = prior[family]['reference'][name]
+        yield dict(test_week=fold['test_week'], train_arm=a, test_arm=b, family=family, metric=name,
+                   old_distance=old['distance'], old_reference=old['d_real'], old_ratio=old['ratio'],
+                   full_distance=full[0], full_reference=full_ref,
+                   matched_distance=target, matched_reference=ref,
+                   matched_ratio=target / ref if reason is None else None, unavailable_reason=reason,
+                   controls=controls, expected_controls=len(pairs) - 1,
+                   sample_count=n if name == special else None,
+                   vocabulary_size=len(vocab) + 1 if name == special else None,
+                   full_counts=[[int(x.sum()) for x in p] for p in counts] if name == special else None,
+                   full_control_distances=full[1:], revised_control_distances=revised[1:],
+                   full_count_interval=interval, interval_valid_draws=valid[name],
+                   matched_motif_interval=support.get('matched_interval') if name == special else None,
+                   matched_valid_draws=support.get('matched_valid') if name == special else None)
+
+
+def run_matched(dest: Path):
+    """Run a separate two-week replay. Original E2 outputs remain read-only."""
+    dest = Path(dest)
+    dest.mkdir(parents=True, exist_ok=True)
+    weeks = CONFIG['weeks']
+    extraction = verified_inputs(ROOT, weeks)
+    old = json.loads((EXP / 'results/e2.json').read_text(encoding='utf-8'))
+    if old['source_sha256'] != extraction['source_sha256'] or old['weeks'] != weeks:
+        raise ValueError('Original E2 result and replay inputs differ')
+    folds = matched_design(weeks)
+    rows = []
+    for family, module in FAMILIES.items():
+        data = module.prepare(ROOT, weeks)
+        if family == 'individual':
+            active = {key: set(item[0]) for key, item in data.items()}
+            ids = {a: set().union(*(active[a, w] for w in weeks)) for a in CONFIG['arms']}
+            if ids['A'] & ids['B'] or not all(ids.values()):
+                raise ValueError('Overlapping or empty observed device arms')
+        elif any(not set(r['members']) <= active[key] for key, records in data.items() for r in records):
+            raise ValueError('Group member outside the arm-week population')
+        for i, fold in enumerate(folds):
+            prior = next(f for f in old['folds'] if f['test_week'] == fold['test_week']
+                         and f['train_arm'] == fold['train_arm'] and f['test_arm'] == fold['test_arm'])
+            rows.extend(_matched_rows(data, family, fold, prior, i))
+            log(f"Matched {family} {fold['test_week']} {fold['train_arm']} to {fold['test_arm']}")
+        del data
+    reasons = dict(Counter(r['unavailable_reason'] for r in rows if r['unavailable_reason']))
+    result = dict(design=folds, rows=rows, unavailable_reason_counts=reasons,
+                  sampling=dict(repeats=REPEATS, seed=SEED, draws=CONFIG['bootstrap_draws'],
+                                device_seed=CONFIG['seed'], matched_inner_draws=8,
+                                budget='90% of smallest historical control side, rounded down',
+                                interval='Percentile, full counts except separate matched individual motif interval',
+                                vocabulary='Fixed from fold training pool with one unseen category'))
+    path = dest / 'e2-matched.json'
+    save(path, result)
+    csv_path = dest / 'e2-matched.csv'
+    with csv_path.open('w', encoding='utf-8', newline='') as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator='\n')
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({k: json.dumps(v) if isinstance(v, list) else v for k, v in row.items()})
+    return dict(folds=len(folds), rows=len(rows), json=str(path), csv=str(csv_path))
 
 
 def main():

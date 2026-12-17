@@ -2,7 +2,9 @@
 
 Crowd Simulation turns campus wireless association logs into reusable movement patterns and simulates how people move between campus locations.
 
-Record new findings in the [behaviour retargeting report](reports/behaviour-retargeting.md), alongside the pilot results and literature evidence. The [work-item TODO](behaviour-retargeting-todo.md) tracks implementation.
+Start with the [active task checklist](project/todo.md). See [project status and decisions](project/status.md) for the current research direction, priorities and open questions. Update the log whenever the team makes a project decision.
+
+Record new findings in the [behaviour retargeting report](reports/behaviour-retargeting.md), alongside the pilot results and literature evidence. The [broader research backlog](behaviour-retargeting-todo.md) tracks longer-term work.
 
 | Folder | Contents |
 | --- | --- |

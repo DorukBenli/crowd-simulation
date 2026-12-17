@@ -16,6 +16,7 @@ from .contracts import (
     LeakageGuardError,
     METHODS,
     PLACE_TYPES,
+    density_tag,
     enumerate_stage_cells,
     load_config,
 )
@@ -23,7 +24,10 @@ from .extraction import extract_week_masked, to_e2_group_record
 from .freeze import verify_lock
 from .masking import to_e2_day_record
 from .metrics import OOV_KEY
-from .runner import _load_gz_json, _restore_feature_from_storage, predict_single_cell
+from .runner import (
+    _load_gz_json, _real_feature_cache_path, _restore_feature_from_storage,
+    predict_single_cell,
+)
 from .sabanci_scene import build_static_scene, estimate_proxy_capacities, scene_audit
 from .sources import audit_arm_disjointness, check_sources, make_fit_reader
 from .tracking import (
@@ -379,7 +383,7 @@ def verify_stage(
         f_region, f_week, f_tarm, f_earm, f_seed = r0["region"], r0["eval_week"], r0["train_arm"], r0["eval_arm"], int(r0["seed"])
 
         # Find cached bundle for (f_region, f_tarm, density)
-        d_tag = "d100" if float(r0["density"]) >= 0.999 else f"d{int(round(float(r0['density']) * 100)):03d}"
+        d_tag = density_tag(float(r0["density"]))
         done0 = load_json(stage_dir / r0["cell_id"] / "done.json")
         bkey = done0["cache_key"]["bundle_key"]
         bpath = Path(cache_root) / f"{f_region}_{f_tarm}_{d_tag}_{bkey}" / "bundle.json.gz"
@@ -388,10 +392,13 @@ def verify_stage(
         grp_vocab = bundle["group_model"]["structural_support"]
 
         # Load cached real eval features for this fold
-        supp_sha = digest_json(sorted(grp_vocab))[:12]
         cw = int(cfg["extraction"]["scoring_cohort_window_weeks"])
         s_seed = f_seed if float(r0["density"]) < 1.0 else None
-        rf_path = Path(cache_root) / "eval_features" / f"real_eval_{f_earm}_{f_week}_{f_region}_{d_tag}_s{s_seed}_cw{cw}_{supp_sha}.json.gz"
+        cache_args = (cache_root, f_earm, f_week, f_region, float(r0["density"]), s_seed, cw, grp_vocab)
+        rf_path = _real_feature_cache_path(*cache_args)
+        if not rf_path.exists():
+            # Independent scalar metrics can also be verified on pre-occupancy caches.
+            rf_path = _real_feature_cache_path(*cache_args, version=1)
         real_feat = _restore_feature_from_storage(_load_gz_json(rf_path))
 
         fold_checked_cells = 0

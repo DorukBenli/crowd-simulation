@@ -1,0 +1,506 @@
+{
+  "full": {
+    "buildings": {
+      "FENS": {
+        "dwell": {
+          "ci_95": [
+            2.071280333157878,
+            2.2472427131481107
+          ],
+          "mean_delta": 2.1669517939256484,
+          "median_fold_delta": 2.1669517939256484,
+          "positive_folds": 2,
+          "total_defined_folds": 2,
+          "total_folds": 2,
+          "valid_bootstrap_draws": 1000
+        },
+        "motif": {
+          "ci_95": [
+            0.05921996350014734,
+            0.06507039748841192
+          ],
+          "mean_delta": 0.06202541735885994,
+          "median_fold_delta": 0.06202541735885994,
+          "positive_folds": 2,
+          "total_defined_folds": 2,
+          "total_folds": 2,
+          "valid_bootstrap_draws": 1000
+        },
+        "occupancy": {
+          "ci_95": [
+            27.772231370825338,
+            35.37508070564631
+          ],
+          "mean_delta": 31.129657003199533,
+          "median_fold_delta": 31.129657003199533,
+          "positive_folds": 2,
+          "total_defined_folds": 2,
+          "total_folds": 2,
+          "valid_bootstrap_draws": 1000
+        }
+      }
+    },
+    "conditional_on": "fitted models, fixed support, static scene, and realized detector",
+    "confidence": 0.95,
+    "draws": 1000,
+    "folds": [
+      {
+        "contrasts": {
+          "dwell": {
+            "ci_95": [
+              1.9895355359331282,
+              2.2924644115206627
+            ],
+            "complete_pairs": true,
+            "left_method": "B2",
+            "planned_seed_pairs": 5,
+            "point_delta": 2.166574077596846,
+            "right_method": "Ours-Individual",
+            "seed_deltas": [
+              2.117326257555626,
+              2.070088059574269,
+              2.1597533474390564,
+              1.9896288269854487,
+              2.4960738964298312
+            ],
+            "seed_std": 0.19471849818228054,
+            "valid_bootstrap_draws": 1000,
+            "valid_seed_pairs": 5
+          },
+          "motif": {
+            "ci_95": [
+              0.05870106842347936,
+              0.0669150742271826
+            ],
+            "complete_pairs": true,
+            "left_method": "B2",
+            "planned_seed_pairs": 5,
+            "point_delta": 0.06273577695291724,
+            "right_method": "Ours-Individual",
+            "seed_deltas": [
+              0.061912275443429005,
+              0.0629570963281986,
+              0.06534391630349103,
+              0.05868462519439638,
+              0.06478097149507121
+            ],
+            "seed_std": 0.002651611734390937,
+            "valid_bootstrap_draws": 1000,
+            "valid_seed_pairs": 5
+          },
+          "occupancy": {
+            "ci_95": [
+              28.394567777092163,
+              40.03739079715815
+            ],
+            "complete_pairs": true,
+            "left_method": "B4",
+            "planned_seed_pairs": 5,
+            "point_delta": 33.59610045209083,
+            "right_method": "Ours-Individual",
+            "seed_deltas": [
+              40.44032797894789,
+              39.28155747339008,
+              34.485122978463075,
+              28.93238349797803,
+              24.841110331675075
+            ],
+            "seed_std": 6.677543351964905,
+            "valid_bootstrap_draws": 1000,
+            "valid_seed_pairs": 5
+          }
+        },
+        "eval_arm": "B",
+        "eval_week": "2016-11-07",
+        "n_seeds": 5,
+        "region": "FENS",
+        "train_arm": "A"
+      },
+      {
+        "contrasts": {
+          "dwell": {
+            "ci_95": [
+              2.078777568845583,
+              2.247414029036373
+            ],
+            "complete_pairs": true,
+            "left_method": "B2",
+            "planned_seed_pairs": 5,
+            "point_delta": 2.1673295102544508,
+            "right_method": "Ours-Individual",
+            "seed_deltas": [
+              2.0559697111912874,
+              2.1674726875341426,
+              2.332424000102089,
+              2.2023747287217716,
+              2.0784064237229645
+            ],
+            "seed_std": 0.11044534686993603,
+            "valid_bootstrap_draws": 1000,
+            "valid_seed_pairs": 5
+          },
+          "motif": {
+            "ci_95": [
+              0.05724560013188927,
+              0.0657310328335658
+            ],
+            "complete_pairs": true,
+            "left_method": "B2",
+            "planned_seed_pairs": 5,
+            "point_delta": 0.06131505776480264,
+            "right_method": "Ours-Individual",
+            "seed_deltas": [
+              0.05693701974969728,
+              0.06099729511668424,
+              0.06449834564013612,
+              0.06406738304210606,
+              0.06007524527538946
+            ],
+            "seed_std": 0.003102980063603386,
+            "valid_bootstrap_draws": 1000,
+            "valid_seed_pairs": 5
+          },
+          "occupancy": {
+            "ci_95": [
+              24.592203182783194,
+              33.71192088231613
+            ],
+            "complete_pairs": true,
+            "left_method": "B4",
+            "planned_seed_pairs": 5,
+            "point_delta": 28.663213554308232,
+            "right_method": "Ours-Individual",
+            "seed_deltas": [
+              21.64394074539527,
+              29.04620973005221,
+              27.929362225073106,
+              30.487217920671426,
+              34.20933715034916
+            ],
+            "seed_std": 4.5837182908931435,
+            "valid_bootstrap_draws": 1000,
+            "valid_seed_pairs": 5
+          }
+        },
+        "eval_arm": "A",
+        "eval_week": "2016-11-07",
+        "n_seeds": 5,
+        "region": "FENS",
+        "train_arm": "B"
+      }
+    ],
+    "inner_repeats": null,
+    "method": "paired_basic_cluster",
+    "pooled": {
+      "dwell": {
+        "buildings_positive": 1,
+        "buildings_represented": 1,
+        "ci_95": [
+          2.071280333157878,
+          2.2472427131481107
+        ],
+        "folds_defined": 2,
+        "folds_positive": 2,
+        "folds_total": 2,
+        "leave_one_building_out": {
+          "without_FENS": null
+        },
+        "pooled_mean_delta": 2.1669517939256484,
+        "pooled_median_building_delta": 2.1669517939256484,
+        "pooled_median_fold_delta": 2.1669517939256484,
+        "valid_bootstrap_draws": 1000
+      },
+      "motif": {
+        "buildings_positive": 1,
+        "buildings_represented": 1,
+        "ci_95": [
+          0.05921996350014734,
+          0.06507039748841192
+        ],
+        "folds_defined": 2,
+        "folds_positive": 2,
+        "folds_total": 2,
+        "leave_one_building_out": {
+          "without_FENS": null
+        },
+        "pooled_mean_delta": 0.06202541735885994,
+        "pooled_median_building_delta": 0.06202541735885994,
+        "pooled_median_fold_delta": 0.06202541735885994,
+        "valid_bootstrap_draws": 1000
+      },
+      "occupancy": {
+        "buildings_positive": 1,
+        "buildings_represented": 1,
+        "ci_95": [
+          27.772231370825338,
+          35.37508070564631
+        ],
+        "folds_defined": 2,
+        "folds_positive": 2,
+        "folds_total": 2,
+        "leave_one_building_out": {
+          "without_FENS": null
+        },
+        "pooled_mean_delta": 31.129657003199533,
+        "pooled_median_building_delta": 31.129657003199533,
+        "pooled_median_fold_delta": 31.129657003199533,
+        "valid_bootstrap_draws": 1000
+      }
+    },
+    "repeats": null,
+    "seed": 701,
+    "window_count": null
+  },
+  "matched": {
+    "buildings": {
+      "FENS": {
+        "dwell": {
+          "ci_95": [
+            2.071280333157878,
+            2.2472427131481107
+          ],
+          "mean_delta": 2.1669517939256484,
+          "median_fold_delta": 2.1669517939256484,
+          "positive_folds": 2,
+          "total_defined_folds": 2,
+          "total_folds": 2,
+          "valid_bootstrap_draws": 1000
+        },
+        "motif": {
+          "ci_95": [
+            0.05984855204996009,
+            0.06589419430132809
+          ],
+          "mean_delta": 0.06265893394936664,
+          "median_fold_delta": 0.06265893394936664,
+          "positive_folds": 2,
+          "total_defined_folds": 2,
+          "total_folds": 2,
+          "valid_bootstrap_draws": 1000
+        },
+        "occupancy": {
+          "ci_95": [
+            27.772231370825338,
+            35.37508070564631
+          ],
+          "mean_delta": 31.129657003199533,
+          "median_fold_delta": 31.129657003199533,
+          "positive_folds": 2,
+          "total_defined_folds": 2,
+          "total_folds": 2,
+          "valid_bootstrap_draws": 1000
+        }
+      }
+    },
+    "conditional_on": "fitted models, fixed support, static scene, and realized detector",
+    "confidence": 0.95,
+    "draws": 1000,
+    "folds": [
+      {
+        "contrasts": {
+          "dwell": {
+            "ci_95": [
+              1.9895355359331282,
+              2.2924644115206627
+            ],
+            "complete_pairs": true,
+            "left_method": "B2",
+            "planned_seed_pairs": 5,
+            "point_delta": 2.166574077596846,
+            "right_method": "Ours-Individual",
+            "seed_deltas": [
+              2.117326257555626,
+              2.070088059574269,
+              2.1597533474390564,
+              1.9896288269854487,
+              2.4960738964298312
+            ],
+            "seed_std": 0.19471849818228054,
+            "valid_bootstrap_draws": 1000,
+            "valid_seed_pairs": 5
+          },
+          "motif": {
+            "ci_95": [
+              0.05968606134456998,
+              0.06770902092883464
+            ],
+            "complete_pairs": true,
+            "left_method": "B2",
+            "planned_seed_pairs": 5,
+            "point_delta": 0.06355648537181198,
+            "right_method": "Ours-Individual",
+            "seed_deltas": [
+              0.06321423184441105,
+              0.06343413940088195,
+              0.06610791830311333,
+              0.05960589970812728,
+              0.06542023760252627
+            ],
+            "seed_std": 0.0025358733939292856,
+            "valid_bootstrap_draws": 1000,
+            "valid_seed_pairs": 5
+          },
+          "occupancy": {
+            "ci_95": [
+              28.394567777092163,
+              40.03739079715815
+            ],
+            "complete_pairs": true,
+            "left_method": "B4",
+            "planned_seed_pairs": 5,
+            "point_delta": 33.59610045209083,
+            "right_method": "Ours-Individual",
+            "seed_deltas": [
+              40.44032797894789,
+              39.28155747339008,
+              34.485122978463075,
+              28.93238349797803,
+              24.841110331675075
+            ],
+            "seed_std": 6.677543351964905,
+            "valid_bootstrap_draws": 1000,
+            "valid_seed_pairs": 5
+          }
+        },
+        "eval_arm": "B",
+        "eval_week": "2016-11-07",
+        "n_seeds": 5,
+        "region": "FENS",
+        "train_arm": "A"
+      },
+      {
+        "contrasts": {
+          "dwell": {
+            "ci_95": [
+              2.078777568845583,
+              2.247414029036373
+            ],
+            "complete_pairs": true,
+            "left_method": "B2",
+            "planned_seed_pairs": 5,
+            "point_delta": 2.1673295102544508,
+            "right_method": "Ours-Individual",
+            "seed_deltas": [
+              2.0559697111912874,
+              2.1674726875341426,
+              2.332424000102089,
+              2.2023747287217716,
+              2.0784064237229645
+            ],
+            "seed_std": 0.11044534686993603,
+            "valid_bootstrap_draws": 1000,
+            "valid_seed_pairs": 5
+          },
+          "motif": {
+            "ci_95": [
+              0.057644470016116264,
+              0.06634588192823056
+            ],
+            "complete_pairs": true,
+            "left_method": "B2",
+            "planned_seed_pairs": 5,
+            "point_delta": 0.061761382526921295,
+            "right_method": "Ours-Individual",
+            "seed_deltas": [
+              0.05723634390249712,
+              0.06161216819145302,
+              0.06512258178150239,
+              0.06436301505443648,
+              0.0604728037047175
+            ],
+            "seed_std": 0.003171152278300962,
+            "valid_bootstrap_draws": 1000,
+            "valid_seed_pairs": 5
+          },
+          "occupancy": {
+            "ci_95": [
+              24.592203182783194,
+              33.71192088231613
+            ],
+            "complete_pairs": true,
+            "left_method": "B4",
+            "planned_seed_pairs": 5,
+            "point_delta": 28.663213554308232,
+            "right_method": "Ours-Individual",
+            "seed_deltas": [
+              21.64394074539527,
+              29.04620973005221,
+              27.929362225073106,
+              30.487217920671426,
+              34.20933715034916
+            ],
+            "seed_std": 4.5837182908931435,
+            "valid_bootstrap_draws": 1000,
+            "valid_seed_pairs": 5
+          }
+        },
+        "eval_arm": "A",
+        "eval_week": "2016-11-07",
+        "n_seeds": 5,
+        "region": "FENS",
+        "train_arm": "B"
+      }
+    ],
+    "inner_repeats": 8,
+    "method": "paired_basic_cluster",
+    "pooled": {
+      "dwell": {
+        "buildings_positive": 1,
+        "buildings_represented": 1,
+        "ci_95": [
+          2.071280333157878,
+          2.2472427131481107
+        ],
+        "folds_defined": 2,
+        "folds_positive": 2,
+        "folds_total": 2,
+        "leave_one_building_out": {
+          "without_FENS": null
+        },
+        "pooled_mean_delta": 2.1669517939256484,
+        "pooled_median_building_delta": 2.1669517939256484,
+        "pooled_median_fold_delta": 2.1669517939256484,
+        "valid_bootstrap_draws": 1000
+      },
+      "motif": {
+        "buildings_positive": 1,
+        "buildings_represented": 1,
+        "ci_95": [
+          0.05984855204996009,
+          0.06589419430132809
+        ],
+        "folds_defined": 2,
+        "folds_positive": 2,
+        "folds_total": 2,
+        "leave_one_building_out": {
+          "without_FENS": null
+        },
+        "pooled_mean_delta": 0.06265893394936664,
+        "pooled_median_building_delta": 0.06265893394936664,
+        "pooled_median_fold_delta": 0.06265893394936664,
+        "valid_bootstrap_draws": 1000
+      },
+      "occupancy": {
+        "buildings_positive": 1,
+        "buildings_represented": 1,
+        "ci_95": [
+          27.772231370825338,
+          35.37508070564631
+        ],
+        "folds_defined": 2,
+        "folds_positive": 2,
+        "folds_total": 2,
+        "leave_one_building_out": {
+          "without_FENS": null
+        },
+        "pooled_mean_delta": 31.129657003199533,
+        "pooled_median_building_delta": 31.129657003199533,
+        "pooled_median_fold_delta": 31.129657003199533,
+        "valid_bootstrap_draws": 1000
+      }
+    },
+    "repeats": 200,
+    "seed": 701,
+    "window_count": 33987
+  }
+}

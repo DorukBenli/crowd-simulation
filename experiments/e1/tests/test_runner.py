@@ -4,9 +4,17 @@ from __future__ import annotations
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
+
+import numpy as np
 
 from experiments.e1.contracts import CellSpec, ContractError, FoldSpec, METHODS, PLACE_TYPES, load_config
-from experiments.e1.runner import predict_single_cell
+from experiments.e1.metrics import extract_region_features
+from experiments.e1.runner import (
+    _compact_feature_for_storage, _load_gz_json, _load_or_extract_real_week_features,
+    _restore_feature_from_storage, _save_gz_json, predict_single_cell,
+)
+from experiments.e1.uncertainty import compute_primary_contrasts_with_bootstrap
 
 
 def _tiny_bundle_and_scene():
@@ -96,6 +104,53 @@ def _tiny_bundle_and_scene():
 
 
 class TestRunnerPipeline(unittest.TestCase):
+    def test_real_feature_cache_round_trip_preserves_paired_intervals(self) -> None:
+        scene = _tiny_bundle_and_scene()["scene"]
+
+        def day(dev, day_index, start, duration):
+            span = [
+                dict(place="P_FASS_cafe", type="cafe", start_bin=start-2, end_bin=start),
+                dict(place="P_FENS_classroom", type="classroom", start_bin=start, end_bin=start+duration),
+                dict(place="P_FASS_library", type="library", start_bin=start+duration, end_bin=start+duration+2),
+            ]
+            return dict(id=dev, day=day_index, spans=[span])
+
+        days = [day("one", 0, 10, 2), day("one", 6, 20, 2), day("two", 1, 30, 4)]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            detector = root / "eval_features" / "real_campus_det_A_2016-11-07_d100_sNone_cw1.json.gz"
+            _save_gz_json(detector, {"days": days, "groups": []})
+            args = ("A", "2016-11-07", "FENS", 1.0, None, set(), scene, load_config())
+            fresh = _load_or_extract_real_week_features(*args, stage="m4", cache_root=root)
+            with patch("experiments.e1.runner.extract_region_features", wraps=extract_region_features) as extract:
+                cached = _load_or_extract_real_week_features(*args, stage="m4", cache_root=root)
+                rebuilt = _load_or_extract_real_week_features(*args, stage="m4", cache_root=root, fresh=True)
+            self.assertEqual(extract.call_count, 1)  # warm read hit; fresh request recomputed features
+
+        for dev, profiles in fresh["per_device_occ"].items():
+            for key, values in profiles.items():
+                np.testing.assert_array_equal(values, cached["per_device_occ"][dev][key])
+                np.testing.assert_array_equal(values, rebuilt["per_device_occ"][dev][key])
+        legacy = _compact_feature_for_storage(fresh)
+        legacy.pop("per_device_occ")
+        self.assertNotIn("per_device_occ", _compact_feature_for_storage(fresh, include_device_occupancy=False))
+        baseline = _restore_feature_from_storage(legacy)
+        self.assertEqual(baseline["per_device_occ"], {})
+        individual = extract_region_features(days[:1], [], scene, "FENS")
+
+        def intervals(features):
+            fold = dict(region="FENS", train_arm="B", eval_arm="A", eval_week="2016-11-07",
+                        real_feat=features, individual_support=list(fresh["motifs_all"]),
+                        seeds={17: {"B2": baseline, "B4": baseline, "Ours-Individual": individual}})
+            return compute_primary_contrasts_with_bootstrap([fold], window_count=2, draws=40, repeats=8)
+
+        result = intervals(fresh)
+        self.assertEqual(result, intervals(cached))
+        for contrast in result["pooled"].values():
+            self.assertEqual(contrast["valid_bootstrap_draws"], 40)
+        lo, hi = result["pooled"]["occupancy"]["ci_95"]
+        self.assertLess(lo, hi)
+
     def test_six_methods_complete_resume_corrupt_digest_and_missing_parent(self) -> None:
         cfg = load_config()
         bundle = _tiny_bundle_and_scene()
@@ -124,6 +179,9 @@ class TestRunnerPipeline(unittest.TestCase):
                 )
                 self.assertEqual(dones[m]["status"], "completed")
                 self.assertEqual(dones[m]["verification"]["overlap_violations"], 0)
+                sealed = _load_gz_json(runs_root / "smoke" / cell.cell_id / "region_features.json.gz")
+                self.assertNotIn("per_device_occ", sealed)
+                self.assertIn("occupancy_all", sealed)
 
             # 3. Ours-Shuffled immutable binding hash matches
             self.assertTrue(dones["Ours-Shuffled"]["extra_meta"]["timing_control_audit"]["immutable_bindings_verified"])

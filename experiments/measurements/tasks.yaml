@@ -1,0 +1,99 @@
+- task_id: T-001
+  plan_reference: project/todo.md 01
+  objective: Specify the two-week rolling calendar for both swaps.
+  owner: coordinator
+  dependencies: []
+  inputs: [experiments/e2/configs/e2.json]
+  deliverables: [plan.md]
+  acceptance_criteria: [Three dates per swap with 1/2/3 earlier controls and missingness rules]
+  verification_commands: [python -B -m unittest discover -s experiments/e2/tests]
+  resource_limits: {compute: local}
+  status: completed
+- task_id: T-002
+  plan_reference: project/todo.md 02
+  objective: Compare E2 historical floors with fixed categories.
+  owner: e2
+  dependencies: [T-001, T-003]
+  inputs: [output/e2, experiments/e2/results/e2.json]
+  deliverables: [E2 scorer, E2 tests, reference table]
+  acceptance_criteria: [Six folds, no test contamination, fixed support verified]
+  verification_commands: [python -B -m unittest discover -s experiments/e2/tests, python -B -m experiments.measurements.e2]
+  resource_limits: {cpu_minutes_target: 15}
+  status: completed
+- task_id: T-003
+  plan_reference: project/todo.md 03
+  objective: Implement reproducible equal-count motif JSD and reference sampling.
+  owner: coordinator
+  dependencies: []
+  inputs: [experiments/e1/results/m4-metrics.csv]
+  deliverables: [sampling.py, sampling tests]
+  acceptance_criteria: [Exact draw totals, deterministic replay, 33987-window primary comparison]
+  verification_commands: [python -B -m unittest discover -s experiments/measurements/tests]
+  resource_limits: {point_repeats: 200}
+  status: completed
+- task_id: T-004
+  plan_reference: project/todo.md 04
+  objective: Verify device and paired seed draws and restore cached occupancy.
+  owner: bootstrap and cache
+  dependencies: [T-003]
+  inputs: [experiments/e1/uncertainty.py, experiments/e1/runner.py, experiments/e2]
+  deliverables: [primary bootstrap, cache roundtrip, cluster tests]
+  acceptance_criteria: [Three paired contrasts, deterministic fresh and cached equality, E2 whole histories]
+  verification_commands: [python -B -m unittest discover -s experiments/e1/tests, python -B -m unittest discover -s experiments/e2/tests]
+  resource_limits: {draws_e1: 1000, draws_e2: 500}
+  status: completed
+- task_id: T-005
+  plan_reference: project/todo.md 05
+  objective: Replay FENS development and document changes.
+  owner: coordinator
+  dependencies: [T-002, T-003, T-004]
+  inputs: [output/e1/runs/m4, output/e1/cache]
+  deliverables: [development tables, implementation-report.md, evidence-ledger.md]
+  acceptance_criteria: [60 preserved cells, both swaps and pooled estimates, verified references and intervals]
+  verification_commands: [python -B -m experiments.measurements.pilot]
+  resource_limits: {cpu_minutes_target: 15}
+  status: completed
+- task_id: T-006
+  plan_reference: Measurement audit items 1 and 6
+  objective: Use the right cache in verification, check warm caches and omit simulated device occupancy.
+  owner: cache and coordinator
+  dependencies: [T-004]
+  inputs: [experiments/e1/runner.py, experiments/e1/verify.py, pilot.py]
+  deliverables: [cache path helper, independent verification tests, fresh extraction check]
+  acceptance_criteria: [v2-only replay passes, v1 verification works, simulated features omit occupancy by device]
+  verification_commands: [python -B -m unittest experiments.e1.tests.test_runner experiments.e1.tests.test_verify]
+  resource_limits: {compute: local}
+  status: completed
+- task_id: T-007
+  plan_reference: Measurement audit items 2 and 6
+  objective: Enforce fixed bootstrap membership and handle missing intervals in tables.
+  owner: bootstrap and coordinator
+  dependencies: [T-004]
+  inputs: [experiments/e1/uncertainty.py, pilot.py]
+  deliverables: [fixed-membership aggregation, missing interval regression tests]
+  acceptance_criteria: [Opposite constant effects cancel on every complete draw, incomplete draws excluded]
+  verification_commands: [python -B -m unittest experiments.e1.tests.test_primary_uncertainty experiments.measurements.tests.test_pilot]
+  resource_limits: {compute: local}
+  status: completed
+- task_id: T-008
+  plan_reference: Measurement audit items 3 to 5
+  objective: Check E2 support per sample and validate counts and stream labels.
+  owner: e2 and coordinator
+  dependencies: [T-002, T-003]
+  inputs: [experiments/e2, sampling.py]
+  deliverables: [E2 and sampling corrections, adversarial tests]
+  acceptance_criteria: [Both sides checked, no all-other training draws scored, reserved keys and booleans rejected]
+  verification_commands: [python -B -m unittest experiments.e2.tests.test_matched experiments.measurements.tests.test_sampling]
+  resource_limits: {compute: local}
+  status: completed
+- task_id: T-009
+  plan_reference: Measurement audit replay
+  objective: Verify published scores and preserve original histories.
+  owner: coordinator
+  dependencies: [T-006, T-007, T-008]
+  inputs: [registry.jsonl, results, output/e1, output/e2]
+  deliverables: [implementation-report.md, evidence-ledger.md, registry.jsonl]
+  acceptance_criteria: [Independent replay verified, three suites pass, six file hashes compared]
+  verification_commands: [python -B -m experiments.measurements.e2, python -B -m experiments.measurements.pilot, python -B -m experiments.measurements.audit]
+  resource_limits: {cpu_minutes_per_scorer: 15}
+  status: completed

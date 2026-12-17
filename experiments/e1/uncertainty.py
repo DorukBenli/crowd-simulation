@@ -7,7 +7,8 @@ from typing import Any
 
 import numpy as np
 
-from .metrics import OOV_KEY, fixed_support_jsd, map_counts_to_fixed_support, timing_ablation_score
+from experiments.measurements.sampling import count_vector, jsd_rows, point_samples
+from .metrics import _weighted_km_w1, fixed_support_jsd, occupancy_metrics, timing_ablation_score
 
 
 def _aggregate_device_counter(
@@ -350,11 +351,24 @@ def compute_paired_contrasts_with_bootstrap(
         fold_boot["timing"].append((region, t_mean, t_bvec))
         fold_results.append(fold_entry)
 
-    # 3. Hierarchical aggregation: mean over weeks & directions within a building -> equal weight across buildings!
+    return _aggregate_contrasts(fold_results, fold_boot, draws, seed, confidence)
+
+
+def _mean_complete(vectors):
+    """Average a draw only when every point-contributing unit is present."""
+    stack = np.vstack(vectors)
+    complete = np.isfinite(stack).all(axis=0)
+    result = np.full(stack.shape[1], np.nan)
+    result[complete] = np.mean(stack[:, complete], axis=0)
+    return result
+
+
+def _aggregate_contrasts(fold_results, fold_boot, draws, seed, confidence):
+    """Average over weeks and directions within buildings, then weight buildings equally."""
     buildings_out: dict[str, dict[str, Any]] = defaultdict(dict)
     pooled_out: dict[str, Any] = {}
 
-    for cname in ("shape", "group", "timing"):
+    for cname in fold_boot:
         by_bldg: dict[str, list[tuple[float | None, np.ndarray]]] = defaultdict(list)
         for region, fmean, fbvec in fold_boot[cname]:
             by_bldg[region].append((fmean, fbvec))
@@ -366,9 +380,7 @@ def compute_paired_contrasts_with_bootstrap(
             vals = [m for m, _ in items if m is not None]
             if vals:
                 bm = float(np.mean(vals))
-                bstack = np.vstack([bv for m, bv in items if m is not None])
-                with np.errstate(invalid="ignore"):
-                    bbv = np.nanmean(bstack, axis=0)
+                bbv = _mean_complete([bv for m, bv in items if m is not None])
                 bldg_means[bldg] = bm
                 bldg_bvecs[bldg] = bbv
                 buildings_out[bldg][cname] = {
@@ -378,6 +390,7 @@ def compute_paired_contrasts_with_bootstrap(
                     "total_defined_folds": len(vals),
                     "total_folds": len(items),
                     "ci_95": _basic_bootstrap_interval(bm, bbv, confidence),
+                    "valid_bootstrap_draws": int(np.isfinite(bbv).sum()),
                 }
             else:
                 buildings_out[bldg][cname] = {
@@ -387,13 +400,13 @@ def compute_paired_contrasts_with_bootstrap(
                     "total_defined_folds": 0,
                     "total_folds": len(items),
                     "ci_95": None,
+                    "valid_bootstrap_draws": 0,
                 }
 
         if bldg_means:
             pooled_mean = float(np.mean(list(bldg_means.values())))
             if draws > 0:
-                with np.errstate(invalid="ignore"):
-                    pooled_bvec = np.nanmean(np.vstack([bldg_bvecs[b] for b in sorted(bldg_means)]), axis=0)
+                pooled_bvec = _mean_complete([bldg_bvecs[b] for b in sorted(bldg_means)])
             else:
                 pooled_bvec = np.zeros(0, dtype=float)
             all_fold_vals = [m for _, m, _ in fold_boot[cname] if m is not None]
@@ -423,6 +436,7 @@ def compute_paired_contrasts_with_bootstrap(
                 "buildings_positive": 0,
                 "folds_defined": 0,
                 "folds_total": len(fold_boot[cname]),
+                "valid_bootstrap_draws": 0,
             }
 
     return {
@@ -435,3 +449,163 @@ def compute_paired_contrasts_with_bootstrap(
         "buildings": dict(buildings_out),
         "pooled": pooled_out,
     }
+
+
+def _primary_device_draws(real, devices, weights, support):
+    """Reconstruct all three empirical distributions from the same device multiplicities."""
+    from scipy.sparse import csr_matrix
+
+    index = {dev: i for i, dev in enumerate(devices)}
+    features = real["per_device_indiv"]
+    motifs = _build_device_support_matrix(features, index, len(devices), "motif", support)
+    dwell_keys = sorted({k[2:] for counts in features.values() for k in counts
+                         if k[:2] == ("dwell", "overall")})
+    dwell = np.zeros((len(devices), len(dwell_keys)))
+    occupancy = np.zeros((len(devices), len(real["occupancy_all"])))
+    for dev, i in index.items():
+        counts = features.get(dev, {})
+        dwell[i] = [counts.get(("dwell", "overall", *k), 0) for k in dwell_keys]
+        if dev in real["per_device_occ"]:
+            occupancy[i] = real["per_device_occ"][dev]["all"]
+    if not np.array_equal(occupancy.sum(axis=0), real["occupancy_all"]):
+        raise ValueError("per-device occupancy does not reproduce aggregate occupancy")
+    if not np.array_equal(motifs.sum(axis=0), count_vector(real["motifs_all"], support)):
+        raise ValueError("per-device motif counts do not reproduce the full distribution")
+    if dict(zip(dwell_keys, dwell.sum(axis=0))) != real["dwell_overall"]:
+        raise ValueError("per-device dwell counts do not reproduce the full distribution")
+    return (weights @ csr_matrix(motifs),
+            [dict(zip(dwell_keys, v)) for v in weights @ dwell],
+            weights @ occupancy)
+
+
+def _motif_deltas(real, simulated, support, seed_weights, labels, *,
+                  n, seed, repeats, inner_repeats, smoothing):
+    """Point and bootstrap deltas. Each draw shares the observed sample across seeds."""
+    vectors = {s: [count_vector(f["motifs_all"], support) for f in pair]
+               for s, pair in simulated.items() if all(f is not None for f in pair)}
+    draws = len(seed_weights)
+    deltas = np.full((draws + 1, len(simulated)), np.nan)
+    if n is None:
+        for j, s in enumerate(simulated):
+            if s in vectors:
+                a, b = (_fast_jsd_matrix(np.broadcast_to(v, real.shape), real, smoothing)
+                        for v in vectors[s])
+                deltas[:, j] = a - b
+        return deltas
+
+    for i, counts in enumerate(real):
+        if counts.sum() < n:
+            continue
+        stream = (*labels, "bootstrap", i - 1) if i else labels
+        reps = inner_repeats if i else repeats
+        obs = point_samples(counts, n, reps, seed, *stream, "observed")
+        for j, s in enumerate(simulated):
+            if s not in vectors or (i and not seed_weights[i - 1, j]):
+                continue
+            if any(v.sum() < n for v in vectors[s]):
+                continue
+            # Common random numbers across methods, independent of observed sampling.
+            a, b = (jsd_rows(point_samples(v, n, reps, seed, *stream, "sim", int(s)), obs, smoothing)
+                    for v in vectors[s])
+            deltas[i, j] = np.mean(a - b)
+    return deltas
+
+
+def _w1_deltas(name, real, simulated, seed_weights):
+    if name == "dwell":
+        def measure(sim, ref):
+            return _weighted_km_w1(sim["dwell_overall"], ref, 30)[0]
+    else:
+        def measure(sim, ref):
+            return occupancy_metrics(sim["occupancy_all"], ref)["w1_min"]
+
+    deltas = np.full((len(real), len(simulated)), np.nan)
+    for j, (left, right) in enumerate(simulated.values()):
+        if left is None or right is None:
+            continue
+        for i, ref in enumerate(real):
+            if i and not seed_weights[i - 1, j]:
+                continue
+            a, b = measure(left, ref), measure(right, ref)
+            if a is not None and b is not None:
+                deltas[i, j] = a - b
+    return deltas
+
+
+def compute_primary_contrasts_with_bootstrap(
+    fold_records: list[dict[str, Any]], *, window_count: int | None = None,
+    draws: int = 1000, seed: int = 701, repeats: int = 200, inner_repeats: int = 8,
+    confidence: float = 0.95, individual_smoothing: float = 1e-6,
+) -> dict[str, Any]:
+    """B2 minus Individual for motif and dwell, B4 minus Individual for occupancy.
+
+    Uses the same fold structure as the original bootstrap. Simulation populations
+    stay intact. A missing pair contributes to neither method. The returned pair
+    and draw counts distinguish incomplete estimates from observed zero effects.
+    """
+    if (draws < 0 or min(repeats, inner_repeats) < 1 or not 0 < confidence < 1
+            or (window_count is not None and window_count < 1)):
+        raise ValueError("Invalid bootstrap or sample size settings")
+    rng = np.random.default_rng(seed)
+    devices = defaultdict(set)
+    for fold in fold_records:
+        devices[fold["eval_arm"]].update(fold["real_feat"]["devices"])
+
+    def draw_weights(n):
+        if not n:
+            return np.zeros((draws, 0))
+        return rng.multinomial(n, np.full(n, 1 / n), size=draws)
+
+    arm_weights = {arm: draw_weights(len(devices[arm])) for arm in sorted(devices)}
+    specs = {"motif": "B2", "dwell": "B2", "occupancy": "B4"}
+    collected = {name: [] for name in specs}
+    results = []
+    for fold in fold_records:
+        names = ("region", "eval_week", "train_arm", "eval_arm")
+        entry = {name: fold[name] for name in names}
+        arm = fold["eval_arm"]
+        seeds = sorted(fold["seeds"])
+        seed_weights = draw_weights(len(seeds))
+        support = fold["individual_support"]
+        real = fold["real_feat"]
+        motifs, dwell, occ = _primary_device_draws(real, sorted(devices[arm]), arm_weights[arm], support)
+        entry.update(n_seeds=len(seeds), contrasts={})
+        for name, baseline in specs.items():
+            pairs = {s: (fold["seeds"][s].get(baseline), fold["seeds"][s].get("Ours-Individual"))
+                     for s in seeds}
+            # Row zero is the point estimate. The remaining rows use the same arm
+            # and simulation-seed draws across comparisons, including the two W1s.
+            if name == "motif":
+                observed = np.vstack([count_vector(real["motifs_all"], support), motifs])
+                deltas = _motif_deltas(observed, pairs, support, seed_weights,
+                                       tuple(fold[k] for k in names), n=window_count, seed=seed,
+                                       repeats=repeats, inner_repeats=inner_repeats,
+                                       smoothing=individual_smoothing)
+            else:
+                observed = ([real["dwell_overall"], *dwell] if name == "dwell"
+                            else [real["occupancy_all"], *occ])
+                deltas = _w1_deltas(name, observed, pairs, seed_weights)
+            points = [float(x) if np.isfinite(x) else None for x in deltas[0]]
+            valid = [x for x in points if x is not None]
+            point = float(np.mean(valid)) if valid else None
+            # Do not let a bootstrap draw create a new pair absent at the point estimate.
+            usable = np.isfinite(deltas[1:]) & np.isfinite(deltas[0])
+            weights = np.where(usable, seed_weights, 0)
+            totals = weights.sum(axis=1)
+            sums = np.sum(np.where(usable, deltas[1:], 0) * weights, axis=1)
+            boot = np.divide(sums, totals, out=np.full(draws, np.nan), where=totals > 0)
+            entry["contrasts"][name] = {
+                "left_method": baseline, "right_method": "Ours-Individual",
+                "valid_seed_pairs": len(valid), "planned_seed_pairs": len(seeds),
+                "complete_pairs": len(valid) == len(seeds) and bool(seeds),
+                "point_delta": point, "seed_deltas": points,
+                "seed_std": float(np.std(valid, ddof=1)) if len(valid) > 1 else None,
+                "ci_95": _basic_bootstrap_interval(point, boot, confidence) if point is not None else None,
+                "valid_bootstrap_draws": int(np.isfinite(boot).sum()),
+            }
+            collected[name].append((fold["region"], point, boot))
+        results.append(entry)
+    output = _aggregate_contrasts(results, collected, draws, seed, confidence)
+    output.update(window_count=window_count, repeats=repeats if window_count else None,
+                  inner_repeats=inner_repeats if window_count else None)
+    return output

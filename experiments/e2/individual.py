@@ -6,6 +6,7 @@ import numpy as np
 from scipy.sparse import csr_matrix
 from scipy.stats import kendalltau
 from crowd_simulation.retarget import motif_library
+from experiments.measurements.sampling import jsd_rows, subsamples, positive_integer
 
 
 def prepare(root, weeks):
@@ -71,9 +72,10 @@ def _matrix(data, selections, columns):
     return matrix, list(identities)
 
 
-def _js(x, y):
-    keep = (x + y) > 0
-    x, y = x[keep], y[keep]
+def _js(x, y, *, fixed=False):
+    if not fixed:
+        keep = (x + y) > 0
+        x, y = x[keep], y[keep]
     sx, sy = x.sum(), y.sum()
     if not sx or not sy:
         return None
@@ -101,11 +103,11 @@ def _km(counts):
     return np.asarray(curve)
 
 
-def _calculate(a, b, keys, groups, kinds):
+def _calculate(a, b, keys, groups, kinds, *, fixed_motifs=False):
     def js(group):
         ids = groups.get(group, [])
         x, y = a[ids], b[ids]
-        return _js(x, y)
+        return _js(x, y, fixed=fixed_motifs and group == "motif")
     out = {"motif_shape_jsd": js("motif"), "distinct_places_jsd": js("distinct")}
     ids = groups.get("place", [])
     x, y = a[ids], b[ids]
@@ -136,13 +138,31 @@ def _calculate(a, b, keys, groups, kinds):
     return out
 
 
-def compare(data, left, right, *, draws, seed):
+def compare(data, left, right, *, draws, seed, motif_vocabulary=None, matched_count=None):
     if type(draws) is not int or draws < 0:
         raise ValueError("draws must be a nonnegative integer")
     if len(set(left)) != len(left) or len(set(right)) != len(right):
         raise ValueError("duplicate arm-week selection")
-    keys = sorted({key for selection in (left, right) for pair in selection
-                   for key in data[pair][1]}, key=repr)
+    if matched_count is not None and not positive_integer(matched_count):
+        raise ValueError("matched_count must be a positive integer")
+    fixed = motif_vocabulary is not None
+    if fixed:
+        # _matrix coalesces duplicate columns, including all unseen motif keys.
+        known = set(motif_vocabulary)
+        if len(known) != len(motif_vocabulary) or "__OOV__" in known:
+            raise ValueError("motif vocabulary must be unique and exclude __OOV__")
+        other = ("motif", "__OOV__")
+        projected = {}
+        for pair in (*left, *right):
+            ids, raw_keys, mat = data[pair]
+            mapped = [other if k[0] == "motif" and k[1] not in known else k for k in raw_keys]
+            projected[pair] = (ids, mapped, mat)
+        data = projected
+    observed = {key for selection in (left, right) for pair in selection for key in data[pair][1]}
+    if fixed:
+        observed.update(("motif", k) for k in known)
+        observed.add(other)
+    keys = sorted(observed, key=repr)
     columns = {key: i for i, key in enumerate(keys)}
     matrices, identities = zip(*(_matrix(data, selection, columns) for selection in (left, right)))
     groups = defaultdict(list)
@@ -154,9 +174,12 @@ def compare(data, left, right, *, draws, seed):
             kinds.add(key[1])
     kinds = sorted(kinds)
     totals = [np.asarray(matrix.sum(axis=0)).ravel() for matrix in matrices]
-    metrics = _calculate(*totals, keys, groups, kinds)
+    metrics = _calculate(*totals, keys, groups, kinds, fixed_motifs=fixed)
     samples = defaultdict(list)
     rng = np.random.default_rng(seed)
+    if matched_count:
+        inner_rng = np.random.default_rng([seed, 1])
+        matched = []
     strata = [[np.array([i for i, identity in enumerate(ids) if identity[0] == arm], dtype=int)
                for arm in ("A", "B")] for ids in identities]
     for offset in range(0, draws, 32):
@@ -171,7 +194,12 @@ def compare(data, left, right, *, draws, seed):
                         weights[row, indices] = np.bincount(picks[row], minlength=len(indices))
             boot.append(np.asarray(weights @ matrix))
         for i in range(n):
-            result = _calculate(boot[0][i], boot[1][i], keys, groups, kinds)
+            result = _calculate(boot[0][i], boot[1][i], keys, groups, kinds, fixed_motifs=fixed)
+            if matched_count:
+                vectors = [side[i, groups["motif"]] for side in boot]
+                if min(v.sum() for v in vectors) >= matched_count:
+                    x, y = (subsamples(v, matched_count, 8, inner_rng) for v in vectors)
+                    matched.append(float(jsd_rows(x, y).mean()))
             for name, value in result.items():
                 if value is not None and np.isfinite(value):
                     samples[name].append(value)
@@ -181,4 +209,7 @@ def compare(data, left, right, *, draws, seed):
                "left_device_days": int(totals[0][columns[("days",)]]) if ("days",) in columns else 0,
                "right_device_days": int(totals[1][columns[("days",)]]) if ("days",) in columns else 0,
                "bootstrap_valid": {name: len(samples[name]) for name in metrics}, "bootstrap_draws": draws}
+    if matched_count:
+        support["matched_valid"] = len(matched)
+        support["matched_interval"] = np.percentile(matched, [2.5, 97.5]).tolist() if matched else None
     return {"metrics": metrics, "intervals": intervals, "support": support}

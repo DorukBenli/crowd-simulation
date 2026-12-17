@@ -145,16 +145,20 @@ def _km_w1(a, b, times):
     return float(np.sum(diff * np.diff(boundaries)))
 
 
-def compare(data, left, right, *, draws, seed):
-    if draws < 0:
-        raise ValueError('draws must be nonnegative')
+def compare(data, left, right, *, draws, seed, sequence_vocabulary=None):
+    if type(draws) is not int or draws < 0:
+        raise ValueError('draws must be a nonnegative integer')
     if len(set(left)) != len(left) or len(set(right)) != len(right) or set(left) & set(right):
         raise ValueError('Comparison inputs must be distinct')
     a = [r for key in left for r in data[key]]
     b = [r for key in right for r in data[key]]
+    if sequence_vocabulary is None:
+        counts = Counter(r['seq'] for r in a)
+        sequence_vocabulary = [key for key, count in counts.items() if count >= 5]
+    keep = set(sequence_vocabulary)
+    if len(keep) != len(sequence_vocabulary) or '__other__' in keep:
+        raise ValueError('sequence vocabulary must be unique and exclude __other__')
     library = _library(a)
-    seqcounts = [Counter(r['seq'] for r in records) for records in (a, b)]
-    keep = {key for key, count in seqcounts[0].items() if count >= 5}
     seqs = sorted(keep) + ['__other__']
     sizes = sorted({r['size'] for r in a + b if r['size'] is not None})
     times = np.array(sorted({r['life'][0] for r in a + b}), dtype=float)

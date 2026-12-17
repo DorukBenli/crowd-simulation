@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from experiments.e1.contracts import ContractError, load_config
 from experiments.e1.freeze import freeze_protocol, verify_lock
@@ -13,7 +14,9 @@ from experiments.e1.freeze import freeze_protocol, verify_lock
 class TestProtocolFreeze(unittest.TestCase):
     def test_freeze_validates_and_rejects_tampered_or_stale_decisions(self) -> None:
         cfg = load_config()
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, patch(
+            "experiments.e1.tracking.REGISTRY_PATH", Path(tmp) / "registry.jsonl"
+        ):
             tdir = Path(tmp)
             dec = tdir / "decisions.md"
             dec.write_text("# Test decision rule v1\n", encoding="utf-8")

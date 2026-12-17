@@ -1,0 +1,5963 @@
+{
+  "design": [
+    {
+      "k": 2,
+      "train_arm": "A",
+      "test_arm": "B",
+      "train_weeks": [
+        "2016-10-24",
+        "2016-10-31"
+      ],
+      "test_week": "2016-11-07",
+      "controls": [
+        {
+          "train_weeks": [
+            "2016-10-17",
+            "2016-10-24"
+          ],
+          "test_week": "2016-10-31"
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "train_arm": "B",
+      "test_arm": "A",
+      "train_weeks": [
+        "2016-10-24",
+        "2016-10-31"
+      ],
+      "test_week": "2016-11-07",
+      "controls": [
+        {
+          "train_weeks": [
+            "2016-10-17",
+            "2016-10-24"
+          ],
+          "test_week": "2016-10-31"
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "train_arm": "A",
+      "test_arm": "B",
+      "train_weeks": [
+        "2016-10-31",
+        "2016-11-07"
+      ],
+      "test_week": "2016-11-14",
+      "controls": [
+        {
+          "train_weeks": [
+            "2016-10-17",
+            "2016-10-24"
+          ],
+          "test_week": "2016-10-31"
+        },
+        {
+          "train_weeks": [
+            "2016-10-24",
+            "2016-10-31"
+          ],
+          "test_week": "2016-11-07"
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "train_arm": "B",
+      "test_arm": "A",
+      "train_weeks": [
+        "2016-10-31",
+        "2016-11-07"
+      ],
+      "test_week": "2016-11-14",
+      "controls": [
+        {
+          "train_weeks": [
+            "2016-10-17",
+            "2016-10-24"
+          ],
+          "test_week": "2016-10-31"
+        },
+        {
+          "train_weeks": [
+            "2016-10-24",
+            "2016-10-31"
+          ],
+          "test_week": "2016-11-07"
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "train_arm": "A",
+      "test_arm": "B",
+      "train_weeks": [
+        "2016-11-07",
+        "2016-11-14"
+      ],
+      "test_week": "2016-11-21",
+      "controls": [
+        {
+          "train_weeks": [
+            "2016-10-17",
+            "2016-10-24"
+          ],
+          "test_week": "2016-10-31"
+        },
+        {
+          "train_weeks": [
+            "2016-10-24",
+            "2016-10-31"
+          ],
+          "test_week": "2016-11-07"
+        },
+        {
+          "train_weeks": [
+            "2016-10-31",
+            "2016-11-07"
+          ],
+          "test_week": "2016-11-14"
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "train_arm": "B",
+      "test_arm": "A",
+      "train_weeks": [
+        "2016-11-07",
+        "2016-11-14"
+      ],
+      "test_week": "2016-11-21",
+      "controls": [
+        {
+          "train_weeks": [
+            "2016-10-17",
+            "2016-10-24"
+          ],
+          "test_week": "2016-10-31"
+        },
+        {
+          "train_weeks": [
+            "2016-10-24",
+            "2016-10-31"
+          ],
+          "test_week": "2016-11-07"
+        },
+        {
+          "train_weeks": [
+            "2016-10-31",
+            "2016-11-07"
+          ],
+          "test_week": "2016-11-14"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "motif_shape_jsd",
+      "old_distance": 0.009102565464609757,
+      "old_reference": 0.006985705964328551,
+      "old_ratio": 1.3030272832968677,
+      "full_distance": 0.007606197941647255,
+      "full_reference": 0.007749900958752743,
+      "matched_distance": 0.008393033818656461,
+      "matched_reference": 0.008489767573769798,
+      "matched_ratio": 0.988605841765067,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": 426108,
+      "vocabulary_size": 3487,
+      "full_counts": [
+        [
+          849230,
+          477573
+        ],
+        [
+          793749,
+          473454
+        ]
+      ],
+      "full_control_distances": [
+        0.007749900958752743
+      ],
+      "revised_control_distances": [
+        0.008489767573769798
+      ],
+      "full_count_interval": [
+        0.008326708240437136,
+        0.011530529401548627
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": [
+        0.009059081533950561,
+        0.012260043546500078
+      ],
+      "matched_valid_draws": 500
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "distinct_places_jsd",
+      "old_distance": 0.0009160733904000176,
+      "old_reference": 0.0018593270522406402,
+      "old_ratio": 0.4926908309627802,
+      "full_distance": 0.0008651025430816016,
+      "full_reference": 0.0008163621350161179,
+      "matched_distance": 0.0008651025430816016,
+      "matched_reference": 0.0008163621350161179,
+      "matched_ratio": 1.0597043958494246,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.0008163621350161179
+      ],
+      "revised_control_distances": [
+        0.0008163621350161179
+      ],
+      "full_count_interval": [
+        0.0008723248533598305,
+        0.0021660121179276886
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "rank_frequency_jsd",
+      "old_distance": 0.0009603171549698395,
+      "old_reference": 0.0009689964732492552,
+      "old_ratio": 0.9910429825917612,
+      "full_distance": 0.0009950769318582797,
+      "full_reference": 0.0012534835639462808,
+      "matched_distance": 0.0009950769318582797,
+      "matched_reference": 0.0012534835639462808,
+      "matched_ratio": 0.7938492059086342,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.0012534835639462808
+      ],
+      "revised_control_distances": [
+        0.0012534835639462808
+      ],
+      "full_count_interval": [
+        0.0007269779124189186,
+        0.0015166912693427357
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "kendall_tau_b",
+      "old_distance": 0.39612032239961303,
+      "old_reference": 0.43017386951381253,
+      "old_ratio": 0.9208377134745837,
+      "full_distance": 0.3995349528033495,
+      "full_reference": 0.40890269518777245,
+      "matched_distance": 0.3995349528033495,
+      "matched_reference": 0.40890269518777245,
+      "matched_ratio": 0.977090534020273,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.40890269518777245
+      ],
+      "revised_control_distances": [
+        0.40890269518777245
+      ],
+      "full_count_interval": [
+        0.4367496244195398,
+        0.4965460961404523
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min:cafe",
+      "old_distance": 22.99820325806064,
+      "old_reference": 22.793562379288872,
+      "old_ratio": 1.0089780120968592,
+      "full_distance": 15.376392781628423,
+      "full_reference": 21.89819808775649,
+      "matched_distance": 15.376392781628423,
+      "matched_reference": 21.89819808775649,
+      "matched_ratio": 0.7021761662766912,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        21.89819808775649
+      ],
+      "revised_control_distances": [
+        21.89819808775649
+      ],
+      "full_count_interval": [
+        7.311676543704592,
+        25.077245407931322
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min:cafe",
+      "old_distance": 0.17075099011712697,
+      "old_reference": 0.23557690717302446,
+      "old_ratio": 0.7248205784097305,
+      "full_distance": 0.0821758058798519,
+      "full_reference": 0.1483067390097942,
+      "matched_distance": 0.0821758058798519,
+      "matched_reference": 0.1483067390097942,
+      "matched_ratio": 0.5540935390294369,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.1483067390097942
+      ],
+      "revised_control_distances": [
+        0.1483067390097942
+      ],
+      "full_count_interval": [
+        0.024370914552848375,
+        0.2647866656473303
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min:circulation",
+      "old_distance": 25.658952046533212,
+      "old_reference": 39.57885940688027,
+      "old_ratio": 0.6482994313391643,
+      "full_distance": 11.746936524067912,
+      "full_reference": 30.039877980156366,
+      "matched_distance": 11.746936524067912,
+      "matched_reference": 30.039877980156366,
+      "matched_ratio": 0.39104474831181607,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        30.039877980156366
+      ],
+      "revised_control_distances": [
+        30.039877980156366
+      ],
+      "full_count_interval": [
+        7.1161856308629226,
+        20.940735621451495
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min:circulation",
+      "old_distance": 0.11364969725352086,
+      "old_reference": 0.2700833001845804,
+      "old_ratio": 0.4207949813107673,
+      "full_distance": 0.06034198425058507,
+      "full_reference": 0.2219988839757396,
+      "matched_distance": 0.06034198425058507,
+      "matched_reference": 0.2219988839757396,
+      "matched_ratio": 0.27181210630400887,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.2219988839757396
+      ],
+      "revised_control_distances": [
+        0.2219988839757396
+      ],
+      "full_count_interval": [
+        0.03598839634254121,
+        0.19157001151587497
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min:classroom",
+      "old_distance": 28.204425142045203,
+      "old_reference": 31.02931360749836,
+      "old_ratio": 0.9089606524595983,
+      "full_distance": 17.479390092669956,
+      "full_reference": 19.68427457625498,
+      "matched_distance": 17.479390092669956,
+      "matched_reference": 19.68427457625498,
+      "matched_ratio": 0.8879875163779334,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        19.68427457625498
+      ],
+      "revised_control_distances": [
+        19.68427457625498
+      ],
+      "full_count_interval": [
+        9.429689707028007,
+        26.143630755412445
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min:classroom",
+      "old_distance": 0.13381349535560833,
+      "old_reference": 0.1837609153414635,
+      "old_ratio": 0.7281934523832603,
+      "full_distance": 0.09067735707634084,
+      "full_reference": 0.16457147080337547,
+      "matched_distance": 0.09067735707634084,
+      "matched_reference": 0.16457147080337547,
+      "matched_ratio": 0.5509907436184922,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.16457147080337547
+      ],
+      "revised_control_distances": [
+        0.16457147080337547
+      ],
+      "full_count_interval": [
+        0.03878596017342269,
+        0.27670224958920775
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min:library",
+      "old_distance": 28.378618548458313,
+      "old_reference": 43.658716458952725,
+      "old_ratio": 0.6500103725023494,
+      "full_distance": 26.36208576998051,
+      "full_reference": 36.5354031786777,
+      "matched_distance": 26.36208576998051,
+      "matched_reference": 36.5354031786777,
+      "matched_ratio": 0.7215490586228318,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        36.5354031786777
+      ],
+      "revised_control_distances": [
+        36.5354031786777
+      ],
+      "full_count_interval": [
+        11.180434812577758,
+        42.4486559311586
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min:library",
+      "old_distance": 0.09379607486617147,
+      "old_reference": 0.12934475217676655,
+      "old_ratio": 0.7251633582937084,
+      "full_distance": 0.06858303340233296,
+      "full_reference": 0.06772804465603882,
+      "matched_distance": 0.06858303340233296,
+      "matched_reference": 0.06772804465603882,
+      "matched_ratio": 1.012623851030046,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.06772804465603882
+      ],
+      "revised_control_distances": [
+        0.06772804465603882
+      ],
+      "full_count_interval": [
+        0.03444791503517768,
+        0.39102620197856186
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min:office",
+      "old_distance": 13.111677489542135,
+      "old_reference": 29.906994643617374,
+      "old_ratio": 0.43841508134754603,
+      "full_distance": 21.62307939099832,
+      "full_reference": 24.54471051682671,
+      "matched_distance": 21.62307939099832,
+      "matched_reference": 24.54471051682671,
+      "matched_ratio": 0.8809669756004881,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        24.54471051682671
+      ],
+      "revised_control_distances": [
+        24.54471051682671
+      ],
+      "full_count_interval": [
+        9.070066969972887,
+        50.110040065298165
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min:office",
+      "old_distance": 1.0893278021025696,
+      "old_reference": 1.0536614236812547,
+      "old_ratio": 1.033849942324646,
+      "full_distance": 0.7636880305799363,
+      "full_reference": 1.2529100703911091,
+      "matched_distance": 0.7636880305799363,
+      "matched_reference": 1.2529100703911091,
+      "matched_ratio": 0.6095314010378597,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        1.2529100703911091
+      ],
+      "revised_control_distances": [
+        1.2529100703911091
+      ],
+      "full_count_interval": [
+        0.22730677425278084,
+        1.317094277893232
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min",
+      "old_distance": 11.572827099291382,
+      "old_reference": 22.178270249223814,
+      "old_ratio": 0.5218092740887402,
+      "full_distance": 4.39853358319075,
+      "full_reference": 10.612779862494078,
+      "matched_distance": 4.39853358319075,
+      "matched_reference": 10.612779862494078,
+      "matched_ratio": 0.4144563102392538,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        10.612779862494078
+      ],
+      "revised_control_distances": [
+        10.612779862494078
+      ],
+      "full_count_interval": [
+        2.046898933447011,
+        8.477744159687086
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min",
+      "old_distance": 0.18525575537962607,
+      "old_reference": 0.14159700748712423,
+      "old_ratio": 1.3083310068997882,
+      "full_distance": 0.13792569746910538,
+      "full_reference": 0.09732044652421751,
+      "matched_distance": 0.13792569746910538,
+      "matched_reference": 0.09732044652421751,
+      "matched_ratio": 1.4172324767826003,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.09732044652421751
+      ],
+      "revised_control_distances": [
+        0.09732044652421751
+      ],
+      "full_count_interval": [
+        0.051537217060736384,
+        0.21050042475474284
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min:residence",
+      "old_distance": 10.878457571012198,
+      "old_reference": 19.330321789327606,
+      "old_ratio": 0.5627665017464046,
+      "full_distance": 11.03311964504284,
+      "full_reference": 6.965131600763062,
+      "matched_distance": 11.03311964504284,
+      "matched_reference": 6.965131600763062,
+      "matched_ratio": 1.5840504210766255,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        6.965131600763062
+      ],
+      "revised_control_distances": [
+        6.965131600763062
+      ],
+      "full_count_interval": [
+        8.641672775859178,
+        14.096217448233839
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min:residence",
+      "old_distance": 0.05342058101231284,
+      "old_reference": 0.08110269525484826,
+      "old_ratio": 0.6586782454571928,
+      "full_distance": 0.04207102620354064,
+      "full_reference": 0.06268794338709083,
+      "matched_distance": 0.04207102620354064,
+      "matched_reference": 0.06268794338709083,
+      "matched_ratio": 0.6711183033036656,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.06268794338709083
+      ],
+      "revised_control_distances": [
+        0.06268794338709083
+      ],
+      "full_count_interval": [
+        0.029504639160086873,
+        0.1863330607928975
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min:unknown",
+      "old_distance": 31.557636883224475,
+      "old_reference": 22.945974505106797,
+      "old_ratio": 1.3753016624419716,
+      "full_distance": 23.165375059046486,
+      "full_reference": 11.590801082858157,
+      "matched_distance": 23.165375059046486,
+      "matched_reference": 11.590801082858157,
+      "matched_ratio": 1.9986000012808582,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        11.590801082858157
+      ],
+      "revised_control_distances": [
+        11.590801082858157
+      ],
+      "full_count_interval": [
+        16.27258681080644,
+        29.816503734032516
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min:unknown",
+      "old_distance": 0.21471085609826746,
+      "old_reference": 0.2462631778557517,
+      "old_ratio": 0.8718756005984543,
+      "full_distance": 0.12481053774899498,
+      "full_reference": 0.15110216026916728,
+      "matched_distance": 0.12481053774899498,
+      "matched_reference": 0.15110216026916728,
+      "matched_ratio": 0.8260010149865662,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.15110216026916728
+      ],
+      "revised_control_distances": [
+        0.15110216026916728
+      ],
+      "full_count_interval": [
+        0.023330078378414568,
+        0.2848401361929004
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "motif_shape_jsd",
+      "old_distance": 0.009228115612253694,
+      "old_reference": 0.006985705964328551,
+      "old_ratio": 1.3209997184788005,
+      "full_distance": 0.0076288185936867646,
+      "full_reference": 0.007305627978898643,
+      "matched_distance": 0.008442099626022331,
+      "matched_reference": 0.008056164981735921,
+      "matched_ratio": 1.0479055040656888,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": 419923,
+      "vocabulary_size": 3474,
+      "full_counts": [
+        [
+          854516,
+          473725
+        ],
+        [
+          788497,
+          466582
+        ]
+      ],
+      "full_control_distances": [
+        0.007305627978898643
+      ],
+      "revised_control_distances": [
+        0.008056164981735921
+      ],
+      "full_count_interval": [
+        0.008579069787995027,
+        0.011205758530206479
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": [
+        0.009323557188213495,
+        0.011992502173250602
+      ],
+      "matched_valid_draws": 500
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "distinct_places_jsd",
+      "old_distance": 0.0014255301394384095,
+      "old_reference": 0.0018593270522406402,
+      "old_ratio": 0.7666914423261523,
+      "full_distance": 0.001131746208373936,
+      "full_reference": 0.0014064426024987839,
+      "matched_distance": 0.001131746208373936,
+      "matched_reference": 0.0014064426024987839,
+      "matched_ratio": 0.8046870923585484,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.0014064426024987839
+      ],
+      "revised_control_distances": [
+        0.0014064426024987839
+      ],
+      "full_count_interval": [
+        0.0009866518294414386,
+        0.002625629558371551
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "rank_frequency_jsd",
+      "old_distance": 0.0009465599082584003,
+      "old_reference": 0.0009689964732492552,
+      "old_ratio": 0.9768455658918755,
+      "full_distance": 0.0010167330844387354,
+      "full_reference": 0.0010021127474027366,
+      "matched_distance": 0.0010167330844387354,
+      "matched_reference": 0.0010021127474027366,
+      "matched_ratio": 1.0145895130801317,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.0010021127474027366
+      ],
+      "revised_control_distances": [
+        0.0010021127474027366
+      ],
+      "full_count_interval": [
+        0.0007456052620653964,
+        0.0014616738132882767
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "kendall_tau_b",
+      "old_distance": 0.3822470968909232,
+      "old_reference": 0.43017386951381253,
+      "old_ratio": 0.888587438662751,
+      "full_distance": 0.38962862315937097,
+      "full_reference": 0.41360012138532776,
+      "matched_distance": 0.38962862315937097,
+      "matched_reference": 0.41360012138532776,
+      "matched_ratio": 0.9420418491521092,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.41360012138532776
+      ],
+      "revised_control_distances": [
+        0.41360012138532776
+      ],
+      "full_count_interval": [
+        0.4304242389133194,
+        0.4882761726148007
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min:cafe",
+      "old_distance": 9.91421533500043,
+      "old_reference": 22.793562379288872,
+      "old_ratio": 0.4349568167549306,
+      "full_distance": 14.328887208878056,
+      "full_reference": 7.4352579682313,
+      "matched_distance": 14.328887208878056,
+      "matched_reference": 7.4352579682313,
+      "matched_ratio": 1.92715401000224,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        7.4352579682313
+      ],
+      "revised_control_distances": [
+        7.4352579682313
+      ],
+      "full_count_interval": [
+        6.53743862806974,
+        24.375273308851153
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min:cafe",
+      "old_distance": 0.15746519166605466,
+      "old_reference": 0.23557690717302446,
+      "old_ratio": 0.6684237158712717,
+      "full_distance": 0.07315591516347697,
+      "full_reference": 0.31349745068545376,
+      "matched_distance": 0.07315591516347697,
+      "matched_reference": 0.31349745068545376,
+      "matched_ratio": 0.23335409906371973,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.31349745068545376
+      ],
+      "revised_control_distances": [
+        0.31349745068545376
+      ],
+      "full_count_interval": [
+        0.018951876482015045,
+        0.24473033219163837
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min:circulation",
+      "old_distance": 24.86670666725088,
+      "old_reference": 39.57885940688027,
+      "old_ratio": 0.628282548812615,
+      "full_distance": 10.06954896990776,
+      "full_reference": 35.2452987892477,
+      "matched_distance": 10.06954896990776,
+      "matched_reference": 35.2452987892477,
+      "matched_ratio": 0.2856990667072933,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        35.2452987892477
+      ],
+      "revised_control_distances": [
+        35.2452987892477
+      ],
+      "full_count_interval": [
+        5.170347185061398,
+        19.022478970000222
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min:circulation",
+      "old_distance": 0.17060718351106285,
+      "old_reference": 0.2700833001845804,
+      "old_ratio": 0.6316835709370645,
+      "full_distance": 0.15683130289990493,
+      "full_reference": 0.2272639801324082,
+      "matched_distance": 0.15683130289990493,
+      "matched_reference": 0.2272639801324082,
+      "matched_ratio": 0.6900842923217841,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.2272639801324082
+      ],
+      "revised_control_distances": [
+        0.2272639801324082
+      ],
+      "full_count_interval": [
+        0.0813560475320596,
+        0.3123792886767428
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min:classroom",
+      "old_distance": 33.15868465146054,
+      "old_reference": 31.02931360749836,
+      "old_ratio": 1.0686244971737824,
+      "full_distance": 22.62898993203947,
+      "full_reference": 15.339604259981282,
+      "matched_distance": 22.62898993203947,
+      "matched_reference": 15.339604259981282,
+      "matched_ratio": 1.4752003733939276,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        15.339604259981282
+      ],
+      "revised_control_distances": [
+        15.339604259981282
+      ],
+      "full_count_interval": [
+        15.953510311971586,
+        31.083099893116177
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min:classroom",
+      "old_distance": 0.09105452358852434,
+      "old_reference": 0.1837609153414635,
+      "old_ratio": 0.49550538763549007,
+      "full_distance": 0.0555549962921878,
+      "full_reference": 0.2086227199013102,
+      "matched_distance": 0.0555549962921878,
+      "matched_reference": 0.2086227199013102,
+      "matched_ratio": 0.2662940849322083,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.2086227199013102
+      ],
+      "revised_control_distances": [
+        0.2086227199013102
+      ],
+      "full_count_interval": [
+        0.024226455772274433,
+        0.25250407937911384
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min:library",
+      "old_distance": 24.198689973187612,
+      "old_reference": 43.658716458952725,
+      "old_ratio": 0.5542693861817688,
+      "full_distance": 13.949588630529309,
+      "full_reference": 37.343501146451025,
+      "matched_distance": 13.949588630529309,
+      "matched_reference": 37.343501146451025,
+      "matched_ratio": 0.3735479588757044,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        37.343501146451025
+      ],
+      "revised_control_distances": [
+        37.343501146451025
+      ],
+      "full_count_interval": [
+        7.512037036748446,
+        28.66640457991817
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min:library",
+      "old_distance": 0.11286136550355375,
+      "old_reference": 0.12934475217676655,
+      "old_ratio": 0.8725623854403765,
+      "full_distance": 0.1130526417626504,
+      "full_reference": 0.1848814006871266,
+      "matched_distance": 0.1130526417626504,
+      "matched_reference": 0.1848814006871266,
+      "matched_ratio": 0.6114873715932546,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.1848814006871266
+      ],
+      "revised_control_distances": [
+        0.1848814006871266
+      ],
+      "full_count_interval": [
+        0.03376722631247689,
+        0.450950408445055
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min:office",
+      "old_distance": 8.593959899558834,
+      "old_reference": 29.906994643617374,
+      "old_ratio": 0.2873561854665635,
+      "full_distance": 12.323412816416974,
+      "full_reference": 28.75423565079111,
+      "matched_distance": 12.323412816416974,
+      "matched_reference": 28.75423565079111,
+      "matched_ratio": 0.4285773047866749,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        28.75423565079111
+      ],
+      "revised_control_distances": [
+        28.75423565079111
+      ],
+      "full_count_interval": [
+        7.404457152326246,
+        41.383964680343404
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min:office",
+      "old_distance": 0.8323153388211636,
+      "old_reference": 1.0536614236812547,
+      "old_ratio": 0.7899267450764611,
+      "full_distance": 0.5929148404398048,
+      "full_reference": 1.109365301747687,
+      "matched_distance": 0.5929148404398048,
+      "matched_reference": 1.109365301747687,
+      "matched_ratio": 0.5344631200432631,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        1.109365301747687
+      ],
+      "revised_control_distances": [
+        1.109365301747687
+      ],
+      "full_count_interval": [
+        0.11307707998698617,
+        1.11830470868069
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min",
+      "old_distance": 11.894757559657778,
+      "old_reference": 22.178270249223814,
+      "old_ratio": 0.5363248542827215,
+      "full_distance": 5.296934633151378,
+      "full_reference": 11.293637575925802,
+      "matched_distance": 5.296934633151378,
+      "matched_reference": 11.293637575925802,
+      "matched_ratio": 0.4690193569202754,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        11.293637575925802
+      ],
+      "revised_control_distances": [
+        11.293637575925802
+      ],
+      "full_count_interval": [
+        2.1265629408432023,
+        9.80720456892891
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min",
+      "old_distance": 0.1960119209224251,
+      "old_reference": 0.14159700748712423,
+      "old_ratio": 1.384294233338575,
+      "full_distance": 0.1429346736380202,
+      "full_reference": 0.11815544545359241,
+      "matched_distance": 0.1429346736380202,
+      "matched_reference": 0.11815544545359241,
+      "matched_ratio": 1.2097171915293592,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.11815544545359241
+      ],
+      "revised_control_distances": [
+        0.11815544545359241
+      ],
+      "full_count_interval": [
+        0.06242660587102493,
+        0.21274452242839328
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min:residence",
+      "old_distance": 8.710227773840082,
+      "old_reference": 19.330321789327606,
+      "old_ratio": 0.45059921240675127,
+      "full_distance": 11.117464065142158,
+      "full_reference": 6.928352101303591,
+      "matched_distance": 11.117464065142158,
+      "matched_reference": 6.928352101303591,
+      "matched_ratio": 1.6046332378301578,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        6.928352101303591
+      ],
+      "revised_control_distances": [
+        6.928352101303591
+      ],
+      "full_count_interval": [
+        8.331929437321545,
+        14.777380597981448
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min:residence",
+      "old_distance": 0.18488616739630453,
+      "old_reference": 0.08110269525484826,
+      "old_ratio": 2.2796550326143716,
+      "full_distance": 0.18160801698726164,
+      "full_reference": 0.04779166748090258,
+      "matched_distance": 0.18160801698726164,
+      "matched_reference": 0.04779166748090258,
+      "matched_ratio": 3.7999933159861334,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.04779166748090258
+      ],
+      "revised_control_distances": [
+        0.04779166748090258
+      ],
+      "full_count_interval": [
+        0.03797567937135998,
+        0.3371725402016857
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min:unknown",
+      "old_distance": 29.262363952814212,
+      "old_reference": 22.945974505106797,
+      "old_ratio": 1.2752722246031283,
+      "full_distance": 21.08866767543219,
+      "full_reference": 10.901378541786869,
+      "matched_distance": 21.08866767543219,
+      "matched_reference": 10.901378541786869,
+      "matched_ratio": 1.9344954947299262,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        10.901378541786869
+      ],
+      "revised_control_distances": [
+        10.901378541786869
+      ],
+      "full_count_interval": [
+        13.609550185916724,
+        28.05354654492247
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min:unknown",
+      "old_distance": 0.14365500988331226,
+      "old_reference": 0.2462631778557517,
+      "old_ratio": 0.5833393816084756,
+      "full_distance": 0.04082883433045553,
+      "full_reference": 0.0912941395499492,
+      "matched_distance": 0.04082883433045553,
+      "matched_reference": 0.0912941395499492,
+      "matched_ratio": 0.44722294915893374,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.0912941395499492
+      ],
+      "revised_control_distances": [
+        0.0912941395499492
+      ],
+      "full_count_interval": [
+        0.016632218839909632,
+        0.2110901636099534
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "motif_shape_jsd",
+      "old_distance": 0.0033483577297826485,
+      "old_reference": 0.009020343370926682,
+      "old_ratio": 0.3712006951503293,
+      "full_distance": 0.003397758071451605,
+      "full_reference": 0.00759156014051271,
+      "matched_distance": 0.0041917049492885385,
+      "matched_reference": 0.008336668305633298,
+      "matched_ratio": 0.5028033736758001,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": 426108,
+      "vocabulary_size": 3458,
+      "full_counts": [
+        [
+          940307,
+          447392
+        ],
+        [
+          793749,
+          473454
+        ],
+        [
+          849230,
+          477573
+        ]
+      ],
+      "full_control_distances": [
+        0.007715293376865463,
+        0.007467826904159956
+      ],
+      "revised_control_distances": [
+        0.008439052362098545,
+        0.00823428424916805
+      ],
+      "full_count_interval": [
+        0.004970023660039065,
+        0.006405391469891007
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": [
+        0.005700592077359335,
+        0.007142427649888609
+      ],
+      "matched_valid_draws": 499
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "distinct_places_jsd",
+      "old_distance": 0.000607971888268498,
+      "old_reference": 0.0018292401606137838,
+      "old_ratio": 0.33236307695349254,
+      "full_distance": 0.0008652920784130136,
+      "full_reference": 0.0008407323390488598,
+      "matched_distance": 0.0008652920784130136,
+      "matched_reference": 0.0008407323390488598,
+      "matched_ratio": 1.029212316718944,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.0008163621350161179,
+        0.0008651025430816016
+      ],
+      "revised_control_distances": [
+        0.0008163621350161179,
+        0.0008651025430816016
+      ],
+      "full_count_interval": [
+        0.0009237347522820406,
+        0.0021194591097915324
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "rank_frequency_jsd",
+      "old_distance": 0.000831417814480682,
+      "old_reference": 0.0008901537718950758,
+      "old_ratio": 0.934015942785538,
+      "full_distance": 0.000530464099230848,
+      "full_reference": 0.0011242802479022804,
+      "matched_distance": 0.000530464099230848,
+      "matched_reference": 0.0011242802479022804,
+      "matched_ratio": 0.47182550811561935,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.0012534835639462808,
+        0.0009950769318582797
+      ],
+      "revised_control_distances": [
+        0.0012534835639462808,
+        0.0009950769318582797
+      ],
+      "full_count_interval": [
+        0.00045008018993279985,
+        0.0009233351268617712
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "kendall_tau_b",
+      "old_distance": 0.39208245282079124,
+      "old_reference": 0.40946914086967134,
+      "old_ratio": 0.9575384655069427,
+      "full_distance": 0.404374912087759,
+      "full_reference": 0.40421882399556097,
+      "matched_distance": 0.404374912087759,
+      "matched_reference": 0.40421882399556097,
+      "matched_ratio": 1.0003861475095472,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.40890269518777245,
+        0.3995349528033495
+      ],
+      "revised_control_distances": [
+        0.40890269518777245,
+        0.3995349528033495
+      ],
+      "full_count_interval": [
+        0.4383152353546039,
+        0.4985446945467753
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min:cafe",
+      "old_distance": 4.458879202283787,
+      "old_reference": 18.901845164916562,
+      "old_ratio": 0.23589650446189492,
+      "full_distance": 4.018598321650146,
+      "full_reference": 18.637295434692458,
+      "matched_distance": 4.018598321650146,
+      "matched_reference": 18.637295434692458,
+      "matched_ratio": 0.2156213242276405,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        21.89819808775649,
+        15.376392781628423
+      ],
+      "revised_control_distances": [
+        21.89819808775649,
+        15.376392781628423
+      ],
+      "full_count_interval": [
+        3.4470869089455185,
+        16.3511767252536
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min:cafe",
+      "old_distance": 0.16944238382476384,
+      "old_reference": 0.20558373852381115,
+      "old_ratio": 0.8242012964714067,
+      "full_distance": 0.11402581084898611,
+      "full_reference": 0.11524127244482305,
+      "matched_distance": 0.11402581084898611,
+      "matched_reference": 0.11524127244482305,
+      "matched_ratio": 0.9894528967786355,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.1483067390097942,
+        0.0821758058798519
+      ],
+      "revised_control_distances": [
+        0.1483067390097942,
+        0.0821758058798519
+      ],
+      "full_count_interval": [
+        0.056537291411707526,
+        0.2578810167609142
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min:circulation",
+      "old_distance": 9.355986544297002,
+      "old_reference": 27.15645129629771,
+      "old_ratio": 0.34452169181517917,
+      "full_distance": 8.453955319280029,
+      "full_reference": 20.89340725211214,
+      "matched_distance": 8.453955319280029,
+      "matched_reference": 20.89340725211214,
+      "matched_ratio": 0.4046231051388427,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        30.039877980156366,
+        11.746936524067912
+      ],
+      "revised_control_distances": [
+        30.039877980156366,
+        11.746936524067912
+      ],
+      "full_count_interval": [
+        4.1873624706585355,
+        18.207886564325594
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min:circulation",
+      "old_distance": 0.042900593502391005,
+      "old_reference": 0.23640446313492847,
+      "old_ratio": 0.18147116570259242,
+      "full_distance": 0.08596074089039868,
+      "full_reference": 0.14117043411316232,
+      "matched_distance": 0.08596074089039868,
+      "matched_reference": 0.14117043411316232,
+      "matched_ratio": 0.6089146175005206,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.2219988839757396,
+        0.06034198425058507
+      ],
+      "revised_control_distances": [
+        0.2219988839757396,
+        0.06034198425058507
+      ],
+      "full_count_interval": [
+        0.0593339989029647,
+        0.1931967051813177
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min:classroom",
+      "old_distance": 12.21910331824125,
+      "old_reference": 27.28612720515533,
+      "old_ratio": 0.44781376361584296,
+      "full_distance": 6.562784379056355,
+      "full_reference": 18.58183233446247,
+      "matched_distance": 6.562784379056355,
+      "matched_reference": 18.58183233446247,
+      "matched_ratio": 0.35318284337787303,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        19.68427457625498,
+        17.479390092669956
+      ],
+      "revised_control_distances": [
+        19.68427457625498,
+        17.479390092669956
+      ],
+      "full_count_interval": [
+        3.5604624919298793,
+        15.067296851720254
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min:classroom",
+      "old_distance": 0.2384685847600168,
+      "old_reference": 0.12820127028429024,
+      "old_ratio": 1.8601109351818856,
+      "full_distance": 0.19563852349845395,
+      "full_reference": 0.12762441393985816,
+      "matched_distance": 0.19563852349845395,
+      "matched_reference": 0.12762441393985816,
+      "matched_ratio": 1.5329239716677314,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.16457147080337547,
+        0.09067735707634084
+      ],
+      "revised_control_distances": [
+        0.16457147080337547,
+        0.09067735707634084
+      ],
+      "full_count_interval": [
+        0.06577597257737176,
+        0.40783455585330336
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min:library",
+      "old_distance": 22.501030133420834,
+      "old_reference": 37.36350774694883,
+      "old_ratio": 0.6022194245201271,
+      "full_distance": 17.293123101219695,
+      "full_reference": 31.448744474329104,
+      "matched_distance": 17.293123101219695,
+      "matched_reference": 31.448744474329104,
+      "matched_ratio": 0.5498827819767393,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        36.5354031786777,
+        26.36208576998051
+      ],
+      "revised_control_distances": [
+        36.5354031786777,
+        26.36208576998051
+      ],
+      "full_count_interval": [
+        6.730785392958914,
+        31.899353106669118
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min:library",
+      "old_distance": 0.037229856582989274,
+      "old_reference": 0.12934475217676655,
+      "old_ratio": 0.2878343029496071,
+      "full_distance": 0.04382535271807625,
+      "full_reference": 0.06815553902918589,
+      "matched_distance": 0.04382535271807625,
+      "matched_reference": 0.06815553902918589,
+      "matched_ratio": 0.64301967737808,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.06772804465603882,
+        0.06858303340233296
+      ],
+      "revised_control_distances": [
+        0.06772804465603882,
+        0.06858303340233296
+      ],
+      "full_count_interval": [
+        0.038484910670569264,
+        0.37593621594438537
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min:office",
+      "old_distance": 9.406811869342429,
+      "old_reference": 28.34838977629169,
+      "old_ratio": 0.33182878969759083,
+      "full_distance": 14.52332024778418,
+      "full_reference": 23.083894953912516,
+      "matched_distance": 14.52332024778418,
+      "matched_reference": 23.083894953912516,
+      "matched_ratio": 0.6291538008113577,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        24.54471051682671,
+        21.62307939099832
+      ],
+      "revised_control_distances": [
+        24.54471051682671,
+        21.62307939099832
+      ],
+      "full_count_interval": [
+        6.980345201086906,
+        41.72302732123227
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min:office",
+      "old_distance": 0.13046934399146976,
+      "old_reference": 1.1070937110533485,
+      "old_ratio": 0.11784850974118008,
+      "full_distance": 0.5424181552042079,
+      "full_reference": 1.0082990504855227,
+      "matched_distance": 0.5424181552042079,
+      "matched_reference": 1.0082990504855227,
+      "matched_ratio": 0.5379536506981923,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        1.2529100703911091,
+        0.7636880305799363
+      ],
+      "revised_control_distances": [
+        1.2529100703911091,
+        0.7636880305799363
+      ],
+      "full_count_interval": [
+        0.12428084426928063,
+        1.0752542112331924
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min",
+      "old_distance": 6.276460627174694,
+      "old_reference": 14.199865934261705,
+      "old_ratio": 0.44200844263118927,
+      "full_distance": 2.0094441903846665,
+      "full_reference": 7.505656722842414,
+      "matched_distance": 2.0094441903846665,
+      "matched_reference": 7.505656722842414,
+      "matched_ratio": 0.26772396668091747,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        10.612779862494078,
+        4.39853358319075
+      ],
+      "revised_control_distances": [
+        10.612779862494078,
+        4.39853358319075
+      ],
+      "full_count_interval": [
+        1.1659873857529528,
+        5.86153069480472
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min",
+      "old_distance": 0.09225854975765724,
+      "old_reference": 0.15222489553755728,
+      "old_ratio": 0.6060674203904775,
+      "full_distance": 0.04413471969003768,
+      "full_reference": 0.11762307199666144,
+      "matched_distance": 0.04413471969003768,
+      "matched_reference": 0.11762307199666144,
+      "matched_ratio": 0.37522162056174135,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.09732044652421751,
+        0.13792569746910538
+      ],
+      "revised_control_distances": [
+        0.09732044652421751,
+        0.13792569746910538
+      ],
+      "full_count_interval": [
+        0.023172088950324597,
+        0.10432304768466913
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min:residence",
+      "old_distance": 12.199621026524397,
+      "old_reference": 14.642572058745397,
+      "old_ratio": 0.8331610715371602,
+      "full_distance": 9.275766650174594,
+      "full_reference": 8.999125622902952,
+      "matched_distance": 9.275766650174594,
+      "matched_reference": 8.999125622902952,
+      "matched_ratio": 1.0307408784879706,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        6.965131600763062,
+        11.03311964504284
+      ],
+      "revised_control_distances": [
+        6.965131600763062,
+        11.03311964504284
+      ],
+      "full_count_interval": [
+        4.252060158196746,
+        15.16979408811384
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min:residence",
+      "old_distance": 0.04607658786151714,
+      "old_reference": 0.08712045756058329,
+      "old_ratio": 0.5288836761385881,
+      "full_distance": 0.06269698611989616,
+      "full_reference": 0.052379484795315734,
+      "matched_distance": 0.06269698611989616,
+      "matched_reference": 0.052379484795315734,
+      "matched_ratio": 1.1969759986166018,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.06268794338709083,
+        0.04207102620354064
+      ],
+      "revised_control_distances": [
+        0.06268794338709083,
+        0.04207102620354064
+      ],
+      "full_count_interval": [
+        0.01690378870479041,
+        0.2282289219241394
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min:unknown",
+      "old_distance": 6.0857864827659025,
+      "old_reference": 22.945974505106797,
+      "old_ratio": 0.26522240236131467,
+      "full_distance": 5.983579690754828,
+      "full_reference": 17.378088070952323,
+      "matched_distance": 5.983579690754828,
+      "matched_reference": 17.378088070952323,
+      "matched_ratio": 0.34431749144812146,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        11.590801082858157,
+        23.165375059046486
+      ],
+      "revised_control_distances": [
+        11.590801082858157,
+        23.165375059046486
+      ],
+      "full_count_interval": [
+        3.1229598289937055,
+        13.259407227555693
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min:unknown",
+      "old_distance": 0.29058617618247323,
+      "old_reference": 0.18443441708758196,
+      "old_ratio": 1.5755528754944,
+      "full_distance": 0.2274734827508612,
+      "full_reference": 0.13795634900908113,
+      "matched_distance": 0.2274734827508612,
+      "matched_reference": 0.13795634900908113,
+      "matched_ratio": 1.6488801304526224,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.15110216026916728,
+        0.12481053774899498
+      ],
+      "revised_control_distances": [
+        0.15110216026916728,
+        0.12481053774899498
+      ],
+      "full_count_interval": [
+        0.06608455925196953,
+        0.3954199281843697
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "motif_shape_jsd",
+      "old_distance": 0.003620533858827886,
+      "old_reference": 0.009020343370926682,
+      "old_ratio": 0.40137428365500677,
+      "full_distance": 0.004480713650536389,
+      "full_reference": 0.0073931011673020255,
+      "matched_distance": 0.005358377678953034,
+      "matched_reference": 0.008172046038288173,
+      "matched_ratio": 0.6556959730583544,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": 419923,
+      "vocabulary_size": 3460,
+      "full_counts": [
+        [
+          951027,
+          454035
+        ],
+        [
+          788497,
+          466582
+        ],
+        [
+          854516,
+          473725
+        ]
+      ],
+      "full_control_distances": [
+        0.007275357265327409,
+        0.007510845069276641
+      ],
+      "revised_control_distances": [
+        0.008025207098469524,
+        0.008318884978106822
+      ],
+      "full_count_interval": [
+        0.005840968738827517,
+        0.00771808875760049
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": [
+        0.006659928580322947,
+        0.008523551122257013
+      ],
+      "matched_valid_draws": 500
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "distinct_places_jsd",
+      "old_distance": 0.0006636677127084896,
+      "old_reference": 0.0018292401606137838,
+      "old_ratio": 0.3628105958956217,
+      "full_distance": 0.0004880128927764143,
+      "full_reference": 0.00126909440543636,
+      "matched_distance": 0.0004880128927764143,
+      "matched_reference": 0.00126909440543636,
+      "matched_ratio": 0.384536320297321,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.0014064426024987839,
+        0.001131746208373936
+      ],
+      "revised_control_distances": [
+        0.0014064426024987839,
+        0.001131746208373936
+      ],
+      "full_count_interval": [
+        0.0006668742446983752,
+        0.0015800244991348612
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "rank_frequency_jsd",
+      "old_distance": 0.0006506047293664471,
+      "old_reference": 0.0008901537718950758,
+      "old_ratio": 0.7308902685222066,
+      "full_distance": 0.00061191140506561,
+      "full_reference": 0.001009422915920736,
+      "matched_distance": 0.00061191140506561,
+      "matched_reference": 0.001009422915920736,
+      "matched_ratio": 0.6061992405903135,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.0010021127474027366,
+        0.0010167330844387354
+      ],
+      "revised_control_distances": [
+        0.0010021127474027366,
+        0.0010167330844387354
+      ],
+      "full_count_interval": [
+        0.0004455273002339675,
+        0.0009903981441373967
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "kendall_tau_b",
+      "old_distance": 0.37756355087086657,
+      "old_reference": 0.40946914086967134,
+      "old_ratio": 0.9220805994536231,
+      "full_distance": 0.3881500295310989,
+      "full_reference": 0.40161437227234936,
+      "matched_distance": 0.3881500295310989,
+      "matched_reference": 0.40161437227234936,
+      "matched_ratio": 0.9664744499429423,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.41360012138532776,
+        0.38962862315937097
+      ],
+      "revised_control_distances": [
+        0.41360012138532776,
+        0.38962862315937097
+      ],
+      "full_count_interval": [
+        0.4304799807598163,
+        0.48978624358566436
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min:cafe",
+      "old_distance": 4.2434476811382815,
+      "old_reference": 18.901845164916562,
+      "old_ratio": 0.22449912398047164,
+      "full_distance": 12.605224828805444,
+      "full_reference": 10.882072588554678,
+      "matched_distance": 12.605224828805444,
+      "matched_reference": 10.882072588554678,
+      "matched_ratio": 1.1583477987514168,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        7.4352579682313,
+        14.328887208878056
+      ],
+      "revised_control_distances": [
+        7.4352579682313,
+        14.328887208878056
+      ],
+      "full_count_interval": [
+        4.793789501066175,
+        23.339854070853416
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min:cafe",
+      "old_distance": 0.2996474003272806,
+      "old_reference": 0.20558373852381115,
+      "old_ratio": 1.4575442711514597,
+      "full_distance": 0.17489389245103099,
+      "full_reference": 0.19332668292446537,
+      "matched_distance": 0.17489389245103099,
+      "matched_reference": 0.19332668292446537,
+      "matched_ratio": 0.9046547005586588,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.31349745068545376,
+        0.07315591516347697
+      ],
+      "revised_control_distances": [
+        0.31349745068545376,
+        0.07315591516347697
+      ],
+      "full_count_interval": [
+        0.06560282280748238,
+        0.3388018671849789
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min:circulation",
+      "old_distance": 7.404451938541743,
+      "old_reference": 27.15645129629771,
+      "old_ratio": 0.27265903993690094,
+      "full_distance": 10.900796977556844,
+      "full_reference": 22.657423879577728,
+      "matched_distance": 10.900796977556844,
+      "matched_reference": 22.657423879577728,
+      "matched_ratio": 0.4811136974571182,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        35.2452987892477,
+        10.06954896990776
+      ],
+      "revised_control_distances": [
+        35.2452987892477,
+        10.06954896990776
+      ],
+      "full_count_interval": [
+        6.60279308514094,
+        18.912004671880634
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min:circulation",
+      "old_distance": 0.15630244494564793,
+      "old_reference": 0.23640446313492847,
+      "old_ratio": 0.6611653725692899,
+      "full_distance": 0.14488512890226096,
+      "full_reference": 0.19204764151615655,
+      "matched_distance": 0.14488512890226096,
+      "matched_reference": 0.19204764151615655,
+      "matched_ratio": 0.7544228492390629,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.2272639801324082,
+        0.15683130289990493
+      ],
+      "revised_control_distances": [
+        0.2272639801324082,
+        0.15683130289990493
+      ],
+      "full_count_interval": [
+        0.07902419845769255,
+        0.29786694137214015
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min:classroom",
+      "old_distance": 11.119842378665492,
+      "old_reference": 27.28612720515533,
+      "old_ratio": 0.40752732313600565,
+      "full_distance": 7.001666437345354,
+      "full_reference": 18.984297096010376,
+      "matched_distance": 7.001666437345354,
+      "matched_reference": 18.984297096010376,
+      "matched_ratio": 0.36881357270882476,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        15.339604259981282,
+        22.62898993203947
+      ],
+      "revised_control_distances": [
+        15.339604259981282,
+        22.62898993203947
+      ],
+      "full_count_interval": [
+        3.384536351460078,
+        15.073120658420752
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min:classroom",
+      "old_distance": 0.4174273778121454,
+      "old_reference": 0.12820127028429024,
+      "old_ratio": 3.256031526727367,
+      "full_distance": 0.32413953179481203,
+      "full_reference": 0.132088858096749,
+      "matched_distance": 0.32413953179481203,
+      "matched_reference": 0.132088858096749,
+      "matched_ratio": 2.453950594056879,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.2086227199013102,
+        0.0555549962921878
+      ],
+      "revised_control_distances": [
+        0.2086227199013102,
+        0.0555549962921878
+      ],
+      "full_count_interval": [
+        0.13126482703403605,
+        0.5649719726271377
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min:library",
+      "old_distance": 18.52554006268027,
+      "old_reference": 37.36350774694883,
+      "old_ratio": 0.4958190806962738,
+      "full_distance": 9.520206873473406,
+      "full_reference": 25.64654488849017,
+      "matched_distance": 9.520206873473406,
+      "matched_reference": 25.64654488849017,
+      "matched_ratio": 0.3712081652661895,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        37.343501146451025,
+        13.949588630529309
+      ],
+      "revised_control_distances": [
+        37.343501146451025,
+        13.949588630529309
+      ],
+      "full_count_interval": [
+        3.7873447827354334,
+        24.543226447269976
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min:library",
+      "old_distance": 0.18829875574049915,
+      "old_reference": 0.12934475217676655,
+      "old_ratio": 1.4557896827786583,
+      "full_distance": 0.17050765025294012,
+      "full_reference": 0.1489670212248885,
+      "matched_distance": 0.17050765025294012,
+      "matched_reference": 0.1489670212248885,
+      "matched_ratio": 1.1445999849559505,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.1848814006871266,
+        0.1130526417626504
+      ],
+      "revised_control_distances": [
+        0.1848814006871266,
+        0.1130526417626504
+      ],
+      "full_count_interval": [
+        0.055736823979443205,
+        0.5125482209198035
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min:office",
+      "old_distance": 19.780662065218205,
+      "old_reference": 28.34838977629169,
+      "old_ratio": 0.6977702162738414,
+      "full_distance": 10.070729854454182,
+      "full_reference": 20.538824233604043,
+      "matched_distance": 10.070729854454182,
+      "matched_reference": 20.538824233604043,
+      "matched_ratio": 0.49032650262312627,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        28.75423565079111,
+        12.323412816416974
+      ],
+      "revised_control_distances": [
+        28.75423565079111,
+        12.323412816416974
+      ],
+      "full_count_interval": [
+        7.919414531877965,
+        43.239096213343956
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min:office",
+      "old_distance": 0.11194780673466603,
+      "old_reference": 1.1070937110533485,
+      "old_ratio": 0.1011186366763414,
+      "full_distance": 0.7351360964946169,
+      "full_reference": 0.8511400710937459,
+      "matched_distance": 0.7351360964946169,
+      "matched_reference": 0.8511400710937459,
+      "matched_ratio": 0.8637075394064578,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        1.109365301747687,
+        0.5929148404398048
+      ],
+      "revised_control_distances": [
+        1.109365301747687,
+        0.5929148404398048
+      ],
+      "full_count_interval": [
+        0.22263640196761864,
+        1.2755285325353092
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min",
+      "old_distance": 5.994172802435225,
+      "old_reference": 14.199865934261705,
+      "old_ratio": 0.4221288306653918,
+      "full_distance": 2.298636255587596,
+      "full_reference": 8.29528610453859,
+      "matched_distance": 2.298636255587596,
+      "matched_reference": 8.29528610453859,
+      "matched_ratio": 0.27710150398910843,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        11.293637575925802,
+        5.296934633151378
+      ],
+      "revised_control_distances": [
+        11.293637575925802,
+        5.296934633151378
+      ],
+      "full_count_interval": [
+        1.0413082957051312,
+        5.812064709631862
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min",
+      "old_distance": 0.1518230486581268,
+      "old_reference": 0.15222489553755728,
+      "old_ratio": 0.9973601763495292,
+      "full_distance": 0.09515711257993692,
+      "full_reference": 0.1305450595458063,
+      "matched_distance": 0.09515711257993692,
+      "matched_reference": 0.1305450595458063,
+      "matched_ratio": 0.7289215916022292,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.11815544545359241,
+        0.1429346736380202
+      ],
+      "revised_control_distances": [
+        0.11815544545359241,
+        0.1429346736380202
+      ],
+      "full_count_interval": [
+        0.05272643177385748,
+        0.14309423952196892
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min:residence",
+      "old_distance": 6.282694247510456,
+      "old_reference": 14.642572058745397,
+      "old_ratio": 0.4290703998112179,
+      "full_distance": 2.3527767379510207,
+      "full_reference": 9.022908083222875,
+      "matched_distance": 2.3527767379510207,
+      "matched_reference": 9.022908083222875,
+      "matched_ratio": 0.26075592439268613,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        6.928352101303591,
+        11.117464065142158
+      ],
+      "revised_control_distances": [
+        6.928352101303591,
+        11.117464065142158
+      ],
+      "full_count_interval": [
+        1.10790128854573,
+        8.348943324028891
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min:residence",
+      "old_distance": 0.2343301251383198,
+      "old_reference": 0.08712045756058329,
+      "old_ratio": 2.6897256017665816,
+      "full_distance": 0.24037968173187735,
+      "full_reference": 0.11469984223408211,
+      "matched_distance": 0.24037968173187735,
+      "matched_reference": 0.11469984223408211,
+      "matched_ratio": 2.095728093865246,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.04779166748090258,
+        0.18160801698726164
+      ],
+      "revised_control_distances": [
+        0.04779166748090258,
+        0.18160801698726164
+      ],
+      "full_count_interval": [
+        0.0479773173413222,
+        0.3850117724686835
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min:unknown",
+      "old_distance": 4.447253991441965,
+      "old_reference": 22.945974505106797,
+      "old_ratio": 0.19381412589176353,
+      "full_distance": 9.008762718489697,
+      "full_reference": 15.99502310860953,
+      "matched_distance": 9.008762718489697,
+      "matched_reference": 15.99502310860953,
+      "matched_ratio": 0.5632228635944022,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        10.901378541786869,
+        21.08866767543219
+      ],
+      "revised_control_distances": [
+        10.901378541786869,
+        21.08866767543219
+      ],
+      "full_count_interval": [
+        4.369291028067818,
+        15.698057194879013
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min:unknown",
+      "old_distance": 0.2395424675743893,
+      "old_reference": 0.18443441708758196,
+      "old_ratio": 1.2987948310137707,
+      "full_distance": 0.15917863597478654,
+      "full_reference": 0.06606148694020236,
+      "matched_distance": 0.15917863597478654,
+      "matched_reference": 0.06606148694020236,
+      "matched_ratio": 2.409552726520856,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.0912941395499492,
+        0.04082883433045553
+      ],
+      "revised_control_distances": [
+        0.0912941395499492,
+        0.04082883433045553
+      ],
+      "full_count_interval": [
+        0.04289829363169435,
+        0.320829918965809
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "motif_shape_jsd",
+      "old_distance": 0.0031476590074472123,
+      "old_reference": 0.007055652844716134,
+      "old_ratio": 0.4461187471552606,
+      "full_distance": 0.005605303886747332,
+      "full_reference": 0.0074698193143569,
+      "matched_distance": 0.006440261438259833,
+      "matched_reference": 0.00837801927026924,
+      "matched_ratio": 0.7687093130847938,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": 402652,
+      "vocabulary_size": 3480,
+      "full_counts": [
+        [
+          927760,
+          411710
+        ],
+        [
+          793749,
+          473454
+        ],
+        [
+          849230,
+          477573
+        ],
+        [
+          940307,
+          447392
+        ]
+      ],
+      "full_control_distances": [
+        0.007715792001987158,
+        0.0074698193143569,
+        0.00327176379954587
+      ],
+      "revised_control_distances": [
+        0.008599140581581021,
+        0.00837801927026924,
+        0.004204508377759264
+      ],
+      "full_count_interval": [
+        0.00682623663064821,
+        0.009293530895963803
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": [
+        0.007593770233193535,
+        0.010090478053479547
+      ],
+      "matched_valid_draws": 443
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "distinct_places_jsd",
+      "old_distance": 0.0014721125803137608,
+      "old_reference": 0.0014851717313741403,
+      "old_ratio": 0.9912069757425988,
+      "full_distance": 0.0022785319888878022,
+      "full_reference": 0.0008651025430816016,
+      "matched_distance": 0.0022785319888878022,
+      "matched_reference": 0.0008651025430816016,
+      "matched_ratio": 2.6338287953372457,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.0008163621350161179,
+        0.0008651025430816016,
+        0.0008652920784130136
+      ],
+      "revised_control_distances": [
+        0.0008163621350161179,
+        0.0008651025430816016,
+        0.0008652920784130136
+      ],
+      "full_count_interval": [
+        0.0018717118391459065,
+        0.004174561495167284
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "rank_frequency_jsd",
+      "old_distance": 0.0005766055078131319,
+      "old_reference": 0.0008785328134554234,
+      "old_ratio": 0.6563277990098532,
+      "full_distance": 0.0005311680039290596,
+      "full_reference": 0.0009950769318582797,
+      "matched_distance": 0.0005311680039290596,
+      "matched_reference": 0.0009950769318582797,
+      "matched_ratio": 0.5337959176052022,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.0012534835639462808,
+        0.0009950769318582797,
+        0.000530464099230848
+      ],
+      "revised_control_distances": [
+        0.0012534835639462808,
+        0.0009950769318582797,
+        0.000530464099230848
+      ],
+      "full_count_interval": [
+        0.0004684308958747677,
+        0.0009035973444555787
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "kendall_tau_b",
+      "old_distance": 0.4041630060857472,
+      "old_reference": 0.40946914086967134,
+      "old_ratio": 0.9870414293671692,
+      "full_distance": 0.4202685185736327,
+      "full_reference": 0.404374912087759,
+      "matched_distance": 0.4202685185736327,
+      "matched_reference": 0.404374912087759,
+      "matched_ratio": 1.0393041358669264,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.40890269518777245,
+        0.3995349528033495,
+        0.404374912087759
+      ],
+      "revised_control_distances": [
+        0.40890269518777245,
+        0.3995349528033495,
+        0.404374912087759
+      ],
+      "full_count_interval": [
+        0.45044346214017217,
+        0.5076608175450876
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min:cafe",
+      "old_distance": 5.343389490593989,
+      "old_reference": 15.713269686674101,
+      "old_ratio": 0.3400558634289551,
+      "full_distance": 8.797577049128275,
+      "full_reference": 15.376392781628423,
+      "matched_distance": 8.797577049128275,
+      "matched_reference": 15.376392781628423,
+      "matched_ratio": 0.572148303836225,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        21.89819808775649,
+        15.376392781628423,
+        4.018598321650146
+      ],
+      "revised_control_distances": [
+        21.89819808775649,
+        15.376392781628423,
+        4.018598321650146
+      ],
+      "full_count_interval": [
+        4.335651589564098,
+        21.575485734408563
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min:cafe",
+      "old_distance": 0.08069609014902834,
+      "old_reference": 0.20558373852381115,
+      "old_ratio": 0.3925217564796933,
+      "full_distance": 0.025825719139511982,
+      "full_reference": 0.11402581084898611,
+      "matched_distance": 0.025825719139511982,
+      "matched_reference": 0.11402581084898611,
+      "matched_ratio": 0.22649011611691267,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.1483067390097942,
+        0.0821758058798519,
+        0.11402581084898611
+      ],
+      "revised_control_distances": [
+        0.1483067390097942,
+        0.0821758058798519,
+        0.11402581084898611
+      ],
+      "full_count_interval": [
+        0.018697014200310905,
+        0.20256734049186248
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min:circulation",
+      "old_distance": 9.217375585372306,
+      "old_reference": 16.96843751140853,
+      "old_ratio": 0.5432070913527017,
+      "full_distance": 12.531175077183917,
+      "full_reference": 11.746936524067912,
+      "matched_distance": 12.531175077183917,
+      "matched_reference": 11.746936524067912,
+      "matched_ratio": 1.0667611126959955,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        30.039877980156366,
+        11.746936524067912,
+        8.453955319280029
+      ],
+      "revised_control_distances": [
+        30.039877980156366,
+        11.746936524067912,
+        8.453955319280029
+      ],
+      "full_count_interval": [
+        6.725012080843717,
+        21.733614002210473
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min:circulation",
+      "old_distance": 0.21209134528816398,
+      "old_reference": 0.2034851878838278,
+      "old_ratio": 1.0422937782048762,
+      "full_distance": 0.2712691445380219,
+      "full_reference": 0.08596074089039868,
+      "matched_distance": 0.2712691445380219,
+      "matched_reference": 0.08596074089039868,
+      "matched_ratio": 3.155732974473713,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.2219988839757396,
+        0.06034198425058507,
+        0.08596074089039868
+      ],
+      "revised_control_distances": [
+        0.2219988839757396,
+        0.06034198425058507,
+        0.08596074089039868
+      ],
+      "full_count_interval": [
+        0.11425023289930135,
+        0.4489523399338567
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min:classroom",
+      "old_distance": 14.39569881929776,
+      "old_reference": 19.697728848787094,
+      "old_ratio": 0.7308303881025445,
+      "full_distance": 25.05852916593765,
+      "full_reference": 17.479390092669956,
+      "matched_distance": 25.05852916593765,
+      "matched_reference": 17.479390092669956,
+      "matched_ratio": 1.4336043210366953,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        19.68427457625498,
+        17.479390092669956,
+        6.562784379056355
+      ],
+      "revised_control_distances": [
+        19.68427457625498,
+        17.479390092669956,
+        6.562784379056355
+      ],
+      "full_count_interval": [
+        18.293941867678743,
+        33.4138322569609
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min:classroom",
+      "old_distance": 0.1192944012391095,
+      "old_reference": 0.21499039591588429,
+      "old_ratio": 0.5548824668697473,
+      "full_distance": 0.025560251770824494,
+      "full_reference": 0.16457147080337547,
+      "matched_distance": 0.025560251770824494,
+      "matched_reference": 0.16457147080337547,
+      "matched_ratio": 0.15531399000111648,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.16457147080337547,
+        0.09067735707634084,
+        0.19563852349845395
+      ],
+      "revised_control_distances": [
+        0.16457147080337547,
+        0.09067735707634084,
+        0.19563852349845395
+      ],
+      "full_count_interval": [
+        0.026525242348081325,
+        0.23924619193032523
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min:library",
+      "old_distance": 12.669371414278853,
+      "old_reference": 33.11214854207534,
+      "old_ratio": 0.3826200344015728,
+      "full_distance": 22.745750152049915,
+      "full_reference": 26.36208576998051,
+      "matched_distance": 22.745750152049915,
+      "matched_reference": 26.36208576998051,
+      "matched_ratio": 0.862820580682252,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        36.5354031786777,
+        26.36208576998051,
+        17.293123101219695
+      ],
+      "revised_control_distances": [
+        36.5354031786777,
+        26.36208576998051,
+        17.293123101219695
+      ],
+      "full_count_interval": [
+        10.839688797724932,
+        39.545233178227015
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min:library",
+      "old_distance": 0.4958291883413382,
+      "old_reference": 0.14171210539453402,
+      "old_ratio": 3.498848506702539,
+      "full_distance": 0.48267274985671904,
+      "full_reference": 0.06772804465603882,
+      "matched_distance": 0.48267274985671904,
+      "matched_reference": 0.06772804465603882,
+      "matched_ratio": 7.126630516324563,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.06772804465603882,
+        0.06858303340233296,
+        0.04382535271807625
+      ],
+      "revised_control_distances": [
+        0.06772804465603882,
+        0.06858303340233296,
+        0.04382535271807625
+      ],
+      "full_count_interval": [
+        0.12640484762949392,
+        0.8835654937140455
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min:office",
+      "old_distance": 8.757721893242525,
+      "old_reference": 22.937514610044417,
+      "old_ratio": 0.3818077957499148,
+      "full_distance": 15.886119495927073,
+      "full_reference": 21.62307939099832,
+      "matched_distance": 15.886119495927073,
+      "matched_reference": 21.62307939099832,
+      "matched_ratio": 0.7346834929783618,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        24.54471051682671,
+        21.62307939099832,
+        14.52332024778418
+      ],
+      "revised_control_distances": [
+        24.54471051682671,
+        21.62307939099832,
+        14.52332024778418
+      ],
+      "full_count_interval": [
+        9.186502539307645,
+        44.786446665572804
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min:office",
+      "old_distance": 0.7464859481441624,
+      "old_reference": 0.7323613988285151,
+      "old_ratio": 1.0192863104721805,
+      "full_distance": 1.0977012741585406,
+      "full_reference": 0.7636880305799363,
+      "matched_distance": 1.0977012741585406,
+      "matched_reference": 0.7636880305799363,
+      "matched_ratio": 1.4373687031927924,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        1.2529100703911091,
+        0.7636880305799363,
+        0.5424181552042079
+      ],
+      "revised_control_distances": [
+        1.2529100703911091,
+        0.7636880305799363,
+        0.5424181552042079
+      ],
+      "full_count_interval": [
+        0.5941558791996845,
+        1.5255596615965064
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min",
+      "old_distance": 1.1336410392299525,
+      "old_reference": 5.278833712759775,
+      "old_ratio": 0.21475217840064995,
+      "full_distance": 4.308962642660625,
+      "full_reference": 4.39853358319075,
+      "matched_distance": 4.308962642660625,
+      "matched_reference": 4.39853358319075,
+      "matched_ratio": 0.9796361812781366,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        10.612779862494078,
+        4.39853358319075,
+        2.0094441903846665
+      ],
+      "revised_control_distances": [
+        10.612779862494078,
+        4.39853358319075,
+        2.0094441903846665
+      ],
+      "full_count_interval": [
+        2.1738645022982577,
+        8.722007224263312
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min",
+      "old_distance": 0.03555616461063421,
+      "old_reference": 0.14593657123713133,
+      "old_ratio": 0.2436412224106543,
+      "full_distance": 0.06886500211311236,
+      "full_reference": 0.09732044652421751,
+      "matched_distance": 0.06886500211311236,
+      "matched_reference": 0.09732044652421751,
+      "matched_ratio": 0.7076108317687978,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.09732044652421751,
+        0.13792569746910538,
+        0.04413471969003768
+      ],
+      "revised_control_distances": [
+        0.09732044652421751,
+        0.13792569746910538,
+        0.04413471969003768
+      ],
+      "full_count_interval": [
+        0.019634706521011167,
+        0.15269493322205885
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min:residence",
+      "old_distance": 3.97144205373312,
+      "old_reference": 11.478216049576911,
+      "old_ratio": 0.3459981966343548,
+      "full_distance": 1.6401911589184115,
+      "full_reference": 9.275766650174594,
+      "matched_distance": 1.6401911589184115,
+      "matched_reference": 9.275766650174594,
+      "matched_ratio": 0.1768254011529644,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        6.965131600763062,
+        11.03311964504284,
+        9.275766650174594
+      ],
+      "revised_control_distances": [
+        6.965131600763062,
+        11.03311964504284,
+        9.275766650174594
+      ],
+      "full_count_interval": [
+        1.4649646750073455,
+        6.9269170169580745
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min:residence",
+      "old_distance": 0.0933032567769343,
+      "old_reference": 0.09065599224959697,
+      "old_ratio": 1.0292012084545805,
+      "full_distance": 0.21000846859275057,
+      "full_reference": 0.06268794338709083,
+      "matched_distance": 0.21000846859275057,
+      "matched_reference": 0.06268794338709083,
+      "matched_ratio": 3.3500615468587394,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.06268794338709083,
+        0.04207102620354064,
+        0.06269698611989616
+      ],
+      "revised_control_distances": [
+        0.06268794338709083,
+        0.04207102620354064,
+        0.06269698611989616
+      ],
+      "full_count_interval": [
+        0.04300282387590175,
+        0.40300364506643377
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "occupancy_w1_min:unknown",
+      "old_distance": 13.545418622328803,
+      "old_reference": 21.65465343985359,
+      "old_ratio": 0.625519990885635,
+      "full_distance": 5.096597167586987,
+      "full_reference": 11.590801082858157,
+      "matched_distance": 5.096597167586987,
+      "matched_reference": 11.590801082858157,
+      "matched_ratio": 0.4397105196744715,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        11.590801082858157,
+        23.165375059046486,
+        5.983579690754828
+      ],
+      "revised_control_distances": [
+        11.590801082858157,
+        23.165375059046486,
+        5.983579690754828
+      ],
+      "full_count_interval": [
+        2.941324013192074,
+        12.491216058784817
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "individual",
+      "metric": "dwell_w1_min:unknown",
+      "old_distance": 0.04986098480455503,
+      "old_reference": 0.18942728420501181,
+      "old_ratio": 0.26321965715663165,
+      "full_distance": 0.11215403278038383,
+      "full_reference": 0.15110216026916728,
+      "matched_distance": 0.11215403278038383,
+      "matched_reference": 0.15110216026916728,
+      "matched_ratio": 0.7422397706333064,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.15110216026916728,
+        0.12481053774899498,
+        0.2274734827508612
+      ],
+      "revised_control_distances": [
+        0.15110216026916728,
+        0.12481053774899498,
+        0.2274734827508612
+      ],
+      "full_count_interval": [
+        0.022749200549905944,
+        0.3026753277654941
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "motif_shape_jsd",
+      "old_distance": 0.004404489005618223,
+      "old_reference": 0.007055652844716134,
+      "old_ratio": 0.6242496764727696,
+      "full_distance": 0.008142159529264323,
+      "full_reference": 0.007284091834426082,
+      "matched_distance": 0.008935186937056718,
+      "matched_reference": 0.008091993745837625,
+      "matched_ratio": 1.1042009197860314,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": 408631,
+      "vocabulary_size": 3442,
+      "full_counts": [
+        [
+          924965,
+          415380
+        ],
+        [
+          788497,
+          466582
+        ],
+        [
+          854516,
+          473725
+        ],
+        [
+          951027,
+          454035
+        ]
+      ],
+      "full_control_distances": [
+        0.007284091834426082,
+        0.007485196610429387,
+        0.00433339079805261
+      ],
+      "revised_control_distances": [
+        0.008091993745837625,
+        0.008346134553410075,
+        0.005272859263826889
+      ],
+      "full_count_interval": [
+        0.008955185010528291,
+        0.012383616813474227
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": [
+        0.009685005063428264,
+        0.013136682078497787
+      ],
+      "matched_valid_draws": 397
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "distinct_places_jsd",
+      "old_distance": 0.0007704870497770716,
+      "old_reference": 0.0014851717313741403,
+      "old_ratio": 0.518786503608028,
+      "full_distance": 0.0013096642063834202,
+      "full_reference": 0.001131746208373936,
+      "matched_distance": 0.0013096642063834202,
+      "matched_reference": 0.001131746208373936,
+      "matched_ratio": 1.157206621672815,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.0014064426024987839,
+        0.001131746208373936,
+        0.0004880128927764143
+      ],
+      "revised_control_distances": [
+        0.0014064426024987839,
+        0.001131746208373936,
+        0.0004880128927764143
+      ],
+      "full_count_interval": [
+        0.0011479819010949157,
+        0.0027493254417917047
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "rank_frequency_jsd",
+      "old_distance": 0.0005598024182947776,
+      "old_reference": 0.0008785328134554234,
+      "old_ratio": 0.6372014906227311,
+      "full_distance": 0.0005855731661956305,
+      "full_reference": 0.0010021127474027366,
+      "matched_distance": 0.0005855731661956305,
+      "matched_reference": 0.0010021127474027366,
+      "matched_ratio": 0.5843386063228033,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.0010021127474027366,
+        0.0010167330844387354,
+        0.00061191140506561
+      ],
+      "revised_control_distances": [
+        0.0010021127474027366,
+        0.0010167330844387354,
+        0.00061191140506561
+      ],
+      "full_count_interval": [
+        0.00041358937353537837,
+        0.000879001593764012
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "kendall_tau_b",
+      "old_distance": 0.4032975242049489,
+      "old_reference": 0.40946914086967134,
+      "old_ratio": 0.9849277612187953,
+      "full_distance": 0.42488093254384374,
+      "full_reference": 0.38962862315937097,
+      "matched_distance": 0.42488093254384374,
+      "matched_reference": 0.38962862315937097,
+      "matched_ratio": 1.0904766931613579,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.41360012138532776,
+        0.38962862315937097,
+        0.3881500295310989
+      ],
+      "revised_control_distances": [
+        0.41360012138532776,
+        0.38962862315937097,
+        0.3881500295310989
+      ],
+      "full_count_interval": [
+        0.45243960241639936,
+        0.5163755254267632
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min:cafe",
+      "old_distance": 14.944197908026734,
+      "old_reference": 15.713269686674101,
+      "old_ratio": 0.9510559040872575,
+      "full_distance": 18.525382272152754,
+      "full_reference": 12.605224828805444,
+      "matched_distance": 18.525382272152754,
+      "matched_reference": 12.605224828805444,
+      "matched_ratio": 1.4696590123342008,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        7.4352579682313,
+        14.328887208878056,
+        12.605224828805444
+      ],
+      "revised_control_distances": [
+        7.4352579682313,
+        14.328887208878056,
+        12.605224828805444
+      ],
+      "full_count_interval": [
+        9.360610105644705,
+        30.033408795530132
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min:cafe",
+      "old_distance": 0.23234663464696853,
+      "old_reference": 0.20558373852381115,
+      "old_ratio": 1.130180024525907,
+      "full_distance": 0.08301529740542712,
+      "full_reference": 0.17489389245103099,
+      "matched_distance": 0.08301529740542712,
+      "matched_reference": 0.17489389245103099,
+      "matched_ratio": 0.4746609286466124,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.31349745068545376,
+        0.07315591516347697,
+        0.17489389245103099
+      ],
+      "revised_control_distances": [
+        0.31349745068545376,
+        0.07315591516347697,
+        0.17489389245103099
+      ],
+      "full_count_interval": [
+        0.02187246284419541,
+        0.258841402935289
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min:circulation",
+      "old_distance": 4.320631396419189,
+      "old_reference": 16.96843751140853,
+      "old_ratio": 0.2546275338265095,
+      "full_distance": 13.146533788465689,
+      "full_reference": 10.900796977556844,
+      "matched_distance": 13.146533788465689,
+      "matched_reference": 10.900796977556844,
+      "matched_ratio": 1.2060158367807867,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        35.2452987892477,
+        10.06954896990776,
+        10.900796977556844
+      ],
+      "revised_control_distances": [
+        35.2452987892477,
+        10.06954896990776,
+        10.900796977556844
+      ],
+      "full_count_interval": [
+        5.852117727601051,
+        23.652465460687765
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min:circulation",
+      "old_distance": 0.06208181295742937,
+      "old_reference": 0.2034851878838278,
+      "old_ratio": 0.3050925406564366,
+      "full_distance": 0.033377136257453366,
+      "full_reference": 0.15683130289990493,
+      "matched_distance": 0.033377136257453366,
+      "matched_reference": 0.15683130289990493,
+      "matched_ratio": 0.21282190251748268,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.2272639801324082,
+        0.15683130289990493,
+        0.14488512890226096
+      ],
+      "revised_control_distances": [
+        0.2272639801324082,
+        0.15683130289990493,
+        0.14488512890226096
+      ],
+      "full_count_interval": [
+        0.02662155443975577,
+        0.1861662521125117
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min:classroom",
+      "old_distance": 5.083994289907744,
+      "old_reference": 19.697728848787094,
+      "old_ratio": 0.2581005317382463,
+      "full_distance": 10.331769740269824,
+      "full_reference": 15.339604259981282,
+      "matched_distance": 10.331769740269824,
+      "matched_reference": 15.339604259981282,
+      "matched_ratio": 0.6735356118165222,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        15.339604259981282,
+        22.62898993203947,
+        7.001666437345354
+      ],
+      "revised_control_distances": [
+        15.339604259981282,
+        22.62898993203947,
+        7.001666437345354
+      ],
+      "full_count_interval": [
+        5.083924544273531,
+        19.605317733943778
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min:classroom",
+      "old_distance": 0.25558200210625354,
+      "old_reference": 0.21499039591588429,
+      "old_ratio": 1.1888066023481851,
+      "full_distance": 0.16433893034573516,
+      "full_reference": 0.2086227199013102,
+      "matched_distance": 0.16433893034573516,
+      "matched_reference": 0.2086227199013102,
+      "matched_ratio": 0.7877326612531766,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.2086227199013102,
+        0.0555549962921878,
+        0.32413953179481203
+      ],
+      "revised_control_distances": [
+        0.2086227199013102,
+        0.0555549962921878,
+        0.32413953179481203
+      ],
+      "full_count_interval": [
+        0.026678706767713493,
+        0.36298382337605595
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min:library",
+      "old_distance": 12.24711644925904,
+      "old_reference": 33.11214854207534,
+      "old_ratio": 0.3698677672243687,
+      "full_distance": 18.49764087781731,
+      "full_reference": 13.949588630529309,
+      "matched_distance": 18.49764087781731,
+      "matched_reference": 13.949588630529309,
+      "matched_ratio": 1.3260348650951888,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        37.343501146451025,
+        13.949588630529309,
+        9.520206873473406
+      ],
+      "revised_control_distances": [
+        37.343501146451025,
+        13.949588630529309,
+        9.520206873473406
+      ],
+      "full_count_interval": [
+        7.037400998767347,
+        37.26907345986409
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min:library",
+      "old_distance": 0.0690767941175846,
+      "old_reference": 0.14171210539453402,
+      "old_ratio": 0.48744455475607495,
+      "full_distance": 0.09954797800822479,
+      "full_reference": 0.17050765025294012,
+      "matched_distance": 0.09954797800822479,
+      "matched_reference": 0.17050765025294012,
+      "matched_ratio": 0.5838329122508581,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.1848814006871266,
+        0.1130526417626504,
+        0.17050765025294012
+      ],
+      "revised_control_distances": [
+        0.1848814006871266,
+        0.1130526417626504,
+        0.17050765025294012
+      ],
+      "full_count_interval": [
+        0.04681097863169739,
+        0.4605648516758356
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min:office",
+      "old_distance": 16.24081594975507,
+      "old_reference": 22.937514610044417,
+      "old_ratio": 0.7080460209338967,
+      "full_distance": 19.29679212224812,
+      "full_reference": 12.323412816416974,
+      "matched_distance": 19.29679212224812,
+      "matched_reference": 12.323412816416974,
+      "matched_ratio": 1.5658642950385762,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        28.75423565079111,
+        12.323412816416974,
+        10.070729854454182
+      ],
+      "revised_control_distances": [
+        28.75423565079111,
+        12.323412816416974,
+        10.070729854454182
+      ],
+      "full_count_interval": [
+        13.143249004549258,
+        39.613406416132314
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min:office",
+      "old_distance": 0.9285712429335593,
+      "old_reference": 0.7323613988285151,
+      "old_ratio": 1.2679139621761897,
+      "full_distance": 1.327607072487769,
+      "full_reference": 0.7351360964946169,
+      "matched_distance": 1.327607072487769,
+      "matched_reference": 0.7351360964946169,
+      "matched_ratio": 1.8059337295750524,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        1.109365301747687,
+        0.5929148404398048,
+        0.7351360964946169
+      ],
+      "revised_control_distances": [
+        1.109365301747687,
+        0.5929148404398048,
+        0.7351360964946169
+      ],
+      "full_count_interval": [
+        0.8508912560551869,
+        1.7621100194285209
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min",
+      "old_distance": 3.3857555904326704,
+      "old_reference": 5.278833712759775,
+      "old_ratio": 0.6413832627932121,
+      "full_distance": 4.497378495004762,
+      "full_reference": 5.296934633151378,
+      "matched_distance": 4.497378495004762,
+      "matched_reference": 5.296934633151378,
+      "matched_ratio": 0.8490530479378552,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        11.293637575925802,
+        5.296934633151378,
+        2.298636255587596
+      ],
+      "revised_control_distances": [
+        11.293637575925802,
+        5.296934633151378,
+        2.298636255587596
+      ],
+      "full_count_interval": [
+        2.8938805082805765,
+        7.726813778139047
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min",
+      "old_distance": 0.08465965192499453,
+      "old_reference": 0.14593657123713133,
+      "old_ratio": 0.5801126558430076,
+      "full_distance": 0.026060484554827068,
+      "full_reference": 0.11815544545359241,
+      "matched_distance": 0.026060484554827068,
+      "matched_reference": 0.11815544545359241,
+      "matched_ratio": 0.22056101142678838,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.11815544545359241,
+        0.1429346736380202,
+        0.09515711257993692
+      ],
+      "revised_control_distances": [
+        0.11815544545359241,
+        0.1429346736380202,
+        0.09515711257993692
+      ],
+      "full_count_interval": [
+        0.01222191626681994,
+        0.1084906989337939
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min:residence",
+      "old_distance": 3.187226314940148,
+      "old_reference": 11.478216049576911,
+      "old_ratio": 0.2776761041240054,
+      "full_distance": 5.901857140286655,
+      "full_reference": 6.928352101303591,
+      "matched_distance": 5.901857140286655,
+      "matched_reference": 6.928352101303591,
+      "matched_ratio": 0.8518413980686984,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        6.928352101303591,
+        11.117464065142158,
+        2.3527767379510207
+      ],
+      "revised_control_distances": [
+        6.928352101303591,
+        11.117464065142158,
+        2.3527767379510207
+      ],
+      "full_count_interval": [
+        2.3430006301509656,
+        11.161614423640241
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min:residence",
+      "old_distance": 0.08301275731911972,
+      "old_reference": 0.09065599224959697,
+      "old_ratio": 0.9156896886701802,
+      "full_distance": 0.06843828631680704,
+      "full_reference": 0.18160801698726164,
+      "matched_distance": 0.06843828631680704,
+      "matched_reference": 0.18160801698726164,
+      "matched_ratio": 0.3768461737105331,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.04779166748090258,
+        0.18160801698726164,
+        0.24037968173187735
+      ],
+      "revised_control_distances": [
+        0.04779166748090258,
+        0.18160801698726164,
+        0.24037968173187735
+      ],
+      "full_count_interval": [
+        0.03211950915737477,
+        0.23935797173707266
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "occupancy_w1_min:unknown",
+      "old_distance": 12.668373769256348,
+      "old_reference": 21.65465343985359,
+      "old_ratio": 0.5850185413700161,
+      "full_distance": 3.268814011321914,
+      "full_reference": 10.901378541786869,
+      "matched_distance": 3.268814011321914,
+      "matched_reference": 10.901378541786869,
+      "matched_ratio": 0.29985327073929086,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        10.901378541786869,
+        21.08866767543219,
+        9.008762718489697
+      ],
+      "revised_control_distances": [
+        10.901378541786869,
+        21.08866767543219,
+        9.008762718489697
+      ],
+      "full_count_interval": [
+        2.8271078774561516,
+        10.426959712170145
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "individual",
+      "metric": "dwell_w1_min:unknown",
+      "old_distance": 0.03152459360947657,
+      "old_reference": 0.18942728420501181,
+      "old_ratio": 0.16642055415500964,
+      "full_distance": 0.10347336616784886,
+      "full_reference": 0.0912941395499492,
+      "matched_distance": 0.10347336616784886,
+      "matched_reference": 0.0912941395499492,
+      "matched_ratio": 1.1334064451227575,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.0912941395499492,
+        0.04082883433045553,
+        0.15917863597478654
+      ],
+      "revised_control_distances": [
+        0.0912941395499492,
+        0.04082883433045553,
+        0.15917863597478654
+      ],
+      "full_count_interval": [
+        0.017422355483357875,
+        0.27826771786590887
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "groups",
+      "metric": "multi_segment_coverage",
+      "old_distance": 0.09592372798910143,
+      "old_reference": 0.2107679038300816,
+      "old_ratio": 0.45511544331927273,
+      "full_distance": 0.12335830333689712,
+      "full_reference": 0.13120567375886139,
+      "matched_distance": 0.12335830333689712,
+      "matched_reference": 0.13120567375886139,
+      "matched_ratio": 0.9401903119190814,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.13120567375886139
+      ],
+      "revised_control_distances": [
+        0.13120567375886139
+      ],
+      "full_count_interval": [
+        0.11772306533104426,
+        0.12857708187328942
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "groups",
+      "metric": "full_sequence_coverage",
+      "old_distance": 0.1268896014658868,
+      "old_reference": 0.17660234321159135,
+      "old_ratio": 0.7185046311297094,
+      "full_distance": 0.13868529546497066,
+      "full_reference": 0.1570407352774459,
+      "matched_distance": 0.13868529546497066,
+      "matched_reference": 0.1570407352774459,
+      "matched_ratio": 0.8831166972056872,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.1570407352774459
+      ],
+      "revised_control_distances": [
+        0.1570407352774459
+      ],
+      "full_count_interval": [
+        0.13314679493295645,
+        0.14428134617344546
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "groups",
+      "metric": "sequence_jsd",
+      "old_distance": 0.012136442340456277,
+      "old_reference": 0.008873784742384675,
+      "old_ratio": 1.3676737370569594,
+      "full_distance": 0.00930420070346986,
+      "full_reference": 0.010513871708603429,
+      "matched_distance": 0.011863480757520457,
+      "matched_reference": 0.013212427418909012,
+      "matched_ratio": 0.8979031923037848,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": 8101,
+      "vocabulary_size": 197,
+      "full_counts": [
+        [
+          15972,
+          8931
+        ],
+        [
+          14821,
+          9002
+        ]
+      ],
+      "full_control_distances": [
+        0.010513871708603429
+      ],
+      "revised_control_distances": [
+        0.013212427418909012
+      ],
+      "full_count_interval": [
+        0.01057726120694971,
+        0.014049664244817708
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "groups",
+      "metric": "size_w1",
+      "old_distance": 0.006621236112816187,
+      "old_reference": 0.017539255556010352,
+      "old_ratio": 0.3775095295049294,
+      "full_distance": 0.008528435262137854,
+      "full_reference": 0.002723172972456066,
+      "matched_distance": 0.008528435262137854,
+      "matched_reference": 0.002723172972456066,
+      "matched_ratio": 3.1318007884184986,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.002723172972456066
+      ],
+      "revised_control_distances": [
+        0.002723172972456066
+      ],
+      "full_count_interval": [
+        0.002592268922407186,
+        0.01612036135825847
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "groups",
+      "metric": "lifetime_w1_minutes",
+      "old_distance": 1.451342953377758,
+      "old_reference": 3.7923805907679053,
+      "old_ratio": 0.3826997102851117,
+      "full_distance": 2.2527683335700974,
+      "full_reference": 5.271838817977483,
+      "matched_distance": 2.2527683335700974,
+      "matched_reference": 5.271838817977483,
+      "matched_ratio": 0.42732117034533346,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        5.271838817977483
+      ],
+      "revised_control_distances": [
+        5.271838817977483
+      ],
+      "full_count_interval": [
+        1.4627153090529228,
+        5.160289007607965
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "groups",
+      "metric": "od_jsd",
+      "old_distance": 0.002598453580648567,
+      "old_reference": 0.003538358605399872,
+      "old_ratio": 0.7343669397112773,
+      "full_distance": 0.0022258116392112233,
+      "full_reference": 0.0035446280095690823,
+      "matched_distance": 0.0022258116392112233,
+      "matched_reference": 0.0035446280095690823,
+      "matched_ratio": 0.6279394151381807,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.0035446280095690823
+      ],
+      "revised_control_distances": [
+        0.0035446280095690823
+      ],
+      "full_count_interval": [
+        0.002168709525395458,
+        0.0036462118858611972
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "groups",
+      "metric": "multi_segment_coverage",
+      "old_distance": 0.08750129439784093,
+      "old_reference": 0.2107679038300816,
+      "old_ratio": 0.415154740393411,
+      "full_distance": 0.12177694936314931,
+      "full_reference": 0.15020080321284346,
+      "matched_distance": 0.12177694936314931,
+      "matched_reference": 0.15020080321284346,
+      "matched_ratio": 0.810760973032775,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.15020080321284346
+      ],
+      "revised_control_distances": [
+        0.15020080321284346
+      ],
+      "full_count_interval": [
+        0.11651525479856428,
+        0.1277115376606356
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "groups",
+      "metric": "full_sequence_coverage",
+      "old_distance": 0.11799444187125008,
+      "old_reference": 0.17660234321159135,
+      "old_ratio": 0.668136332312863,
+      "full_distance": 0.13536359425661348,
+      "full_reference": 0.1505858028945687,
+      "matched_distance": 0.13536359425661348,
+      "matched_reference": 0.1505858028945687,
+      "matched_ratio": 0.8989133879465855,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.1505858028945687
+      ],
+      "revised_control_distances": [
+        0.1505858028945687
+      ],
+      "full_count_interval": [
+        0.1303001970512242,
+        0.14029900152998365
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "groups",
+      "metric": "sequence_jsd",
+      "old_distance": 0.011399673020047692,
+      "old_reference": 0.008873784742384675,
+      "old_ratio": 1.2846461065928705,
+      "full_distance": 0.009539998257764085,
+      "full_reference": 0.009289886624258302,
+      "matched_distance": 0.01231844537980654,
+      "matched_reference": 0.0121018078794744,
+      "matched_ratio": 1.0179012509940415,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": 7988,
+      "vocabulary_size": 200,
+      "full_counts": [
+        [
+          16165,
+          8790
+        ],
+        [
+          14806,
+          8876
+        ]
+      ],
+      "full_control_distances": [
+        0.009289886624258302
+      ],
+      "revised_control_distances": [
+        0.0121018078794744
+      ],
+      "full_count_interval": [
+        0.01082151471453611,
+        0.013903636361101996
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "groups",
+      "metric": "size_w1",
+      "old_distance": 0.014227060013931522,
+      "old_reference": 0.017539255556010352,
+      "old_ratio": 0.8111552949609765,
+      "full_distance": 0.010634109340789252,
+      "full_reference": 0.02590673503327912,
+      "matched_distance": 0.010634109340789252,
+      "matched_reference": 0.02590673503327912,
+      "matched_ratio": 0.41047663193099987,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.02590673503327912
+      ],
+      "revised_control_distances": [
+        0.02590673503327912
+      ],
+      "full_count_interval": [
+        0.0035860929201320473,
+        0.018511036341777025
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "groups",
+      "metric": "lifetime_w1_minutes",
+      "old_distance": 4.506473329864695,
+      "old_reference": 3.7923805907679053,
+      "old_ratio": 1.1882966970232796,
+      "full_distance": 5.485731536991031,
+      "full_reference": 2.6884662463489306,
+      "matched_distance": 5.485731536991031,
+      "matched_reference": 2.6884662463489306,
+      "matched_ratio": 2.04046881542252,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        2.6884662463489306
+      ],
+      "revised_control_distances": [
+        2.6884662463489306
+      ],
+      "full_count_interval": [
+        3.0582261387486414,
+        7.838229846587089
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-07",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "groups",
+      "metric": "od_jsd",
+      "old_distance": 0.0032145145196179024,
+      "old_reference": 0.003538358605399872,
+      "old_ratio": 0.908476182914939,
+      "full_distance": 0.0029335201177308,
+      "full_reference": 0.0038979024393742687,
+      "matched_distance": 0.0029335201177308,
+      "matched_reference": 0.0038979024393742687,
+      "matched_ratio": 0.7525894152963251,
+      "unavailable_reason": null,
+      "controls": 1,
+      "expected_controls": 1,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.0038979024393742687
+      ],
+      "revised_control_distances": [
+        0.0038979024393742687
+      ],
+      "full_count_interval": [
+        0.002819020821746472,
+        0.004355880367679363
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "groups",
+      "metric": "multi_segment_coverage",
+      "old_distance": 0.07947089947089425,
+      "old_reference": 0.21003529815542366,
+      "old_ratio": 0.37836925587663234,
+      "full_distance": 0.1198941798941715,
+      "full_reference": 0.12728198854787925,
+      "matched_distance": 0.1198941798941715,
+      "matched_reference": 0.12728198854787925,
+      "matched_ratio": 0.9419571556196367,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.13120567375886139,
+        0.12335830333689712
+      ],
+      "revised_control_distances": [
+        0.13120567375886139,
+        0.12335830333689712
+      ],
+      "full_count_interval": [
+        0.11496557218620462,
+        0.12509867734616087
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "groups",
+      "metric": "full_sequence_coverage",
+      "old_distance": 0.1181439764936355,
+      "old_reference": 0.17172469079250058,
+      "old_ratio": 0.6879847967604842,
+      "full_distance": 0.1405484818805124,
+      "full_reference": 0.14786301537120827,
+      "matched_distance": 0.1405484818805124,
+      "matched_reference": 0.14786301537120827,
+      "matched_ratio": 0.950531689940633,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.1570407352774459,
+        0.13868529546497066
+      ],
+      "revised_control_distances": [
+        0.1570407352774459,
+        0.13868529546497066
+      ],
+      "full_count_interval": [
+        0.13553668462719048,
+        0.14615341367550516
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "groups",
+      "metric": "sequence_jsd",
+      "old_distance": 0.012867773110018218,
+      "old_reference": 0.008813501866658462,
+      "old_ratio": 1.4600068513852698,
+      "full_distance": 0.009753500132499288,
+      "full_reference": 0.009804081023547608,
+      "matched_distance": 0.012648646134579984,
+      "matched_reference": 0.012984813449818697,
+      "matched_ratio": 0.9741107320072121,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": 8037,
+      "vocabulary_size": 216,
+      "full_counts": [
+        [
+          17666,
+          8317
+        ],
+        [
+          14821,
+          9002
+        ],
+        [
+          15972,
+          8931
+        ]
+      ],
+      "full_control_distances": [
+        0.010777241865306295,
+        0.00883092018178892
+      ],
+      "revised_control_distances": [
+        0.01401197375151126,
+        0.011957653148126137
+      ],
+      "full_count_interval": [
+        0.011430219660277855,
+        0.01462485549788751
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "groups",
+      "metric": "size_w1",
+      "old_distance": 0.0028743683208197943,
+      "old_reference": 0.01241394010154761,
+      "old_ratio": 0.231543595128307,
+      "full_distance": 0.007290278033495834,
+      "full_reference": 0.00562580411729696,
+      "matched_distance": 0.007290278033495834,
+      "matched_reference": 0.00562580411729696,
+      "matched_ratio": 1.2958641789680025,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.002723172972456066,
+        0.008528435262137854
+      ],
+      "revised_control_distances": [
+        0.002723172972456066,
+        0.008528435262137854
+      ],
+      "full_count_interval": [
+        0.003360791359299542,
+        0.015718701386783558
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "groups",
+      "metric": "lifetime_w1_minutes",
+      "old_distance": 3.4804697780653484,
+      "old_reference": 3.550393521084464,
+      "old_ratio": 0.9803053541519089,
+      "full_distance": 3.1786635641330023,
+      "full_reference": 3.76230357577379,
+      "matched_distance": 3.1786635641330023,
+      "matched_reference": 3.76230357577379,
+      "matched_ratio": 0.8448716325288156,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        5.271838817977483,
+        2.2527683335700974
+      ],
+      "revised_control_distances": [
+        5.271838817977483,
+        2.2527683335700974
+      ],
+      "full_count_interval": [
+        1.6057531205525277,
+        5.903067085294892
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "groups",
+      "metric": "od_jsd",
+      "old_distance": 0.0016370187995851041,
+      "old_reference": 0.00389890777755545,
+      "old_ratio": 0.419865996576992,
+      "full_distance": 0.0019618672615879383,
+      "full_reference": 0.002885219824390153,
+      "matched_distance": 0.0019618672615879383,
+      "matched_reference": 0.002885219824390153,
+      "matched_ratio": 0.6799715033854021,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.0035446280095690823,
+        0.0022258116392112233
+      ],
+      "revised_control_distances": [
+        0.0035446280095690823,
+        0.0022258116392112233
+      ],
+      "full_count_interval": [
+        0.0019445483354520853,
+        0.0032692298436394133
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "groups",
+      "metric": "multi_segment_coverage",
+      "old_distance": 0.07181088314004747,
+      "old_reference": 0.21003529815542366,
+      "old_ratio": 0.3418991177707104,
+      "full_distance": 0.10537466547724506,
+      "full_reference": 0.13598887628799639,
+      "matched_distance": 0.10537466547724506,
+      "matched_reference": 0.13598887628799639,
+      "matched_ratio": 0.774877095491864,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.15020080321284346,
+        0.12177694936314931
+      ],
+      "revised_control_distances": [
+        0.15020080321284346,
+        0.12177694936314931
+      ],
+      "full_count_interval": [
+        0.100458172595,
+        0.11042781628415788
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "groups",
+      "metric": "full_sequence_coverage",
+      "old_distance": 0.09920869257116838,
+      "old_reference": 0.17172469079250058,
+      "old_ratio": 0.5777194421683066,
+      "full_distance": 0.11940474784458333,
+      "full_reference": 0.14297469857559109,
+      "matched_distance": 0.11940474784458333,
+      "matched_reference": 0.14297469857559109,
+      "matched_ratio": 0.835146001594497,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.1505858028945687,
+        0.13536359425661348
+      ],
+      "revised_control_distances": [
+        0.1505858028945687,
+        0.13536359425661348
+      ],
+      "full_count_interval": [
+        0.11465107847869305,
+        0.12399281132843265
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "groups",
+      "metric": "sequence_jsd",
+      "old_distance": 0.012883190667253722,
+      "old_reference": 0.008813501866658462,
+      "old_ratio": 1.461756162552245,
+      "full_distance": 0.01091654973028289,
+      "full_reference": 0.009747362927688484,
+      "matched_distance": 0.014179212829884809,
+      "matched_reference": 0.013092661418894282,
+      "matched_ratio": 1.0829893461861393,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": 7911,
+      "vocabulary_size": 222,
+      "full_counts": [
+        [
+          17933,
+          8609
+        ],
+        [
+          14806,
+          8876
+        ],
+        [
+          16165,
+          8790
+        ]
+      ],
+      "full_control_distances": [
+        0.009575595264141139,
+        0.00991913059123583
+      ],
+      "revised_control_distances": [
+        0.0129270252558848,
+        0.013258297581903767
+      ],
+      "full_count_interval": [
+        0.012411438818940046,
+        0.016158234203163202
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "groups",
+      "metric": "size_w1",
+      "old_distance": 0.008523292117593492,
+      "old_reference": 0.01241394010154761,
+      "old_ratio": 0.6865904014254843,
+      "full_distance": 0.008034524797638368,
+      "full_reference": 0.018270422187034185,
+      "matched_distance": 0.008034524797638368,
+      "matched_reference": 0.018270422187034185,
+      "matched_ratio": 0.43975583680491853,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.02590673503327912,
+        0.010634109340789252
+      ],
+      "revised_control_distances": [
+        0.02590673503327912,
+        0.010634109340789252
+      ],
+      "full_count_interval": [
+        0.004275266018152855,
+        0.01428756859130142
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "groups",
+      "metric": "lifetime_w1_minutes",
+      "old_distance": 6.7184917751403015,
+      "old_reference": 3.550393521084464,
+      "old_ratio": 1.892323128476233,
+      "full_distance": 7.5733498875797505,
+      "full_reference": 4.087098891669981,
+      "matched_distance": 7.5733498875797505,
+      "matched_reference": 4.087098891669981,
+      "matched_ratio": 1.852989146657348,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        2.6884662463489306,
+        5.485731536991031
+      ],
+      "revised_control_distances": [
+        2.6884662463489306,
+        5.485731536991031
+      ],
+      "full_count_interval": [
+        5.228687241521866,
+        9.928472607528919
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-14",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "groups",
+      "metric": "od_jsd",
+      "old_distance": 0.0023327580707444224,
+      "old_reference": 0.00389890777755545,
+      "old_ratio": 0.5983106561722839,
+      "full_distance": 0.002998946409829576,
+      "full_reference": 0.0034157112785525344,
+      "matched_distance": 0.002998946409829576,
+      "matched_reference": 0.0034157112785525344,
+      "matched_ratio": 0.8779859201391372,
+      "unavailable_reason": null,
+      "controls": 2,
+      "expected_controls": 2,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.0038979024393742687,
+        0.0029335201177308
+      ],
+      "revised_control_distances": [
+        0.0038979024393742687,
+        0.0029335201177308
+      ],
+      "full_count_interval": [
+        0.002874575415408289,
+        0.004353023926368046
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "groups",
+      "metric": "multi_segment_coverage",
+      "old_distance": 0.06590383980635628,
+      "old_reference": 0.20349206349205728,
+      "old_ratio": 0.3238644233853801,
+      "full_distance": 0.12168555396632719,
+      "full_reference": 0.12335830333689712,
+      "matched_distance": 0.12168555396632719,
+      "matched_reference": 0.12335830333689712,
+      "matched_ratio": 0.9864399126339993,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.13120567375886139,
+        0.12335830333689712,
+        0.1198941798941715
+      ],
+      "revised_control_distances": [
+        0.13120567375886139,
+        0.12335830333689712,
+        0.1198941798941715
+      ],
+      "full_count_interval": [
+        0.11621688898669302,
+        0.12668158522894057
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "groups",
+      "metric": "full_sequence_coverage",
+      "old_distance": 0.11080441640378524,
+      "old_reference": 0.17172469079250058,
+      "old_ratio": 0.645244524199919,
+      "full_distance": 0.14879074658254476,
+      "full_reference": 0.1405484818805124,
+      "matched_distance": 0.14879074658254476,
+      "matched_reference": 0.1405484818805124,
+      "matched_ratio": 1.0586435697614973,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.1570407352774459,
+        0.13868529546497066,
+        0.1405484818805124
+      ],
+      "revised_control_distances": [
+        0.1570407352774459,
+        0.13868529546497066,
+        0.1405484818805124
+      ],
+      "full_count_interval": [
+        0.14264609033420372,
+        0.1547343645269219
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "groups",
+      "metric": "sequence_jsd",
+      "old_distance": 0.013831522600181539,
+      "old_reference": 0.008526965201295152,
+      "old_ratio": 1.6220920660120302,
+      "full_distance": 0.010550062154228167,
+      "full_reference": 0.008204437518525612,
+      "matched_distance": 0.013639477278892885,
+      "matched_reference": 0.011873425999389307,
+      "matched_ratio": 1.1487398228274142,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": 7485,
+      "vocabulary_size": 197,
+      "full_counts": [
+        [
+          17399,
+          7738
+        ],
+        [
+          14821,
+          9002
+        ],
+        [
+          15972,
+          8931
+        ],
+        [
+          17666,
+          8317
+        ]
+      ],
+      "full_control_distances": [
+        0.010022235189324817,
+        0.00813880718350268,
+        0.008204437518525612
+      ],
+      "revised_control_distances": [
+        0.013615752057990892,
+        0.01187091333687746,
+        0.011873425999389307
+      ],
+      "full_count_interval": [
+        0.011431497887312316,
+        0.016037985764359712
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "groups",
+      "metric": "size_w1",
+      "old_distance": 0.0019050166929953495,
+      "old_reference": 0.01003357924109321,
+      "old_ratio": 0.1898641199935137,
+      "full_distance": 0.006253640737972164,
+      "full_reference": 0.007290278033495834,
+      "matched_distance": 0.006253640737972164,
+      "matched_reference": 0.007290278033495834,
+      "matched_ratio": 0.8578055197948903,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.002723172972456066,
+        0.008528435262137854,
+        0.007290278033495834
+      ],
+      "revised_control_distances": [
+        0.002723172972456066,
+        0.008528435262137854,
+        0.007290278033495834
+      ],
+      "full_count_interval": [
+        0.003137341885890086,
+        0.01270727157943711
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "groups",
+      "metric": "lifetime_w1_minutes",
+      "old_distance": 4.9494862608693975,
+      "old_reference": 4.343057256898739,
+      "old_ratio": 1.1396318234136507,
+      "full_distance": 7.43126886858132,
+      "full_reference": 3.1786635641330023,
+      "matched_distance": 7.43126886858132,
+      "matched_reference": 3.1786635641330023,
+      "matched_ratio": 2.3378595182054878,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        5.271838817977483,
+        2.2527683335700974,
+        3.1786635641330023
+      ],
+      "revised_control_distances": [
+        5.271838817977483,
+        2.2527683335700974,
+        3.1786635641330023
+      ],
+      "full_count_interval": [
+        4.585776387165294,
+        10.578293800734315
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "A",
+      "test_arm": "B",
+      "family": "groups",
+      "metric": "od_jsd",
+      "old_distance": 0.0024418905224976814,
+      "old_reference": 0.003538358605399872,
+      "old_ratio": 0.6901195709137915,
+      "full_distance": 0.0035823466438216923,
+      "full_reference": 0.0022258116392112233,
+      "matched_distance": 0.0035823466438216923,
+      "matched_reference": 0.0022258116392112233,
+      "matched_ratio": 1.6094563352589861,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.0035446280095690823,
+        0.0022258116392112233,
+        0.0019618672615879383
+      ],
+      "revised_control_distances": [
+        0.0035446280095690823,
+        0.0022258116392112233,
+        0.0019618672615879383
+      ],
+      "full_count_interval": [
+        0.00333187930783718,
+        0.005239711029025246
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "groups",
+      "metric": "multi_segment_coverage",
+      "old_distance": 0.054078826764433985,
+      "old_reference": 0.20349206349205728,
+      "old_ratio": 0.26575398487983193,
+      "full_distance": 0.10426214482126273,
+      "full_reference": 0.12177694936314931,
+      "matched_distance": 0.10426214482126273,
+      "matched_reference": 0.12177694936314931,
+      "matched_ratio": 0.8561730718868976,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.15020080321284346,
+        0.12177694936314931,
+        0.10537466547724506
+      ],
+      "revised_control_distances": [
+        0.15020080321284346,
+        0.12177694936314931,
+        0.10537466547724506
+      ],
+      "full_count_interval": [
+        0.09879253993853432,
+        0.10978672243950827
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "groups",
+      "metric": "full_sequence_coverage",
+      "old_distance": 0.09614408929477558,
+      "old_reference": 0.17172469079250058,
+      "old_ratio": 0.5598734162867062,
+      "full_distance": 0.12988330796550063,
+      "full_reference": 0.13536359425661348,
+      "matched_distance": 0.12988330796550063,
+      "matched_reference": 0.13536359425661348,
+      "matched_ratio": 0.9595143264242549,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.1505858028945687,
+        0.13536359425661348,
+        0.11940474784458333
+      ],
+      "revised_control_distances": [
+        0.1505858028945687,
+        0.13536359425661348,
+        0.11940474784458333
+      ],
+      "full_count_interval": [
+        0.12486887997157747,
+        0.13572003711608416
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "groups",
+      "metric": "sequence_jsd",
+      "old_distance": 0.015619390126065015,
+      "old_reference": 0.008526965201295152,
+      "old_ratio": 1.831764262822675,
+      "full_distance": 0.010866119566868662,
+      "full_reference": 0.009628027524520593,
+      "matched_distance": 0.013646972984688373,
+      "matched_reference": 0.01301297892844946,
+      "matched_ratio": 1.0487201323943476,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": 7748,
+      "vocabulary_size": 211,
+      "full_counts": [
+        [
+          17248,
+          8012
+        ],
+        [
+          14806,
+          8876
+        ],
+        [
+          16165,
+          8790
+        ],
+        [
+          17933,
+          8609
+        ]
+      ],
+      "full_control_distances": [
+        0.009628027524520593,
+        0.00939634632355352,
+        0.009895109020029456
+      ],
+      "revised_control_distances": [
+        0.012949266455450144,
+        0.01301297892844946,
+        0.013201554673681141
+      ],
+      "full_count_interval": [
+        0.012324161110059711,
+        0.01573470286057768
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "groups",
+      "metric": "size_w1",
+      "old_distance": 0.01148753894080758,
+      "old_reference": 0.01003357924109321,
+      "old_ratio": 1.1449093752864958,
+      "full_distance": 0.006267930123442828,
+      "full_reference": 0.010634109340789252,
+      "matched_distance": 0.006267930123442828,
+      "matched_reference": 0.010634109340789252,
+      "matched_ratio": 0.5894174982197079,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.02590673503327912,
+        0.010634109340789252,
+        0.008034524797638368
+      ],
+      "revised_control_distances": [
+        0.02590673503327912,
+        0.010634109340789252,
+        0.008034524797638368
+      ],
+      "full_count_interval": [
+        0.001547256991761716,
+        0.0151974240247984
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "groups",
+      "metric": "lifetime_w1_minutes",
+      "old_distance": 8.409796952551163,
+      "old_reference": 4.343057256898739,
+      "old_ratio": 1.9363771774347676,
+      "full_distance": 8.215118760369478,
+      "full_reference": 5.485731536991031,
+      "matched_distance": 8.215118760369478,
+      "matched_reference": 5.485731536991031,
+      "matched_ratio": 1.4975429812731118,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        2.6884662463489306,
+        5.485731536991031,
+        7.5733498875797505
+      ],
+      "revised_control_distances": [
+        2.6884662463489306,
+        5.485731536991031,
+        7.5733498875797505
+      ],
+      "full_count_interval": [
+        5.7676947630779845,
+        10.58094001698983
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    },
+    {
+      "test_week": "2016-11-21",
+      "train_arm": "B",
+      "test_arm": "A",
+      "family": "groups",
+      "metric": "od_jsd",
+      "old_distance": 0.00355446107124406,
+      "old_reference": 0.003538358605399872,
+      "old_ratio": 1.0045508292516236,
+      "full_distance": 0.004784953715547457,
+      "full_reference": 0.002998946409829576,
+      "matched_distance": 0.004784953715547457,
+      "matched_reference": 0.002998946409829576,
+      "matched_ratio": 1.5955449219979148,
+      "unavailable_reason": null,
+      "controls": 3,
+      "expected_controls": 3,
+      "sample_count": null,
+      "vocabulary_size": null,
+      "full_counts": null,
+      "full_control_distances": [
+        0.0038979024393742687,
+        0.0029335201177308,
+        0.002998946409829576
+      ],
+      "revised_control_distances": [
+        0.0038979024393742687,
+        0.0029335201177308,
+        0.002998946409829576
+      ],
+      "full_count_interval": [
+        0.004541222105216115,
+        0.006429957747163088
+      ],
+      "interval_valid_draws": 500,
+      "matched_motif_interval": null,
+      "matched_valid_draws": null
+    }
+  ],
+  "unavailable_reason_counts": {},
+  "sampling": {
+    "repeats": 200,
+    "seed": 701,
+    "draws": 500,
+    "device_seed": 7,
+    "matched_inner_draws": 8,
+    "budget": "90% of smallest historical control side, rounded down",
+    "interval": "Percentile, full counts except separate matched individual motif interval",
+    "vocabulary": "Fixed from fold training pool with one unseen category"
+  }
+}
