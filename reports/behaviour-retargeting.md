@@ -1,5 +1,7 @@
 # Wi-Fi behaviour retargeting
 
+> **18 December 2026.** The [project report](../project/implementation-report.md) covers the subsequent weekly comparisons, corrected measurements and four-building evaluation. [Section 7](../project/implementation-report.md#7-which-visits-are-missing) breaks down the missing visits by building. The text below preserves the earlier pilots and literature review.
+
 The project asks whether a routine learned from campus Wi-Fi can be assigned to rooms in a new scene and still keep its visit order, dwell times and group meetings once the crowd moves. Across 79 three-stop routes with sufficient Sabancı validation observations, 35 scored better with their original middle-stay timing, 43 scored better after shuffling, and one tied. The wider transfer claim still depends on a held-out building test and a navigation experiment.
 
 | Question | Evidence so far |

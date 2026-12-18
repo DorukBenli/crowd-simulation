@@ -1,12 +1,16 @@
 # Wi-Fi behaviour retargeting
 
-**Updated 17 December 2026** · **Target venue** SIGGRAPH Asia 2027
+**Updated 18 December 2026** · **Target venue** SIGGRAPH Asia 2027
 
-**The four-building evaluation is complete. The registered verdict is inconclusive.** Individual improved the three pooled distances but missed the motif-window floor in 12 of 16 folds. Occupancy timing improved in only two buildings. Four resamples of one CP week lacked enough windows for the matched motif comparison. The [report](../experiments/v2/implementation-report.md) covers all 480 cases, the [registered rule](../experiments/v2/decisions.md) and its limitations.
+**Current direction.** The team agreed with the professor to explore style transfer for agent behaviour and movement. We have selected a [three-term training objective](style-transfer.md#training-objective-for-the-pilot) for the pilot. It measures agreement with Wi-Fi observations, transfer of style and timing. Required activities and physical feasibility constrain which schedules the model can choose.
+
+**Previous baseline.** The four-building evaluation is complete. The registered verdict is inconclusive. Individual improved the three pooled distances but missed the motif-window floor in 12 of 16 folds. Occupancy timing improved in only two buildings. Four resamples of one CP week lacked enough windows for the matched motif comparison. The [report](../experiments/v2/implementation-report.md) covers all 480 cases, the [registered rule](../experiments/v2/decisions.md) and its limitations.
 
 ## Current priorities
 
-Use the [active task checklist](todo.md) to track implementation and verification.
+The starting data are locations mapped from Wi-Fi sessions. The immediate research question is which observed choices recur when the route and available time change. The [proposed first experiment](style-transfer.md#first-experiment) tests whether earlier visits help predict an optional stop on a new route under comparable conditions. The [project report](implementation-report.md) and [task checklist](todo.md) document the completed work below.
+
+### Completed evaluation and retained baseline
 
 | Order | Work | Status |
 | --- | --- | --- |
@@ -18,6 +22,24 @@ Use the [active task checklist](todo.md) to track implementation and verificatio
 ## Decision log
 
 When a project decision changes, update the current priorities and add a dated entry here with the decision, its rationale, the evidence and any earlier decision it replaces. Keep earlier entries for context. Record proposals separately until agreed.
+
+### 2026-12-18 — Select the three-term objective for the style transfer pilot
+
+**Decision.** Use `L = L_obs + λ L_style + μ L_time` for the pilot. This resolves the earlier choice between three and five loss terms. Enforce the required visits, their order, returns to the same place, route connectivity, minimum travel times and explicit deadlines when constructing feasible schedules. Score style only when the agent has a genuine choice. Reserve the time penalty for soft preferences.
+
+**Reason and evidence.** A weighted penalty for missing a class could let a better style score compensate for skipping it. The [Wi-Fi records](implementation-report.md) give five-minute observations at mapped locations, so they cannot establish exact walking speeds or appointment deadlines. Use the map and authored task for physical and activity constraints. Treat uncertain session times as intervals. The [synthetic routes](style-transfer.md#where-the-route-matrix-flow-model-and-lora-fit) provide alternative paths for controlled tests. No comparison has established that the three-term objective outperforms the five-term proposal.
+
+**Scope.** This choice concerns the pilot objective only. The weights, architecture, LoRA, route matrix and evaluation protocol remain open. The earlier four-building verdict and frozen evaluation remain unchanged.
+
+### 2026-12-18 — Explore style transfer for agent behaviour and motion
+
+**Agreed direction.** Following the discussion with the professor, the team will investigate how to transfer a behavioural or movement style across tasks and routes. The aim is to change how agents carry out a routine while controlling what they must accomplish. This sets the next research direction. The earlier placement diagnostic remains available as a control. The frozen v2 results and verdict stand.
+
+**Evidence and limits.** The [four-building results](../experiments/v2/results/primary.csv) show that motif mix, activity volume and timing can vary separately. The [outdoor model](../crowd_simulation/retarget/corrected-campus-flow.md) already supports alternative routes under congestion, and the [noon experiment](../reports/behaviour-retargeting.md#corrected-campus-noon-release) measures how execution affects shared time. These are tools for testing style control. They do not establish that individual walking styles are identifiable in Wi-Fi sessions.
+
+**Data clarification.** The project owner confirmed that the coordinates correspond to locations mapped from Wi-Fi sessions. The timestamps describe associations. Continuous paths between them remain uncertain.
+
+**Proposals.** Low-rank adaptation (LoRA), a loss for spatial and temporal behaviour, a route matrix and using flow matching for path completion or prediction are options under discussion. No architecture, objective, pilot or new evaluation protocol has been adopted. The [design note](style-transfer.md) keeps these options separate from the decision.
 
 ### 2026-12-17 — Four-building result and next decision
 
