@@ -1,16 +1,39 @@
 # Wi-Fi behaviour retargeting
 
-**Updated 18 December 2026** · **Target venue** SIGGRAPH Asia 2027
+**Updated 19 December 2026** · **Target venue** SIGGRAPH Asia 2027
 
-**Current direction.** The team agreed with the professor to explore style transfer for agent behaviour and movement. We have selected a [three-term training objective](style-transfer.md#training-objective-for-the-pilot) for the pilot. It measures agreement with Wi-Fi observations, transfer of style and timing. Required activities and physical feasibility constrain which schedules the model can choose.
+**Current status — NEON is implemented. The transfer benchmark is pending.** Can an agent adopt another agent’s tendency to stop at a café or library, or stay longer, on a new assignment? The central experiment swaps behavioural embeddings while keeping the origin, required visits, deadlines, scene and random draws fixed.
 
-**Previous baseline.** The four-building evaluation is complete. The registered verdict is inconclusive. Individual improved the three pooled distances but missed the motif-window floor in 12 of 16 folds. Occupancy timing improved in only two buildings. Four resamples of one CP week lacked enough windows for the matched motif comparison. The [report](../experiments/v2/implementation-report.md) covers all 480 cases, the [registered rule](../experiments/v2/decisions.md) and its limitations.
+## Current implementation
 
-## Current priorities
+The [17-cell Colab notebook](https://colab.research.google.com/drive/1wr3V_k0Fpu8-ZM9KuWlQcnjJAanyAZkd#scrollTo=NW38up8KzlPr) runs independently on CPU or GPU with simulated histories. Run all cells once, then use the [swap and blend controls](https://colab.research.google.com/drive/1wr3V_k0Fpu8-ZM9KuWlQcnjJAanyAZkd#scrollTo=FFioT7Za11fz). The [local runner](../experiments/neon18/README.md#local-wi-fi-run) keeps Wi-Fi histories and fitted weights on the workstation.
 
-The starting data are locations mapped from Wi-Fi sessions. The immediate research question is which observed choices recur when the route and available time change. The [proposed first experiment](style-transfer.md#first-experiment) tests whether earlier visits help predict an optional stop on a new route under comparable conditions. The [project report](implementation-report.md) and [task checklist](todo.md) document the completed work below.
+The [NEON model](../experiments/neon18/model.py) combines frozen campus graph features with a population model and a Set Transformer. It encodes earlier journeys as a mixture of six learned archetypes. The [planner](../experiments/neon18/planner.py) allows direct travel or one café or library stop of 10 or 20 minutes. SceneFlow supplies the outdoor paths for timed Blender replay. The [engineering checks](../experiments/neon18/checks.py) passed for reference separation, deadlines, closures, required returns, queues and trajectory timing.
 
-### Completed evaluation and retained baseline
+| Evidence from the pilot | What happened |
+| --- | --- |
+| Simulated swap, 30-minute budget, most likely choice | Agent A changed from a 1.11-minute direct trip to a 27.86-minute trip including 20 minutes at the café. Agent B made the reverse change. |
+| Local Wi-Fi swap, 30-minute budget, shared random draw | The choice probabilities exchanged. Both agents still travelled directly. |
+| Local training, arm A, weeks beginning 17, 24 and 31 October 2016 | The population fit used 6,600 reports from 1,166 devices. Style training used 1,659 queries from 495 other devices. Only 15 queries contained a library report. |
+
+**What remains uncertain.** A full swap exchanges the two policies by construction. These [two replays](../experiments/neon18/README.md#try-a-swap) cannot show whether the learned preferences recur on unseen routes. Wi-Fi records establish associations, so a missing stop report leaves the physical visit uncertain. The FASS entrance is disconnected on the outdoor mesh. The demo ends at 05P, 23.97 m from that entrance.
+
+## Next steps
+
+**Agreed priority.** Measure whether the transferred style follows the donor’s independently observed tendencies while the recipient completes the task. The notebook’s final cell exposes `prepare18` and 12 assignment and budget settings. It has not scored a benchmark.
+
+**Proposed evaluation protocol.** The [pilot design](style-transfer.md#first-experiment) and [NEON follow-up](../research/evaluate-id/neon-style-transfer/proposal.md) inform the steps below. The split, metrics and success thresholds remain open.
+
+1. **Freeze the test before scoring.** Choose independent devices, dates and routes. Exclude each target route and its reverse from reference histories. Fix the matching rules, random seeds, minimum evidence required per stop type and smallest meaningful improvement. Treat previously inspected November weeks as development or historical data.
+2. **Run controlled swaps in simulation.** Use donors with known preferences and new assignments. Compare both swap directions with the original and zero-strength policies under identical conditions. Measure whether changes in stop probability, sampled stops and dwell time follow the donor’s known preference. Repeat with tighter deadlines, closures and fixed queue delays.
+3. **Test repeatability on Wi-Fi records.** On unseen journeys, compare the correct history with a population-only predictor and a matched wrong history. Match route context, time and observation coverage. Report paired Brier score differences with device-level uncertainty intervals in both device-split directions. Report sparse library evidence separately.
+4. **Report feasibility alongside transfer.** Count infeasible tasks and forced choices across all assignments. Score style only where multiple choices are legal. Check that forced choices stay unchanged, then report missed deadlines, skipped obligations and invalid paths. Inspect representative successes and failures in Blender.
+
+**Decision after measurement.** Report simulation control and Wi-Fi repeatability separately. If the simulator responds to edits but the correct history fails to outperform both controls, the evidence supports controllable animation only. If too few comparable journeys exist, report the transfer result as inconclusive.
+
+## Completed evaluation and retained baseline
+
+**Previous baseline.** The four-building evaluation is complete. The registered verdict is inconclusive. Individual improved the three pooled distances but missed the motif-window floor in 12 of 16 folds. Occupancy timing improved in only two buildings. Four resamples of one CP week lacked enough windows for the matched motif comparison. The [report](../experiments/v2/implementation-report.md) covers all 480 cases, the [registered rule](../experiments/v2/decisions.md) and its limitations. The [project report](implementation-report.md) and [task checklist](todo.md) document the earlier work below.
 
 | Order | Work | Status |
 | --- | --- | --- |
@@ -22,6 +45,18 @@ The starting data are locations mapped from Wi-Fi sessions. The immediate resear
 ## Decision log
 
 When a project decision changes, update the current priorities and add a dated entry here with the decision, its rationale, the evidence and any earlier decision it replaces. Keep earlier entries for context. Record proposals separately until agreed.
+
+### 2026-12-19 — Keep the active notebook focused on NEON
+
+**Decision and reason.** At the researcher's request, keep the active notebook focused on the style transfer experiment so it can run from a fresh runtime without executing earlier trials. The [standalone notebook](../experiments/neon18/NEON_Style_Transfer.ipynb) passed a [clean CPU run](../experiments/neon18/verify_notebook.py). We retained its 17 cells and saved outputs in Colab, removed 114 earlier cells and preserved the 131-cell backup locally at `output/scene-flow/neon18/Campus_before_NEON_cleanup.ipynb`. This changes the working notebook only. Earlier findings and the [three-term pilot objective](style-transfer.md#training-objective-for-the-pilot) stand.
+
+### 2026-12-19 — Implement reference swaps before measuring transfer
+
+**Decision.** At the researcher's request, focus on behaviour as style transfer. Implement NEON's reference encoder, style editing and constrained replay first. Measure successful transfer in a separate experiment. This changes the order of work and keeps the selected pilot objective and earlier baseline verdict.
+
+**Reason and evidence.** The [NEON review](../research/style-transfer-critical-review-2026-12-18.md) motivates separating population utility from a transferable residual. The [follow-up](../research/evaluate-id/neon-style-transfer/proposal.md) describes reporting ambiguity. A reference should influence optional choices while the assignment remains fixed. The [runnable pilot](../experiments/neon18/README.md) preserves required returns, excludes blocked or late choices and exports timed SceneFlow paths to Blender. One simulated example changed the selected itinerary. One local Wi-Fi example changed the probabilities and kept the same direct itinerary. Neither establishes repeatability or a successful transfer rate.
+
+**Implementation choices under test.** Six learned archetypes, a single optional stop with two dwell durations, the association channel and the loss weights are pilot settings. Local Wi-Fi records supply no independent soft deadlines, so their timing weight is zero. The exact FASS anchor is disconnected from the outdoor mesh. Use the explicitly labelled 05P proxy for demonstrations. The evaluation split and decision thresholds remain proposals.
 
 ### 2026-12-18 — Select the three-term objective for the style transfer pilot
 
